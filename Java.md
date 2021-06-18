@@ -1,5 +1,5 @@
-# Foo
+# Boilerplate
 
-## Bar
+The shortest Java boilerplate (valid program) is
 
-Testy McTest Face
+`interface I{static void main(String[]a){}}`
