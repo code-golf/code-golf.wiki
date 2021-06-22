@@ -1,5 +1,11 @@
-# Foo
+# Perl 4 Package Separator
 
-## Bar
+Instead of
+```perl
+utf8::decode $foo
+```
 
-Testy McTest Face
+Use
+```perl
+utf8'decode $foo
+```
