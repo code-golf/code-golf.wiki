@@ -5,5 +5,5 @@ a if condition else b
 ```
 Use:
 ```python
-    [b,a][condition]
+[b,a][condition]
 ```
