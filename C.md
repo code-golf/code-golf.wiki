@@ -70,6 +70,22 @@ printf("%d
 ",n);
 ```
 
+# Omitting the `return` keyword
+Sometimes, you can omit the `return` keyword in a function and still have it return the correct value, so it's worth testing whether you can do so.
+
+For example, consider this code:
+```c
+#include <stdio.h>
+int add(int a, int b) { a + b; }
+int main(void)
+{
+    printf("%d\n", add(4, 5));
+    return 0;
+}
+```
+
+Even though the `return` keyword has been omitted in the `add` function, this program still prints `9`. However, if you omit it from the `main` function, you get `exit status 2`.
+
 # Example: print all arguments
 - K&R style syntax is used to declare the type of `v`, while leaving `c` as implicit int
 - `v` is declared as `int**` instead of `char**`. This works fine as long as we never index `v` or perform arithmetic on it
