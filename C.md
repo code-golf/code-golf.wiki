@@ -56,3 +56,16 @@ Use:
 ```c
 char a = 97, b = 98, c = 99;
 ```
+
+# Newlines in strings
+The C compiler used on code.golf, [tcc](https://bellard.org/tcc/), allows newlines in strings.
+
+Instead of:
+```c
+printf("%d\n",n);
+```
+Use:
+```c
+printf("%d
+",n);
+```
