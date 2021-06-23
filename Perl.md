@@ -56,5 +56,5 @@ $a{5}++;say 0+%a # 1
 You can use this, for example, to count unique values in a set:
 
 ```perl
-\%a{(1,1,2,4,2,4,4,2)};say 0+%a # 3
+\%a{1,1,2,4,2,4,4,2};say 0+%a # 3
 ```
