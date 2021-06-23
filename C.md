@@ -44,3 +44,15 @@ Use:
 ```c
 int main(int a) { ... }
 ```
+
+# Writing character constants as integers
+`char` values may be implicitly converted to and from numeric types, with the character's ASCII value representing its numeric value. This can save a single byte on character constants with an ASCII value below 100.
+
+Instead of:
+```c
+char a = 'a', b = 'b', c = 'c';
+```
+Use:
+```c
+char a = 97, b = 98, c = 99;
+```
