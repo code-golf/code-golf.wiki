@@ -89,7 +89,7 @@ Even though the `return` keyword has been omitted in the `add` function, this pr
 # Example: print all arguments
 - K&R style syntax is used to declare the type of `v`, while leaving `c` as implicit int
 - `v` is declared as `int**` instead of `char**`. This works fine as long as we never index `v` or perform arithmetic on it
-- The for loop is infinite and the program terminates when it tries to read the null pointer past the end of `v`
+- The for loop is infinite and the program terminates when puts tries to read the null pointer past the end of `v`
 ```c
 main(c,v)int**v;{for(;;)puts(*++v);}
 ```
