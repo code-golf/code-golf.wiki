@@ -9,6 +9,28 @@ Use:
 ```
 Only works if a and b can both be safely evaluated, regardless of which one is picked
 
+# Chained comparison
+
+Use comparison chaining to save bytes on `and`:
+
+```python
+0<a and a<5 and 0<b and b<5
+# vs
+0<a<5 and 0<b<5
+# vs
+0<a<5>b>0
+```
+
+You can chain `in` as well. This is less useful, but nice to know:
+
+```python
+a in b and b<c
+# vs
+a in b<c
+```
+
+The next tip on short circuiting also utilizes comparison chaining...
+
 # Short Circuiting ```==```
 ```python
 if f(x)>1:print(x)
@@ -17,6 +39,86 @@ can be rewritten implementing the short circuit:
 ```python
 f(x)>1==print(x)
 ```
+
+# Multiple assignment
+
+If you need to assign multiple variables to the same value, it's better to combine them into one statement:
+
+```python
+a=1;b=1
+# vs
+a=b=1
+```
+
+However, assigning to an object (such as a list) may result in some weird behavior, since all the variables share the same instance:
+
+```python
+a=b=[]
+a.append(1)
+print a,b
+>>> [1] [1]
+```
+
+# Unpacking assignment
+
+Here are a list of tricks for potentially saving bytes on variable assignment. All are based on the powerful feature of iterable unpacking:
+
+ - Swapping two variables
+
+```python
+t=a;a=b;b=t
+# vs
+a,b=b,a
+```
+
+ - Unpacking an iterable
+
+```python
+a=L[0];b=L[1];c=L[2]
+# vs
+a,b,c=L
+```
+
+ - Assigning a value + a list
+
+```python
+x=1;L=[1]
+# vs
+x,=L=[1]
+```
+
+ - Assigning a value + an empty list
+
+```python
+x=1;L=[]
+# vs
+x,*L=1,
+```
+
+ - Converting an iterable to a list
+
+```python
+L=list(range(5))
+# vs
+*L,=range(5)
+```
+
+ - Popping off the first element of a list
+
+```python
+x=L.pop(0)
+# vs
+x,*L=L
+```
+
+ - Popping off the last element of a list
+
+```python
+x=L.pop()
+# vs
+*L,x=L
+```
+
 # Print list separated by `\n`
 
 AFAIK, the shortest way to print a list (or any iterator) with each element on a newline is:
