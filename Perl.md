@@ -58,3 +58,21 @@ You can use this, for example, to count unique values in a set:
 ```perl
 \%a{1,1,2,4,2,4,4,2};say 0+%a # 3
 ```
+
+### Using `$0`
+
+Sometimes `$0` can be used as a useful store for when some condition is true or false.
+
+Consider this solution to [Sum of Divisors for OCaml Golf Competition](http://golf.shinh.org/p.rb?Sum+of+Divisors+for+OCaml+Golf+Competition):
+
+```perl
+#!perl -p
+$'%$_ or$s+=$_ for//..($s=$_)/2;s/$/: $s/
+```
+
+This can be golfed a byte by storing the sum in `$0`:
+
+```perl
+#!perl -p
+map${$'%-$_}+=$_,//..($0=$_)/2;s/$/: $0/
+```
