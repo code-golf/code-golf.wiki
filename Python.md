@@ -1,4 +1,4 @@
-# Boolean Access
+# Boolean access
 Instead of:
 ```python
 a if condition else b
@@ -7,7 +7,23 @@ Use:
 ```python
 [b,a][condition]
 ```
-Only works if a and b can both be safely evaluated, regardless of which one is picked
+Only works if `a` and `b` can both be safely evaluated, regardless of which one is picked
+
+# Shorter `if...else`
+
+As seen above, `[b,a][condition]` may be used instead of an `if...else`, but only if `a` and `b` cause no side effects. A laxxer alternative is
+
+```python
+condition and a or b
+```
+
+It saves one byte, but has the restriction that `a` must be truthy. There is also
+
+```python
+a*condition or b
+```
+
+but with this one, `a` must be truthy, in addition to not causing any side effects.
 
 # Chained comparison
 
@@ -31,7 +47,7 @@ a in b<c
 
 The next tip on short circuiting also utilizes comparison chaining...
 
-# Short Circuiting ```==```
+# Short circuiting ```==```
 ```python
 if f(x)>1:print(x)
 ```
@@ -57,6 +73,20 @@ a=b=[]
 a.append(1)
 print a,b
 >>> [1] [1]
+```
+
+# Walrus operator
+
+Python 3.8 introduced [assignment expressions](https://www.python.org/dev/peps/pep-0572/) (A.K.A. the walrus operator). Its main use in golf is to allow assigning a variable and using it, in a single expression.
+
+```python
+while 1:x=1;...
+# vs
+while x:=1:...
+
+x=1;f(x);g(x)
+# vs
+f(x:=1);g(x)
 ```
 
 # Unpacking assignment
@@ -135,4 +165,21 @@ Some longer alternatives include:
 0in map(print,L)
 print(*L,sep='\n')
 for x in L:print(x)
+```
+
+# Splat on iterables
+
+Splat makes functions like `list`, `set`, and `tuple` a lot shorter:
+
+```python
+list(L)  -> [*L]
+tuple(T) -> (*T,)
+set(S)   -> {*S}
+```
+
+It saves on concatenation as well:
+
+```python
+[1,2]+[L]+[3,4] -> [1,2,*L,3,4]
+(1,2)+L+(3,4)   -> (1,2,*L,3,4)
 ```
