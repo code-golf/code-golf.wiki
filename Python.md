@@ -1,3 +1,22 @@
+# The `2:1` packer
+
+This is the Python's fabled `2:1` packer, for your convenience. For chars scoring, it can reduce code by a factor of two.
+ 
+<details>
+<summary>Spoiler</summary>
+
+*Note: the code size must be divisible by 2 for the compressor to work. If not, adding a trailing space should suffice.*
+
+```python
+# Compressor:
+exec(bytes('...','u16')[2:])
+
+# Decompressor:
+print('CODE'.encode().decode('u16'))
+```
+
+</details>
+
 # Boolean access
 Instead of:
 ```python
@@ -7,7 +26,7 @@ Use:
 ```python
 [b,a][condition]
 ```
-Only works if `a` and `b` can both be safely evaluated, regardless of which one is picked
+Only works if `a` and `b` can both be safely evaluated, regardless of which one is picked.
 
 # Shorter `if...else`
 
@@ -45,7 +64,7 @@ a in b and b<c
 a in b<c
 ```
 
-The next tip on short circuiting also utilizes comparison chaining...
+The [next tip](#short-circuiting-) on short circuiting also utilizes comparison chaining.
 
 # Short circuiting ```==```
 ```python
@@ -77,7 +96,7 @@ print a,b
 
 # Walrus operator
 
-Python 3.8 introduced [assignment expressions](https://www.python.org/dev/peps/pep-0572/) (A.K.A. the walrus operator). Its main use in golf is to allow assigning a variable and using it, in a single expression.
+Python 3.8 introduced [assignment expressions](https://www.python.org/dev/peps/pep-0572/) (A.K.A. the walrus operator). Its main use in golf is to allow assigning and using a variable at the same time:
 
 ```python
 while 1:x=1;...
@@ -183,3 +202,19 @@ It saves on concatenation as well:
 [1,2]+[L]+[3,4] -> [1,2,*L,3,4]
 (1,2)+L+(3,4)   -> (1,2,*L,3,4)
 ```
+
+# A `sys.argv` trick
+
+Some of the holes on [code.golf](https://code.golf/) require input through `ARGV`. Nine out of ten times,
+
+```python
+for a in sys.argv[1:]:f(a)
+```
+
+will be the shortest option. But let's take a look at this alternative:
+
+```python
+while 1:f(sys.argv.pop(1))
+```
+
+Both of these contain the same amount of bytes, except the second one is less useful as it is not stored in a variable. The advantage with the second option is that the `while 1` *might* have room to fit a walrus operator (as discussed in [this tip](#walrus-operator)). Under these specific circumstances, it can usually save one byte. 
