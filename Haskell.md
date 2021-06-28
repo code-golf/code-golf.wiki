@@ -1,5 +1,5 @@
 All the Haskell golf tips I know of:
-* [Tips for golfing in Haskell](https://codegolf.stackexchange.com/questions/19255/tips-for-golfing-in-haskell)
+* [Tips for golfing in Haskell](https://codegolf.stackexchange.com/questions/19255/tips-for-golfing-in-haskell) on codegolf.stackexchange.com
 * [Haskell golf メモ](http://web.archive.org/web/20130407032414/http://kmc.gr.jp/~henkma/golf.html) by henkma (in Japanese, archived).
 * [mroman's Haskell golf tips](http://web.archive.org/web/20150223100316/https://mroman.ch/haskellgolf.txt) (archived).
 
