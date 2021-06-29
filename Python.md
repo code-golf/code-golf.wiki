@@ -8,10 +8,10 @@ This is the Python's fabled `2:1` packer, for your convenience. For chars scorin
 *Note: the code size must be divisible by 2 for the compressor to work. If not, adding a trailing space should suffice.*
 
 ```python
-# Compressor:
+# Decompressor:
 exec(bytes('...','u16')[2:])
 
-# Decompressor:
+# Compressor:
 print('CODE'.encode().decode('u16'))
 ```
 
