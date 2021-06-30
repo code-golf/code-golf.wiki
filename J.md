@@ -22,11 +22,6 @@ NB. decompressor (submission)
 
 # Near-`3:1` packer (more liberal than above)
 
-Encodes chars above 96 as the start byte of a 2-byte UTF-8 sequence. It means that you're still not allowed to use runs of high chars (so `echo` is still out), but you can freely use digraph built-ins and (almost) freely use one-char ones.
+Encodes chars above 96 as the start byte of a 2-byte UTF-8 sequence. If there are not enough continuation bytes, it is extended with copies of `?` converted. Combined with the fact that the bytes `c0` and `c1` are banned in UTF-8, you cannot use `` `a? `` chars in the code.
 
-[Compressor in Python](https://tio.run/##ZZHNTsMwEITvfoqlIGKTKMR2mzZRg8SJOwcuVYSC66pW0ziyXX4E7x6cNpRCT7Z3Z2a/ldsPt9YN77qV0VtQThqndW1BbVtt3A2yemeEhAJMEASIXuTsmkXxLR7Fo/CuvL1/fHginzQBDvwqwlESxZc5ZQmb0sl0NksnjAJlnE34bEwzmk4n5HIUZslV8PX8FSCfGVtnVIsJEnoprR@00GaJBYGVNiBANXBAKL2gefV4vaREyh8JelurWoKCOdSywfsEkiMAtYL9Y6FKuCsgS/siQCPfnVjvmo03D/1chazcN72nDzlqCBQF0PzEFPrJfFD/wPQ1EWbpL@5RP8T2EuavsrbyHGNx46qN3O@B62r7sqxA5CDmWRqdIPKSnKT9xTyPZGNaQvifS9laCYnFulIn9giMbGXlMGeERMDJ2XpHKWqNahweWgTZ4uXDSXssxEvZE/uvPAjtz6XntYR03Tc)
-
-```
-NB. decompressor (submission)
-".u:_96+241-.~3 u:'compressed'
-```
+[Compressor in Python (output is the submission)](https://tio.run/##ZZFda4MwFIbv8ysO3YWmotQ6CrXroIxCb7aOYSnDyeg0YkCNJHZbKfvt7kTtB9tVTk7e9zkfqQ51JkqvaVIpCuA1k7UQuQJeVELWQ6LEXsYM5iANwyAszgRsV4sAXtcb2C6eAgjW8LB@fN4ES1gtX5YEZY6qJa9MSmKRMIXecDqxhEzMmEIqJMTAS@jAEWrKTyyqVRHheIzIV8ZzBhzuIGel2UKoTwB4Cu0l5BHco/A7HvmQsV2CrtPDDOodzy8Jy/W5Nca0zo1nUODhgtWStZIil@WKnUHjW/cvAwleT/A6wrW767Z17MqkDULbvepQZ5xK4EK02cb66DqNbeHcunKEPbUMC8KJZ00nEQzBzMGGAm1c6wpyU0le1mbvpUTNPw41U@eEkzDdMm6@V6pzpDtWlBJZtBa9bpw0upQbekT2uF7zHycp6YJ08DZw9v47/qsHe984qh/Ddoyj/DEGtGl@AQ)
