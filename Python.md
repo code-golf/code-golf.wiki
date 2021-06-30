@@ -1,18 +1,71 @@
-# The `2:1` packer
+# A `2:1` packer
 
-This is the Python's fabled `2:1` packer, for your convenience. For chars scoring, it can reduce code by a factor of two.
+This is Python's fabled `2:1` packer, for your convenience. For chars scoring, it can reduce code by a factor of two.
  
 <details>
 <summary>Spoiler</summary>
 
+### Decompressor
+
+```python
+exec(bytes('...','u16')[2:])
+```
+
+### Compressor
+
 *Note: the code size must be divisible by 2 for the compressor to work. If not, adding a trailing space should suffice.*
 
 ```python
-# Decompressor:
-exec(bytes('...','u16')[2:])
-
-# Compressor:
 print('CODE'.encode().decode('u16'))
+```
+
+</details>
+
+# A `3:1` packer
+
+There also exists a `3:1` packer, but it only works with bytes above ASCII character 31.
+ 
+<details>
+<summary>Spoiler</summary>
+
+### Decompressor
+
+```python
+exec(bytes(ord(c)%i+32for c in'...'for i in b'efg'))
+```
+
+### Compressor
+
+```python
+def mulinv(a, b):
+	if b == 1:
+		return 1
+	b0, x0, x1 = b, 0, 1
+	while a > 1:
+		q = a // b
+		a, b = b, a % b
+		x0, x1 = x1 - q * x0, x0
+	if x1 < 0:
+		x1 += b0
+	return x1
+
+def crt(a, n):
+	s, p = 0, 1
+	for x in n:
+		p *= x
+	for x, y in zip(a, n):
+		q = p // y
+		s += q * x * mulinv(q, y)
+	return s % p
+
+code = '''CODE'''
+
+compressed = ''
+for i in range(0, len(code), 3):
+	a = [ord(c) - 32 for c in code[i:i+3]]
+	compressed += chr(crt(a, [101, 102, 103]))
+
+print(compressed)
 ```
 
 </details>
@@ -90,7 +143,7 @@ However, assigning to an object (such as a list) may result in some weird behavi
 ```python
 a=b=[]
 a.append(1)
-print a,b
+print(a,b)
 >>> [1] [1]
 ```
 
@@ -106,6 +159,28 @@ while x:=1:...
 x=1;f(x);g(x)
 # vs
 f(x:=1);g(x)
+```
+
+# Using byte strings as integer lists
+
+Python's byte strings can act like integer lists, sometimes:
+
+```python
+[48,96,33]
+# vs
+b'0`!'
+```
+
+This can, for example, help with iterating or indexing a list:
+
+```python
+# Iteration
+for x in 48,96,33:
+for x in b'0`!':
+
+# Indexing
+[48,96,33][i]
+'0`!'[i]
 ```
 
 # Unpacking assignment
