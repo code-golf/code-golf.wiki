@@ -44,3 +44,21 @@ becomes this (33 chars):
 ```
 
 All indices declared in this way will additionally be pre-initialized to 1. A single array can have up to 12 indices, according to the documentation.
+
+---
+### Declaring multiple arrays at once
+
+If you have two arrays which are or could be the same length, you can declare them both as members of a recurring struct.
+
+For example, this (44 chars):
+```cobol
+1 a pic 99 occurs 20.
+1 b pic 999 occurs 20.
+```
+
+becomes this (37 chars):
+```cobol
+1 occurs 20. 2 a pic 99. 2 b pic 999.
+```
+
+`a(8)` then would be accessing the `a` of the eighth item.
