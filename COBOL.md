@@ -61,4 +61,4 @@ becomes this (37 chars):
 1 occurs 20. 2 a pic 99. 2 b pic 999.
 ```
 
-`a(8)` then would be accessing the `a` of the eighth item.
+`a(8)` would then be accessing the `a` of the eighth item, rather than the eighth item of `a`.
