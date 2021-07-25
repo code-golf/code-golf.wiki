@@ -29,6 +29,18 @@ a, b, c;
 main(argc) { ... }
 ```
 
+# K&R-style syntax for function parameters
+In certain cases, it may be shorter to specify function parameter types separately.
+Instead of:
+```c
+int func(int a, int b, char c, char *d, int e) { ... }
+```
+Use:
+```c
+int func(a, b, c, d, e) char c, *d; { ... }
+```
+
+
 # Variable starting with 1
 In many cases, it is useful to have a variable that starts with the value `1`. In holes that have no arguments, `argc` is a perfect fit for this.
 
@@ -87,7 +99,7 @@ int main(void)
 Even though the `return` keyword has been omitted in the `add` function, this program still prints `9`. However, if you omit it from the `main` function, you get `exit status 2`.
 
 # Example: print all arguments
-- K&R style syntax is used to declare the type of `v`, while leaving `c` as implicit int
+- K&R-style syntax is used to declare the type of `v`, while leaving `c` as implicit int
 - `v` is declared as `int**` instead of `char**`. This works fine as long as we never index `*v` or perform arithmetic on it
 - The for loop is infinite and the program terminates when puts tries to read the null pointer past the end of `v`
 ```c
