@@ -18,7 +18,7 @@ var s="foo";
 
 # Unicode constants
 
-This can save 1 to 2 bytes on char scoring. If you need a large integer constant between `0` and `65535` (inclusive), it may help to use a char literal instead:
+This can save 1 to 2 characters on char scoring. If you need a large integer constant between `1000` and `65535` (inclusive), it may help to use a char literal instead of a number:
 
 ```java
 var n=30000;
