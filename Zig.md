@@ -15,12 +15,12 @@ Note that the string printer, `os.write`, takes a number as its first argument. 
 For looping with an incrementing variable, iterating indexes of an array (usually a string) is often better than a while loop
 ```zig
 var a:u8=0;while(a<10):(a+=1)try@import("std").io.getStdOut().writer().print("{}\n",.{a}); // 90 bytes
-for(" "**10)|b|try@import("std").io.getStdOut().writer().print("{}\n",.{b}); // 76 bytes
+for(" "**10)|_,b|try@import("std").io.getStdOut().writer().print("{}\n",.{b}); // 78 bytes
 ```
 For a variable-length loop, this requires taking a slice since arrays can only be multiplied by constants. Note that the array needs to be large enough to reach the largest loop you might need.
 ```zig
 var L:u8=7;
-for((" "**10)[0..L])|b|try@import("std").io.getStdOut().writer().print("{}\n",.{b});
+for((" "**10)[0..L])|_,b|try@import("std").io.getStdOut().writer().print("{}\n",.{b});
 ```
 # Variable declarations
 When declaring more than one variable of the same type, it is often good to avoid declaring the type each time.
