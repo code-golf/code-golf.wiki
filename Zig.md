@@ -22,3 +22,12 @@ For a variable-length loop, this requires taking a slice since arrays can only b
 var L:u8=7;
 for((" "**10)[0..L])|b|try@import("std").io.getStdOut().writer().print("{}\n",.{b});
 ```
+# Variable declarations
+When declaring more than one variable of the same type, it is often good to avoid declaring the type each time.
+```zig
+var a:u8=0;var b:u8=0;
+```
+vs.
+```zig
+var a:u8=0;var a=0;
+```
