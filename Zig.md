@@ -29,5 +29,5 @@ var a:u8=0;var b:u8=0;
 ```
 vs.
 ```zig
-var a:u8=0;var a=0;
+var a:u8=0;var b=a;
 ```
