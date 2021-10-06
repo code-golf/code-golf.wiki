@@ -1,3 +1,12 @@
+# General
+* Use single letter variable and function names
+* Reuse variables were possible and usefull
+* Create own functions only where absolutely necessary. Put as much code into main as possible.
+* Strip all unnecessary white spaces and newlines
+* Include only absolutely necessary libraries (no "stdlib.h" and "stdio.h" for example!)
+* Additional tipps and tricks: [tips-for-golfing-in-c](https://codegolf.stackexchange.com/questions/2203/tips-for-golfing-in-c)
+* If things like a string length never changes, use a constant value instead of strlen()
+
 # BSS section
 Variables and arrays declared in the global scope of a program (that is, outside of a function) are initialized to 0.
 
@@ -87,16 +96,42 @@ Sometimes, you can omit the `return` keyword in a function and still have it ret
 
 For example, consider this code:
 ```c
-#include <stdio.h>
-int add(int a, int b) { a + b; }
-int main(void)
+add(a,b){a+b;}
+main()
 {
     printf("%d\n", add(4, 5));
-    return 0;
 }
 ```
 
-Even though the `return` keyword has been omitted in the `add` function, this program still prints `9`. However, if you omit it from the `main` function, you get `exit status 2`.
+Even though the `return` keyword has been omitted in the `add` function, this program still prints `9`. The `return` in `main` can be avoided.
+
+## Use `break` instead of `return` to exit loops prematurely
+Instead of:
+```c
+a;
+Testloop(b)
+{
+    for(;a<10;a++)
+        if(a==b)return a;
+}
+main()
+{
+    printf("%i\n", Testloop(5));
+}
+```
+Use:
+```c
+a;
+Testloop(b)
+{
+    for(;a<10;a++)
+        if(a==b)break;
+}
+main()
+{
+    printf("%i\n", Testloop(5));
+}
+```
 
 # Example: print all arguments
 - K&R-style syntax is used to declare the type of `v`, while leaving `c` as implicit int
@@ -104,4 +139,90 @@ Even though the `return` keyword has been omitted in the `add` function, this pr
 - The for loop is infinite and the program terminates when puts tries to read the null pointer past the end of `v`
 ```c
 main(c,v)int**v;{for(;;)puts(*++v);}
+```
+
+# print substrings with `printf`
+You can print a substring with `printf` in at least two ways:
+* Dynamically, by adding a parameter with the number of characters, and after that the string to be cut.
+* Or statically, with the number of characters to cut, embedded in the format string.
+
+The example prints out "'test'" twice:
+```c
+main()
+{
+    char data[]="This is a test value!";
+    printf("'%.*s'", 4, &data[10]); //dynamic cut out
+    puts("");
+    printf("'%.4s'", &data[10]); //static cut out
+}
+```
+
+# Comparisons
+## Replace logical `&&` by bitwise `&`
+Instead of:
+```c
+if(a&&b)
+```
+Use:
+```c
+if(a&b)
+```
+
+## Conditional/Ternary operator
+Instead of:
+```c
+if(a==3)puts("foo!");
+```
+Use:
+```c
+a==3?puts("foo!"):0;
+```
+Even higher savings can be achieved, when the else-path is required.
+
+Instead of:
+```c
+if(a==3)
+    puts("foo!");
+else
+    puts("bar!");
+```
+Use:
+```c
+a==3?puts("foo!"):puts("bar!");
+```
+To improve the example even further: you can also move the conditional into a function call.
+
+Instead of:
+```c
+a==3?puts("foo!"):puts("bar!");
+```
+Use:
+```c
+puts(a==3?"bar!":"foo!");
+```
+
+# Commas vs. curly braces
+Curly braces can often be omitted, by concatenating commands together by replacing semicolons by a comma.
+
+Instead of:
+```c
+if(a==123)
+{
+    x=2;
+    Foo();
+}
+```
+Use:
+```c
+if(a==123)x=2,Foo();
+```
+
+# Create an infinite loop
+Instead of:
+```c
+while(1)
+```
+Use:
+```c
+for(;;)
 ```
