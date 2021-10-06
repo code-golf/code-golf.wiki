@@ -4,7 +4,7 @@
 * Create own functions only where absolutely necessary. Put as much code into main as possible.
 * Strip all unnecessary white spaces and newlines
 * Include only absolutely necessary libraries (no "stdlib.h" and "stdio.h" for example!)
-* Additional tipps and tricks: [tips-for-golfing-in-c](https://codegolf.stackexchange.com/questions/2203/tips-for-golfing-in-c)
+* Additional tips and tricks: [tips-for-golfing-in-c](https://codegolf.stackexchange.com/questions/2203/tips-for-golfing-in-c)
 * If things like a string length never changes, use a constant value instead of strlen()
 
 # BSS section
@@ -159,6 +159,8 @@ main()
 
 # Comparisons
 ## Replace logical `&&` by bitwise `&`
+Replacing `&&` by `&` does not work in any case, but can safe one character.
+
 Instead of:
 ```c
 if(a&&b)
