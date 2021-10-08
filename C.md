@@ -6,6 +6,8 @@
 * Include only absolutely necessary libraries (no "stdlib.h" and "stdio.h" for example!)
 * Additional tips and tricks: [tips-for-golfing-in-c](https://codegolf.stackexchange.com/questions/2203/tips-for-golfing-in-c)
 * If things like a string length never changes, use a constant value instead of strlen()
+* If you need to use big constants like `10000`, write it in scientific notation as `1e4`.
+* Initialize variables in the init part of a for-loop, to safe one `;` and not before a for-loop
 
 # BSS section
 Variables and arrays declared in the global scope of a program (that is, outside of a function) are initialized to 0.
