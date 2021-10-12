@@ -31,3 +31,10 @@ vs.
 ```zig
 var a:u8=0;var b=a;
 ```
+
+# Usize
+Don't declare a variable as `usize`, `u64` is the same thing
+```zig
+var x:usize=0;
+var x:u64=0;
+```
