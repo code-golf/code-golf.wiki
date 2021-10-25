@@ -28,6 +28,13 @@ Seq.iter(printfn"%i")"data_here_123"B
 
 `"..."B` is a [byte[] literal](https://docs.microsoft.com/en-us/dotnet/fsharp/language-reference/literals). You can actually put Unicode up to U+00FF in there.
 
+# Conditional output
+```fs
+if x<5 then printfn"%i"x
+x<5&&()=printfn"%i"x
+x<5&()=printfn"%i"x   // honestly no idea why this works (causes a warning)
+```
+
 # Defining operators
 As in Haskell, this is often shorter than giving helper functions alphabetic names.
 
