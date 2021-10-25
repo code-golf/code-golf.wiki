@@ -60,3 +60,12 @@ Either use `ref` or `let mutable`:
 | Modification | `x:=2` | `x<-2` |
 
 Arrays are always mutable, so `let x=[|1|]` followed by `x.[0]<-2` also works.
+
+Of course, also consider the more "FP golf" tricks making your state variable the accumulator of a `Seq.fold` or an argument of `let rec(%)`, which is often shorter.
+
+```fs
+let mutable a=1␤for i in 1..5 do printfn"hey %i"a;a<-a*2
+let a=ref 1␤for i in 1..5 do printfn"hey %i"!a;a:=!a*2
+let rec(=)a i=printfn"hey %i"a;i<5&a*2=i+1␤1=1
+Seq.fold(fun a _->printfn"hey %i"a;a*2)1[1..5]
+```
