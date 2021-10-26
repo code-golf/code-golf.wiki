@@ -67,7 +67,7 @@ Two other variables that are less used, but can still be useful are `$/`, which 
 
 ### Subscripting integers
 
-To get the `n`th bit of an integer, simply use the subscript operator:
+To get the `i`th bit of an integer, simply use the subscript operator:
 
 ```ruby
 n>>i&1
