@@ -12,6 +12,7 @@ A list of short tips for easy small byte saves:
  - `a if b` vs. `b&&a` for conditionals (`b||a` for the inverse)
  - `a.join` vs. `a*''` for joining arrays (`''` can be replaced with any delimiter)
  - `a.uniq` vs. `a|[]` vs. `a&a` for removing repeated elements
+ - `s.index(/REGEX/)` vs. `/REGEX/=~s` for getting the first occurrence of a regex
  - `"#{$_}"` vs. `"#$_"` for string interpolation of dollar variables
  - `'foo'` vs. `:foo` for shortening string literals (limited use)
  - `['what','is','code','golf']` vs. `%w(what is code golf)` for hardcoded string arrays
@@ -101,6 +102,34 @@ puts *a
 puts a
 ```
 
+### Operator methods
+
+Operators can in fact be used as methods. For example, `1+2*3` may be written as `1.+(2.*(3))`. The precedence changes when using it is used this way, which sometimes saves a byte:
+
+```ruby
+a*(b+c)
+a.*b+c
+```
+
+### String conversion
+
+There are some neat ways to do string conversion, involving array multiplication. For example, say that you wanted to concatenate a number to a string: 
+
+```ruby
+"#{n}"+s
+n.to_s+s
+[n,p]*s
+```
+
+If you simply want to convert a number to a string, there is also a shorter way, but it involves an already-present string variable:
+
+```ruby
+"#{n}"
+n.to_s
+[n]*''
+[n]*s   # Assumes a defined string variable `s`
+```
+
 ### `filter` vs `grep`
 
 By passing a lambda into `grep`, it can behave like a `filter`. This allows for a 2-byte save:
@@ -111,6 +140,25 @@ By passing a lambda into `grep`, it can behave like a `filter`. This allows for 
 ```
 
 The downside is that the precedence of the `grep` version is pretty wacky, which makes it less useful.
+
+### Looping a consant amount
+
+In general, `n.times` or `eval''*n` is the shortest way to loop `n` times. But with clever use of predefined variables, shorter alternatives exist that loop a predetermined amount:
+
+```ruby
+$:.map{}   # 8
+$:.max{}   # 7
+$:.sort{}  # 16
+$".map{}   # 45
+$".max{}   # 44
+$".sort{}  # 506
+
+# These two hold a block parameter, which contains the current index, like `.times`
+$:.fill{}  # 8 (same length as `9.times`, so what's the point?)
+$".fill{}  # 45
+```
+
+Note that the amount of iterations illustrated above are specific to code.golf. In the case of `max` and `sort`, the return value within the block must be a number, otherwise it will cause an error.
 
 ### Obscuring `1.upto`
 
