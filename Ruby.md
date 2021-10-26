@@ -141,7 +141,7 @@ By passing a lambda into `grep`, it can behave like a `filter`. This allows for 
 
 The downside is that the precedence of the `grep` version is pretty wacky, which makes it less useful.
 
-### Looping a consant amount
+### Looping a constant amount
 
 In general, `n.times` or `eval''*n` is the shortest way to loop `n` times. But with clever use of predefined variables, shorter alternatives exist that loop a predetermined amount:
 
