@@ -1,11 +1,11 @@
 # General
 * Use single letter variable and function names
-* Reuse variables were possible and usefull
+* Reuse variables were possible and useful
 * Create own functions only where absolutely necessary. Put as much code into main as possible.
 * Strip all unnecessary white spaces and newlines
 * Include only absolutely necessary libraries (no "stdlib.h" and "stdio.h" for example!)
 * Additional tips and tricks: [tips-for-golfing-in-c](https://codegolf.stackexchange.com/questions/2203/tips-for-golfing-in-c)
-* If things like a string length never changes, use a constant value instead of strlen()
+* If a thing like a string length never changes, use a constant value instead of strlen()
 * If you need to use big constants like `10000`, write it in scientific notation as `1e4`.
 * Initialize variables in the init part of a for-loop, to safe one `;` and not before a for-loop
 
@@ -161,7 +161,7 @@ main()
 
 # Comparisons
 ## Replace logical `&&` by bitwise `&`
-Replacing `&&` by `&` does not work in any case, but can safe one character.
+Replacing `&&` by `&` does not work in any case, but can save one character.
 
 Instead of:
 ```c
@@ -206,7 +206,7 @@ puts(a==3?"bar!":"foo!");
 ```
 
 # Commas vs. curly braces
-Curly braces can often be omitted, by concatenating commands together by replacing semicolons by a comma.
+Curly braces can often be omitted, by concatenating commands together by replacing semicolons with commas.
 
 Instead of:
 ```c
