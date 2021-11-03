@@ -1,0 +1,93 @@
+# Universal function call syntax
+Instead of
+```nim
+function(arg)
+```
+use
+```nim
+function arg
+```
+or
+```nim
+arg.function
+```
+Instead of
+```nim
+function(arg1,arg2)
+```
+use
+```nim
+arg1.function arg2
+```
+
+# Avoiding indented rows
+Instead of
+```nim
+if condition:
+ instruction
+```
+use
+```nim
+if condition:instruction
+```
+The same trick works for loops and even `proc`s definitions. You can further avoid the leading spaces by separating instructions by `;` instead of newline.
+
+# Creating `seq`s of `string`s
+Use
+```nim
+"item1,item2,item3,item4,item5,item6,item7,item8".split','
+```
+to create a list of strings.
+This requires importing the `strutils` module and saves 2N-16 characters (where N is number of items and assuming you already import something).
+
+# Type inference in `proc` headers
+Use default values for parameters to avoid having to declare their type. For example
+```nim
+func f(n=0,s="")=...
+```
+saves 2+4 characters.
+
+# Multiple variable declarations
+Multiple variables can be declared using a single `var` keyword like
+```nim
+var x,y,z=0
+```
+or
+```nim
+var
+ x=0
+ y=1
+ z=2
+```
+
+# ARGV
+Instead of iterating over `commandLineParams` or using `paramCount` loop over sufficiently large cardcoded int range and use `paramStr`. Like so
+```nim
+for i in 1..99:
+ let n=parseInt paramStr i
+```
+
+# Boolean access
+Instead of
+```nim
+echo if x>0:A else:B
+```
+use
+```nim
+echo[B,A][1.min x]
+```
+
+Instead of
+```nim
+echo if condition:A else:B
+```
+use
+```nim
+echo[B,A][int(condition)]
+```
+
+# Mappings
+Instead of using `table`s or `case` constructs, use two arrays of matching length. Find the index of a key using `find` and use that to acces the value in the other array.
+
+# Functional programming
+Use `map`, `filter`, `all` (or/and "It" variants) etc. from `sequtils` module.
