@@ -83,7 +83,7 @@ Only works if `a` and `b` can both be safely evaluated, regardless of which one 
 
 # Shorter `if...else`
 
-As seen above, `[b,a][condition]` may be used instead of an `if...else`, but only if `a` and `b` cause no side effects. A laxxer alternative is
+As seen above, `[b,a][condition]` may be used instead of an `if...else`, but only if `a` and `b` cause no side effects. A laxer alternative is
 
 ```python
 condition and a or b
@@ -185,7 +185,7 @@ for x in b'0`!':
 
 # Unpacking assignment
 
-Here are a list of tricks for potentially saving bytes on variable assignment. All are based on the powerful feature of iterable unpacking:
+Here is a list of tricks for potentially saving bytes on variable assignment. All are based on the powerful feature of iterable unpacking:
 
  - Swapping two variables
 
@@ -245,7 +245,7 @@ x=L.pop()
 
 # Print list separated by `\n`
 
-AFAIK, the shortest way to print a list (or any iterator) with each element on a newline is:
+AFAIK, the shortest way to print a list (or any iterator) with each element on a new line is:
 
 ```python
 *map(print,L),
