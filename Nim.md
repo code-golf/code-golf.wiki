@@ -30,7 +30,7 @@ use
 ```nim
 if condition:instruction
 ```
-The same trick works for loops and even `proc`s definitions. You can further avoid the leading spaces by separating instructions by `;` instead of newline.
+The same trick works for loops and even `proc`s definitions. You can further avoid the leading spaces by separating instructions by `;` instead of newlines.
 
 # Creating `seq`s of `string`s
 Use
@@ -38,7 +38,7 @@ Use
 "item1,item2,item3,item4,item5,item6,item7,item8".split','
 ```
 to create a list of strings.
-This requires importing the `strutils` module and saves 2N-16 characters (where N is number of items and assuming you already import something).
+This requires importing the `strutils` module and saves 2N-16 characters (where N is the number of items and assuming you already import something).
 
 # Type inference in `proc` headers
 Use default values for parameters to avoid having to declare their type. For example
@@ -61,7 +61,7 @@ var
 ```
 
 # ARGV
-Instead of iterating over `commandLineParams` or using `paramCount` loop over sufficiently large cardcoded int range and use `paramStr`. Like so
+Instead of iterating over `commandLineParams` or using `paramCount` loop over sufficiently large hardcoded int range and use `paramStr`. Like so
 ```nim
 for i in 1..99:
  let n=parseInt paramStr i
@@ -83,11 +83,11 @@ echo if condition:A else:B
 ```
 use
 ```nim
-echo[B,A][int(condition)]
+echo[B,A][int condition]
 ```
 
 # Mappings
-Instead of using `table`s or `case` constructs, use two arrays of matching length. Find the index of a key using `find` and use that to acces the value in the other array.
+Instead of using `table`s or `case` constructs, use two arrays of matching length. Find the index of a key using `find` and use that to access the value in the other array.
 
 # Functional programming
 Use `map`, `filter`, `all` (or/and "It" variants) etc. from `sequtils` module.
