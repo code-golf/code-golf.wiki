@@ -32,6 +32,18 @@ if condition:instruction
 ```
 The same trick works for loops and even `proc`s definitions. You can further avoid the leading spaces by separating instructions by `;` instead of newlines.
 
+You can also replace all indentation by parentheses.
+
+```nim
+for x in..10:
+ for y in..10:
+  if x+y>5:echo x+y
+```
+Can become:
+```nim
+for x in..10:(for y in..10:(if x+y>5:echo x+y))
+```
+
 # Creating `seq`s of `string`s
 Use
 ```nim
