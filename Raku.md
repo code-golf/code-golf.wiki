@@ -4,15 +4,6 @@ Some raku golf tips
 
 Here are some people have shown to me but I didn't find in those links
 
-### English words
-
-You can use uniname https://docs.raku.org/routine/uniname to get a unicode point name for text
-```raku
-say <zero one two three four five six seven eight nine ten>[get]
-```
-```raku
-say «{lc uniname(48+$++)xx 11}ten»[1,3...*][get]
-```
 ### Character translation
 You can use qx https://docs.raku.org/routine/qx to run bash
 ```raku
