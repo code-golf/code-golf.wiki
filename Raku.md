@@ -19,5 +19,5 @@ You can use qx https://docs.raku.org/routine/qx to run bash
 get~~say TR/bruh/poop/
 ```
 ```raku
-say qx{tr bruh poop}
+say qx!tr bruh poop!
 ```
