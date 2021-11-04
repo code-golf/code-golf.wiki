@@ -9,7 +9,7 @@ Using uniname to print some english words
 say <zero one two three four five six seven eight nine ten>[get]
 ```
 ```raku
-say <<{lc uniname(48+$++)xx 11}ten>>[1,3...*][get]
+say «{lc uniname(48+$++)xx 11}ten»[1,3...*][get]
 ```
 
 Using qx to run bash
