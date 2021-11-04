@@ -8,10 +8,10 @@ Here are some people have shown to me but I didn't find in those links
 
 You can use uniname https://docs.raku.org/routine/uniname to get a unicode point name for text
 ```raku
-say <ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN>[get]
+say <zero one two three four five six seven eight nine ten>[get]
 ```
 ```raku
-say «{uniname(48+$++)xx 11}TEN»[1,3...*][get]
+say «{lc uniname(48+$++)xx 11}ten»[1,3...*][get]
 ```
 ### Character translation
 You can use qx https://docs.raku.org/routine/qx to run bash
