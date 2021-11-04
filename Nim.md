@@ -50,7 +50,10 @@ Use
 "item1,item2,item3,item4,item5,item6,item7,item8".split','
 ```
 to create a list of strings.
-This requires importing the `strutils` module and saves 2N-16 characters (where N is the number of items and assuming you already import something).
+This requires importing the `strutils` module and saves 2N-16 characters (where N is the number of items and assuming you already import something). You can also use the `split` function from `re` instead for a shorter import, though it requires a regex splitter.
+```nim
+"item1,item2,item3,item4,item5,item6,item7,item8".split re","
+```
 
 # Type inference in `proc` headers
 Use default values for parameters to avoid having to declare their type. For example
