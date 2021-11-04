@@ -56,8 +56,13 @@ Use
 ```nim
 "item1,item2,item3,item4,item5,item6,item7,item8".split','
 ```
-to create a list of strings. If none of the items contain a whitespaces, use it as a separator (it's `split`s default).
-This requires importing the `strutils` module and saves 2N-16 characters (where N is the number of items and assuming you already import something). You can also use the `split` function from `re` instead for a shorter import, though it requires a regex splitter.
+to create a list of strings. This requires importing the `strutils` module and saves 2N-16 characters (where N is the number of items and assuming you already import something).
+If none of the items contain a whitespaces, use 
+```nim
+split"item1 item2 item3 item4 item5 item6 item7 item8"
+```
+
+You can also use the `split` function from `re` instead for a shorter import, though it requires a regex splitter.
 ```nim
 "item1,item2,item3,item4,item5,item6,item7,item8".split re","
 ```
