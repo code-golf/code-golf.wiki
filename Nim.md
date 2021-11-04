@@ -108,6 +108,14 @@ use
 echo[B,A][int condition]
 ```
 
+# Heavy replacing
+For replacement heave solutions, use
+```nim
+import re
+let r=replace
+```
+or ```multiReplace```.
+
 # Mappings
 Instead of using `table`s or `case` constructs, use two arrays of matching length. Find the index of a key using `find` and use that to access the value in the other array.
 
