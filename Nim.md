@@ -92,20 +92,20 @@ for i in 1..99:
 # Boolean access
 Instead of
 ```nim
-echo if x>0:A else:B
+=if x>0:A else:B
 ```
 use
 ```nim
-echo[B,A][1.min x]
+=[B,A][1.min x]
 ```
 
 Instead of
 ```nim
-echo if condition:A else:B
+=if condition:A else:B
 ```
 use
 ```nim
-echo[B,A][int condition]
+=[B,A][int condition]
 ```
 
 # Heavy replacing
