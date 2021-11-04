@@ -6,15 +6,15 @@ Here are some people have shown to me but I didn't find in those links
 
 ### English words
 
-Using uniname to print some english words
+You can use uniname https://docs.raku.org/routine/uniname to get a unicode point name for text
 ```raku
-say <zero one two three four five six seven eight nine ten>[get]
+say <ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN>[get]
 ```
 ```raku
-say «{lc uniname(48+$++)xx 11}ten»[1,3...*][get]
+say «{uniname(48+$++)xx 11}TEN»[1,3...*][get]
 ```
 ### Character translation
-Using qx to run bash
+You can use qx https://docs.raku.org/routine/qx to run bash
 ```raku
 get~~say TR/bruh/poop/
 ```
