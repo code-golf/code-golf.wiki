@@ -44,6 +44,13 @@ Can become:
 for x in..10:(for y in..10:(if x+y>5:echo x+y))
 ```
 
+or even shorter:
+
+```nim
+for x in..10:(for y in..10:
+if x+y>5:echo x+y)
+```
+
 # Creating `seq`s of `string`s
 Use
 ```nim
