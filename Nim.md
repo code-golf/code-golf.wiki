@@ -126,3 +126,10 @@ Instead of using `table`s or `case` constructs, use two arrays of matching lengt
 
 # Functional programming
 Use `map`, `filter`, `all` (or/and "It" variants) etc. from `sequtils` module.
+
+# Prelude
+Use
+```nim
+include prelude
+```
+to import modules `os, strutils, times, parseutils, hashes, tables, sets, sequtils, parseopt, strformat`.
