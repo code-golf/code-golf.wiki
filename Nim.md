@@ -70,9 +70,11 @@ You can also use the `split` function from `re` instead for a shorter import, th
 # Type inference in `proc` headers
 Use default values for parameters to avoid having to declare their type. For example
 ```nim
-func f(n=0,s="")=...
+proc f(n=0,s="")=...
 ```
 saves 2+4 characters.
+
+Furthermore, you can declare the output type to be `auto` (or even deprecated `any`) to save additional bytes.
 
 # Multiple variable declarations
 Multiple variables can be declared using a single `var` keyword like
@@ -127,9 +129,22 @@ Instead of using `table`s or `case` constructs, use two arrays of matching lengt
 # Functional programming
 Use `map`, `filter`, `all` (or/and "It" variants) etc. from `sequtils` module.
 
-# Prelude
+# Include
 Use
 ```nim
 include prelude
 ```
 to import modules `os, strutils, times, parseutils, hashes, tables, sets, sequtils, parseopt, strformat`.
+Furthermore, depending on what modules you need, you can find some module that imports what you need and include that instead. Some examples of such modules:
+
+| Module          	| Imports          				|
+|-----------------	|---------------				|
+| tables 		| since, hashes, math, algorithm		|
+| pegs 			| strutils, macros, decode_helpers, unicode	|
+| times 		| strutils, math, options, since, winlean, time_t		|
+| math 			| since, bitops, fenv				|
+| net 			| since, nativesockets, os, strutils, times, sets, options, monotimes, ssl_config, winlean, openssl, ssl_certs, winlean		|
+| smtp 			| net, strutils, strtabs, base64, os, strutils, asyncnet, asyncdispatch, parsecfg		|
+| json 			| hashes, tables, strutils, lexbase, streams, macros, parsejson, options, since			|
+| oids 			| hashes, times, endians, random, decode_helpers		|
+| re 			| pcre, strutils, rtarrays		|
