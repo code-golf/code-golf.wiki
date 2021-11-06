@@ -140,11 +140,9 @@ Furthermore, depending on what modules you need, you can find some module that i
 | Module          	| Imports          				|
 |-----------------	|---------------				|
 | tables 		| since, hashes, math, algorithm		|
-| pegs 			| strutils, macros, decode_helpers, unicode	|
 | times 		| strutils, math, options, since, winlean, time_t		|
 | math 			| since, bitops, fenv				|
 | net 			| since, nativesockets, os, strutils, times, sets, options, monotimes, ssl_config, winlean, openssl, ssl_certs, winlean		|
-| smtp 			| net, strutils, strtabs, base64, os, strutils, asyncnet, asyncdispatch, parsecfg		|
 | json 			| hashes, tables, strutils, lexbase, streams, macros, parsejson, options, since			|
 | oids 			| hashes, times, endians, random, decode_helpers		|
 | re 			| pcre, strutils, rtarrays		|
