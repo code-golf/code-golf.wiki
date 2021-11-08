@@ -180,7 +180,7 @@ for x in b'0`!':
 
 # Indexing
 [48,96,33][i]
-'0`!'[i]
+b'0`!'[i]
 ```
 
 # Unpacking assignment
