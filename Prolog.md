@@ -6,9 +6,18 @@ Use `feature(argv,A)` instead of `prolog_flag(argv,A)`.
 
 `'$argv'(A)` is also useful but it has extra arguments at the beginning.
 
+### Iterating over an array
+
+Instead of using `maplist` over an array, you can use `member` with careful backtracking:
+
+```prolog
+member(V,A),code,0=1.
+maplist(+,A). +A:-code.
+```
+
 ### Printing
 
-`format` can accept an arithmetic expression.
+`format` can accept an arithmetic expression for numeric conversions.
 
 ```prolog
 :-X is 1+2,write(X).
