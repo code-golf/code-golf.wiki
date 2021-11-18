@@ -36,3 +36,25 @@ maplist(+,A). +A:-code.
 :-member(X,[2,3]),write(X),0=1.
 :-member(X,[2,3]),\+write(X).
 ```
+
+### Packing
+
+Use backticks to get a list of character codes:
+```prolog
+:- `0{𞉀` = [48,123,123456].
+```
+
+Big numbers can be written using `<radix>'<number>` syntax:
+```prolog
+:- 36'PROLOG = 1558151872.
+```
+
+### Managing predicates
+
+You can add fact (or rule) dynamically using `assert`:
+```prolog
+:-X=2,Y=3,assert(f(X,Y)),f(2,3),write('success'),f(2,5),write('unreachable').
+:-X=2,Y=3,assert(X+Y),2+3,write('success').
+:-X=2,assert(\X),\2,write('success').
+:-X=2,Y=3,Z=4,assert(X+Y+Z),2+3+4,write('success').
+```
