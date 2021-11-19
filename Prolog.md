@@ -8,11 +8,13 @@ Use `feature(argv,A)` instead of `prolog_flag(argv,A)`.
 
 ### Iterating over an array
 
-Instead of using `maplist` over an array, you can use `member` with careful backtracking:
+Instead of using `maplist` over an array, you can use `member` with careful backtracking. You can also use `nth0` or `nth1` to get the index of the element as well:
 
 ```prolog
-member(V,A),code,0=1.
 maplist(+,A). +A:-code.
+member(V,A),code,0=1.
+nth0(I,A,V),code,0=1.
+nth1(I,A,V),code,0=1.
 ```
 
 ### Printing
