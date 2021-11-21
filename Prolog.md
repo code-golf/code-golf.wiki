@@ -6,6 +6,13 @@ Use `feature(argv,A)` instead of `prolog_flag(argv,A)`.
 
 `'$argv'(A)` is also useful but it has extra arguments at the beginning.
 
+`unix(argv(A))` is equivalent to `'$argv'(A)`, but arguments that are syntactically valid numbers are passed as a number. You can filter them using `number(X)` or `atom(X)`.
+
+`re_split` with `/n` flag converts output atoms to numbers if possible:
+```prolog
+:- S='2 3 4', re_split(' '/n,S,L), L=[2,' ',3,' ',4].
+```
+
 ### Iterating over an array
 
 Instead of using `maplist` over an array, you can use `member` with careful backtracking. You can also use `nth0` or `nth1` to get the index of the element as well:
@@ -46,17 +53,21 @@ Use backticks to get a list of character codes:
 :- `0{𞉀` = [48,123,123456].
 ```
 
-Big numbers can be written using `<radix>'<number>` syntax:
+Big numbers can be written using `<radix>'<number>` syntax or `0'<character>` syntax:
 ```prolog
 :- 36'PROLOG = 1558151872.
+:- 0'𞉀 = 123456.
 ```
 
 ### Managing predicates
 
-You can add fact (or rule) dynamically using `assert`:
+Predicates can be written using operators ([CGSE](https://codegolf.stackexchange.com/a/153160/100815) for more details):
 ```prolog
-:-X=2,Y=3,assert(f(X,Y)),f(2,3),write('success'),f(2,5),write('unreachable').
-:-X=2,Y=3,assert(X+Y),2+3,write('success').
-:-X=2,assert(\X),\2,write('success').
-:-X=2,Y=3,Z=4,assert(X+Y+Z),2+3+4,write('success').
+2+2. 1+b.
+:-X+Y,write(X),\+write(Y). % prints '221b'
+```
+
+You can add predicates dynamically using `assert`:
+```prolog
+:-X=2,Y=3,assert(X+Y),2+3,write('success'),2+5,write('unreachable').
 ```
