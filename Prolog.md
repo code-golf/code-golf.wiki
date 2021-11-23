@@ -2,9 +2,12 @@
 
 ### Handling arguments
 
-Use `feature(argv,A)` instead of `prolog_flag(argv,A)`.
-
-`'$argv'(A)` is also useful but it has extra arguments at the beginning.
+Use `feature(argv,A)` or `'$argv'(A)` instead of `prolog_flag(argv,A)`.  
+`'$argv'(A)` has extra arguments at the beginning, you can filter them by index:
+```prolog
+:-feature(argv,A),nth0(I,A,X),code(X).
+:-'$argv'(A),nth0(I,A,X),I>3,code(X).
+```
 
 `unix(argv(A))` is equivalent to `'$argv'(A)`, but arguments that are syntactically valid numbers are passed as a number. You can filter them using `number(X)` or `atom(X)`.
 
