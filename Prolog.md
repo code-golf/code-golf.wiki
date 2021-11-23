@@ -8,6 +8,8 @@ Use `feature(argv,A)` instead of `prolog_flag(argv,A)`.
 
 `unix(argv(A))` is equivalent to `'$argv'(A)`, but arguments that are syntactically valid numbers are passed as a number. You can filter them using `number(X)` or `atom(X)`.
 
+Because integers are less than atoms in the standard ordering of terms, `X@<''` (or maybe `X@<a` if you're really lucky) works as a shorter alternative to `number(X)`.
+
 `re_split` with `/n` flag converts output atoms to numbers if possible:
 ```prolog
 :- S='2 3 4', re_split(' '/n,S,L), L=[2,' ',3,' ',4].
