@@ -1,3 +1,6 @@
+# packers
+Both a 2 byte:1 char packer and a 3 byte:1 char packer are available for use on https://rucin93.github.io/javascript-parser/, as well as a regpack option for trying to minimize very larger strings with potentially repeating patterns. There are even more packers than that on this page which you can experiment with, but those three see the most common usage.
+
 # Conditions
 Rather than using an if statement or a ternary statement, you can very often get away with logical operators. 
 ```js
