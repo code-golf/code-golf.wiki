@@ -92,17 +92,17 @@ Note: since this object is of type Function and not of type Array, this object w
 # Functions can be strings
 If you compare a string to a function, that function will be converted to a string for the comparison. For example, `"x">(b=>b+2)` will be evaluated as `"x">"b=>b+2"`. If you have a function with only one argument, you can sometimes pick its argument's name to be useful for specific comparisons.
 ```js
-f=$=>$+2
 /*
   since "$" just barely has a higher ASCII value than " " 
   you can often get away with this as a means for checking if something is a space
 */
+f=$=>$+2
 x<f 
-f=a=>$+2
 /*
   lowercase letters have higher ASCII values than uppercase letters, 
   so you can use this to check if a letter is uppercase
 */
+f=a=>$+2
 x<f 
 ```
 Using `x<f` here is shorter than `x<"a"` by two bytes.
