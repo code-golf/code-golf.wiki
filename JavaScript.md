@@ -39,7 +39,11 @@ Comma separation has another use in square bracket indexing and in expressions i
 ```js
 [0,1,2][print(2),1]         // prints 2, returns 1
 (print(2),1)                // prints 2, returns 1
-x&&(foo(x),x*=2,print(y),5) // all three expressions get evaluated if x is truth-y, the return value is then 5
+/* 
+  all three expressions get evaluated if x is truth-y.
+  the return value is 5 if x is truth-y.
+*/
+x&&(foo(x),x*=2,print(y),5) 
 ```
 
 # Multiple print arguments
@@ -57,7 +61,11 @@ print(x,"")
 # Function arguments
 If you supply more arguments to a function than that function takes, those arguments will be evaluated as expressions even though they will not be used by that function.
 ```js
-str.replaceAll(x,y,print(z)) // replaceAll only takes 2 arguments so the return value of print(z) is ignored, but z will be printed
+/* 
+  replaceAll only takes 2 arguments so the return value of print(z) is ignored, 
+  but z will be printed
+*/
+str.replaceAll(x,y,print(z))
 ```
 If a function takes no arguments, this means you can add an expression without the cost of any kind of expression separator.
 ```js
@@ -82,8 +90,16 @@ Note: since this object is of type Function and not of type Array, this object w
 If you compare a string to a function, that function will be converted to a string for the comparison. For example, `"x">(b=>b+2)` will be evaluated as `"x">"b=>b+2"`. If you have a function with only one argument, you can sometimes pick its argument's name to be useful for specific comparisons.
 ```js
 f=$=>$+2
-x<f // since "$" just barely has a higher ASCII value than " ", you can often get away with this as a means for checking if something is a space
+/*
+  since "$" just barely has a higher ASCII value than " " 
+  you can often get away with this as a means for checking if something is a space
+*/
+x<f 
 f=a=>$+2
-x<f // lowercase letters have higher ASCII values than uppercase letters, so you can use this to check if a letter is uppercase
+/*
+  lowercase letters have higher ASCII values than uppercase letters, 
+  so you can use this to check if a letter is uppercase
+*/
+x<f 
 ```
 Using `x<f` here is shorter than `x<"a"` by two bytes.
