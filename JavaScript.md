@@ -157,12 +157,12 @@ If you want to replace each occurance of substring a in string b, the obvious wa
 # Useful `undefined` coercion
 Since `+[]` coerces to empty string, and `+[undefined]` also coerces eventually coerces to empty string.
 In some cases it possible to replace parenthesis with square brackets:
-```
+```js
 'a:'+('qwe'[3]||'r') // returns 'a:r'
 'a:'+['qwe'[3]||'r'] // returns 'a:r'
 ```
 However if there is no need for fallback value - could be like conditional addition of string or character, then it's shorter to use possible `+[undefined]`
-```
+```js
 'a:'+('qwe'[3]||'') // returns 'a:'
 'a:'+['qwe'[3]]     // returns 'a:'
 
