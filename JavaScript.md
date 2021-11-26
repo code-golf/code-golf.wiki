@@ -1,4 +1,4 @@
-# packers
+# Packers
 Both a 2 byte:1 char packer and a 3 byte:1 char packer are available for use on https://rucin93.github.io/javascript-parser/, as well as a regpack option for trying to minimize very larger strings with potentially repeating patterns. There are even more packers than that on this page which you can experiment with, but those three see the most common usage.
 
 # Conditions
@@ -12,6 +12,19 @@ x&&print(y)
 if(!x)print(y)
 x||print(y)
 ```
+
+# Mapping over arguments
+The most obvious way to loop over `arguments` is with a for .. of-loop. However, often it is one byte shorter to use a map function.
+```js
+// for simple statements, map is shorter
+for(a of arguments)print(a-2)
+arguments.map(a=>print(a-2))
+// for more complex statements, it sometimes isn't
+for(a of arguments)for(c of a)<expression>
+arguments.map(a=>{for(c of a)<expression>})
+```
+It is occasionally not obvious which of the two is shorter, so it is often worth it to spend some time playing around with alternative methods to write the body of the loop that may be equally long, just to check if there is an opportunity for one of the two loop structures to be shorter.
+
 # Parsing to integer value
 The easiest way to parse many values to an integer is with bitwise operators. This can often be done with `expression|0`, `expression^0` or `~~expression`. Here are some examples:
 ```js
@@ -80,6 +93,22 @@ x=f(),y=g()
 y=g(x=f())
 ```
 
+# Tagged templates
+With template strings you can write a literal newline in the string rather than having to use \n, saving 1 byte.
+```js
+// you can write this
+"Hello\nWorld!"
+// but this is shorter
+`Hello
+World!`
+```
+You can sometimes use a tagged template to save two bytes when passing a string to a function.
+```js
+"1,2,3".split(",")  // returns ["1","2","3"]
+"1,2,3".split`,`    // also returns ["1","2","3"], but saves two bytes
+```
+This often works on string.split and array.join.
+
 # Functions are objects
 If you need to define an array, and you have already defined a function in your code, you may be able to use that function as an array to save the bytes from having to separately define an array.
 ```js
@@ -106,3 +135,21 @@ f=a=>$+2
 x<f 
 ```
 Using `x<f` here is shorter than `x<"a"` by two bytes.
+
+# Methods can be called with strings
+If you end up using the same method several times, you can occasionally use square bracket indexing with a string to call the method instead. This way you can store the string name in a variable, so you do not have to type its full name each time.
+```js
+// with a long method name this can be shorter with only two uses
+s.charCodeAt();t.charCodeAt();
+s[c="charCodeAt"]();t[c]();
+// short method names often require several uses for this to be shorter
+a.slice(x);b.slice(y);c.slice(z);
+a[s="slice"](x);b[s](y);c[s](z);
+```
+
+# Shortest way to replace a substring
+If you want to replace each occurance of substring a in string b, the obvious way to do this is with a replace method on b. However, if both a and b are simple strings, using string.split and string.join usually saves one byte.
+```js
+"1,2,3".replace(/,/g," ")  // "1 2 3"
+"1,2,3".split`,`.join` `
+```
