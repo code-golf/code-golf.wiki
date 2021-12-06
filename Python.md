@@ -7,6 +7,7 @@ This is Python's fabled `2:1` packer, for your convenience. For chars scoring, i
 
 ### Decompressor
 
+*Note: the overhead is 25 characters so your uncompressed code must be over 50 characters to get a benefit.*
 ```python
 exec(bytes('...','u16')[2:])
 ```
@@ -30,6 +31,7 @@ There also exists a `3:1` packer, but it only works with bytes above ASCII chara
 
 ### Decompressor
 
+*Note: the overhead is 49 characters so your uncompressed code must be over 73 characters to get a benefit.*
 ```python
 exec(bytes(ord(c)%i+32for c in'...'for i in b'efg'))
 ```
