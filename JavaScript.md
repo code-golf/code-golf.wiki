@@ -45,6 +45,13 @@ An alternative method of incrementing and decrementing to `+1` and `-1` is to us
 ~-[][1]     // -1, gets coerced from undefined
 ```
 
+# Nested loop
+Occasionally you will have a nested for-loop, where in the inner loop you require a copy of the outer-loop iterator. In this case, you can sometimes make the condition of the outer loop terminate with modulo rather than a comparison operator to preserve the value of the iterator, so you can assign it to the inner-loop variable.
+```js
+for(i=0;i++<100;)for(j=i;<condition>;)<code>
+for(i=0;j=++i%100;)for(;<condition>;)<code>        // saves a byte
+```
+
 # Comma separation
 If you separate expressions by a comma, they will still be evaluated as separate expressions, but they can behave as a single line of code. This means you can have multiple expressions in a loop structure without requiring curly braces.
 ```js
