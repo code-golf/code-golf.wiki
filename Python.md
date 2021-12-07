@@ -31,7 +31,7 @@ There also exists a `3:1` packer, but it only works with bytes above ASCII chara
 
 ### Decompressor
 
-*Note: the overhead is 49 characters so your uncompressed code must be over 73 characters to get a benefit.*
+*Note: the overhead is 49 characters so your uncompressed code must be over 73 characters to get a benefit over unpacked code and over 144 characters to get a benefit over the 2:1 packer (assuming a compression ratio of strictly 3:1).*
 ```python
 exec(bytes(ord(c)%i+32for c in'...'for i in b'efg'))
 ```
