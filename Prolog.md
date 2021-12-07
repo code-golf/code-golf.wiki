@@ -64,6 +64,13 @@ Big numbers can be written using `<radix>'<number>` syntax or `0'<character>` sy
 :- 0'𞉀 = 123456.
 ```
 
+Lists of one integer or one-character atom (e.g., `[97]`, `` `a` ``, `[a]`), and strings of length 1 (e.g., `"a"`) in arithmetic expression are interpreted as integers:
+```prolog
+:-X is 100.
+:-X is 0'd.
+:-X is"d".
+```
+
 ### Managing predicates
 
 Predicates can be written using operators ([CGSE](https://codegolf.stackexchange.com/a/153160/100815) for more details):
