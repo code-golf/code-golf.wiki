@@ -62,3 +62,22 @@ becomes this (37 chars):
 ```
 
 `a(8)` would then be accessing the `a` of the eighth item, rather than the eighth item of `a`.
+
+---
+### Inherited usage
+
+If you have multiple variables with the same usage, these can all be declared as part of a single structure.
+
+For example, this (32 chars):
+```cobol
+1 a float.
+1 b float.
+1 c float.
+```
+
+becomes this (23 chars):
+```cobol
+1 float. 2 a. 2 b. 2 c.
+```
+
+This will work for `index`, `float`, and `double` usages, but will not work for something like `pic 9(9)`, because the implied usage (`display`) requires a `pic` clause.
