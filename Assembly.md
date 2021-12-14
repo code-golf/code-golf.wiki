@@ -4,7 +4,7 @@ Assembly languages describe the machine code of a computer in simple, human-read
 
 ## Syntaxes
 
-There are two main branches of syntax used for Assembly: Intel syntax and AT&T syntax. The assembler used by code.golf, [DefAssembler](npmjs.com/package/@defasm/core), supports both of these syntaxes, defaulting to AT&T syntax unless otherwise stated using [directives](#Directives). In this article, when a difference between the two syntaxes emerges, a table that illustrates this difference will appear.
+There are two main branches of syntax used for Assembly: Intel syntax and AT&T syntax. The assembler used by code.golf, [DefAssembler](https://npmjs.com/package/@defasm/core), supports both of these syntaxes, defaulting to AT&T syntax unless otherwise stated using [directives](#Directives). In this article, when a difference between the two syntaxes emerges, a table that illustrates this difference will appear.
 
 ## Instructions
 
