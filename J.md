@@ -1,4 +1,22 @@
-# Simple `2:1` packer
+# Basics
+
+## Printing
+* Use `echo` to write to standard output: `echo 2^i.9`
+* 1D arrays are space-separated. Use `echo"+` ([short for](https://code.jsoftware.com/wiki/Vocabulary/quotev) `echo"0`) to print each element on its own line: `echo"+2^i.9`
+* `echo` truncates long lines (>256 characters). To avoid this, apply `stdout` to a string argument: `stdout 257$'x'`
+  * `stdout` is [defined as](https://github.com/jsoftware/jsource/blob/3c634dad4c3c45f1f81c00a749b6384b88d32e79/jlibrary/system/main/stdlib.ijs#L332) `1!:2&4`, see [`1!:` docs](https://www.jsoftware.com/help/dictionary/dx001.htm)
+  * To print a [rational number](https://www.jsoftware.com/help/dictionary/dictg.htm) to 1000 digits of precision: `stdout 0j1e3":1r7`
+
+## Input
+* `ARGV` is a list of boxed-string program arguments.
+* `2}.ARGV` chops off the first two (`/usr/bin/j` and `/tmp/code.ijs`).
+* `f&>2}.ARGV` applies `f` to each unboxed argument.
+  * Example: print each argument concatenated with its reverse `|.`:
+    * `{{echo y,|.y}}&>2}.ARGV` ([direct definition](https://code.jsoftware.com/wiki/Vocabulary/DirectDefinition), `y` is the argument)
+    * `echo&(,|.)&>2}.ARGV` (tacit)
+
+# Packers
+## Simple `2:1` packer
 
 Works with any ASCII-only code, and gives the length of `ceil(original/2)+16`. Yet to find the `2:1+11` compression which primo and nwellnhof uses apparently.
 
@@ -9,7 +27,7 @@ NB. decompressor (submission)
 ".1 ic 3 u:ucp'compressed'
 ```
 
-# `3:1` packer (only works in special cases)
+## `3:1` packer (only works in special cases)
 
 For this to work, the source code must not contain charcode 96 or higher (`` `{|}~ `` and lowercase), which means you cannot use `echo`, `stdout` (among others), and built-ins `{ {. {: | |. |: } }. }: ~ ~. ~:`. Also it's probably not worth it when you need to print some literal character of charcode 96 or higher. `echo` can be replaced with `1!:2&2`, and `ARGV` still works though.
 
@@ -20,7 +38,7 @@ NB. decompressor (submission)
 ".u:96|241-.~3 u:'compressed'
 ```
 
-# Near-`3:1` packer (more liberal than above)
+## Near-`3:1` packer (more liberal than above)
 
 Encodes chars above 96 as the start byte of a 2-byte UTF-8 sequence. If there are not enough continuation bytes, it is extended with copies of `?` converted. Combined with the fact that the bytes `c0` and `c1` are banned in UTF-8, you cannot use `` `a? `` chars in the code. It still compresses better if you try to avoid the bytes above 96 as much as possible.
 
