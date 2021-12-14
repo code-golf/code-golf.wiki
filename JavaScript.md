@@ -1,3 +1,24 @@
+JavaScript is a high-level, weakly-typed, functional and imperative language. It is used most often in web pages for client-side scripts.
+
+Due to its concise syntax, implicit type conversions and built-in functions, JavaScript is considered an excellent language for golfing. It is relatively easy to learn, especially for those familiar with [[C]]-like syntax.
+
+code.golf uses [V8](https://v8.dev), the engine used in the Chrome browser, to execute JavaScript code. Arguments are accessed through the `arguments` variable; output is generated using the `print` (output with newline) and `write` (output without newline) functions.
+
+Sample code:
+
+```js
+// Printing
+print("Hello, World!");
+
+// Looping
+for (let i = 0; i < 10; i++)
+    print(i);
+
+// Accessing arguments
+for (let arg of arguments)
+    print(arg);
+```
+
 # Packers
 Both a 2 byte:1 char packer and a 3 byte:1 char packer are available for use on https://rucin93.github.io/javascript-parser/, as well as a regpack option for trying to minimize very larger strings with potentially repeating patterns. There are even more packers than that on this page which you can experiment with, but those three see the most common usage.
 
