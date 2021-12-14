@@ -386,10 +386,10 @@ add al, 1    ; 04 01
 </tr>
 </table>
 
-# Placing a 1 value into a register
+## Placing a 1 value into a register
 In holes that have no arguments, the value at the top of the stack (argc) has the value 1. This makes it convenient to `pop` into registers where this value is significant (typically `rdi`, as it's used for `write` syscalls as the file descriptor).
 
-# Using argv[0] as memory
+## Using argv[0] as memory
 The second value from the top of the stack holds a pointer to `argv[0]`, which is a string containing the program's name (in DefAssembler this is always `/tmp/asm`). This memory area can be used for relatively small memory operations, such as printing numbers.
 
 <table>
