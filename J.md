@@ -15,6 +15,10 @@
     * `{{echo y,|.y}}&>2}.ARGV` ([direct definition](https://code.jsoftware.com/wiki/Vocabulary/DirectDefinition), `y` is the argument)
     * `echo&(,|.)&>2}.ARGV` (tacit)
 
+## What's available?
+* Everything in [NuVoc](https://code.jsoftware.com/wiki/NuVoc), [stdlib](https://www.jsoftware.com/help/user/lib_stdlib.htm) (dfh, hfd, inv, LF!), [strings](https://www.jsoftware.com/help/user/lib_strings.htm) (rplc), and [dll](https://www.jsoftware.com/help/user/lib_dll.htm) (AND, OR, XOR).
+
+
 # Packers
 ## Simple `2:1` packer
 
