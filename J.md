@@ -8,6 +8,15 @@
   * `stdout` is [defined as](https://github.com/jsoftware/jsource/blob/3c634dad4c3c45f1f81c00a749b6384b88d32e79/jlibrary/system/main/stdlib.ijs#L332) `1!:2&4`, see [`1!:` docs](https://www.jsoftware.com/help/dictionary/dx001.htm)
   * To print a [rational number](https://www.jsoftware.com/help/dictionary/dictg.htm) in decimal, to 1000 digits of precision: `stdout 0j1e3":1r7`
 
+### Hardcoding
+`0 :0` starts a "heredoc" multi-line string, from the next line until a line containing a single `)`. But you can actually leave off the `)` at the end of file.
+```ijs
+echo 0 :0
+wow I am
+ so good at
+   code golf!
+```
+
 ## Input
 * `ARGV` is a list of boxed-string program arguments.
 * `2}.ARGV` chops off the first two (`/usr/bin/j` and `/tmp/code.ijs`).
