@@ -2,7 +2,8 @@
 
 ## Printing
 * Use `echo` to write to standard output: `echo 2^i.9`
-* 1D arrays are space-separated. Use `echo"+` ([short for](https://code.jsoftware.com/wiki/Vocabulary/quotev) `echo"0`) to print each element on its own line: `echo"+2^i.9`
+* 1D integer arrays are space-separated. Use `echo"+` ([short for](https://code.jsoftware.com/wiki/Vocabulary/quotev) `echo"0`) to print each element on its own line: `echo"+2^i.9`
+  * `echo,.2^i.9` (creating and printing a 9×1 array) is not so useful because the result is right-aligned.
 * `echo` truncates long lines (>256 characters). To avoid this, apply `stdout` to a string argument: `stdout 257$'x'`
   * `stdout` is [defined as](https://github.com/jsoftware/jsource/blob/3c634dad4c3c45f1f81c00a749b6384b88d32e79/jlibrary/system/main/stdlib.ijs#L332) `1!:2&4`, see [`1!:` docs](https://www.jsoftware.com/help/dictionary/dx001.htm)
   * To print a [rational number](https://www.jsoftware.com/help/dictionary/dictg.htm) in decimal, to 1000 digits of precision: `stdout 0j1e3":1r7`
