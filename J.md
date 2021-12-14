@@ -5,19 +5,20 @@
 * 1D arrays are space-separated. Use `echo"+` ([short for](https://code.jsoftware.com/wiki/Vocabulary/quotev) `echo"0`) to print each element on its own line: `echo"+2^i.9`
 * `echo` truncates long lines (>256 characters). To avoid this, apply `stdout` to a string argument: `stdout 257$'x'`
   * `stdout` is [defined as](https://github.com/jsoftware/jsource/blob/3c634dad4c3c45f1f81c00a749b6384b88d32e79/jlibrary/system/main/stdlib.ijs#L332) `1!:2&4`, see [`1!:` docs](https://www.jsoftware.com/help/dictionary/dx001.htm)
-  * To print a [rational number](https://www.jsoftware.com/help/dictionary/dictg.htm) to 1000 digits of precision: `stdout 0j1e3":1r7`
+  * To print a [rational number](https://www.jsoftware.com/help/dictionary/dictg.htm) in decimal, to 1000 digits of precision: `stdout 0j1e3":1r7`
 
 ## Input
 * `ARGV` is a list of boxed-string program arguments.
 * `2}.ARGV` chops off the first two (`/usr/bin/j` and `/tmp/code.ijs`).
 * `f&>2}.ARGV` applies `f` to each unboxed argument.
-  * Example: print each argument concatenated with its reverse `|.`:
+  * **Example:** print each argument concatenated with its reverse (`|.`)
     * `{{echo y,|.y}}&>2}.ARGV` ([direct definition](https://code.jsoftware.com/wiki/Vocabulary/DirectDefinition), `y` is the argument)
     * `echo&(,|.)&>2}.ARGV` (tacit)
 
-## What's available?
-* Everything in [NuVoc](https://code.jsoftware.com/wiki/NuVoc), [stdlib](https://www.jsoftware.com/help/user/lib_stdlib.htm) (dfh, hfd, inv, LF!), [strings](https://www.jsoftware.com/help/user/lib_strings.htm) (rplc), and [dll](https://www.jsoftware.com/help/user/lib_dll.htm) (AND, OR, XOR).
-
+## Built-ins
+* Everything in [NuVoc](https://code.jsoftware.com/wiki/NuVoc).
+* Automatically loaded libraries: [stdlib](https://www.jsoftware.com/help/user/lib_stdlib.htm) (dfh, hfd, inv, LF), [strings](https://www.jsoftware.com/help/user/lib_strings.htm) (rplc!!), and [dll](https://www.jsoftware.com/help/user/lib_dll.htm) (AND, OR, XOR).
+* Maybe more stuff? Look for `=:` in [stdlib.ijs](https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/stdlib.ijs)
 
 # Packers
 ## Simple `2:1` packer
