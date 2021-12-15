@@ -30,6 +30,12 @@ wow I am
 * Automatically loaded libraries: [stdlib](https://www.jsoftware.com/help/user/lib_stdlib.htm) (dfh, hfd, inv, LF), [strings](https://www.jsoftware.com/help/user/lib_strings.htm) (rplc!!), and [dll](https://www.jsoftware.com/help/user/lib_dll.htm) (AND, OR, XOR).
 * Maybe more stuff? Look for `=:` in [stdlib.ijs](https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/stdlib.ijs)
 
+## Other tips
+
+* [Tips for golfing in J (Code Golf SE)](https://codegolf.stackexchange.com/q/6596/78410)
+* For testing code outside code.golf, installing the latest J locally is recommended. There is [Try it online!/J](https://tio.run/##y/oPBAA) but it is a bit outdated (J807?) and does not support direct definition `{{...}}`.
+* code.golf version does not have `dev/fold` installed, so you cannot use [Fold conjunctions](https://code.jsoftware.com/wiki/Vocabulary/fcap). Also regex functions that depend on PCRE do not work.
+
 # Packers
 ## Simple `2:1` packer
 
