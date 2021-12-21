@@ -4,6 +4,7 @@
 * Use `echo` to write to standard output: `echo 2^i.9`
 * 1D integer arrays are space-separated. Use `echo"+` ([i.e.](https://code.jsoftware.com/wiki/Vocabulary/quotev) `echo"0`) to print each element on its own line: `echo"+2^i.9`
   * `echo,.2^i.9` (creating and printing a 9×1 array) is not so useful because the result is right-aligned.
+* `echo` can optionally take a left argument. `x echo y` is equivalent to `(echo^:x)y`. This is particularly useful when `x` is the result of some condition.
 * `echo` truncates long lines (>256 characters). To avoid this, apply `stdout` to a string argument: `stdout 257$'x'`
   * `stdout` is [defined as](https://github.com/jsoftware/jsource/blob/3c634dad4c3c45f1f81c00a749b6384b88d32e79/jlibrary/system/main/stdlib.ijs#L332) `1!:2&4`, see [`1!:` docs](https://www.jsoftware.com/help/dictionary/dx001.htm)
   * To print a [rational number](https://www.jsoftware.com/help/dictionary/dictg.htm) in decimal, to 1000 digits of precision: `stdout 0j1e3":1r7`
@@ -29,6 +30,13 @@ wow I am
 * Everything in [NuVoc](https://code.jsoftware.com/wiki/NuVoc).
 * Automatically loaded libraries: [stdlib](https://www.jsoftware.com/help/user/lib_stdlib.htm) (dfh, hfd, inv, LF), [strings](https://www.jsoftware.com/help/user/lib_strings.htm) (rplc!!), and [dll](https://www.jsoftware.com/help/user/lib_dll.htm) (AND, OR, XOR).
 * Maybe more stuff? Look for `=:` in [stdlib.ijs](https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/stdlib.ijs)
+
+## Hidden Features
+It is easy to miss or forget certain features of some of the primitives:
+* `x(u&n)y` is the same as `(u&n^:x)y`, `x(n&u)y` is the same as `(n&u^:x)y`
+* `u@n` is the same as `(u n)"_`. For example, `(*i.@4)10` is `0 10 20 30`
+* If part of the input to `i.` is negative, the output will be reversed along the corresponding axes. For example, `i.2 _3 4` is the same as `|."2 i.2 _3 4`
+* If a train ends with a conjunction, i.e `(f g h^:)` it is an adverb where `x(f g  h^:)` is the same as `(f g h)^:x`. It is most useful for `^:`, but it works for other conjunctions too.
 
 ## Other tips
 
