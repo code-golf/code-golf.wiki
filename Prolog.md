@@ -83,3 +83,25 @@ You can add predicates dynamically using `assert`:
 ```prolog
 :-X=2,Y=3,assert(X+Y),2+3,write('success'),2+5,write('unreachable').
 ```
+
+### Generators
+
+Some predicates generate solutions if the arguments are unbound:
+```prolog
+nth0(X,_,_).  % between(X,0,inf)
+nth1(X,_,_).  % between(X,1,inf)
+```
+
+### Rational numbers
+
+You don't need `rdiv` if at least one argument is rational:
+```prolog
+:- X is 1/2r3. % X = 3r2
+```
+A rational number literal, `rdiv` result, or the value of an arithmetic expression (if it's a rational number) is converted to an integer if possible:
+```prolog
+:- X is 4r2,      Y is 1/X. % X = 2 (integer), Y = 0.5 (float)
+:- X is 4 rdiv 2, Y is 1/X. % X = 2 (integer), Y = 0.5 (float)
+:- X is 4r7/2r7,  Y is 1/X. % X = 2 (integer), Y = 0.5 (float)
+:- X =  4r7/2r7,  Y is 1/X. % X = 4r7/2r7 (expression), Y = 1r2 (rational)
+```
