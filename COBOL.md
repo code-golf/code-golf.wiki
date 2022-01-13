@@ -81,3 +81,34 @@ becomes this (23 chars):
 ```
 
 This will work for `index`, `float`, and `double` usages, but will not work for something like `pic 9(9)`, because the implied usage (`display`) requires a `pic` clause.
+
+---
+### Omitting whitespace around numbers
+
+Sometimes, whitespace that surrounds a numeric literal can be omitted.
+
+If to add or subtract a variable,
+
+```cobol
+add -1 to n.
+add 1 to n.
+```
+
+can become:
+
+```cobol
+add -1to n.
+add+1to n.
+```
+
+This trick can also work to remove the whitespace between two consecutive statements.
+
+For example, this (20 chars):
+```cobol
+set i to 1 add+1to n
+```
+
+becomes this (19 chars):
+```cobol
+set i to+1add+1to n
+```
