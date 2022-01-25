@@ -25,6 +25,7 @@ You can see that K is essentially read and written "right-to-left", much like J 
 
 ## Golf tips
 * `\` preceded by a space is "trace" (an identity function for debugging that prints its argument to STDOUT). This can be shorter than using `` `0:``.
+* `$[x;T;F]` can become `x{T}/F` when `x` is a non-negative integer.
 
 ## External resources
 * [The K tree](https://chat.stackexchange.com/rooms/info/90748/the-k-tree), a StackExchange chatroom about K.
