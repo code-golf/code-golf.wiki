@@ -6,11 +6,15 @@ Normal vim commands can be entered with the `norm` command. For example, to inse
 norm10O0<Esc>V(g<C-a>
 x
 ```
-Where `<Esc>` is a literal escape char (0x1b), and `<C-a>` is a literal 0x01. Note that a space is not required between a command name and a digit.
+Where `<Esc>` is a literal escape char (0x1b), and `<C-a>` is a literal 0x01.
 
-# Variables
+Note that a space is not required between a command name and a digit (or any character `[^A-Za-z]`).
 
-## Special Variable `_`
+# Command Mode
+
+## Variables
+
+### Special Variable `_`
 
 You can use `_` as a variable name to save space around `if`, `let`, `for`, etc...
 ```vim
@@ -27,7 +31,7 @@ endfo
 x
 ```
 
-## Registers
+### Registers
 
 Registers can also be used as variables, which can save bytes:
 
