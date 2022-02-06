@@ -77,4 +77,4 @@ pu!
 x
 ```
 
-Note that `+=` and `-=` is not allowed with registers, as they are implicitly strings.
+Note that `+=` and `-=` are not allowed with registers, as they are implicitly strings.
