@@ -24,8 +24,10 @@ Let's look at a program that outputs all of the input arguments with their lengt
 You can see that K is essentially read and written "right-to-left", much like J and APL. `x,$#x` means `(x,($(#x)))`. There's no operator precedence.
 
 ## Golf tips
-* `\` preceded by a space is "trace" (an identity function for debugging that prints its argument to STDOUT). This can be shorter than using `` `0:``.
+* `\` preceded by a space is "trace" (an identity function for debugging that prints its argument to STDOUT). This can be shorter than using `` `0:``. Trace however passes its argument through the K formatter before printing, so this may only be useful for numbers.
 * `$[x;T;F]` can become `x{T}/F` when `x` is a non-negative integer.
+* `x` in the global scope is a list of the command line args.
+
 
 ## External resources
 * [The K tree](https://chat.stackexchange.com/rooms/info/90748/the-k-tree), a StackExchange chatroom about K.
