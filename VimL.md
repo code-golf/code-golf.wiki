@@ -12,7 +12,7 @@ Note that a space is not required between a command name and a digit (or any cha
 
 ## Macros
 
-Unfortunately, macros cannot be saved using `q` as one would expect (the register is instead _cleared_ (and created if necessary)). However, a number of auto-registes can be used for the same purpose, including:
+Unfortunately, macros cannot be stored in registers using `q` as one would expect (the register is instead _cleared_ (after being created if necessary)). However, a number of auto-registers can be used for the same purpose, including:
 
  - `@"` - Last delete or yank
  - `@0` - Last yank
@@ -33,6 +33,7 @@ x
 A few things to note:
  - Full line yanks and deletes will contain a trailing newline, that will be executed as part of the macro.
  - Control characters inserted in command mode (as above) do not require escaping (with `<C-v>`), but do when inserted in normal mode.
+ - It is also possible to yank/delete directly into a register, e.g. `"aY`.
 
 # Command Mode
 
