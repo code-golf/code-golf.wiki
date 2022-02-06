@@ -6,9 +6,33 @@ Normal vim commands can be entered with the `norm` command. For example, to inse
 norm10O0<Esc>V(g<C-a>
 x
 ```
-Where `<Esc>` is a literal escape char (0x1b), and `<C-a>` is a literal 0x01.
+Where `<Esc>` is a literal escape char (0x1b), and `<C-a>` is a literal Ctrl-A (0x01).
 
 Note that a space is not required between a command name and a digit (or any character `[^A-Za-z]`).
+
+## Macros
+
+Unfortunately, macros cannot be saved using `q` as one would expect (the register is instead _cleared_ (and created if necessary)). However, a number of auto-registes can be used for the same purpose, including:
+
+ - `@"` - Last delete or yank
+ - `@0` - Last yank
+ - `@1`, `@2`, `@3`, etc. - Last "long" delete (full line or more), second to last delete, third to last delete, etc.
+ - `@-` - Last "short" delete (less than a full line)
+ - `@.` - Last inserted text (specifically, in normal mode with one of `i`, `I`, `a`, `A`, `o`, `O`, `r`, `R`, `s`, `S`, `c`, `C`).
+
+For example, to copy a line, paste it below and increment 10 times, you might write this:
+
+```vim
+i
+0Yp<C-a>
+.
+norm lD10@-
+x
+```
+
+A few things to note:
+ - Full line yanks and deletes will contain a trailing newline, that will be executed as part of the macro.
+ - Control characters inserted in command mode (as above) do not require escaping (with `<C-v>`), but do when inserted in normal mode.
 
 # Command Mode
 
