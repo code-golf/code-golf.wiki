@@ -96,4 +96,4 @@ The most common way of doing this is to output the value of EOF (-1).
 * Invert conditions to turn `?!` to to just `?`
 * The interpreter code.golf uses is written by @primo-ppcg (thanks!), and uses rationals as the number representation. This means that constant holes aren't insanely annoying, phew. You will still need to output it properly though, either by
    * Multiplying the number by 10^1000 and flooring it (`:1%-`). You can make this value at the same time as you're generating the number, usually by iterating some X000 times and multiplying a value by 10 every X loops.
-   * Alternatively, countdown from 1000 after generating the number, printing each digit by multiplying by ten, outputting (this floors it), then moduloing by ten.
+   * Alternatively, countdown from 1000 after generating the number, printing each digit by multiplying by ten, outputting (with `:'0'+o` or `:1%-n`), then moduloing by ten.
