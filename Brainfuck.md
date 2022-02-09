@@ -1,4 +1,4 @@
-Python script for outputting utf-8 characters (Just Confused#3033)
+Python script for outputting utf-8 characters
 ```py
 string = "😊"
 
