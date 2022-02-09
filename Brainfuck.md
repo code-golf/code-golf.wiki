@@ -1,8 +1,8 @@
-Python script for outputting utf-8 characters
+Python script that generates Brainfuck for printing strings with multi-byte characters:
 ```py
-string = "😊"
+string = "Hi 😊"
 
-for b in bytes(string,'utf-8'):
+for b in bytes(string, 'utf-8'):
  print(b)
- print("+" * b + ".[-]")
+ print("[-]" + "+" * b + ".")
 ```
