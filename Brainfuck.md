@@ -1,4 +1,4 @@
-Python script that generates Brainfuck for printing strings with multi-byte characters:
+Python script to generate Brainfuck that prints strings with multi-byte characters:
 ```py
 string = "Hi 😊"
 
