@@ -98,7 +98,7 @@ print(...[1,2,3])        // spread operator turns each element into an argument,
 ```
 This can occasionally be used to save a byte when trying to print some value followed by a space.
 ```js
-print(x," ")
+print(x+" ")
 print(x,"")
 ```
 
