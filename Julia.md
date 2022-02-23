@@ -1,3 +1,5 @@
+Check [CGSE Julia golfing tips](https://codegolf.stackexchange.com/questions/24407/tips-for-golfing-in-julia)
+
 ## imperative/functional/array
 
 Julia syntax is flexible enough to allow different programming styles. A simple task as printing the numbers from 1 to 10 each on a new line can be written in several ways. 
