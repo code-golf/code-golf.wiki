@@ -1,6 +1,6 @@
 # General
 * Use single letter variable and function names
-* Reuse variables were possible and useful
+* Reuse variables where possible and useful
 * Create own functions only where absolutely necessary. Put as much code into main as possible.
 * Strip all unnecessary white spaces and newlines
 * Include only absolutely necessary libraries (no "stdlib.h" and "stdio.h" for example!)
