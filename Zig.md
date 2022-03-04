@@ -3,11 +3,11 @@
 Here is the shortest way to print a string
 
 ```zig
-_=try@import("std").os.write(1,"Hello!");
+_=&@import("std").os.write(1,"Hello!");
 ```
 And the shortest way to print anything that isn't a string.
 ```zig
-try s.io.getStdOut().writer().print("{}",.{12345});
+_=&@import("std").io.getStdOut().writer().print("{}",.{12345});
 ```
 Note that the string printer, `os.write`, takes a number as its first argument. If the number is 2, it prints to stderr, which code.golf ignores, so this can be used for conditional printing. Passing any number other than 1 or 2 crashes the program.
 
