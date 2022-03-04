@@ -69,7 +69,7 @@ If you find yourself doing changing the value by small amounts afterwards, see i
 On code.golf, you can either terminate a program properly with `;`, or you can terminate with an error.
 
 ## Divison/modulo by zero
-This can often be used in place of `?;`, where you invert the condition and divide the top of the stack by either 1 or 0, e.g. `"e"l)?;` => `"d"l(,. If you already use a division or modulo in your normal code, you may be able to manipulate the divisor/modulus to be zero when you want to terminate.
+This can often be used in place of `?;`, where you invert the condition and divide the top of the stack by either 1 or 0, e.g. `"e"l)?;` => `"d"l(,`. If you already use a division or modulo in your normal code, you may be able to manipulate the divisor/modulus to be zero when you want to terminate.
 
 ## Invalid instruction
 
