@@ -200,3 +200,47 @@ However if there is no need for fallback value - could be like conditional addit
 'a:'+['°'[i%2]]
 ```
 [!] This can be useful for conditional printing as well. [!]
+
+# Shorter `for` range loop
+
+These are (to my knowledge) the shortest ways to loop from `0` to `n-1` of the form: `for(i in ???)print(i)`. All are either equal to or shorter than the standard `for(i=0;i<???;)print(i++)` equivalents.
+
+```js
+for(i in'??')print(i)     // 2
+for(i in'???')print(i)    // 3
+for(i in''+!0)print(i)    // 4
+for(i in''+!1)print(i)    // 5
+for(i in''+1e5)print(i)   // 6
+for(i in''+1e6)print(i)   // 7
+for(i in''+1e7)print(i)   // 8
+for(i in''+1e8)print(i)   // 9
+for(i in''+1e9)print(i)   // 10
+for(i in''+1e10)print(i)  // 11
+for(i in''+1e11)print(i)  // 12
+for(i in''+1e12)print(i)  // 13
+for(i in''+1e13)print(i)  // 14
+for(i in''+{})print(i)    // 15
+for(i in{}+1)print(i)     // 16
+for(i in{}+11)print(i)    // 17
+for(i in{}+.1)print(i)    // 18
+for(i in{}+!0)print(i)    // 19
+for(i in{}+!1)print(i)    // 20
+for(i in{}+1e5)print(i)   // 21
+for(i in{}+1e6)print(i)   // 22
+for(i in{}+1e7)print(i)   // 23
+for(i in{}+1e8)print(i)   // 24
+for(i in{}+1e9)print(i)   // 25
+for(i in{}+1e10)print(i)  // 26
+for(i in{}+1e11)print(i)  // 27
+for(i in{}+1e12)print(i)  // 28
+for(i in{}+1e13)print(i)  // 29
+for(i in{}+{})print(i)    // 30
+for(i in{}+1e15)print(i)  // 31
+for(i in''+Map)print(i)   // 32
+for(i in 1+Map)print(i)   // 33
+for(i in 11+Map)print(i)  // 34
+for(i in.1+Map)print(i)   // 35
+for(i in!0+Map)print(i)   // 36
+for(i in!1+Map)print(i)   // 37
+for(i in{}+Map)print(i)   // 47
+```
