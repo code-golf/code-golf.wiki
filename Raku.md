@@ -61,6 +61,8 @@ Termination is interesting. Mechanically, it functions like the smartmatch opera
 1...&(*%2)&:say&99;      # Instead do this 
 ```
 
+## Example Templates
+
 Most sequence holes involve either filtering from 0 to n, or some transformation of previous elements, so a good start is to use one of these templates:
 
 ```raku
@@ -70,3 +72,5 @@ Most sequence holes involve either filtering from 0 to n, or some transformation
 1,&gen...*.say+*>n
 1,&gen...&say^ ^n
 ```
+
+Remember to be creative with termination conditions, as well as where you put the printing section of the code.
