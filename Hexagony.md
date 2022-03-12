@@ -21,7 +21,7 @@ Exponentiation can be useful in Hexagony, and powers of ten are particularly nic
 
 It can also become `100**n` by adding an extra zero in the empty slot.
 
-#Data Structures
+# Data Structures
 Like brainfuck, Hexagony is a registerless language where all data structures have to be built into memory from scratch. However, in contrast to brainfuck, moving through memory is arguably even more cumbersome, and cells can store arbitrarily large integers. Because of this, it is often feasible to store entire data structures in a single cell. Here is an example in Python 3 of what creating a stack stored entirely inside a single integer might look like.
 
 ```python
