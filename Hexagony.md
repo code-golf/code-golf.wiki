@@ -44,10 +44,10 @@ class HexagonyStack:
 HXS = HexagonyStack(100)
 HXS.push(20)
 HXS.push(30)
-print(HXS.peek(1))
-print(HXS.pop())
-print(HXS.pop())
-print(HXS.pop())
+print(HXS.peek(1)) # 20
+print(HXS.pop())   # 30
+print(HXS.pop())   # 20
+print(HXS.pop())   # 0
 ```
 It is notable that this type of stack by default has an infinite number of zeroes at the bottom. 
 
