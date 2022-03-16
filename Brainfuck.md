@@ -6,3 +6,14 @@ for b in bytes(string, 'utf-8'):
  print(b)
  print("+" * b + ".>")
 ```
+
+A shorter one for bytes that are close to each other
+```py
+string = "Hi 😊"
+
+last = 0
+for b in bytes(string, 'utf-8'):
+ diff = b-last
+ last = b
+ print("-+"[diff>0] * abs(diff) + ".")
+```
