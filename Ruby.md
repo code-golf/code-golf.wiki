@@ -18,6 +18,7 @@ A list of short tips for easy small byte saves:
  - `['what','is','code','golf']` vs. `%w(what is code golf)` for hardcoded string arrays
  - `a=[0]` vs. `*a=0` for initializing a 1-element array
  - `a=[0,1,2]` vs. `a=0,1,2` for initializing a multi-element array
+ - `x.map{_1.abs}` vs. `x.map(&:abs)` (or `x.map &:abs`) for simple method calls
 
 ### Numbered parameters
 
