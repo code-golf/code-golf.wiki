@@ -139,6 +139,7 @@ Furthermore, depending on what modules you need, you can find some module that i
 
 | Module          	| Imports          				|
 |-----------------	|---------------				|
+| cgi                   | strutils, os, strtabs, cookies, uri   |
 | tables 		| since, hashes, math, algorithm		|
 | times 		| strutils, math, options, since, winlean, time_t		|
 | math 			| since, bitops, fenv				|
