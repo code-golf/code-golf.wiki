@@ -1,0 +1,54 @@
+## General
+* Check tips on CGSE - [Pascal](https://codegolf.stackexchange.com/questions/240117/tips-for-golfing-in-pascal) and [Delphi](https://codegolf.stackexchange.com/questions/20576/tips-for-golfing-in-delphi).
+* Prioritise the usage of functions and procedures from the ['System'](https://www.freepascal.org/docs-html/rtl/system/index-5.html) unit, as it's implicitly imported.
+
+## Numbers and keywords.
+* Sometimes, you can shorten your code by deleting whitespace and/or semicolon between a const number value and a keyword (usually, `do`, `to`, `end`, `then` and `until`).
+* FPC processes code from left to right greedily char-by-char and can't process decimal numbers glued together with the keyword `end` (see example III), as it could be parsed as a prefix of a constant written in scientific notation.
+* The same error appears when a hexadecimal number is concatenated with keywords that start with a-f, for example, `do`.
+
+##### Example I
+
+* `for i:=1 to 100 do doSomething(i);`
+
+* `for i:=1to 100do doSomething(i);`
+
+##### Example II
+
+* `i:=0;repeat doSomething(i);i+=1;until i=100;`
+
+* `i:=0;repeat doSomething(i);i+=1until i=100;`
+
+
+##### Example III
+
+* `begin i:=0;repeat doSomething(i);i+=1until i=100;end. {CORRECT}`
+
+* `begin i:=0;repeat doSomething(i);i+=1until i=100end.  {ERROR, parsed as 100e and expecting the exponent}`
+
+* `begin i:=0;repeat doSomething(i);i+=1until i=1e2end.  {CORRECT}`
+
+## Loops
+* There are four different loops in Pascal: `for-to` (and `for-downto`), `for-in`, `while-do` and `repeat-until`. 
+* Try all of them as they could help to shorten the code. 
+* `For` and `while` loops are useful for short, one-operation blocks. 
+* `Repeat-until` is usually used when the loop body consists of 2 or more operations, as it's the only type that naturally defines the start and end of the body.
+
+##### Example I (one operation)
+
+* `for i:=1to 100do doSomething(i);`
+
+* `i:=0;repeat i+=1;doSomething(i)until i=100;`
+
+##### Example II (two operations)
+
+* `for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;`
+
+* `i:=0;repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;`
+
+##### Example III (two operations with implicit variable set to 0)
+
+* `var i:word;...for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;`
+
+* `var i:word;...repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;`
+
