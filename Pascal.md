@@ -26,6 +26,13 @@
 
 * `var i:word;...repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;`
 
+## Types
+* Use `int8/16/32/64` instead on `integer/longint`.
+* Use `word` instead of `int16` if only unsigned integers are needed.
+* Use `real` or `comp` instead of `extended`.
+* Use a type instead of a range to define an array, for example, `array[word]of word` instead of `array[0..99]of word`.
+* Use `integerarray` instead of `array[word] of word`.
+
 ## Numbers and keywords
 * Sometimes, you can shorten your code by deleting whitespace and/or semicolon between a const number value and a keyword (usually, `do`, `to`, `end`, `then` and `until`).
 * FPC processes code from left to right greedily char-by-char and can't process decimal numbers glued together with the keyword `end` (see example III), as it could be parsed as a prefix of a constant written in scientific notation.
