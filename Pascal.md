@@ -2,6 +2,13 @@
 * Check tips on CGSE - [Pascal](https://codegolf.stackexchange.com/questions/240117/tips-for-golfing-in-pascal) and [Delphi](https://codegolf.stackexchange.com/questions/20576/tips-for-golfing-in-delphi).
 * Prioritise the usage of functions and procedures from the ['System'](https://www.freepascal.org/docs-html/rtl/system/index-5.html) unit, as it's implicitly imported.
 
+## Types
+* Use `int8/16/32/64` instead on `integer/longint`.
+* Use `word` instead of `int16` if only unsigned integers are needed.
+* Use `real` or `comp` instead of `extended`.
+* Use a type instead of a range to define an array, for example, `array[word]of word` instead of `array[0..99]of word`.
+* Use `integerarray` instead of `array[word] of word`.
+
 ## Loops
 * There are four different loops in Pascal: `for-to` (and `for-downto`), `for-in`, `while-do` and `repeat-until`. 
 * Try all of them as they could help to shorten the code. 
@@ -25,13 +32,6 @@
 * `var i:word;...for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;`
 
 * `var i:word;...repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;`
-
-## Types
-* Use `int8/16/32/64` instead on `integer/longint`.
-* Use `word` instead of `int16` if only unsigned integers are needed.
-* Use `real` or `comp` instead of `extended`.
-* Use a type instead of a range to define an array, for example, `array[word]of word` instead of `array[0..99]of word`.
-* Use `integerarray` instead of `array[word] of word`.
 
 ## Numbers and keywords
 * Sometimes, you can shorten your code by deleting whitespace and/or semicolon between a const number value and a keyword (usually, `do`, `to`, `end`, `then` and `until`).
