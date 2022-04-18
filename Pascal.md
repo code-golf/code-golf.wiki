@@ -8,7 +8,7 @@
 * Use `real` or `comp` instead of `extended`.
 * Use a type instead of a range to define an array, for example, `array[word] of word` instead of `array[0..99] of word`.
 * Use `integerarray` instead of `array[word] of word`.
-* All primitive data types are implicitly set to zero/null/empty state when defined globally.
+* All variables of primitive data types are implicitly set to zero/null/empty state when defined globally.
 
 ## Loops
 * There are four different loops in Pascal: `for-to` (and `for-downto`), `for-in`, `while-do` and `repeat-until`. 
