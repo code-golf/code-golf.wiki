@@ -6,7 +6,7 @@
 * Use `int8/16/32/64` instead on `integer/longint`.
 * Use `word` instead of `int16` if only unsigned integers are needed.
 * Use `real` or `comp` instead of `extended`.
-* Use a type instead of a range to define an array, for example, `array[word]of word` instead of `array[0..99]of word`.
+* Use a type instead of a range to define an array, for example, `array[word] of word` instead of `array[0..99] of word`.
 * Use `integerarray` instead of `array[word] of word`.
 
 ## Loops
@@ -38,24 +38,40 @@
 * FPC processes code from left to right greedily char-by-char and can't process decimal numbers glued together with the keyword `end` (see example III), as it could be parsed as a prefix of a constant written in scientific notation.
 * The same error appears when a hexadecimal number is concatenated with keywords that start with a-f, for example, `do`.
 
-##### Example I
+##### Example I (for-to)
 
 * `for i:=1 to 100 do doSomething(i);`
 
 * `for i:=1to 100do doSomething(i);`
 
-##### Example II
+##### Example II (repeat-until)
 
 * `i:=0;repeat doSomething(i);i+=1;until i=100;`
 
 * `i:=0;repeat doSomething(i);i+=1until i=100;`
 
+##### Example III (end)
 
-##### Example III
+* `begin i:=0;repeat i+=1;doSomething(i)until i=100;end. {CORRECT}`
 
-* `begin i:=0;repeat doSomething(i);i+=1until i=100;end. {CORRECT}`
+* `begin i:=0;repeat i+=1;doSomething(i)until i=100end.  {ERROR, parsed as 100e and expecting the exponent}`
 
-* `begin i:=0;repeat doSomething(i);i+=1until i=100end.  {ERROR, parsed as 100e and expecting the exponent}`
+* `begin i:=0;repeat i+=1;doSomething(i)until i=1e2end.  {CORRECT}`
 
-* `begin i:=0;repeat doSomething(i);i+=1until i=1e2end.  {CORRECT}`
+## HEX and OCT integers
+* Use hex or oct representation of any integer to win one or more bytes in combination with the previous idea (number+keyword concatenation).
+* For hexadecimal values use `$` as a prefix (`$32 = 50`).
+* For octal values use `&` as a prefix (`&62 = 50`).
+* Both hex and oct values are distinguishable from the keyword on the left (because of prefix), so you don't need a space between a keyword and value.
+
+##### Example I (hex superiority)
+* `begin doSomething(x);x:=x mod 10;end;  {CORRECT}`
+* `begin doSomething(x);x:=x mod$a;end;   {CORRECT}`
+* `begin doSomething(x);x:=x mod$aend;    {ERROR, as FPC is trying to parse "$ae" as a hex integer}`
+
+##### Example II (oct superiority)
+* `begin doSomething(x);x:=x mod 500;end;  {CORRECT}`
+* `begin doSomething(x);x:=x mod$1f4;end;  {CORRECT}`
+* `begin doSomething(x);x:=x mod&764;end;  {CORRECT}`
+* `begin doSomething(x);x:=x mod&764end;   {CORRECT, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}`
 
