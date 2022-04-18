@@ -68,11 +68,11 @@
 ##### Example I (hex superiority)
 * `begin doSomething(x);x:=x div 10;end;  {CORRECT}`
 * `begin doSomething(x);x:=x div$a;end;   {CORRECT}`
-* `begin doSomething(x);x:=x div$aend;    {ERROR, as FPC is trying to parse "$ae" as a hex integer}`
 
 ##### Example II (oct superiority)
 * `begin doSomething(x);x:=x div 500;end;  {CORRECT}`
 * `begin doSomething(x);x:=x div$1f4;end;  {CORRECT}`
+* `begin doSomething(x);x:=x div$1f4end;   {ERROR, as FPC is trying to parse "$1f4e" as a hex integer}`
 * `begin doSomething(x);x:=x div&764;end;  {CORRECT}`
-* `begin doSomething(x);x:=x div&764end;    {CORRECT, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}`
+* `begin doSomething(x);x:=x div&764end;   {CORRECT, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}`
 
