@@ -62,7 +62,7 @@
 * Use hex or oct representation of any integer to win one or more bytes in combination with the previous idea (number+keyword concatenation).
 * For hexadecimal values use `$` as a prefix (`$32 = 50`).
 * For octal values use `&` as a prefix (`&62 = 50`).
-* Both hex and oct values are distinguishable from the keyword on the left (because of prefix), so you don't need a space between a keyword and value.
+* Both hex and oct values are distinguishable from the keyword on the left (because of prefix), so you don't need a space between a keyword and a value.
 
 ##### Example I (hex superiority)
 * `begin doSomething(x);x:=x mod 10;end;  {CORRECT}`
@@ -73,5 +73,5 @@
 * `begin doSomething(x);x:=x mod 500;end;  {CORRECT}`
 * `begin doSomething(x);x:=x mod$1f4;end;  {CORRECT}`
 * `begin doSomething(x);x:=x mod&764;end;  {CORRECT}`
-* `begin doSomething(x);x:=x mod&764end;   {CORRECT, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}`
+* `begin doSomething(x);x:=x mod&764end;    {CORRECT, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}`
 
