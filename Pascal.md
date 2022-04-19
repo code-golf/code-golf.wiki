@@ -66,8 +66,8 @@
 * Both hex and oct values are distinguishable from the keyword on the left (because of prefix), so you don't need a space between a keyword and a value.
 
 ##### Example I (hex superiority)
-* `begin doSomething(x);x:=x div 10;end;  {CORRECT}`
-* `begin doSomething(x);x:=x div$a;end;   {CORRECT}`
+* `begin doSomething(x);x:=x div 10;end;`
+* `begin doSomething(x);x:=x div$a;end;`
 
 ##### Example II (oct superiority)
 * `begin doSomething(x);x:=x div 500;end;  {CORRECT}`
