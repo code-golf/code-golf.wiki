@@ -53,11 +53,11 @@
 
 ##### Example III (end)
 
-* `begin i:=0;repeat i+=1;doSomething(i)until i=100;end. {CORRECT}`
+* `begin i:=0;repeat i+=1;doSomething(i)until i=100;end.`
 
-* `begin i:=0;repeat i+=1;doSomething(i)until i=100end.  {ERROR, parsed as 100e and expecting the exponent}`
+* `begin i:=0;repeat i+=1;doSomething(i)until i=100end.  {❌ ERROR, parsed as 100e and expecting the exponent}`
 
-* `begin i:=0;repeat i+=1;doSomething(i)until i=1e2end.  {CORRECT}`
+* `begin i:=0;repeat i+=1;doSomething(i)until i=1e2end.  {✅ NO ERROR}`
 
 ## HEX and OCT integers
 * Use hex or oct representation of any integer to win one or more bytes in combination with the previous idea (number+keyword concatenation).
@@ -70,9 +70,9 @@
 * `begin doSomething(x);x:=x div$a;end;`
 
 ##### Example II (oct superiority)
-* `begin doSomething(x);x:=x div 500;end;  {CORRECT}`
-* `begin doSomething(x);x:=x div$1f4;end;  {CORRECT}`
-* `begin doSomething(x);x:=x div$1f4end;   {ERROR, as FPC is trying to parse "$1f4e" as a hex integer}`
-* `begin doSomething(x);x:=x div&764;end;  {CORRECT}`
-* `begin doSomething(x);x:=x div&764end;   {CORRECT, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}`
+* `begin doSomething(x);x:=x div 500;end;`
+* `begin doSomething(x);x:=x div$1f4;end;`
+* `begin doSomething(x);x:=x div$1f4end;   {❌ ERROR, FPC is trying to parse "$1f4e" as a hex integer}`
+* `begin doSomething(x);x:=x div&764;end;`
+* `begin doSomething(x);x:=x div&764end;   {✅ NO ERROR, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}`
 
