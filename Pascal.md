@@ -120,7 +120,7 @@ var i:word;{...}for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;
 var i:word;{...}repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;
 ```
 
-## Argc
+## Arguments number
 * `argc` is an integer variable, not a constant.
 * If you need only one integer variable and you use it two (or fewer) times, consider `argc` as it's already predefined, and there is no need to define the `var` section.
 * It's always available, even if a hole doesn't need arguments to extract (in this case, `argc = 1` initially).
