@@ -6,7 +6,7 @@
 * Use `int8/16/32/64` instead on `integer/longint`.
 * Use `word` instead of `int16` if only unsigned integers are needed.
 * Use `real` or `comp` instead of `extended`.
-* Use a type instead of a range to define an array, for example, `array[word] of word` instead of `array[0..99] of word`.
+* Use a type instead of a range to define indices of an array, for example, `array[word] of word` instead of `array[0..99] of word`.
 * Use `integerarray` instead of `array[word] of word`.
 * All variables of primitive data types are implicitly set to zero/null/empty state when defined globally.
 
