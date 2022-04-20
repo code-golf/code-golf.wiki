@@ -43,7 +43,7 @@ var i:word;{...}for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;
 ```
 
 ```pascal
-var i:word;{...}repeat i+=1;doSomething(i);doSomethingElse(i);until i=100;`
+var i:word;{...}repeat i+=1;doSomething(i);doSomethingElse(i);until i=100;
 ```
 
 ## Numbers and keywords
