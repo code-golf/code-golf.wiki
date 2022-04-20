@@ -10,42 +10,6 @@
 * Use `integerarray` instead of `array[word] of word`.
 * All variables of primitive data types are implicitly set to zero/null/empty state when defined globally.
 
-## Loops
-* There are four different loops in Pascal: `for-to` (and `for-downto`), `for-in`, `while-do` and `repeat-until`. 
-* Try all of them as they could help to shorten the code. 
-* `For` and `while` loops are useful for short, one-operation blocks. 
-* `Repeat-until` is usually used when the loop body consists of 2 or more operations, as it's the only type that naturally defines the start and end of the body.
-
-##### Example I (one operation)
-
-```pascal
-for i:=1 to 100 do doSomething(i);
-```
-
-```pascal
-i:=0;repeat i+=1;doSomething(i);until i=100;
-```
-
-##### Example II (two operations)
-
-```pascal
-for i:=1 to 100 do begin doSomething(i);doSomethingElse(i);end;
-```
-
-```pascal
-i:=0;repeat i+=1;doSomething(i);doSomethingElse(i);until i=100;
-```
-
-##### Example III (two operations with a variable implicitly set to 0)
-
-```pascal
-var i:word;{...}for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;
-```
-
-```pascal
-var i:word;{...}repeat i+=1;doSomething(i);doSomethingElse(i);until i=100;
-```
-
 ## Numbers and keywords
 * Sometimes, you can shorten your code by deleting whitespace and/or semicolon between a const number value and a keyword (usually, `do`, `to`, `end`, `then` and `until`).
 * FPC processes code from left to right greedily char-by-char and can't process decimal numbers glued together with the keyword `end` (see example III), as it could be parsed as a prefix of a constant written in scientific notation.
@@ -120,3 +84,38 @@ begin doSomething(x);x:=x div&764end;
 {✅ NO ERROR, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}
 ```
 
+## Loops
+* There are four different loops in Pascal: `for-to` (and `for-downto`), `for-in`, `while-do` and `repeat-until`. 
+* Try all of them as they could help to shorten the code. 
+* `For` and `while` loops are useful for short, one-operation blocks. 
+* `Repeat-until` is usually used when the loop body consists of 2 or more operations, as it's the only type that naturally defines the start and end of the body.
+
+##### Example I (one operation)
+
+```pascal
+for i:=1to 100do doSomething(i);
+```
+
+```pascal
+i:=0;repeat i+=1;doSomething(i)until i=100;
+```
+
+##### Example II (two operations)
+
+```pascal
+for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;
+```
+
+```pascal
+i:=0;repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;
+```
+
+##### Example III (two operations with a variable implicitly set to 0)
+
+```pascal
+var i:word;{...}for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;
+```
+
+```pascal
+var i:word;{...}repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;
+```
