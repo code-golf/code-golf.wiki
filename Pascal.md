@@ -121,9 +121,8 @@ var i:word;{...}repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;
 ```
 
 ## Arguments number
-* `argc` is an integer variable, not a constant.
+* `argc` is an integer variable (not a constant), which is always available, even if a hole doesn't need arguments to extract (in this case, `argc = 1`).
 * If you need only one integer variable and you use it three (or fewer) times, consider `argc` as it's already predefined, and there is no need to write the `var` section.
-* It's always available, even if a hole doesn't need arguments to extract (in this case, `argc = 1`).
 
 ##### Example
 ```pascal
