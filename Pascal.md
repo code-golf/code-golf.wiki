@@ -18,21 +18,33 @@
 
 ##### Example I (one operation)
 
-* `for i:=1to 100do doSomething(i);`
+```pascal
+for i:=1 to 100 do doSomething(i);
+```
 
-* `i:=0;repeat i+=1;doSomething(i)until i=100;`
+```pascal
+i:=0;repeat i+=1;doSomething(i);until i=100;
+```
 
 ##### Example II (two operations)
 
-* `for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;`
+```pascal
+for i:=1 to 100 do begin doSomething(i);doSomethingElse(i);end;
+```
 
-* `i:=0;repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;`
+```pascal
+i:=0;repeat i+=1;doSomething(i);doSomethingElse(i);until i=100;
+```
 
-##### Example III (two operations with implicit variable set to 0)
+##### Example III (two operations with a variable implicitly set to 0)
 
-* `var i:word;...for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;`
+```pascal
+var i:word;{...}for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;
+```
 
-* `var i:word;...repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;`
+```pascal
+var i:word;{...}repeat i+=1;doSomething(i);doSomethingElse(i);until i=100;`
+```
 
 ## Numbers and keywords
 * Sometimes, you can shorten your code by deleting whitespace and/or semicolon between a const number value and a keyword (usually, `do`, `to`, `end`, `then` and `until`).
@@ -41,23 +53,39 @@
 
 ##### Example I (for-to)
 
-* `for i:=1 to 100 do doSomething(i);`
+```pascal
+for i:=1 to 100 do doSomething(i);
+```
 
-* `for i:=1to 100do doSomething(i);`
+```pascal
+for i:=1to 100do doSomething(i);
+```
 
 ##### Example II (repeat-until)
 
-* `i:=0;repeat doSomething(i);i+=1;until i=100;`
+```pascal
+i:=0;repeat doSomething(i);i+=1;until i=100;
+```
 
-* `i:=0;repeat doSomething(i);i+=1until i=100;`
+```pascal
+i:=0;repeat doSomething(i);i+=1until i=100;
+```
 
 ##### Example III (end)
 
-* `begin i:=0;repeat i+=1;doSomething(i)until i=100;end.`
+```pascal
+begin i:=0;repeat i+=1;doSomething(i)until i=100;end.
+```
 
-* `begin i:=0;repeat i+=1;doSomething(i)until i=100end.  {❌ ERROR, parsed as 100e and expecting the exponent}`
+```pascal
+begin i:=0;repeat i+=1;doSomething(i)until i=100end.
+{❌ ERROR, parsed as 100e and expecting the exponent}
+```
 
-* `begin i:=0;repeat i+=1;doSomething(i)until i=1e2end.  {✅ NO ERROR}`
+```pascal
+begin i:=0;repeat i+=1;doSomething(i)until i=1e2end.
+{✅ NO ERROR}
+```
 
 ## HEX and OCT integers
 * Use hex or oct representation of any integer to win one or more bytes in combination with the previous idea (number+keyword concatenation).
@@ -66,13 +94,29 @@
 * Both hex and oct values are distinguishable from the keyword on the left (because of prefix), so you don't need a space between a keyword and a value.
 
 ##### Example I (hex superiority)
-* `begin doSomething(x);x:=x div 10;end;`
-* `begin doSomething(x);x:=x div$a;end;`
+```pascal
+begin doSomething(x);x:=x div 10;end;
+```
+```pascal
+begin doSomething(x);x:=x div$a;end;
+```
 
 ##### Example II (oct superiority)
-* `begin doSomething(x);x:=x div 500;end;`
-* `begin doSomething(x);x:=x div$1f4;end;`
-* `begin doSomething(x);x:=x div$1f4end;   {❌ ERROR, FPC is trying to parse "$1f4e" as a hex integer}`
-* `begin doSomething(x);x:=x div&764;end;`
-* `begin doSomething(x);x:=x div&764end;   {✅ NO ERROR, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}`
+```pascal
+begin doSomething(x);x:=x div 500;end;
+```
+```pascal
+begin doSomething(x);x:=x div$1f4;end;
+```
+```pascal
+begin doSomething(x);x:=x div$1f4end;
+{❌ ERROR, FPC is trying to parse "$1f4e" as a hex integer}
+```
+```pascal
+begin doSomething(x);x:=x div&764;end;
+```
+```pascal
+begin doSomething(x);x:=x div&764end;
+{✅ NO ERROR, oct values don't have 'e' in the range of digits and can't be represented in scientific notation}
+```
 
