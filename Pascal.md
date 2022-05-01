@@ -160,3 +160,31 @@ uses sysutils;begin writeln('code golf'.split(^`)[1]);end.
 ^a..^z --> char(1)..char(26)
 ^0..^9 --> 'p'..'y'
 ```
+
+## Variant
+* Use `variant` data type when you need to somehow store values of different type in the same variable.
+* Sometimes, it could help to replace expensive (in golf context) writing or value transformation.
+
+##### Example (FizzBuzz mock)
+```pascal
+{n bytes}
+var i:word;s:string;
+begin
+ for i:=1 to 100 do begin
+  s:=getFizzBuzzString(i);
+  if s=''then write(i);
+  writeln(s);
+ end;
+end.
+```
+```pascal
+{n-3 bytes}
+var i:word;s:variant;
+begin
+ for i:=1 to 100 do begin
+  s:=getFizzBuzzString(i);
+  if s=''then s:=i;
+  writeln(s);
+ end;
+end.
+```
