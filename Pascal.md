@@ -131,3 +131,32 @@ var i:word;begin for i:=1 to 100 do doSomething(i);end.
 ```pascal
 begin for argc:=1 to 100 do doSomething(argc);end.
 ```
+
+## Use CTRL-format for character constants
+* In Pascal, you may use ctrl+<char> as an alternative way to represent some characters.
+* This may shorten your code by 1 byte as you don't need to use quotation marks.
+
+##### Example (^` vs ' ')
+```pascal
+{$H+}
+uses sysutils;begin writeln('code golf'.split(' ')[1]);end.
+```
+```pascal
+{$H+}
+uses sysutils;begin writeln('code golf'.split(^`)[1]);end.
+```
+
+##### Most useful replacements
+```
+^@ --> '\0'
+^i --> '\t'
+^j --> '\n'
+^m --> '\r'
+
+^` --> ' '
+^< --> '|'
+^> --> '~'
+
+^a..^z --> char(1)..char(26)
+^0..^9 --> 'p'..'y'
+```
