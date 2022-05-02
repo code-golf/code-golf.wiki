@@ -132,7 +132,7 @@ var i:word;begin for i:=1 to 100 do doSomething(i);end.
 begin for argc:=1 to 100 do doSomething(argc);end.
 ```
 
-## Use CTRL-format for character constants
+## CTRL-format for characters
 * In Pascal, you may use ctrl+<char> as an alternative way to represent some characters.
 * This may shorten your code by 1 byte as you don't need to use quotation marks.
 
