@@ -133,7 +133,7 @@ begin for argc:=1 to 100 do doSomething(argc);end.
 ```
 
 ## CTRL-format for characters
-* In Pascal, you may use ctrl+<char> as an alternative way to represent some characters.
+* In Pascal, you may use `ctrl+<char>` as an alternative way to represent some characters.
 * This may shorten your code by 1 byte as you don't need to use quotation marks.
 
 ##### Example (^` vs ' ')
