@@ -163,7 +163,7 @@ uses sysutils;begin writeln('code golf'.split(^`)[1]);end.
 ```
 
 ## Variant
-* Use `variant` data type when you need to store values of different type in the same variable.
+* Use `variant` data type when you need to store values of different types in the same variable.
 * Sometimes, it could help to replace expensive (in golf context) writing or value transformation.
 
 ##### Example (FizzBuzz mock)
