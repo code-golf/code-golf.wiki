@@ -45,11 +45,15 @@ fn main(){f(1)}fn f(k:i16){print!("{k}␊");f(k*3)}          // uses i16 overflo
 * Use byte array literals `b"asdf"`
 * Option as iterable (for example use `flat_map` instead of `filter_map`, or `for s in o` instead of `if let Some(s)=o`)
 * [Format specifiers](https://doc.rust-lang.org/std/fmt/) are really powerful. For example `print!("{:¬^7.3}","abcdefghijkl")` prints `¬¬abc¬¬`.
-  * I've found `{:.1}` useful to print a single codepoint from a string at an index:
+  * I've found `{:.1}` useful to print a single character from a string at an index:
     ```rs
     fn main(){let n=3;println!("{}",&"abcde"[n..n+1])}
     fn main(){println!("{:.1}",&"abcde"[3..])}
     ```
 * Remember to use cool methods on ranges like `if(1..=n).all(|x|condition)`
-* `iter.zip(0..)` instead of `.enumerate()`
+* Don't forget `x.min(y)` and `x.max(y)` (works on ints, strings, Options…)
+* `.zip(0..)` instead of `.enumerate()`
 * Digit sum: `n.to_string().chars().fold(0,|a,c|a+c as i32-48)`
+* It's often better to think of Rust golf as functional golf (`.fold` is really darn good).
+* `x as i32 as usize` etc can eat a lot of bytes, so try to use one numeric type for everything?
+* `use std::println as p;` is useful in Cubes :)
