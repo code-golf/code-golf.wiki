@@ -47,7 +47,8 @@ fn main(){f(1)}fn f(k:i16){print!("{k}␊");f(k*3)}          // uses i16 overflo
 * [Format specifiers](https://doc.rust-lang.org/std/fmt/) are really powerful. For example `print!("{:¬^7.3}","abcdefghijkl")` prints `¬¬abc¬¬`.
   * I've found `{:.1}` useful to print a single character from a string at an index:
     ```rs
-    fn main(){let n=3;println!("{}",&"abcde"[n..n+1])}
+    fn main(){let n=3;println!("{}",&"abcde"[n..=n])}
+    fn main(){println!("{}",&"abcde"[3..][..1])}
     fn main(){println!("{:.1}",&"abcde"[3..])}
     ```
 * Remember to use cool methods on ranges like `if(1..=n).all(|x|condition)`
