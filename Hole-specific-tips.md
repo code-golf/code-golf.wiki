@@ -1,0 +1,106 @@
+# This page contains spoilers!
+
+You might have more fun figuring out some of these tricks yourself.
+
+I tried to catalogue only the "open secrets" that tend to come up on Discord.
+
+<details><summary>12 Days of Christmas</summary>
+
+* The reason Lisp is so short is it has English formatting for numbers built-in (like `Twelve`).
+* You'll have to compress the text to win in many languages.
+
+</details>
+
+<details><summary>brainfuck</summary>
+
+* You don't have to skip the first argument if it's `--` in your language: that's a perfectly fine brainfuck program producing no output.
+* If your language has `eval`, that's probably the way to go.
+
+</details>
+
+<details><summary>Catalan's Constant</summary>
+
+* **1/1 − 1/3² + 1/5² − 1/7² + 1/9² …** converges so slowly that it's useless for this problem.
+* You'll have to look around the internet for a faster approach (or do a lot of math) :)
+
+</details>
+
+<details><summary>Collatz</summary>
+
+* You can try a "zero-based" instead of "one-based" procedure instead: modify the formula so that instead of **10 → 5 → 16 → 8 → 4 → 2 → 1** you compute **9 → 4 → 15 → 7 → 3 → 1 → 0** (everything offset down by one). The stopping times are the same, but the loop bounds and halt check might be shorter.
+
+</details>
+
+<details><summary>Emirp Numbers</summary>
+
+* There are only 36 numbers to print, so hardcoding them might work.
+
+</details>
+
+<details><summary>Emojify, CSS Colors, United States</summary>
+
+* `args` is always a complete permutation of all possible inputs.
+* So you can use `arg => sorted(args).index(arg)` as a perfect hash function.
+* This trick applies to a few more holes on the site...
+
+</details>
+
+<details><summary>Evil Numbers, Odious Numbers</summary>
+
+* Always exactly one of `{2n, 2n+1}` is evil (and the other is odious), so you can hardcode 25 bits.
+* OK, here are some [bigger spoilers](https://codegolf.stackexchange.com/questions/144017/how-on-earth-did-llhuii-output-the-evil-numbers-in-42-bytes-of-python).
+
+</details>
+
+<details><summary>Fibonacci</summary>
+
+* There is something shorter than `t=a;a=b;b+=t;` (you can avoid a temp variable in any language).
+
+</details>
+
+<details><summary>Happy Numbers</summary>
+
+* There are only 32 numbers to print, and they all fit in a byte, so you can try a "hardcode" approach.
+
+</details>
+
+<details><summary>ISBN</summary>
+
+* **− 10a − 9b − 8c − … − 2i (mod 11)** is just **a + 2b + 3c + … + 9i (mod 11)**.
+
+</details>
+
+<details><summary>Niven Numbers</summary>
+
+* There is a shorter formula for two-digit numbers, that also happens to work for 100.
+
+</details>
+
+<details><summary>Pernicious Numbers</summary>
+
+* Forget primality: you only have to worry about popcount = 2, 3, or 5.
+* In other words, popcount ≠ 1 (mod 3).
+* There is a _really_ short magic formula, using a bitwise operator.
+
+</details>
+
+<details><summary>Prime Numbers</summary>
+
+* A fun bit of history: https://en.wikipedia.org/wiki/Chinese_hypothesis
+
+</details>
+
+<details><summary>Quine</summary>
+
+* In some compiled langs you can (sadly) read the source file from `/tmp/code.abc`.
+
+</details>
+
+<details><summary>λ, π, τ…</summary>
+
+* If your language has bignums, then usually you want to compute `floor(10^1000 * π)` and then print that but with a decimal point squeezed in.
+* See [primo's answer](https://stackoverflow.com/a/66504981/257418) to a question about how to calculate Conway's constant.
+
+</details>
+
+
