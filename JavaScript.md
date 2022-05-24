@@ -238,7 +238,7 @@ for(i in{}+{})print(i)    // 30
 for(i in{}+1e15)print(i)  // 31
 for(i in''+Map)print(i)   // 32
 for(i in 1+Map)print(i)   // 33
-for(i in 11+Map)print(i)  // 34
+for(i in-1+Map)print(i)   // 34
 for(i in.1+Map)print(i)   // 35
 for(i in!0+Map)print(i)   // 36
 for(i in!1+Map)print(i)   // 37
