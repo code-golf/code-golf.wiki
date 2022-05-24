@@ -1,6 +1,7 @@
 # General
 - Many tips on the [C wiki page](./C) also apply to C++
 - Read [tips for golfing in C++ on the codegolf stack exchange](https://codegolf.stackexchange.com/questions/132/tips-for-golfing-in-c).
+- A list of builtins is available [here](https://github.com/llvm/llvm-project/blob/main/clang/include/clang/Basic/Builtins.def).
 
 # Output
 If you are familiar with or translating from C:
