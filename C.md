@@ -9,35 +9,44 @@
 * If you need to use big constants like `10000`, write it in scientific notation as `1e4`.
 * Initialize variables in the init part of a for-loop, to safe one `;` and not before a for-loop
 
-# BSS section
-Variables and arrays declared in the global scope of a program (that is, outside of a function) are initialized to 0.
-
-Instead of:
-```c
-int main()
-{
-    int a = 0, b = 0, c = 0;
-    ...
-}
-```
-Use:
-```c
-int a, b, c;
-int main() { ... }
-```
-
 # Omitting the `int` keyword
 Declarations in the global scope and in function parameters implicitly default to an `int` type, meaning the keyword may be dropped in these cases.
 
 Instead of:
 ```c
-int a, b, c;
-int main(int argc) { ... }
+int a,b[5],c;
+int main(int argc){...}
 ```
 Use:
 ```c
-a, b, c;
-main(argc) { ... }
+a,b[5],c;
+main(argc){...}
+```
+
+TCC normally doesn't allow pointer declarations without specifying a type.
+
+```c
+*p; // error: declaration expected
+```
+
+But TCC accepts pointer declarations as subsequent elements in a list:
+
+```c
+a,*p;
+// works like
+int*p,a;
+```
+
+# BSS section
+Variables and arrays declared in the global scope of a program (that is, outside of a function) are initialized to 0.
+
+Instead of:
+```c
+a=0,b=0,c=0;main(){...}
+```
+Use:
+```c
+a,b,c;main(){...}
 ```
 
 # K&R-style syntax for function parameters
@@ -57,15 +66,11 @@ In many cases, it is useful to have a variable that starts with the value `1`. I
 
 Instead of:
 ```c
-int main()
-{
-    int a = 1;
-    ...
-}
+a=1;main(){...}
 ```
 Use:
 ```c
-int main(int a) { ... }
+main(a){...}
 ```
 
 # Writing character constants as integers
