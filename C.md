@@ -230,3 +230,26 @@ Use:
 ```c
 for(;;)
 ```
+
+# Wide character strings
+
+String literals with an `L` prefix are wide character strings that can contain Unicode characters beyond ASCII. They create a zero-terminated, static `wchar_t` array holding code points up to `0x10ffff`. `wchar_t` is typedef'd to `int` on most Unix platforms.
+
+```c
+// Prints the numbers 50, 100, 500, 1000.
+i;main(){for(;i<4;i++)printf("%d\n",L"2dǴϨ"[i]);}
+```
+
+A single wide character can also be used to store a two-character ASCII string using the little-endian memory representation of a 32-bit int. This is mainly useful when golfing for Unicode chars.
+
+```c
+// Prints the strings "th", "st", "nd", "rd".
+i;main(){for(;i<4;i++)printf("%s\n",L"桴瑳摮摲"+i);}
+```
+
+In rare occasions, a three-character string can be stored in a single wide character.
+
+```c
+printf("%d\n",v); // ASCII 25 64 0a
+printf(L"򦐥",v); // Unicode code point U+A6425
+```
