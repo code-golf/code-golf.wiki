@@ -253,3 +253,24 @@ In rare occasions, a three-character string can be stored in a single wide chara
 printf("%d\n",v); // ASCII 25 64 0a
 printf(L"򦐥",v); // Unicode code point U+A6425
 ```
+
+# Declare library functions directly
+
+Standard library functions can be used without declaration, but this implies that the function returns an `int`. To use other, incompatible return types, the function must be declared. Since a function declared with an empty parameter list can be called with arbitrary arguments, it's often shorter to declare the function directly instead of including a header file.
+
+```c
+long atol();
+// vs
+#include<stdlib.h>
+
+double pow();
+// vs
+#include<math.h>
+```
+
+Function declarations can also be combined with variable declarations.
+
+```c
+double pow(),x,y,z;
+long atol(),i,j;
+```
