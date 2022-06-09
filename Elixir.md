@@ -43,7 +43,7 @@ f.(n)
 end
 ```
 
-Multiple "variables" may need a tuple or list structure to be passed along e.g. `{x,y}` or [x|y]. You can also leave out the initial value and the scan will start with the first value of the enumerable. List comprehensions also have a `reduce:` option, though it is quite verbose.
+Multiple "variables" may need a tuple or list structure to be passed along e.g. `{x,y}` or `[x|y]`. You can also leave out the initial value and the scan will start with the first value of the enumerable. List comprehensions also have a `reduce:` option, though it is quite verbose.
 
 # Erlang
 Elixir has access to all of Erlang's functions (documented [here](https://www.erlang.org/doc/apps/stdlib/index.html)), some of which do not have equivalent functions in Elixir's standard library. These are accessible through symbols. Some good modules are:
