@@ -135,7 +135,7 @@ begin for argc:=1 to 100 do doSomething(argc);end.
 
 ## String to Number parsing
 * There are at least 5 different ways to parse a string as an integer:
-  * `Val` is the simplest way to do this. This procedure lives in `system` unit, so you don't need to import anything. The main difference, it saves the result of parsing in the second argument and doesn't return anything (because of the procedural nature).
+  * `Val` is the simplest way to do this. This procedure lives in `system` unit, so you don't need to import anything. The main difference, it saves the result of parsing in the second argument and returns nothing (because of the "procedural" nature).
   * `StrToInt` is a function in `sysutils` which transforms a string to a single integer value.
   * `Numb2Dec` is a function in `strutils`, does the same as `StrToInt` but also requires an integer base.
   * `TStringHelper.toInt64()` is a string method, available when the directive for long strings is enabled (`{$H ON}` or `{$H+}`).
