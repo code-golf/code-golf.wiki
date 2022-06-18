@@ -1,6 +1,7 @@
 ## General
-* Check tips on CGSE - [Pascal](https://codegolf.stackexchange.com/questions/240117/tips-for-golfing-in-pascal) and [Delphi](https://codegolf.stackexchange.com/questions/20576/tips-for-golfing-in-delphi).
+* Try the tips from CGSE - [Pascal](https://codegolf.stackexchange.com/questions/240117/tips-for-golfing-in-pascal) and [Delphi](https://codegolf.stackexchange.com/questions/20576/tips-for-golfing-in-delphi).
 * Prioritise the usage of functions and procedures from the ['System'](https://www.freepascal.org/docs-html/rtl/system/index-5.html) unit, as it's implicitly imported.
+* Check out ["Tips to get smaller code"](https://www.freepascal.org/docs-html/prog/progse51.html#x255-26900011.5) in the official doc. /s
 
 ## Types
 * Use `int8/16/32/64` instead on `integer/longint`.
