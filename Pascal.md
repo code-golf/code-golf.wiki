@@ -133,6 +133,35 @@ var i:word;begin for i:=1 to 100 do doSomething(i);end.
 begin for argc:=1 to 100 do doSomething(argc);end.
 ```
 
+## String to Number parsing
+* There are at least 5 different ways to parse a string as an integer:
+  * `Val` is the simplest way to do this. This procedure lives in `system` unit, so you don't need to import anything. The main difference, it saves the result of parsing in the second argument and doesn't return anything (because of the procedural nature).
+  * `StrToInt` is a function in `sysutils` which transforms a string to a single integer value.
+  * `Numb2Dec` is a function in `strutils`, does the same as `StrToInt` but also requires an integer base.
+  * `TStringHelper.toInt64()` is a string method, available when the directive for long strings is enabled ({$H ON} or {$H+}).
+  * `Sscanf` is a function in `sysutils`, works in the same way as in C and C++. It is longer than the other methods, but it allows you to parse complex strings and simultaneously initialise more than one variable.
+* To decide what procedure, function or method to use, consider a few things:
+  * Do you need the result of this parsing returned from a function and available immediately to process or should it be stored in a variable?
+  * What units are already imported? Are long strings already available?
+  * How many values are need to be parsed from one line/string?
+
+##### Example
+```pascal
+var x:int32;s:string='90210';begin val(s,x);writeln(x+1)end.
+```
+```pascal
+uses sysutils;var x:int32;s:string='90210';begin writeln(strtoint(s)+2)end.
+```
+```pascal
+uses strutils;var x:int32;s:string='90210';begin writeln(numb2dec(s,10)+3)end.
+```
+```pascal
+uses{$H+}sysutils;var x:int32;s:string='90210';begin writeln(s.toint64()+4)end.
+```
+```pascal
+uses sysutils;var x:int32;s:string='90210';begin sscanf(s,'%d',[@x]);writeln(x+5)end.
+```
+
 ## CTRL-format for characters
 * In Pascal, you may use `ctrl+<char>` as an alternative way to represent some characters.
 * In code, you write it as `^<char>`, for instance, `^j`.
