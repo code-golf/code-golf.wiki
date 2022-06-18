@@ -138,7 +138,7 @@ begin for argc:=1 to 100 do doSomething(argc);end.
   * `Val` is the simplest way to do this. This procedure lives in `system` unit, so you don't need to import anything. The main difference, it saves the result of parsing in the second argument and doesn't return anything (because of the procedural nature).
   * `StrToInt` is a function in `sysutils` which transforms a string to a single integer value.
   * `Numb2Dec` is a function in `strutils`, does the same as `StrToInt` but also requires an integer base.
-  * `TStringHelper.toInt64()` is a string method, available when the directive for long strings is enabled ({$H ON} or {$H+}).
+  * `TStringHelper.toInt64()` is a string method, available when the directive for long strings is enabled (`{$H ON}` or `{$H+}`).
   * `Sscanf` is a function in `sysutils`, works in the same way as in C and C++. It is longer than the other methods, but it allows you to parse complex strings and simultaneously initialise more than one variable.
 * To decide what procedure, function or method to use, consider a few things:
   * Do you need the result of this parsing returned from a function and available immediately to process or should it be stored in a variable?
