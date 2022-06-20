@@ -150,13 +150,13 @@ begin for argc:=1 to 100 do doSomething(argc);end.
 var x:int32;s:string='90210';begin val(s,x);writeln(x+1)end.
 ```
 ```pascal
-uses sysutils;var x:int32;s:string='90210';begin writeln(strtoint(s)+2)end.
+uses sysutils;var s:string='90210';begin writeln(strtoint(s)+2)end.
 ```
 ```pascal
-uses strutils;var x:int32;s:string='90210';begin writeln(numb2dec(s,10)+3)end.
+uses strutils;var s:string='90210';begin writeln(numb2dec(s,10)+3)end.
 ```
 ```pascal
-uses{$H+}sysutils;var x:int32;s:string='90210';begin writeln(s.toint64()+4)end.
+uses{$H+}sysutils;var s:string='90210';begin writeln(s.toint64()+4)end.
 ```
 ```pascal
 uses sysutils;var x:int32;s:string='90210';begin sscanf(s,'%d',[@x]);writeln(x+5)end.
