@@ -13,7 +13,7 @@
 
 ## Numbers and keywords
 * Sometimes, you can shorten your code by deleting whitespace and/or semicolon between a const number value and a keyword (usually, `do`, `to`, `end`, `then` and `until`).
-* FPC processes code from left to right greedily char-by-char and can't process decimal numbers glued together with the keyword `end` (see example III), as it could be parsed as a prefix of a constant written in scientific notation.
+* FPC reads code from left to right greedily char-by-char and can't process decimal numbers glued together with the keyword `end` (see example III), as it could be parsed as a prefix of a constant written in scientific notation.
 * The same error appears when a hexadecimal number is concatenated with keywords that start with a-f, for example, `do`.
 
 ##### Example I (for-to)
