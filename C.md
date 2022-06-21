@@ -112,6 +112,29 @@ main()
 
 Even though the `return` keyword has been omitted in the `add` function, this program still prints `9`. The `return` in `main` can be avoided.
 
+There is another option in some circumstances where this wouldn't normally work. In the following example removing the `return b;` causes it to always return `-1`, as `n` has been evaluated more recently than `b`.
+```c
+pow(b,n){
+	int b_copy=b;
+	for(;n--;)b*=b_copy;
+	return b;
+}
+main(){
+	printf("%i", pow(3,3));
+}
+```
+However the following will correctly return `b`:
+```c
+pow(b,n){
+	int b_copy=b;
+	for(;n--;)b*=b_copy;
+	b=b;
+}
+main(){
+	printf("%i", pow(3,3));
+}
+```
+
 ## Use `break` instead of `return` to exit loops prematurely
 Instead of:
 ```c
