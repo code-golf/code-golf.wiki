@@ -78,3 +78,11 @@ x
 ```
 
 Note that `+=` and `-=` are not allowed with registers, as they are implicitly strings.
+
+Useful for code.golf: `pu!=args` puts all arguments on a new line and leaves a blank line at the end, which does not break the diff.
+
+# Links
+
+Udioica on golfing macros:
+- https://www.reddit.com/r/a:t5_2uiv7/comments/wmtep/abusing_macros_part_1_normal/
+- https://www.reddit.com/r/a:t5_2uiv7/comments/x049u/abusing_macros_part_2_the_macro/
