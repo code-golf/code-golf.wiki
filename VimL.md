@@ -86,3 +86,5 @@ Useful for code.golf: `pu!=args` puts all arguments on a new line and leaves a b
 Udioica on golfing macros:
 - https://www.reddit.com/r/a:t5_2uiv7/comments/wmtep/abusing_macros_part_1_normal/
 - https://www.reddit.com/r/a:t5_2uiv7/comments/x049u/abusing_macros_part_2_the_macro/
+
+Udioica's blog explains in details some of his vimgolf solutions: http://udioica.blogspot.com/
