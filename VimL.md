@@ -1,3 +1,5 @@
+For people completely new to vim check out the `vimtutor` command. It is a 30 minutes hands-on tutorial. It should be available in a terminal if you have vim installed. Also available in other languages e.g. `vimtutor fr`
+
 # Normal mode
 
 Normal vim commands can be entered with the `norm` command. For example, to insert the numbers 1 through 10, you might write:
