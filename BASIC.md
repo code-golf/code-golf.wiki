@@ -1,11 +1,11 @@
 # Lang Directive
 Standard FreeBASIC is often less concise than other dialects like QBasic and fblite. A large part of this is that FreeBASIC requires explicit variable declaration, whereas the other dialects don't. `Print j+1` is a perfectly valid QBasic program; since `j` hasn't been declared it will default to a value of 0. Both alternate dialects allow the variable suffix system to specify the type instead of using `dim`, but in turn, disallow the use of `var`.
 
-* % for Integer (default for fblite)
-* & for Long
-* ! for Single (default for qb)
-* # for Double
-* $ for String
+* `%` for Integer (default for fblite)
+* `&` for Long
+* `!` for Single (default for qb)
+* `#` for Double
+* `$` for String
 
 E.g. `a$ = "abc"` is a string variable, which has a default of an empty string.
 
