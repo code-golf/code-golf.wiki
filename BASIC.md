@@ -69,6 +69,16 @@ for i=99to 0step-1:?i:next
 for i=-99to 0:?-i:next
 ```
 
+Consecutive `next`s can be combined for a single byte save (or more if you manage to line up three or more)
+
+```
+for i=1To 10
+for j=1To 2
+    ' ...
+next j,i
+```
+
+
 # Misc tips
 
 * Print a string conditionally with `mid` or `iif`, e.g. `mid("str",-(i=1))` or `iif(i=1,"str","")`
