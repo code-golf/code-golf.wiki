@@ -18,9 +18,9 @@
 ' Yuck
 dim as ulong i=5:?i
 ' Better
-var i=5;?""&i
+var i=5:?""&i
 ' Even shorter in QBasic and fblite!
-i=5;?""&i
+i=5:?""&i
 ```
  
 # Open strings
