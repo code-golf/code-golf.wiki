@@ -51,6 +51,7 @@ There are a few ways to loop in BASIC:
 var i=0:for i=0to 99:code:next
 var i=0:while i<99:code:i+=1:wend
 var i=0:a:code:i+=1:if i<99 goto a
+var i=0:do:code:*ERROR*i+=1:loop    ' Termination by error (details are left as an exercise to the reader)
 ```
 
 These are useful in various contexts. The for loop is the shortest and most straightforward. The while loop is good if you're looping until a loop variable is zero or if you don't want to increment the variable. The goto is good for infinite loops, terminating on errors (e.g. going to the wrong place in memory). The goto can also be used in conjunction with other labels, using `on x goto l1,l2,l3`, which doesn't jump if x is not in 1,2,3.
