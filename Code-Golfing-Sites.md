@@ -20,4 +20,4 @@ Anyone can submit problems. Some go on forever with hidden solutions and others 
 <br>
 [CodinGame](https://www.codingame.com):
 <br>
-Here you can compete in short Clash of Code challenges with others [here](https://www.codingame.com/multiplayer) or you can submit solutions on your own time [here](https://www.codingame.com/multiplayer/codegolf).
+Here you can compete in short Clash of Code challenges with others [here](https://www.codingame.com/multiplayer/clashofcode) or you can submit solutions on your own time [here](https://www.codingame.com/multiplayer/codegolf).
