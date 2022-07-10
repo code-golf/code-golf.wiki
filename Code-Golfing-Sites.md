@@ -16,7 +16,7 @@ Newer site with weekly problems. The top 5 solutions in each language are reveal
 <br>
 [Anarchy Golf](http://golf.shinh.org/):
 <br>
-Anyone can submit problems. Some go on forever with hidden solutions and others are timed contests where solutions are revealed after the time runs out.
+Here anyone can submit problems. Some go on forever with hidden solutions and others are timed contests where solutions are revealed after the time runs out.
 <br>
 [CodinGame](https://www.codingame.com):
 <br>
