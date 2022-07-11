@@ -1,7 +1,3 @@
-[code.golf](code.golf):
-<br>
-The site this wiki is for. New programming languages and holes are added as often as every month. Contests run forever and solutions are always hidden.
-<br>
 [Code Golf Stack Exchange](https://codegolf.stackexchange.com/):
 <br>
 This site has code golfing challenges as well as other coding challenges. You can get reputation points for getting upvotes on challenges proposed or solutions submitted. Solutions are publicly submitted to the site. You can use any programming language as long as you have a way to run it online so people can test your solution.
