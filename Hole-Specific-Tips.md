@@ -37,7 +37,7 @@ I tried to catalogue only the "open secrets" that tend to come up on Discord.
 
 </details>
 
-<details><summary>Emojify, CSS Colors, United States</summary>
+<details><summary>Emojify, CSS Colors</summary>
 
 * `args` is always a complete permutation of all possible inputs.
 * So you can use `arg => sorted(args).index(arg)` as a perfect hash function.
