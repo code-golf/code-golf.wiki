@@ -282,6 +282,15 @@ printf("%d\n",v); // ASCII 25 64 0a
 printf(L"򦐥",v); // Unicode code point U+A6425
 ```
 
+One way to print a single widechar is built in to `printf` as the `%C` format specifier (`%lc` for "long char" should be preferred in practical code). It requires a locale, so use `setlocale(6)` somewhere earlier in the program (`LC_ALL` as defined in `limits.h` should be preferred over `6` in practical code).
+
+```c
+// print a spade card given by its index
+printSpade(i){printf("%C",L"🂡🂢🂣🂤🂥🂦🂧🂨🂩🂪🂫🂭🂮"[i]);}
+// print "🂭🂡"
+main(){setlocale(6);printSpade(11);printSpade(0);}
+```
+
 # Declare library functions directly
 
 Standard library functions can be used without declaration, but this implies that the function returns an `int`. To use other, incompatible return types, the function must be declared. Since a function declared with an empty parameter list can be called with arbitrary arguments, it's often shorter to declare the function directly instead of including a header file.
