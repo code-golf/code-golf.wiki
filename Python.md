@@ -39,25 +39,13 @@ exec(bytes(ord(c)%i+32for c in'...'for i in b'efg'))
 ### Compressor
 
 ```python
-def mulinv(a, b):
-	if b == 1:
-		return 1
-	b0, x0, x1 = b, 0, 1
-	while a > 1:
-		q = a // b
-		a, b = b, a % b
-		x0, x1 = x1 - q * x0, x0
-	if x1 < 0:
-		x1 += b0
-	return x1
-
 def crt(a, n):
 	s, p = 0, 1
 	for x in n:
 		p *= x
 	for x, y in zip(a, n):
 		q = p // y
-		s += q * x * mulinv(q, y)
+		s += q * x * pow(q, -1, y)
 	return s % p
 
 code = '''CODE'''
