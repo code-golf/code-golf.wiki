@@ -8,7 +8,7 @@ Weekly code golfing contests are held in the contests section from Sunday to Wed
 
 ## [WeekGolf](https://week.golf)
 
-Newer site with weekly problems. The top 5 solutions in each language are revealed at the end of the end of the week.
+Newer site with weekly problems. The top 50 solutions in each language are revealed at the end of the end of the week.
 
 ## [Anarchy Golf](http://golf.shinh.org)
 
