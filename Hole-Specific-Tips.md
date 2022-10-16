@@ -70,6 +70,13 @@ I tried to catalogue only the "open secrets" that tend to come up on Discord.
 
 </details>
 
+<details><summary>Lucky Tickets</summary>
+
+* [OEIS A163269](https://oeis.org/A163269)
+* [OEIS A077042](https://oeis.org/A077042)
+
+</details>
+
 <details><summary>Niven Numbers</summary>
 
 * There is a shorter formula for two-digit numbers, that also happens to work for 100.
