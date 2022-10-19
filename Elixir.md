@@ -11,11 +11,11 @@ defmodule,M do: def f(x),do: x<1&&0||x+f(x-1)
 ```
 However, by making the function a parameter to itself this can be rewritten as an anonymous function like this:
 ```elixir
-f=fn f,x->x<1&&0||x+f.(f,x-1)
+f=fn f,x->x<1&&0||x+f.(f,x-1)end
 ```
 Or if you use the shorter syntax for anonymous functions you can write it like this:
 ```elixir
-f=&2<1&&0||&2+&1.(&1,&2-1)
+f=& &2<1&&0||&2+&1.(&1,&2-1)
 ```
 
 # Modules
