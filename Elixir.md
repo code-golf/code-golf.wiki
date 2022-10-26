@@ -1,3 +1,29 @@
+# A `2:1` packer
+
+For chars scoring, it can reduce code by a factor of two.
+ 
+<details>
+<summary>Spoiler</summary>
+
+### Decompressor
+
+*Note: the overhead is 29 characters so your uncompressed code must be at least 60 characters to get a benefit.*
+```elixir
+Code.eval_string<<"..."::utf16>>
+```
+
+### Compressor (in Python)
+
+*Note: the code size must be divisible by 2 for the compressor to work. If not, adding a trailing space should suffice.*
+
+```python
+print('CODE'[::-1].encode().decode('u16')[::-1])
+```
+
+[Try it online!](https://tio.run/##K6gsycjPM/7/v6AoM69EQ11dPTk/JRVIRVtZ6RrG6qXmgfgamnopqWCGeqmhmbomRFLz/38A)
+
+</details>
+
 # Integer Constants
 The ? operator gets the unicode codepoint for a character. So, integer literals between 100 and 1114111 can be replaced by a ? followed by the character the unicode codepoint represents to save characters and sometimes bytes as well.
 
