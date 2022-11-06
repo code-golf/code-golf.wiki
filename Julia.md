@@ -53,3 +53,12 @@ println.(1:10)
 ## Broadcasting
 You can use the broadcast operator + pipe operator to save parentheses.
 `(x->x^2+1).([1,2,3])` => `[1,2,3].|>x->x^2+1`
+
+## Comparison chaining
+
+Julia supports comparison chaining like Python, so this also means you can sometimes save a character by replacing `&&` with `≠` or similar:
+
+```
+x>0&&println(x) # 15 chars, 15 bytes
+x>0≠println(x) # 14 chars, 16 bytes
+```
