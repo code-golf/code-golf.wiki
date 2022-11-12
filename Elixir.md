@@ -17,10 +17,10 @@ Code.eval_string<<"..."::utf16>>
 *Note: the code size must be divisible by 2 for the compressor to work. If not, adding a trailing space should suffice.*
 
 ```python
-print('CODE'[::-1].encode().decode('u16')[::-1])
+print('CODE'.encode().decode('utf-16be'))
 ```
 
-[Try it online!](https://tio.run/##K6gsycjPM/7/v6AoM69EQ11dPTk/JRVIRVtZ6RrG6qXmgfgamnopqWCGeqmhmbomRFLz/38A)
+[Try it online!](https://tio.run/##K6gsycjPM/7/v6AoM69EQ11dPTk/JRVI6aXmgVgamnopqWCGemlJmq6hWVKquqbm//8A)
 
 </details>
 
