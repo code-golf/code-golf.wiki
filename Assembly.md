@@ -130,7 +130,7 @@ Along with executable code, it's also possible to embed raw data in an Assembly 
    | `.quad 0x0123456789ABCDEF` | `dq 0123456789ABCDEFh` |
    | `.ascii "Hello, world!"` | `db "Hello, world!"` |
 
-   Directives can also be used to divide the bytes of a program into sections, which are distinct regions of memory that have different permissions (e.g. the `.text` section can be read and executed but not modified, the `.data` section can be read and modified but not executed, and the `.rodata` section can only be read):
+   Directives can also be used to divide the bytes of a program into sections, which are distinct regions of memory that have different permissions (e.g. the `.text` section can be read, executed, and modified, the `.data` section can be read and modified but not executed, and the `.rodata` section can only be read):
 
    | AT&T syntax | Intel syntax |
    | --- | --- |
