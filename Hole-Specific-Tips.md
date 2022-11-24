@@ -93,7 +93,14 @@ I tried to catalogue only the "open secrets" that tend to come up on Discord.
 
 <details><summary>Prime Numbers</summary>
 
+* https://en.wikipedia.org/wiki/Primality_test
 * A fun bit of history: https://en.wikipedia.org/wiki/Chinese_hypothesis
+
+</details>
+
+<details><summary>Proximity Grid</summary>
+
+* Snake-like path length in a maze https://oeis.org/A331968/
 
 </details>
 
