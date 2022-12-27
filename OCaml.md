@@ -53,3 +53,12 @@ let a=something;;let b=a+2;;Module.func(Module.func b)
 Module.(let a=something in let b=a+2 in func(func b))
 open Module;let a=something;;let b=a+2;;func(func b)
 ```
+
+# Printing hardcoded numbers
+
+```
+String.iter(fun x->Printf.printf"%d
+"(Char.code x))"byte sequence"
+```
+
+Unfortunately with Unicode, this prints the bytes themselves instead of the codepoints. But it works if it's in ASCII.
