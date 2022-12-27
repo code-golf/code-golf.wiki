@@ -34,3 +34,18 @@ something&&print_int 3=()||print_string"hello"=()
 if something then a:=2;
 something&&(a:=2)=();
 ```
+
+# Avoid reusing module names
+
+```
+List.length(List.filter(...)a);
+List.(length(filter(...)a));
+```
+
+Sometimes it's shorter to use `open` instead if using this syntax causes you to need a lot of `;;`s instead of `in` or something:
+
+```
+let a=something;;let b=a+2;;Module.func(Module.func b)
+Module.(let a=something in let b=a+2 in func(func b))
+open Module;let a=something;;let b=a+2;;func(func b)
+```
