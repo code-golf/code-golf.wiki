@@ -1,0 +1,36 @@
+# `let` statements
+
+```ocaml
+(* At top level, you can use `;;` (as if you were in a REPL) to end a `let` statement *)
+let x=... and y=...;;code here
+
+(* You can also chain let statements without any `;;` or `in` in between. *)
+(* (This is only at top level, you cannot do this in a function, loop, etc.) *)
+let x=... let y=...;;code here
+```
+
+# Redefining/defining operators
+
+When defining functions, you can use an operator instead of a function name to often save bytes. You can either define a new one if you run out of space (add on another char like `*+`), or just redefine an existing one (`+`/`-`/`*`/`/`/`^`/etc). Here's [a precedence table](https://v2.ocaml.org/manual/expr.html#ss:precedence-and-associativity).
+
+For unary operators, the only one-byte option I know of is `(!)`, but you can also redefine unary plus and minus with `(~+)` and `(~-)` (you can still call with `-`/`+`).
+
+```ocaml
+let(%)a b=a+b;;
+print_int(1%6)
+
+let(!)a=a+1;;
+print_int !3
+```
+
+# Conditionals
+
+If you are using `if` with a side effect, you can usually shorten it with `&&` and `||`. Since both sides have to be booleans, you can just compare it with `()` (which is `unit`).
+
+```ocaml
+if something then print_int 3 else print_string"hello";
+something&&()=print_int 3||()=print_string"hello"
+
+if something then a:=2;
+something&&()=(a:=2);
+```
