@@ -7,6 +7,10 @@ let x=... and y=...;;code here
 (* You can also chain let statements without any `;;` or `in` in between. *)
 (* (This is only at top level, you cannot do this in a function, loop, etc.) *)
 let x=... let y=...;;code here
+
+(* Sometimes instead of `and` you can use tuples *)
+let x=ref 2 and y=ref 3;;
+let x,y=ref 2,ref 3;;
 ```
 
 # Redefining/defining operators
