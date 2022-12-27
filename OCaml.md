@@ -56,7 +56,7 @@ open Module;let a=something;;let b=a+2;;func(func b)
 
 # Printing hardcoded numbers
 
-```
+```ocaml
 String.iter(fun x->Printf.printf"%d
 "(Char.code x))"byte sequence"
 ```
