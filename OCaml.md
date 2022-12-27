@@ -11,7 +11,7 @@ let x=... let y=...;;code here
 
 # Redefining/defining operators
 
-When defining functions, you can use an operator instead of a function name to often save bytes. You can either define a new one if you run out of space (add on another char like `*+`), or just redefine an existing one (`+`/`-`/`*`/`/`/`^`/etc). Here's [a precedence table](https://v2.ocaml.org/manual/expr.html#ss:precedence-and-associativity).
+(Pretty much same as F#.) When defining functions, you can use an operator instead of a function name to often save bytes. You can either define a new one if you run out of space (add on another char like `*+`), or just redefine an existing one (`+`/`-`/`*`/`/`/`^`/etc). Here's [a precedence table](https://v2.ocaml.org/manual/expr.html#ss:precedence-and-associativity).
 
 For unary operators, the only one-byte option I know of is `(!)`, but you can also redefine unary plus and minus with `(~+)` and `(~-)` (you can still call with `-`/`+`).
 
