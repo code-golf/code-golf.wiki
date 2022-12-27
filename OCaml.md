@@ -29,8 +29,8 @@ If you are using `if` with a side effect, you can usually shorten it with `&&` a
 
 ```ocaml
 if something then print_int 3 else print_string"hello";
-something&&()=print_int 3||()=print_string"hello"
+something&&print_int 3=()||print_string"hello"=()
 
 if something then a:=2;
-something&&()=(a:=2);
+something&&(a:=2)=();
 ```
