@@ -8,6 +8,7 @@
 Using utf16 strings, you can compress prints that output constant strings, or prints that use constant strings as arguments, to take half the characters.
 <details>
 <summary>Spoiler</summary>
+
 ### Compressor
 
 ```c++
