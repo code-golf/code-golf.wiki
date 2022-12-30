@@ -14,7 +14,11 @@ Using utf16 strings, you can compress prints that output constant strings, or pr
 #import<cstring>
 #import<clocale>
 char str[]="STRING";
-int i;int main(){for(setlocale(LC_ALL, "en_US.UTF-8");i<strlen(str);i+=2)__builtin_printf("%C",str[i]+(str[i+1]<<8));}
+int i;
+int main(){
+	for(setlocale(LC_ALL, "en_US.UTF-8");i<strlen(str);i+=2)
+		__builtin_printf("%C",str[i]+(str[i+1]<<8));
+}
 ```
 
 ### Decompressor
