@@ -222,8 +222,8 @@ end.
 
 ## Packer
 ### 2:1
-* Compress your Pascal code to utf-16 as usual (for example, with the following script: [[tio.run]](https://tio.run/##lZXNSsQwEIDvfYogK0lQCk3S/ChePPgUHla3UQs1DW0XcV@@tkXc0cLU0ENmJsPAfB808XN4a4O0sRsPbeXJHaGUjs/@tQ4ZIR9dPfgmsILf/sQCxPShPp0oKCh4eX/8fbnqNiC2WONqVFFg7YWEifrbuhqmYWLQyS5pQQFhCZm0otDoZMhLuK0VJeQlUYUyzaGEvGSaRYVaVJCX2rSoIC@FWlRpFkvIq0yzWKIWS8ir3LSoIS@NWtRpFjXkpdMsGtSigbzMpkUDeRnUokmzaCEvm2bRohYt5GU3LTrIy6EWXZpFB3m5f1nMfKjycfrn552PzdPBM7qj14Q@7ig/l/ZLaT@V@qGrI@NZVr@Qxgc2PxqcXBJxMz0XhHy/IRfTd7Uk2aF9j53ve19N9bmS@zAfjOeVXwJ6LDTlWezqMLBzOx@/AA "Python 3.8 (pre-release) – Try It Online")).
-* Note: you need to escape '$' and '`' characters (the script above does it for you).
+* Compress your Pascal code to utf-16 as usual (for example, with the following script: [[tio.run]](https://tio.run/##dZHRboIwFIbv@xQnxqU0nhAo4BTCzS72Arvcluigao1rCdSZ8fLutDHTxC0khfP15/9PT7tvt7MmW3T9ubGtgho45@evdQ@6PNm@rYaSCr02rmKbo2mctga2yj3rcXw6juOL67XZRvsgFuUQyop9qK027F5Y1pxXDPQG9qDNa4ZzXGIqMS0wXaBMUeYoHzFLMMswm2O2xFxiXmC@eHc79Uf0rOYe3LqSV@IdZYKyCF70f@JdiuR/F1@QizLtb/sb68dQp@AsFAm0Fi4bMJT1/RC0oCZ8FwOdMuSQTHt26rVTBxMNXhESaInPNOq4V91h3aiITzkCf5tycUWrgFa3aBLQhJAfdRcJxijwoEzkr0/AA8iSAgEutzmhZxYK1tjPrlfDoFrinsTK@Fck4laFD35M51ywjk7joqtcnH8A "Python 3.8 (pre-release) – Try It Online")).
+* Note: you need to escape '$', '"' and '`' characters (the script above does it for you).
 * Paste your utf-16 output in the following unpacker, make it a bit shorter by removing newlines and submit it.
 * Note: if the hole you're submitting for doesn't have any arguments, you may remove the "fpexecv(...)" call and run "./a" directly in "fpsystem(...)". 
 * The overhead is 161 bytes, so the usage of this packer makes sense only for Pascal code longer than 322 bytes.
