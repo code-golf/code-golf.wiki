@@ -219,3 +219,20 @@ begin
  end;
 end.
 ```
+
+## Packer
+### 2:1
+* Compress your Pascal code to utf-16 as usual (for example, with the following script: [[tio.run]](https://tio.run/##lZXNSsQwEIDvfYogK0lQCk3S/ChePPgUHla3UQs1DW0XcV@@tkXc0cLU0ENmJsPAfB808XN4a4O0sRsPbeXJHaGUjs/@tQ4ZIR9dPfgmsILf/sQCxPShPp0oKCh4eX/8fbnqNiC2WONqVFFg7YWEifrbuhqmYWLQyS5pQQFhCZm0otDoZMhLuK0VJeQlUYUyzaGEvGSaRYVaVJCX2rSoIC@FWlRpFkvIq0yzWKIWS8ir3LSoIS@NWtRpFjXkpdMsGtSigbzMpkUDeRnUokmzaCEvm2bRohYt5GU3LTrIy6EWXZpFB3m5f1nMfKjycfrn552PzdPBM7qj14Q@7ig/l/ZLaT@V@qGrI@NZVr@Qxgc2PxqcXBJxMz0XhHy/IRfTd7Uk2aF9j53ve19N9bmS@zAfjOeVXwJ6LDTlWezqMLBzOx@/AA "Python 3.8 (pre-release) – Try It Online")).
+* Note: you need to escape '$' and '`' characters (the script above does it for you).
+* Paste your utf-16 output in the following unpacker, make it a bit shorter by removing newlines and submit it.
+* Note: if the hole you're submitting for doesn't have any arguments, you may remove the "fpexecv(...)" call and run "./a" directly in "fpsystem(...)". 
+
+```pascal
+uses{$H+}unix;
+var c:wchar;s:string;
+begin
+for c in utf8decode('PACKED_CODE_UTF16')do s+=chr(ord(c)and$FF)+chr(ord(c)>>8);
+fpsystem('echo "'+s+'">a;fpc a>-');
+fpexecv('./a',argv)
+end.
+```
