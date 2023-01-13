@@ -226,6 +226,7 @@ end.
 * Note: you need to escape '$' and '`' characters (the script above does it for you).
 * Paste your utf-16 output in the following unpacker, make it a bit shorter by removing newlines and submit it.
 * Note: if the hole you're submitting for doesn't have any arguments, you may remove the "fpexecv(...)" call and run "./a" directly in "fpsystem(...)". 
+* The overhead is 161 bytes, so the usage of this packer makes sense only for Pascal code longer than 322 bytes.
 
 ```pascal
 uses{$H+}unix;
