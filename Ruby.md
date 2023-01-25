@@ -173,19 +173,12 @@ eval'p$.if pred($.+=1);'*n
 It should be noted that there *are* situations where the latter is shorter, such as if the space between `if` and `pred` can be reused.
 
 
-# A `2:1` packer
+### A `2:1` packer
 
 <details>
 <summary>Spoiler</summary>
 
-### Decompressor
-
-*Note: the overhead is 27 characters so your uncompressed code must be over 54 characters to get a benefit.*
-```ruby
-eval'...'.encode('utf-16le').b
-```
-
-### Compressor
+#### Compressor
 
 *Note: the code size must be divisible by 2 for the compressor to work. If not, adding a trailing space should suffice.*
 
@@ -193,4 +186,11 @@ eval'...'.encode('utf-16le').b
 puts CODE.force_encoding('utf-16le').encode('utf-8')
 ```
 
+### Decompressor
+
+*Note: the overhead is 27 characters so your uncompressed code must be over 54 characters to get a benefit.*
+
+```ruby
+eval'...'.encode('utf-16le').b
+```
 </details>
