@@ -1,4 +1,6 @@
-# A `2:1` packer
+# Packers
+
+## A `2:1` packer
 
 This is Python's fabled `2:1` packer, for your convenience. For chars scoring, it can reduce code by a factor of two.
  
@@ -22,7 +24,7 @@ print('CODE'.encode().decode('u16'))
 
 </details>
 
-# A `3:1` packer
+## A `3:1` packer
 
 There also exists a `3:1` packer, but it only works with bytes above ASCII character 31.
  
