@@ -1,4 +1,4 @@
-### Basic tips
+# Basic tips
 
 A list of short tips for easy small byte saves:
 
@@ -20,7 +20,7 @@ A list of short tips for easy small byte saves:
  - `a=[0,1,2]` vs. `a=0,1,2` for initializing a multi-element array
  - `x.map{_1.abs}` vs. `x.map(&:abs)` (or `x.map &:abs`) for simple method calls
 
-### Numbered parameters
+# Numbered parameters
 
 This feature introduced in Ruby 2.7 allows you to drop the block parameter:
 
@@ -41,7 +41,7 @@ a.map{b.map{|y|p _1+y}}    # NOT OK
 a.map{b.map{p _1+_2}}      # (VERY) NOT OK
 ```
 
-### Chaining expressions
+# Chaining expressions
 
 Ruby has a strange feature that allows you to chain expressions in an obfuscated way. This allows for things like:
 
@@ -51,7 +51,7 @@ b^=3;a-=1|b;a&3
 3&a-=1|b^=3
 ```
 
-### Magic variables
+# Magic variables
 
 Certain predefined variables like `$.` or `$*` can be abused to omit the initialization of an extra variable:
 
@@ -67,7 +67,7 @@ a=[];9.times{puts (a<<_1)*' '}
 
 Two other variables that are less used, but can still be useful are `$/`, which is `"\n"` by default, and `$0`, which is `"-"` by default (on code.golf).
 
-### Subscripting integers
+# Subscripting integers
 
 To get the `i`th bit of an integer, simply use the subscript operator:
 
@@ -78,7 +78,7 @@ n[i]
 
 Subscripts can be extended to work with ranges as well. For example, `n[2..5]` gives the binary bits from `2` to `5`, as a decimal integer.
 
-### Splatting
+# Splatting
 
 Splatting is very flexible, and can be used in a multitude of ways. It is particularly good for grabbing the first/last/middle elements of array:
 
@@ -103,7 +103,7 @@ puts *a
 puts a
 ```
 
-### Operator methods
+# Operator methods
 
 Operators can in fact be used as methods. For example, `1+2*3` may be written as `1.+(2.*(3))`. The precedence changes when using it is used this way, which sometimes saves a byte:
 
@@ -112,7 +112,7 @@ a*(b+c)
 a.*b+c
 ```
 
-### String conversion
+# String conversion
 
 There are some neat ways to do string conversion, involving array multiplication. For example, say that you wanted to concatenate a number to a string: 
 
@@ -131,7 +131,7 @@ n.to_s
 [n]*s   # Assumes a defined string variable `s`
 ```
 
-### `filter` vs `grep`
+# `filter` vs `grep`
 
 By passing a lambda into `grep`, it can behave like a `filter`. This allows for a 2-byte save:
 
@@ -142,7 +142,7 @@ By passing a lambda into `grep`, it can behave like a `filter`. This allows for 
 
 The downside is that the precedence of the `grep` version is pretty wacky, which makes it less useful.
 
-### Looping a constant amount
+# Looping a constant amount
 
 In general, `n.times` or `eval''*n` is the shortest way to loop `n` times. But with clever use of predefined variables, shorter alternatives exist that loop a predetermined amount:
 
@@ -161,7 +161,7 @@ $".fill{}  # 45
 
 Note that the amount of iterations illustrated above are specific to code.golf. In the case of `max` and `sort`, the return value within the block must be a number, otherwise it will cause an error.
 
-### Obscuring `1.upto`
+# Obscuring `1.upto`
 
 A rather specific (and rare) example in which combining `eval` and `$.` can match the length of `1.upto`:
 
@@ -172,8 +172,9 @@ eval'p$.if pred($.+=1);'*n
 
 It should be noted that there *are* situations where the latter is shorter, such as if the space between `if` and `pred` can be reused.
 
+# Packers
 
-### A `2:1` packer
+## 2:1 packer
 
 <details>
 <summary>Spoiler</summary>
