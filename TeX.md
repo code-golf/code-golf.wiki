@@ -1,5 +1,7 @@
 Your best resource for TeX is the TeXBook, particularly chapter 20 ("Definitions (also called Macros)") and Appendix D ("Dirty Tricks"). Appendix B provides a list of almost all macros defined at startup.
 
+[The reference for plain TeX at tug.org](https://tug.org/utilities/plain/cseq.html#top-ai) is also a good resource.
+
 ## Basics
 
 ### Differences from Plain TeX
