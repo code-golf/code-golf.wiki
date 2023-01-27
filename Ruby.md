@@ -179,7 +179,7 @@ It should be noted that there *are* situations where the latter is shorter, such
 <details>
 <summary>Spoiler</summary>
 
-#### Compressor
+### Compressor
 
 *Note: the code size must be divisible by 2 for the compressor to work. If not, adding a trailing space should suffice.*
 
@@ -194,4 +194,20 @@ puts CODE.force_encoding('utf-16le').encode('utf-8')
 ```ruby
 eval'...'.encode('utf-16le').b
 ```
+</details>
+
+## 3:1 packer
+
+<details>
+<summary>Spoiler</summary>
+
+### Compressor
+Use the code in the [Python tips](../python)
+
+### Decompressor
+
+```ruby
+r="";"...".chars{|c|(99..101).map{|i|r<<c.ord%i+32}};eval r
+```
+
 </details>
