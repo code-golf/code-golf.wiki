@@ -202,7 +202,7 @@ eval'...'.encode('utf-16le').b
 <summary>Spoiler</summary>
 
 ### Compressor
-Use the code in the [Python tips](../python)
+Use the code in the [Python tips](./Python)
 
 ### Decompressor
 
