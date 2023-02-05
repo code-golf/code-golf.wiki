@@ -26,7 +26,7 @@ You can use anything as a variable name, even numbers, which can then be sourced
 
 ```tcl
 # Generates squares
-time {time {incr $x $x} [incr x];eval puts\ $$x} 9
+time {time {incr $x $x} [incr x];try puts\ $$x} 9
 ```
 
 # Construct expressions without evaluating them
