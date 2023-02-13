@@ -119,6 +119,12 @@ I tried to catalogue only the "open secrets" that tend to come up on Discord.
 
 </details>
 
+<details><summary>United States</summary>
+
+* Try to create some kind of a hash table or an advanced regex.
+
+</details>
+
 <details>
 <summary>λ, π, τ…</summary>
 
