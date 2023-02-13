@@ -125,6 +125,12 @@ I tried to catalogue only the "open secrets" that tend to come up on Discord.
 
 </details>
 
+<details><summary>Vampire Numbers</summary>
+
+* Checking all the numbers will likely time out. Try to find a shortcut, or approach the problem from the opposite direction.
+
+</details>
+
 <details>
 <summary>λ, π, τ…</summary>
 
