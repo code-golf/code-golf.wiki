@@ -10,7 +10,7 @@ The TeX language on the site is very similar to Knuth's plain TeX, with a few sm
 
 - output is through text rather than DVI or PDF, using [dvi-to-text](https://github.com/jared-hughes/dvi-to-text).
 - none of the default fonts support characters with code greater than 127, so use `\octet` to switch to a font with a full code page
-- hole arguments are pre-filled by a `\argv[#1]` macro
+- hole arguments are pre-filled by a `\argv#1` macro
 
 ### Looping over a string
 
