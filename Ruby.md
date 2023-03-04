@@ -202,12 +202,12 @@ eval'...'.encode('utf-16le').b
 <summary>Spoiler</summary>
 
 ### Compressor
-Use the code in the [Python tips](./python)
+Use the code in the [Python tips](./python) (change `[101, 102, 103]` to `[97, 98, 99]`)
 
 ### Decompressor
 
 ```ruby
-r="";"...".chars{|c|(99..101).map{|i|r<<c.ord%i+32}};eval r
+r="";"...".chars{|c|97.upto(99){r<<c.ord%_1+32}};eval r
 ```
 
 </details>
