@@ -9,8 +9,8 @@ Your best resource for TeX is the TeXBook, particularly chapter 20 ("Definitions
 The TeX language on the site is very similar to Knuth's plain TeX, with a few small modifications:
 
 - output is through text rather than DVI or PDF, using [dvi-to-text](https://github.com/jared-hughes/dvi-to-text).
-- none of the default fonts support characters with code greater than 127, so use `\octet` to switch to a font with a full code page
-- hole arguments are pre-filled by a `\argv#1` macro
+- none of the default fonts support characters with code greater than 127, so it switches to a font `\octet` with a full code page
+- hole arguments are pre-filled by a `\argv#1` macro, with arg count given by `\argc`
 
 ### Looping over a string
 
@@ -26,6 +26,43 @@ The following code loops over all tokens until `\relax`, replacing all `-` token
 \fi\n}
 
 \f 0-185186-70-\relax
+```
+
+### Math operations
+
+Math can be performed in counters. Define a counter with `\newcount`, and print the value with `\the`.
+
+```tex
+\newcount\x
+\x=15  % equivalent to the following line
+\x15   % (the equals sign is optional)
+\the\x % prints 15 as two tokens, "1" then "5"
+```
+
+Counters are 32-bit signed integers. Operations that overflow cause the program to instantly halt with no output.
+
+```tex
+\x\y            % x = y
+\advance\x5     % x += 5
+\advance\x by\y % equivalent to the following line
+\advance\x\y    % x += y (the "by" text is optional)
+\advance\x-\y   % x += -y
+\multiply\x\y   % x *= y
+\divide\x\y     % x /= y (floor divide)
+```
+
+There is no modulo operator. Modulo can be calculated (if you must) using the definition `x % y = x - x / y * y`, where `x/y` is floor division
+
+```tex
+% d = x - x % y, x = x % y (requires an extra counter)
+\d\x\divide\d\y\multiply\d\y\advance\x-\d
+```
+
+Or modulo can be computed by repeated subtraction, assuming `x` and `y` are positive.
+
+```tex
+% x = x % y (slow)
+\loop\ifnum\x>\y\advance\x-\y\repeat
 ```
 
 ## Golfing
@@ -46,9 +83,58 @@ If a macro you define takes an argument longer than one token, you might be temp
 
 Commonly-used macros can be aliased with `\let`
 
-Compare:
 ```tex
 \newcount\a\newcount\b\newcount\c
 % compare
 \let\N\newcount\N\a\N\b\N\c
 ```
+
+### Tilde is active
+
+Tilde (`~`) is an active character (``\catcode`\~=\active``), so you can use it in lieu of one control sequences.
+
+```tex
+\let\N\newcount\N\a\N\b\N\c
+% compare
+\let~\newcount~\a~\b~\c
+```
+
+### Form Feed
+
+Form-feed (0x0c) is an active character (like tilde `~`) defined as `\par` (``\catcode`\^^L=\active \outer\def^^L{\par}``). It is "outer," so you can only use it outside of constructs such as definitions and loops.
+
+Form-feed can be typed in the editor by typing "0c" while holding down the Alt key.
+
+```tex
+1\par2\par3
+% compare
+1
+
+2
+
+3
+% compare
+1•2•3
+```
+
+### Repeated macro vs loop
+
+Repeating a macro several times is often shorter than a loop.
+
+```tex
+\newcount\i\loop\ifnum10>\i\the\i,\advance\i1\repeat
+% compare (though kinda cheating because it uses ~)
+\newcount\i\def~{\the\i\advance\i1,}~~~~~~~~~~
+```
+
+### Newline inside loop
+
+```tex
+\newcount\i\loop\ifnum10>\i\the\i\endgraf\advance\i1\repeat
+% compare
+\newcount\i\def\f{\ifnum10>\i\the\i\advance\i1
+
+\f\fi}\f
+```
+
+The recursive approach saves 3 bytes.
