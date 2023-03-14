@@ -28,6 +28,16 @@ The following code loops over all tokens until `\relax`, replacing all `-` token
 \f 0-185186-70-\relax
 ```
 
+### Spaces
+
+Space characters can be annoying to manage. Important spacing rules:
+
+- Single newline characters get converted to a space (double newlines are converted to `\par`), so if a bunch of spaces infiltrate your output, try removing newlines or suppressing them with `%`.
+- If you want a literal space, you sometimes have to do an escaped space `\ `
+- Control sequences remove the space after them, so `\f 123` is the same as `\f123`. This rule exists so `\f abc` does not have an unwanted space
+- While parsing a number literal, TeX keeps reading more tokens until it reaches a non-digit or an expandable control sequence. So `\newcount\x\x=5\f` will expand `\f` before assigning 5 to `\x` because it needs to make sure that `\f` does not start with a digit. Add a space if you want to assign 5 to `\x` before expanding `\f`: `\newcount\x\x=5 \f`
+  - This is a source of pain. One way to stay safe is to reverse comparisons so that number literals are quickly terminated, e.g. `\ifnum9>\x` instead of `\ifnum\x<9`.
+
 ### Math operations
 
 Math can be performed in counters. Define a counter with `\newcount`, and print the value with `\the`.
@@ -88,6 +98,8 @@ Commonly-used macros can be aliased with `\let`
 % compare
 \let\N\newcount\N\a\N\b\N\c
 ```
+
+At the top of a long solution, you might see a block of `\let`s like `\let\N\newcount\let\I\ifnum\let\A\advance`
 
 ### Tilde is active
 
