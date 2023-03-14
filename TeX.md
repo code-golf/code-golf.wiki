@@ -32,8 +32,8 @@ The following code loops over all tokens until `\relax`, replacing all `-` token
 
 Space characters can be annoying to manage. Important spacing rules:
 
-- Single newline characters get converted to a space (double newlines are converted to `\par`), so if a bunch of spaces infiltrate your output, try removing newlines or suppressing them with `%`.
-- If you want a literal space, you sometimes have to do an escaped space `\ `
+- Single newline characters get converted to a space (double newlines are converted to `\par`), so if a bunch of spaces infiltrate your output, try removing newlines or suppressing the newlines with `%`.
+- If you want a literal space, you sometimes have to do an escaped space `\ ` or a non-breaking space `~` (which works only if `~` has not been re-defined)
 - Control sequences remove the space after them, so `\f 123` is the same as `\f123`. This rule exists so `\f abc` does not have an unwanted space
 - While parsing a number literal, TeX keeps reading more tokens until it reaches a non-digit or an expandable control sequence. So `\newcount\x\x=5\f` will expand `\f` before assigning 5 to `\x` because it needs to make sure that `\f` does not start with a digit. Add a space if you want to assign 5 to `\x` before expanding `\f`: `\newcount\x\x=5 \f`
   - This is a source of pain. One way to stay safe is to reverse comparisons so that number literals are quickly terminated, e.g. `\ifnum9>\x` instead of `\ifnum\x<9`.
