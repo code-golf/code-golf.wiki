@@ -79,7 +79,7 @@ Or modulo can be computed by repeated subtraction, assuming `x` and `y` are posi
 
 Convert a char code to corresponding character with `\char`: `\char97` gives the token `a`.
 
-Convert a character to char code with a backtick: `\number`a` gives the two tokens `97`, and `\newcount\x\x=`a` assigns 97 as the value of the counter `\x`.
+Convert a character to char code with a backtick: ``\number`a`` gives the two tokens `97`, and ``\newcount\x\x=`a`` assigns 97 as the value of the counter `\x`.
 
 ## Golfing
 
