@@ -6,7 +6,7 @@ This site has code golfing challenges as well as other coding challenges. You ca
 
 Weekly code golfing contests are held in the contests section from Sunday to Wednesday. Piston is used to verify solutions. Solutions are revealed at the end of the contest.
 
-## [WeekGolf](https://week.golf)
+## [WeekGolf](https://www.weekgolf.net)
 
 This site has weekly problems. The top 50 solutions in each language for each user are revealed at the end of the end of the week.
 
