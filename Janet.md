@@ -1,0 +1,5 @@
+- Take advantage of short functions. For example, something like `(def a val)(some-function a a)` can be `(|(some-function $ $)val)`
+- Recursive functions are often shorter than mutable variables.
+  - `(defn f[a]...)(f a)` => `((fn f[a]...)a)`
+- Often you can use a symbol or quote instead of a string, e.g. `"Fizz"` => `'Fizz` or `:Fizz`
+- `case` often saves over `if`
