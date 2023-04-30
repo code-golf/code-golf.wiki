@@ -1,4 +1,4 @@
-- Take advantage of short functions. For example, something like `(def a val)(some-function a a)` can be `(|(some-function $ $)val)`
+- Take advantage of short functions. For example, something like `(some-function(def a val)a)` can be `(|(some-function $ $)val)`
 - Recursive functions are often shorter than mutable variables.
   - `(defn f[a]...)(f a)` => `((fn f[a]...)a)`
 - Use `pp` instead of `print` for numbers and quotes
