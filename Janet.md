@@ -1,7 +1,8 @@
 - Take advantage of short functions. For example, something like `(def a val)(some-function a a)` can be `(|(some-function $ $)val)`
 - Recursive functions are often shorter than mutable variables.
   - `(defn f[a]...)(f a)` => `((fn f[a]...)a)`
-- Often you can use a symbol or quote instead of a string, e.g. `"Fizz"` => `'Fizz` or `:Fizz`
+- Use `pp` instead of `print` for numbers and quotes
+- Often you can use a symbol or quote instead of a string, e.g. `"Fizz"` => `'Fizz` or `:Fizz`. Using `'Fizz` also means it will work with `pp`
 - `case` often saves over `if`
 - Read the [docs](https://janet-lang.org/api/index.html). There are a lot of useful functions in there.
 - Splice is useful, e.g. `sum` => `+;`, or you can do `string;` to join a list, `print;`, etc.
