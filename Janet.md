@@ -3,3 +3,5 @@
   - `(defn f[a]...)(f a)` => `((fn f[a]...)a)`
 - Often you can use a symbol or quote instead of a string, e.g. `"Fizz"` => `'Fizz` or `:Fizz`
 - `case` often saves over `if`
+- Read the [docs](https://janet-lang.org/api/index.html). There are a lot of useful functions in there.
+- Splice is useful, e.g. `sum` => `+;`, or you can do `string;` to join a list, `print;`, etc.
