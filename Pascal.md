@@ -222,18 +222,18 @@ end.
 
 ## Packer
 ### 2:1
-* Compress your Pascal code to utf-16 as usual (for example, with the following script: [[tio.run]](https://tio.run/##fZDRasMgFIbvfYrD6FDpCO1KyzB4s4u9wG530SyepJZUg5qV5eWzY1ZWRscQ1P/34/zH03@mg3ebpz5MtTcIGjjn00cVwKqzD6aMioStXCpZM7g6We@gxfRix/F5GMfXFKxrxXGGpYqzLNk7ttaxW1BpzksGtoEjnLyBjV5BOuAfJZeaZ@MXvf2PzoJodOYnvvH5G3oNycN2BcbD5QGi0refsJLCclqkLr@DiLPZPAebsHMiZmSOoK2YaFZFwL6rahR8wR@Avy24vFr72dqTlQfTC8kYle/QiTxsCffwqKg6wGX2d7SWs2C1P/UBY0RDfnYKdPkQsjA4X/iw3nHJeuo9iSsupy8 "Python 3.8 (pre-release) – Try It Online")).
-* Note: you need to escape '$' and '`' characters (the script above does it for you) and try not to use the '"' symbol.
+* Compress your Pascal code to utf-16 as usual (for example, with the following script: [[tio.run]](https://tio.run/##fZBRagMhEIbfPcVQKCqBJWlIKS6@9KEX6AnSdXZjSFTUbehefjuzDS0lpQjq/H7jPzPpox5i2D6lPHfRIViQUs7v@wzeXGJ2bTEU@H2orejH0FUfAwxYX/w0PY/T9FqzD4M6LrA2ZQlb8YaDD@IWNFbKVoDv4Qjn6GBr11AP@MeXKytZ@EXv/qM5IBqD@7bvI7dhN1Aj7NbgIlwfoBh724TXZMZuhar8MiLOs3jJvuIpqMLIYkFbM9OsGm45KS0EJZ4wKB6jhnt4MJQHcJ3qHa3VEogunlPGUtCRzkqDgQ@lG4fLRY6bR6lFoqqq@sH1/Ak "Python 3.8 (pre-release) – Try It Online")).
 * Paste your utf-16 output in the following unpacker, make it a bit shorter by removing newlines and submit it.
-* Note: if the hole you're submitting for doesn't have any arguments, you may remove the "fpexecv(...)" call and run "./a" directly in "fpsystem(...)". 
-* The overhead is 161 bytes, so the usage of this packer makes sense only for Pascal code longer than 322 bytes.
+* The overhead is quite big, so it makes sense to use this packer for solutions written in ~450+ bytes.
 
 ```pascal
-uses{$H+}unix;
-var c:wchar;s:string;
+uses{$H+}sysutils;
+var f:text;c:wchar;
 begin
-for c in utf8decode('PACKED_CODE_UTF16')do s+=chr(ord(c)and$FF)+chr(ord(c)>>8);
-fpsystem('echo "'+s+'">a;fpc a>-');
-fpexecv('./a',argv)
+assign(f,^0);rewrite(f);
+for c in utf8decode('PACKED_CODE_UTF16')do write(f,chr(ord(c)and$FF)+chr(ord(c)>>8));
+close(f);
+executeprocess('/usr/bin/fpc','p -v1');
+executeprocess(^0,argv)
 end.
 ```
