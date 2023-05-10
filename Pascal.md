@@ -228,7 +228,7 @@ end.
 * Note: to understand what's on Earth is **^0**, check out the [**CTRL-format for characters**](https://github.com/code-golf/code-golf/wiki/Pascal#ctrl-format-for-characters) section.
 
 ```pascal
-uses{$H+}sysutils;
+uses sysutils;
 var f:text;c:wchar;
 begin
 assign(f,^0);rewrite(f);
