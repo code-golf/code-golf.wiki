@@ -225,7 +225,7 @@ end.
 * Compress your Pascal code to utf-16 as usual (for example, with the following script: [[tio.run]](https://tio.run/##fZBRagMhEIbfPcVQKCqBJWlIKS6@9KEX6AnSdXZjSFTUbehefjuzDS0lpQjq/H7jPzPpox5i2D6lPHfRIViQUs7v@wzeXGJ2bTEU@H2orejH0FUfAwxYX/w0PY/T9FqzD4M6LrA2ZQlb8YaDD@IWNFbKVoDv4Qjn6GBr11AP@MeXKytZ@EXv/qM5IBqD@7bvI7dhN1Aj7NbgIlwfoBh724TXZMZuhar8MiLOs3jJvuIpqMLIYkFbM9OsGm45KS0EJZ4wKB6jhnt4MJQHcJ3qHa3VEogunlPGUtCRzkqDgQ@lG4fLRY6bR6lFoqqq@sH1/Ak "Python 3.8 (pre-release) – Try It Online")).
 * Paste your utf-16 output in the following unpacker, make it a bit shorter by removing newlines and submit it.
 * The overhead is quite big (208 bytes), so it makes sense to use this packer for solutions written in ~450+ bytes.
-* _Note: to understand what's on Earth is **^0**, check out the [**CTRL-format for characters**](https://github.com/code-golf/code-golf/wiki/Pascal#ctrl-format-for-characters) section._
+* Note: to understand what's on Earth is **^0**, check out the [**CTRL-format for characters**](https://github.com/code-golf/code-golf/wiki/Pascal#ctrl-format-for-characters) section.
 
 ```pascal
 uses{$H+}sysutils;
