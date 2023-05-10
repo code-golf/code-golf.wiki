@@ -234,6 +234,6 @@ assign(f,^0);rewrite(f);
 for c in utf8decode('PACKED_CODE_UTF16')do write(f,chr(ord(c)and$FF)+chr(ord(c)>>8));
 close(f);
 executeprocess('/usr/bin/fpc','p -v1');
-executeprocess(^0,argv)
+executeprocess(^0,'')
 end.
 ```
