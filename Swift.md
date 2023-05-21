@@ -1,3 +1,5 @@
+* [Tips for golfing in Swift](https://codegolf.stackexchange.com/questions/79203/tips-for-golfing-in-swift)
+
 ## Substrings 
 ### Prefix && Suffix (Thank primo)
 ```Swift
@@ -26,4 +28,17 @@ Array(i)
 can be
 ```
 []+i
+```
+
+## Looping
+```Swift
+for i in 0...100{print(i)}
+(0...100).map{print($0)}
+```
+
+## Conditional printing
+Usually the same length, but depending on specific situation one can be shorter than the other
+```Swift
+if a>0{print(a)}
+a>0 ?print(a):()
 ```
