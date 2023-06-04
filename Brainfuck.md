@@ -1,5 +1,5 @@
 Python script to generate Brainfuck that prints strings with multi-byte characters:
-```py
+```python
 string = "Hi 😊"
 
 for b in bytes(string, 'utf-8'):
@@ -8,7 +8,7 @@ for b in bytes(string, 'utf-8'):
 ```
 
 A shorter one for bytes that are close to each other
-```py
+```python
 string = "Hi 😊"
 
 last = 0
