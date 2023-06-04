@@ -4,20 +4,20 @@ See [Tips for golfing in Rust](https://codegolf.stackexchange.com/questions/7409
 
 Print all the args:
 
-```rs
+```rust
 fn main(){for v in std::env::args().skip(1){print!("{v}
 ")}}
 ```
 
 Print a bunch of numbers:
 
-```rs
+```rust
 fn main(){for i in 1..101{if i%9>6{print!("{}
 ",i*i*i)}}}
 ```
 
 Parse input:
-```rs
+```rust
 // Ordinal Numbers
 fn main(){for a in std::env::args(){for n in a.parse::<usize>(){ /* code */ }}}
 
@@ -28,12 +28,11 @@ fn main(){for a in std::env::args(){if let[x,y]=a.split("/").flat_map(str::parse
 By using `for` or `if let` we avoid the need for both `.unwrap()` and `args().skip(1)`.
 
 Stateful iteration:
-```rs
+```rust
 fn main(){let mut k=1;for i in 0..10{print!("{k}␊");k*=3}}
 fn main(){(0..10).fold(1,|k,_|{print!("{k}␊");k*3});}
 fn main(){f(1)}fn f(k:i16){print!("{k}␊");f(k*3)}          // uses i16 overflow to terminate!
 ```
-
 
 # Random tips
 
@@ -46,7 +45,7 @@ fn main(){f(1)}fn f(k:i16){print!("{k}␊");f(k*3)}          // uses i16 overflo
 * Option as iterable (for example use `flat_map` instead of `filter_map`, or `for s in o` instead of `if let Some(s)=o`)
 * [Format specifiers](https://doc.rust-lang.org/std/fmt/) are really powerful. For example `print!("{:¬^7.3}","abcdefghijkl")` prints `¬¬abc¬¬`.
   * I've found `{:.1}` useful to print a single character from a string at an index:
-    ```rs
+    ```rust
     fn main(){let n=3;println!("{}",&"abcde"[n..=n])}
     fn main(){println!("{}",&"abcde"[3..][..1])}
     fn main(){println!("{:.1}",&"abcde"[3..])}
