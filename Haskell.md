@@ -8,20 +8,20 @@ Here's some advice that is often useful on code.golf specifically.
 ## Program layout
 
 ### Handling arguments
-```hs
+```haskell
 import System.Environment
 main=getArgs>>=mapM(putStrLn.f).tail            -- Apply `putStrLn.f` to each arg but the first
 main=do _:a<-getArgs;mapM putStrLn[f x a|x<-a]  -- Also useful sometimes, if you need `a`.
 ```
 
 ### Printing a bunch of numbers line by line
-```hs
+```haskell
 main=mapM print[n|n<-[1..100],some condition on n]
 ```
 
 ### Iterating and halting
 Write a recursive function without an "otherwise" guard to halt when a condition becomes false.
-```hs
+```haskell
 -- Count down from 5 to 1:
 main=f 5
 f x|x>0=print x>>f(x-1)
@@ -40,7 +40,7 @@ Haskell math operators have generic types like `(^) :: (Num a, Integral b) => a 
 
 Usually Haskell _prefers_ to infer `Integer` (arbitrary-precision) as a concrete type for integer literals. But when some expression fills an `Int`-typed parameter, type inference propagates `Int`, a signed 64-bit integer type:
 
-```hs
+```haskell
 main=print $ 2^64+4             -- prints 18446744073709551620
 main=print $ ['a'..]!!(2^64+4)  -- prints 'e', because (!!) :: [a] -> Int -> a
                                 --             so (2^64+4) must be an Int
@@ -50,7 +50,7 @@ Watch out for `Int`-typed parameters in `!!`, `take`, `drop`, and `fromEnum`/`to
 
 ### Compression
 This kind of pattern is useful:
-```hs
+```haskell
 g '@'="Haskell"
 g '#'="golf"
 g c=[c]
