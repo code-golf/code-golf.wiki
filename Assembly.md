@@ -551,12 +551,14 @@ If writing backwards, not using a separate index registers can save code in the 
 The output can be put in many places, which are mostly chosen so that initializing the address is cheaper than the simple 5-byte immediate load. Also, if you have a precomputed table, you may want to put the table at the end of the program, followed by the output buffer with index-based addressing, so that a single register can access both the table and the output.
 
 1. At 4GB, going backwards. This requires 0 bytes for initialization using an already zeroed register if going backwards. You need to write `.comm x, 0xffffffff` or similar to reserve a common symbol to make all the 32-bit address space after `0x400000` usable.
-2. On the stack. This requires 0 bytes for initialization if using `rsp` as index, or 2 bytes to move `rsp` to another register (using `push %rsp; pop %r?p`)
 3. At 4GB, going forwards. This requires 2 bytes for initialization with `decl`, uses 64-bit addresses. You need to write `.comm x, 0xffffffff` or similar to reserve a big enough common symbol.
-4. In the argument area. This requires 1 byte for initialization (`pop %r?x`) or 0 if already popping argv[0]
+3. In the argument area on the stack. This requires 1 byte for initialization (`pop %r?x`) or 0 if already popping argv[0]
+4. On the stack from the stack pointer. This requires 0 bytes for initialization if using `rsp` as index, or 2 bytes to move `rsp` to another register (using `push %rsp; pop %r?p`)
 5. At the end of the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (use `.globl _start; _start` right before the final `syscall` and then `jmp` to the actual code; the `syscall` will set `rcx` to the address after the `syscall`), 4 with the syscall trick plus a move, or 5 bytes for a 32-bit immediate load.
 6. Overwriting the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (start the program with a `syscall`), or 4 with the syscall trick plus a move or with `bts $22, %reg`
 7. At some easily constructible 32-bit address, using `.comm x, 0xffffffff` to make it valid. There are lots of ways to do this, such as the 3-byte `add $-128, %reg`, 4-byte `bts $23, %reg`, the 2-byte `cpuid`, 3-byte `imul imm, reg, reg`, etc.
+
+Note that placements on the stack and at 4GB going forwards consist of 64-bit addresses that don't fit in 32 bits, which means that you must use syscall instead of int 0x80 and you must increment/decrement with REX prefixes or string instructions.
 
 ## Writing integers
 
