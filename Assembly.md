@@ -548,14 +548,15 @@ If writing backwards, not using a separate index registers can save code in the 
 
 ## Placing the output in memory
 
-The output can be put in a few places, which are mostly chosen because so that initializing the address is cheaper than the simple 5-byte immediate load. Also, if you have a precomputed table, you may want to put the table at the end of the program, followed by the output buffer with index-based addressing, so that a single register can access both the table and the output.
+The output can be put in many places, which are mostly chosen so that initializing the address is cheaper than the simple 5-byte immediate load. Also, if you have a precomputed table, you may want to put the table at the end of the program, followed by the output buffer with index-based addressing, so that a single register can access both the table and the output.
 
-1. At the end of the 32-bit address space, going backwards. This requires 0 bytes for initialization using an already zeroed register if going backwards. You need to write `.comm x, 0xffffffff` or similar to reserve a common symbol to make all the 32-bit address space after `0x400000` usable.
+1. At 4GB, going backwards. This requires 0 bytes for initialization using an already zeroed register if going backwards. You need to write `.comm x, 0xffffffff` or similar to reserve a common symbol to make all the 32-bit address space after `0x400000` usable.
 2. On the stack. This requires 0 bytes for initialization if using `rsp` as index, or 2 bytes to move `rsp` to another register (using `push %rsp; pop %r?p`)
-3. In the argument area. This requires 1 byte for initialization (`pop %r?x`) or 0 if already popping argv[0]
-4. At the end of the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (use `.globl _start; _start` right before the final `syscall` and then `jmp` to the actual code; the `syscall` will set `rcx` to the address after the `syscall`), 4 with the syscall trick plus a move, or 5 bytes for a 32-bit immediate load.
-5. Overwriting the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (start the program with a `syscall`), or 4 with the syscall trick plus a move or with `bts $22, %reg`
-6. At some easily constructible 32-bit address, using `.comm x, 0xffffffff` to make it valid. There are lots of ways to do this, such as the 3-byte `add $-128, %reg`, 4-byte `bts $23, %reg`, the 2-byte `cpuid`, 3-byte `imul imm, reg, reg`, etc.
+3. At 4GB, going forwards. This requires 2 bytes for initialization with `decl`, uses 64-bit addresses. You need to write `.comm x, 0xffffffff` or similar to reserve a big enough common symbol.
+4. In the argument area. This requires 1 byte for initialization (`pop %r?x`) or 0 if already popping argv[0]
+5. At the end of the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (use `.globl _start; _start` right before the final `syscall` and then `jmp` to the actual code; the `syscall` will set `rcx` to the address after the `syscall`), 4 with the syscall trick plus a move, or 5 bytes for a 32-bit immediate load.
+6. Overwriting the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (start the program with a `syscall`), or 4 with the syscall trick plus a move or with `bts $22, %reg`
+7. At some easily constructible 32-bit address, using `.comm x, 0xffffffff` to make it valid. There are lots of ways to do this, such as the 3-byte `add $-128, %reg`, 4-byte `bts $23, %reg`, the 2-byte `cpuid`, 3-byte `imul imm, reg, reg`, etc.
 
 ## Writing integers
 
@@ -632,6 +633,8 @@ Note: this list may not be exhaustive
 | 1 | `cltd` | -1 | in `edx`, if `eax` is negative |
 | 1 | `lahf` | 2 plus flags | in `ah`, if all clear or the flag register value otherwise |
 | 2 | `xor %e?x, %e?x` | 0 | |
+| 2 | `inc %e?x` | 1 | clear register |
+| 2 | `dec %e?x` | -1 (32-bit) | clear register |
 | 2 | `sbb %e?x, %e?x` | -1 (32-bit) | if the carry flag is set |
 | 2 | `mov $imm, %?[lh]` | 8-bit values | clear register |
 | 2 | `mov $imm, %?h` | unsigned 16-bit values divisible by 256 | clear register |
@@ -639,9 +642,9 @@ Note: this list may not be exhaustive
 | 2 | `syscall` | 0x202 plus flags | in `r11` |
 | 2 | `pushf; pop %r?x` | 0x202 plus flags |  |
 | 2 | `cpuid` | a bunch of constants | |
-| 3 | `push $imm; pop %r?x` | 8-bit values | |
+| 3 | `push $-1; pop %r?x` | -1 (64-bit) | |
+| 3 | `push $imm; pop %r?x` | 8-bit values, sign-extended to 64-bit | |
 | 3 | `imul $imm, %other, %e?x` | 32-bit multiples of another constant in `other` | |
-| 3 | `sbb %e?x, %e?x` | -1 (64-bit) | if the carry flag is set |
 | 3 | `stc; sbb %e?x, %e?x` | -1 (32-bit) | |
 | 3 | `stc; pushf; pop %r?x` | 0x203 plus flags | |
 | 3 | `add $-imm, %e?x` | zero-extended negative 32-bit values | clear register |
