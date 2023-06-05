@@ -504,3 +504,154 @@ mov ch, 2    ; B5 02
 </td>
 </tr>
 </table>
+
+## Program structure
+
+The example code is quite a poor example, because it doesn't matter what happens after you write correct output (as long as you don't randomly make extra correct write syscalls), so you don't need to call exit or in fact usually do anything after making the write syscall (if you do, then a one-byte instruction like `int3` is optimal).
+
+You also usually don't need to terminate the argument loop in any way, as your solution will generally somehow crash after the last argument, which is perfectly fine, so you generally don't need to consider the argument count. Furthermore, sometimes you only need to pop and ignore the argument count since it can be fine to pass argv[0] to your argument logic.
+
+The program as a whole is always loaded at `0x400000`. However, it's possible to set a start address with `.globl _start; _start:` and it's possible to create extra sections to move the actual bytes in the solution. Note that .text (i.e. the program code) is writable by default unlike normal Linux environments.
+
+You can either compose the whole output in memory and write it, or use multiple write calls.
+
+## General instruction selection
+
+Optimal code will usually be composed mostly of 1 and 2-byte instructions, and 3+ bytes instructions should be checked for optimization opportunities.
+
+It's best to avoid the address size, operand size and REX prefixes when possible, which means trying to not use extra x86-64 registers, avoiding the address size modifier (which is pretty much useless anyway) by specifying 64-bit registers in address, trying to avoid 16-bit operations and 64-bit operations that need REX (pretty much all of them except for `push`, `pop`, `loop`, `jrcxz`)
+
+Registers should of course be selected to minimize moves and minimize instruction length (in particular, operations with `al` and immediates are shorter). System calls and several instructions use specific registers, so rename your registers accordingly. Remember that `syscall` clobbers `rcx` (and `rax` and `r11`).
+
+## Writing output from memory to stdout
+
+There are 3 ways to make a `write` syscall: `syscall`, `int 0x80` and `sysenter`.
+
+`syscall` is the default one, works with 64-bit addresses, and needs `eax` = `edi` = 1, `esi` = buffer, `edx` = length. It sets `rcx` to the return `rip` value and `r12` to the return flags value, and `rax` to the return value (which is the length assuming it succeeded)
+
+`int 0x80` is the other main one, only works with 32-bit addresses, and needs `eax` = 4, `edi` = 1, `ecx` = buffer, `edx` = length. It doesn't support 64-bit addresses, but has the advantage of not clobbering extra registers, which can be better if you call it in a loop.
+
+`sysenter`, which is probably not useful, is like int 0x80, but it returns to an address in the vdso with code that pops three registers and returns.
+
+In argument-less holes, the 1 constant can be created with a simple `pop rdi'. The length can be computed by subtraction, or alternatively the length can be constant and the start can be computed by subtraction if needed.
+
+## Reading the input and writing the output in memory
+
+There are a few ways to access memory sequentially, to read the input or write the output. Usually string instructions are the best for reading input, while the output depends on the exact hole.
+
+1. Use `lods` to read values from `rsi` into `rax`, or `scas` to compare values from `rdi` with `rax` or `stos` to write values into `rdi`, possibly backwards with `std`. 1 byte per 8-bit or 32-bit reads, 2-byte for 16-bit or 64-bit reads, but has register restrictions, doesn't set flags
+2. Set a register to the address and use simple reads/writes (possibly with vector instructions) and increment/decrement it. If you are reading flags, you can compare with `cmp` or you can get both value and flags adding or oring into a zeroed register. If you are writing, you can use `xchg` to zero the register you are writing from. Needs 4 bytes for 8-bit access+increment (with `inc`/`dec`), 5 bytes for 32-bit access+increment, 6 bytes for 16-bit and 64-bit access/increment. You can save a byte in larger than 8-bit accesses if you can use `rax` as index register and incrementing with `add al` somehow works. One extra byte if reading from a 64-bit address for the REX prefix on the increment.
+3. Instead of addressing with a single register, use `(%r?x,%r.x)` addressing with two registers. Uses an extra byte for the SIB addressing, but keeps the start and index around, and can let you make the write system call with no register setup
+4. Point `rsp` to the start of the data and use `pop` to read 64-bit or 16-bit chunks forwards or `push` to write 64-bit or 16-bit units backwards. Needs 1 byte for 64-bit access, 2 bytes for 16-bit accesses, 6 bytes for 8-bit accesses, 7 bytes for 32-bit accesses.
+
+If writing backwards, not using a separate index registers can save code in the syscall by using `rsi` as the register. If writing forwards, using a separate index register can save code in the write syscall if using `rsi` as the immutable start offset,
+
+## Placing the output in memory
+
+The output can be put in a few places, which are mostly chosen because so that initializing the address is cheaper than the simple 5-byte immediate load. Also, if you have a precomputed table, you may want to put the table at the end of the program, followed by the output buffer with index-based addressing, so that a single register can access both the table and the output.
+
+1. At the end of the 32-bit address space, going backwards. This requires 0 bytes for initialization using an already zeroed register if going backwards. You need to write `.comm x, 0xffffffff` or similar to reserve a common symbol to make all the 32-bit address space after `0x400000` usable.
+2. On the stack. This requires 0 bytes for initialization if using `rsp` as index, or 2 bytes to move `rsp` to another register (using `push %rsp; pop %r?p`)
+3. In the argument area. This requires 1 byte for initialization (`pop %r?x`) or 0 if already popping argv[0]
+4. At the end of the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (use `.globl _start; _start` right before the final `syscall` and then `jmp` to the actual code; the `syscall` will set `rcx` to the address after the `syscall`), 4 with the syscall trick plus a move, or 5 bytes for a 32-bit immediate load.
+5. Overwriting the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (start the program with a `syscall`), or 4 with the syscall trick plus a move or with `bts $22, %reg`
+6. At some easily constructible 32-bit address, using `.comm x, 0xffffffff` to make it valid. There are lots of ways to do this, such as the 3-byte `add $-128, %reg`, 4-byte `bts $23, %reg`, the 2-byte `cpuid`, 3-byte `imul imm, reg, reg`, etc.
+
+## Writing integers
+
+When writing integers, it's usually a good idea to write the output backwards, since it makes the routine easier.
+
+This is an example of a routine that prints a number backwards (from JakobVarmose, modified) with a newline:
+```
+.comm x, 0xffffffff
+mov $123456789, %eax
+mov $10, %bl
+
+# if you need to print 0
+dec %esi
+mov %bl, (%rsi)
+# if you don't need to print 0
+# mov $'\n'-'0',%dl
+## turn div %ebx into test %dh, %bh, use first iteration to print the \n
+# .byte 0x84
+
+l1:
+div %ebx
+dec %esi
+or $'0', %dl
+xchg %dl, (%rsi)
+test %eax, %eax
+jnz l1
+
+mov $1, %al
+mov %eax, %edi
+sub %esi, %edx
+syscall
+```
+
+More efficient versions can be possible in special cases.
+
+## Loops
+
+There are 3 main ways to loop:
+1. Backwards with `loop`. This is the shortest, but can only loop backwards in `ecx` with 0 excluded, and doesn't set flags in the decrement.
+3. Backwards without `loop` (using `dec` or `sub` to set flags for the comparison). This can save one byte if not using `eax` as the loop since initialization with an immediate is cheaper than comparison with an immediate.
+2. Forwards without `loop` (using `cmp` to set flags for the comparison)
+
+## Conditional jumps and flags
+
+It's possible to shorten conditional branches in several ways:
+- Put the value in `rcx` and use `jrcxz` or `loop`
+- Replace a `mov` into a cleared register with an `add` so that flags are set for free
+- Reuse flags generated from a previous operation instead of doing `test` or `cmp`
+- `test` a register with itself instead of using `cmp` with 0 when checking for 0
+- Use `ror $1` to check the lowest bit instead of `test $1`, if possible
+
+Flags can be saved and restored with `pushf`/`popf` or `sahf`/`lahf`.
+
+If using multiple conditional jumps, try to find a single instruction (usually a cmp/subtraction) with an appropriate value that can set flags suitable for all of them at once.
+
+The parity flag can be used to check whether there is an even or an odd number of 1 bits in the lowest byte.
+
+The sign flag can often be used to check for special values
+
+## Unconditional short forward jumps
+
+The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction. However, it can often be done in one byte by outputting a byte that causes the machine code in the next instruction to change to an instruction that does nothing. It's best to try them all with a script, but often the `rex`, `mov imm` and `op al, imm` opcodes are good for this.
+
+It's also of course even better to reorder the code to eliminate unconditional jumps, if possible.
+
+## Constructing constants
+
+Note: this list may not be exhaustive
+
+| Bytes | Instruction | Values | Condition |
+| --- | --- | --- | --- |
+| 1 | `pop %r?x` | 1 | only if there are no input arguments, only once |
+| 1 | `cltd` | 0 | in `edx`, if `eax` is zero or positive |
+| 1 | `cltd` | -1 | in `edx`, if `eax` is negative |
+| 1 | `lahf` | 2 plus flags | in `ah`, if all clear or the flag register value otherwise |
+| 2 | `xor %e?x, %e?x` | 0 | |
+| 2 | `sbb %e?x, %e?x` | -1 (32-bit) | if the carry flag is set |
+| 2 | `mov $imm, %?[lh]` | 8-bit values | clear register |
+| 2 | `mov $imm, %?h` | unsigned 16-bit values divisible by 256 | clear register |
+| 2 | `syscall` | `rip` | in `rcx`, also sets `r11` to 0x202 or the flag register |
+| 2 | `syscall` | 0x202 plus flags | in `r11` |
+| 2 | `pushf; pop %r?x` | 0x202 plus flags |  |
+| 2 | `cpuid` | a bunch of constants | |
+| 3 | `push $imm; pop %r?x` | 8-bit values | |
+| 3 | `imul $imm, %other, %e?x` | 32-bit multiples of another constant in `other` | |
+| 3 | `sbb %e?x, %e?x` | -1 (64-bit) | if the carry flag is set |
+| 3 | `stc; sbb %e?x, %e?x` | -1 (32-bit) | |
+| 3 | `stc; pushf; pop %r?x` | 0x203 plus flags | |
+| 3 | `add $-imm, %e?x` | zero-extended negative 32-bit values | clear register |
+| 4 | `imul $imm, %other, %r?x` | 64-bit multiples of another constant in `other` | |
+| 4 | `bts $bit, %e?x` | 32-bit powers of 2 | clear register |
+| 4 | `mov $imm, %?x` | 16-bit values | clear register |
+| 4 | `stc; sbb %r?x, %r?x` | -1 (64-bit) | |
+| 4 | `add $-imm, %r?x` | zero-extended negative 32-bit values | clear register |
+| 4 | `syscall; mov $imm, %cl` | any program offset in a 256-byte window | assuming syscall does nothing |
+| 5 | `bts $bit, %r?x` | 64-bit powers of 2 | clear register |
+| 5 | `mov $imm, %e?x` | 32-bit values | |
+| 6 | `add $-imm, %r?x` | sign-extended negative 32-bit values | clear register |
+| 10 | `mov $imm, %r?x` | 64-bit values | |
