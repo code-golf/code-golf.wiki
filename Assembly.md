@@ -628,7 +628,7 @@ Note: this list may not be exhaustive
 
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
-| 1 | `pop %r?x` | 1 | only if there are no input arguments, only once |
+| 1 | `pop %r?x` | 1 | needs stack, only if there are no input arguments, only once |
 | 1 | `cltd` | 0 | in `edx`, if `eax` is zero or positive |
 | 1 | `cltd` | -1 | in `edx`, if `eax` is negative |
 | 1 | `lahf` | 2 plus flags | in `ah`, if all clear or the flag register value otherwise |
@@ -637,24 +637,27 @@ Note: this list may not be exhaustive
 | 2 | `dec %e?x` | -1 (32-bit) | clear register |
 | 2 | `sbb %e?x, %e?x` | -1 (32-bit) | if the carry flag is set |
 | 2 | `mov $imm, %?[lh]` | 8-bit values | clear register |
-| 2 | `mov $imm, %?h` | unsigned 16-bit values divisible by 256 | clear register |
+| 2 | `mov $imm, %?h` | 16-bit values divisible by 256 | clear register |
 | 2 | `syscall` | `rip` | in `rcx`, also sets `r11` to 0x202 or the flag register |
 | 2 | `syscall` | 0x202 plus flags | in `r11` |
-| 2 | `pushf; pop %r?x` | 0x202 plus flags |  |
+| 2 | `pushf; pop %r?x` | 0x202 plus flags | needs stack |
 | 2 | `cpuid` | a bunch of constants | |
-| 3 | `push $-1; pop %r?x` | -1 (64-bit) | |
-| 3 | `push $imm; pop %r?x` | 8-bit values, sign-extended to 64-bit | |
+| 3 | `dec %r?x` | -1 (64-bit) | clear register |
+| 3 | `push $-1; pop %r?x` | -1 (64-bit) | needs stack |
+| 3 | `push $imm; pop %r?x` | 8-bit values, sign-extended to 64-bit | needs stack |
 | 3 | `imul $imm, %other, %e?x` | 32-bit multiples of another constant in `other` | |
 | 3 | `stc; sbb %e?x, %e?x` | -1 (32-bit) | |
 | 3 | `stc; pushf; pop %r?x` | 0x203 plus flags | |
-| 3 | `add $-imm, %e?x` | zero-extended negative 32-bit values | clear register |
+| 3 | `add $imm, %e?x` | 8-bit values, sign-extended to 32-bit | clear register |
+| 4 | `xor %eax, %eax; mov $imm, %al` | 8-bit values | in `eax` |
 | 4 | `imul $imm, %other, %r?x` | 64-bit multiples of another constant in `other` | |
 | 4 | `bts $bit, %e?x` | 32-bit powers of 2 | clear register |
 | 4 | `mov $imm16, %?x` | 16-bit values | clear register |
 | 4 | `stc; sbb %r?x, %r?x` | -1 (64-bit) | |
-| 4 | `add $-imm, %r?x` | zero-extended negative 32-bit values | clear register |
+| 4 | `add $imm, %r?x` | 8-bit values, sign-extended to 64-bit | clear register |
 | 4 | `syscall; mov $imm, %cl` | any program offset in a 256-byte window | assuming syscall does nothing |
 | 5 | `bts $bit, %r?x` | 64-bit powers of 2 | clear register |
 | 5 | `mov $imm32, %e?x` | 32-bit values | |
-| 6 | `push $imm32; pop %r?x` | sign-extended 32-bit values | |
+| 6 | `push $-imm32; pop %r?x` | negative 32-bit values, sign-extended to 64-bit | needs stack |
+| 7 | `mov $-imm32, %r?x` | negative 32-bit values, sign-extended to 64-bit | |
 | 10 | `mov $imm64, %r?x` | 64-bit values | |
