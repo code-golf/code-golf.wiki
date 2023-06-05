@@ -650,11 +650,11 @@ Note: this list may not be exhaustive
 | 3 | `add $-imm, %e?x` | zero-extended negative 32-bit values | clear register |
 | 4 | `imul $imm, %other, %r?x` | 64-bit multiples of another constant in `other` | |
 | 4 | `bts $bit, %e?x` | 32-bit powers of 2 | clear register |
-| 4 | `mov $imm, %?x` | 16-bit values | clear register |
+| 4 | `mov $imm16, %?x` | 16-bit values | clear register |
 | 4 | `stc; sbb %r?x, %r?x` | -1 (64-bit) | |
 | 4 | `add $-imm, %r?x` | zero-extended negative 32-bit values | clear register |
 | 4 | `syscall; mov $imm, %cl` | any program offset in a 256-byte window | assuming syscall does nothing |
 | 5 | `bts $bit, %r?x` | 64-bit powers of 2 | clear register |
-| 5 | `mov $imm, %e?x` | 32-bit values | |
-| 6 | `add $-imm, %r?x` | sign-extended negative 32-bit values | clear register |
-| 10 | `mov $imm, %r?x` | 64-bit values | |
+| 5 | `mov $imm32, %e?x` | 32-bit values | |
+| 6 | `push $imm32; pop %r?x` | sign-extended 32-bit values | |
+| 10 | `mov $imm64, %r?x` | 64-bit values | |
