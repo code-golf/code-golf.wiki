@@ -620,7 +620,7 @@ The sign flag can often be used to check for special values
 
 ## Unconditional short forward jumps
 
-The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction. However, it can often be done in one byte by outputting a byte that causes the machine code in the next instruction to change to an instruction that does nothing. It's best to try them all with a script, but often the `rex`, `mov imm` and `op al, imm` opcodes are good for this.
+The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction. However, it can often be done in one byte by outputting a byte that causes the machine code in the next instruction to change to an instruction that does nothing relevant, possibly setting flags desirably. It's best to try them all with a script; often the `rex`, `mov imm`, `op al, imm` and 0x0f opcodes are good for this.
 
 It's also of course even better to reorder the code to eliminate unconditional jumps, if possible.
 
