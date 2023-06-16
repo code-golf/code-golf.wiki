@@ -613,7 +613,7 @@ It's also possible to loop until a stop condition (if there is no natural condit
 
 It's possible to shorten conditional branches in several ways:
 - Put the value in `rcx` and use `jrcxz` or `loop`
-- Replace a `mov` into a cleared register with an `add` so that flags are set for free
+- Replace a `mov` into a cleared register with an `add`, `or`, `xor` or possibly `adc` so that flags are set for free
 - Reuse flags generated from a previous operation instead of doing `test` or `cmp`
 - `test` a register with itself instead of using `cmp` with 0 when checking for 0
 - Use `ror $1` to check the lowest bit instead of `test $1`, if possible
@@ -621,11 +621,17 @@ It's possible to shorten conditional branches in several ways:
 
 Flags can be saved and restored with `pushf`/`popf` or `sahf`/`lahf`.
 
+Sometimes it is possible to restructure comparison to use the carry flag (e.g. checking for zero with `cmp $1, %e?x` and then using the carry flag), which allows to preserve flags across `dec`, `inc`, `div` and `idiv`.
+
+A 2-byte `loop dummy; dummy:` instruction can be used to decrement `rcx` preserving flags.
+
 If using multiple conditional jumps, try to find a single instruction (usually a cmp/subtraction) with an appropriate value that can set flags suitable for all of them at once.
 
 The parity flag can be used to check whether there is an even or an odd number of 1 bits in the lowest byte.
 
 The sign flag can often be used to check for special values.
+
+The `div` and `idiv` instruction are documented to have undefined effect on flags: in fact, it seems they clear all flags except CF, which is preserved.
 
 ## Unconditional short forward jumps
 
