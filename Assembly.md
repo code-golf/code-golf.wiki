@@ -596,10 +596,14 @@ More efficient versions can be possible in special cases.
 
 ## Loops
 
-There are 3 main ways to loop:
-1. Backwards with `loop`. This is the shortest, but can only loop backwards in `ecx` with 0 excluded, and doesn't set flags in the decrement.
-3. Backwards without `loop` (using `dec` or `sub` to set flags for the comparison). This can save one byte if not using `eax` as the loop since initialization with an immediate is cheaper than comparison with an immediate.
-2. Forwards without `loop` (using `cmp` to set flags for the comparison)
+There are 3 main ways to loop for a given number of iterations:
+1. Backwards with `loop`. This is the shortest, but can only loop backwards in `ecx` with 0 excluded, and doesn't set flags in the decrement. You can also get a conditional exit for free with `loopne`/`loope`.
+2. Backwards without `loop` (using `dec` or `sub` to set flags for the comparison). This can save one byte if not using `eax` as the loop since initialization with an immediate is cheaper than comparison with an immediate.
+3. Forwards without `loop` (using `cmp` to set flags for the comparison)
+
+It's also possible to loop until a stop condition (if there is no natural condition, it's possible to match one of the bytes in the last output, ideally checking %al since it's shortest):
+1. With a normal conditional jump
+2. Using `loopne` to get a free `rcx`/`ecx` decrement - note that you can use .byte 0x67 before the `loopne` to get a 32-bit decrement (this goes well with backwards `int $0x80` output starting at 4GB)
 
 ## Conditional jumps and flags
 
@@ -609,6 +613,7 @@ It's possible to shorten conditional branches in several ways:
 - Reuse flags generated from a previous operation instead of doing `test` or `cmp`
 - `test` a register with itself instead of using `cmp` with 0 when checking for 0
 - Use `ror $1` to check the lowest bit instead of `test $1`, if possible
+- Use `loope` or `loopne` to get a free `rcx`/`ecx` decrement in addition to a je/jne jump - note that you can use .byte 0x67 before the `loopne` to get a 32-bit decrement
 
 Flags can be saved and restored with `pushf`/`popf` or `sahf`/`lahf`.
 
@@ -616,13 +621,13 @@ If using multiple conditional jumps, try to find a single instruction (usually a
 
 The parity flag can be used to check whether there is an even or an odd number of 1 bits in the lowest byte.
 
-The sign flag can often be used to check for special values
+The sign flag can often be used to check for special values.
 
 ## Unconditional short forward jumps
 
 The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction. However, it can often be done in one byte by outputting a byte that causes the machine code in the next instruction to change to an instruction that does nothing relevant, possibly setting flags desirably. It's best to try them all with a script; often the `rex`, `mov imm`, `op al, imm` and 0x0f opcodes are good for this.
 
-It's also of course even better to reorder the code to eliminate unconditional jumps, if possible.
+It's also of course even better to reorder the code to eliminate unconditional jumps. If that's impossible, it's good to see if there are opportunities to reorder the code so that the previously described optimization can be applied.
 
 ## Constructing constants
 
