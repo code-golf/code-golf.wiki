@@ -505,13 +505,17 @@ mov ch, 2    ; B5 02
 </tr>
 </table>
 
-## Program structure
-
-The example code is quite a poor example, because it doesn't matter what happens after you write correct output (as long as you don't randomly make extra correct write syscalls), so you don't need to call exit or in fact usually do anything after making the write syscall (if you do, then a one-byte instruction like `int3` is optimal).
-
-You also usually don't need to terminate the argument loop in any way, as your solution will generally somehow crash after the last argument, which is perfectly fine, so you generally don't need to consider the argument count. Furthermore, sometimes you only need to pop and ignore the argument count since it can be fine to pass argv[0] to your argument logic.
+## Program startup
 
 The program as a whole is always loaded at `0x400000`. However, it's possible to set a start address with `.globl _start; _start:` and it's possible to create extra sections to move the actual bytes in the solution. Note that .text (i.e. the program code) is writable by default unlike normal Linux environments.
+
+Programs are ran as usual by the Linux kernel, meaning that at the start the registers are zeroed except for %esp (as better described in the x86-64 psABI), the stack contains argc (1 for no argument), then argv[0] which is always "/tmp/asm" and then the pointers to the arguments terminated by 0, followed by another 0 due to no environment being present, then the ELF auxiliary entries. The arguments starting with argv[0] are laid out sequentially in memory separated by '\0', starting at a variable offset after the end of the ELF auxilary entries on the stack and after the arguments, the null-terminated executable name, "/tmp/asm" is present, followed by 8 null bytes and then the stack ends and access past that point will cause a page fault.
+
+## Program structure
+
+The example code is quite a poor example, because it doesn't matter what happens after you write correct output (as long as you don't randomly make extra correct write syscalls), so you don't need to call exit or in fact usually do anything after making the write syscall (if you do, then a one-byte invalid instruction is optimal).
+
+You also usually don't need to terminate the argument loop in any way and can thus usually ignore argc, as your solution will generally crash after the last argument since you will pop a null pointer, which is perfectly fine. Furthermore, sometimes you only need to pop and ignore the argument count since it can be fine to pass argv[0] to your argument logic.
 
 You can either compose the whole output in memory and write it, or use multiple write calls.
 
