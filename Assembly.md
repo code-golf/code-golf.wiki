@@ -631,7 +631,7 @@ The parity flag can be used to check whether there is an even or an odd number o
 
 The sign flag can often be used to check for special values.
 
-The `div` and `idiv` instruction are documented to have undefined effect on flags: in fact, it seems they clear all flags except CF, which is preserved.
+The `div` and `idiv` instruction are documented to have undefined effect on flags: in fact, it seems they clear all flags except CF, which is preserved. The `imul` instruction is documented to have an undefined effect on non-CF/OF flags; in fact, it seems that it preserves them.
 
 ## Unconditional short forward jumps
 
