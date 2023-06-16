@@ -669,6 +669,9 @@ Note: this list may not be exhaustive
 | 4 | `stc; sbb %r?x, %r?x` | -1 (64-bit) | |
 | 4 | `add $-imm, %r?x` | negative 8-bit values, sign-extended to 64-bit | clear register |
 | 4 | `syscall; mov $imm, %cl` | any program offset in a 256-byte window | assuming syscall does nothing |
+| 4 | `mov $3, %al; cpuid` | zeroes in `eax`, `ebx`, `ecx`, `edx` |
+| 4 | `mov $5, %al; cpuid` | `eax` = `ebx` = 0x40, `ecx` = 3, `edx` = 0x11 |
+| 4 | `mov $6, %al; cpuid` | `eax` = 4, `ebx` = 0, `ecx` = 1, `edx` = 0 |
 | 5 | `bts $bit, %r?x` | 64-bit powers of 2 | clear register |
 | 5 | `mov $imm32, %e?x` | 32-bit values | |
 | 6 | `push $-imm32; pop %r?x` | negative 32-bit values, sign-extended to 64-bit | needs stack |
