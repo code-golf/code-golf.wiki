@@ -650,6 +650,7 @@ Note: this list may not be exhaustive
 | 3 | `imul $imm, %other, %e?x` | 32-bit multiples of another constant in `other` | |
 | 3 | `stc; sbb %e?x, %e?x` | -1 (32-bit) | |
 | 3 | `stc; pushf; pop %r?x` | 0x203 plus flags | |
+| 3 | `smsw %e?x` | 0x80050033 | (in common OSes) |
 | 3 | `add $imm, %e?x` | 8-bit values, sign-extended to 32-bit | clear register |
 | 4 | `xor %eax, %eax; mov $imm, %al` | 8-bit values | in `eax` |
 | 4 | `imul $imm, %other, %r?x` | 64-bit multiples of another constant in `other` | |
