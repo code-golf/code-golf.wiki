@@ -535,7 +535,7 @@ adc, add, and, bsf, bswap, bt, btr, bts, call, cbtw, clc, cld, cltd, cmc, cmova,
 Others potentially useful could be:
 ```
 andn, bextr, blsi, blsmsk, blsr, bsr, btc, bzhi, cmpxchg, cmpxchg16b, cpuid, lzcnt, movbe, mulx, pext, popf, pushf, rol, ror, sarx, shld, shlx, shrd, shrx, smsw, tzcnt, xgetbv, xrstor, xsave
-``
+```
 
 SSE and VEX/EVEX-encoded instructions can perhaps be useful in some cases.
 
