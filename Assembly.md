@@ -505,9 +505,9 @@ mov ch, 2    ; B5 02
 </tr>
 </table>
 
-## Program startup
+## Program layout and startup
 
-The program as a whole is always loaded at `0x400000`. However, it's possible to set a start address with `.globl _start; _start:` and it's possible to create extra sections to move the actual bytes in the solution. Note that .text (i.e. the program code) is writable by default unlike normal Linux environments.
+The program as a whole is always loaded at `0x400000`. However, it's possible to set a start address with `.globl _start; _start:` and it's possible to create extra sections to move the actual bytes in the solution. Up to 70 custom sections seem to be supported, allowing to have a section that starts at addresses up to `0x448000` (it's not clear why more than 70 sections don't seem to work); this can be useful if a shorter way of initializing an address is available for such values. Common symbols up to around `.comm x, 0xf78000000` (not clear why there seems to be such a limit) can be declared to enlarge the bss section and thus make a lot of address space usable, but it seems impossible have data start after the bss section. Note that .text (i.e. the program code) is writable by default unlike normal Linux executables.
 
 Programs are ran as usual by the Linux kernel, meaning that at the start the registers are zeroed except for %esp (as better described in the x86-64 psABI), the stack contains argc (1 for no argument), then argv[0] which is always "/tmp/asm" and then the pointers to the arguments terminated by 0, followed by another 0 due to no environment being present, then the ELF auxiliary entries. The arguments starting with argv[0] are laid out sequentially in memory separated by '\0', starting at a variable offset after the end of the ELF auxilary entries on the stack and after the arguments, the null-terminated executable name, "/tmp/asm" is present, followed by 8 null bytes and then the stack ends and access past that point will cause a page fault.
 
