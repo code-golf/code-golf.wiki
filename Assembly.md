@@ -671,6 +671,7 @@ Note: this list may not be exhaustive
 | 3 | `push $-1; pop %r?x` | -1 (64-bit) | needs stack |
 | 3 | `push $imm; pop %r?x` | 8-bit values, sign-extended to 64-bit | needs stack |
 | 3 | `mov $imm, %al; cwtl` | 8-bit values | in `eax`, if `ah` is clear |
+| 3 | `lea $imm8(%other), %e?x` | 32-bit values close to another constant in `other` |
 | 3 | `imul $imm, %other, %e?x` | 32-bit multiples of another constant in `other` | |
 | 3 | `stc; sbb %e?x, %e?x` | -1 (32-bit) | |
 | 3 | `stc; pushf; pop %r?x` | 0x203 plus flags | |
@@ -681,6 +682,7 @@ Note: this list may not be exhaustive
 | 3 | `xgetbv` | 0x207 | in `eax`, if `ecx` clear (OS-dependent?) |
 | 3 | `add $-imm, %e?x` | negative 8-bit values, sign-extended to 32-bit | clear register |
 | 4 | `xor %eax, %eax; mov $imm, %al` | 8-bit values | in `eax` |
+| 4 | `lea $imm8(%other), %r?x` | 64-bit values close to another constant in `other` |
 | 4 | `imul $imm, %other, %r?x` | 64-bit multiples of another constant in `other` | |
 | 4 | `bts $bit, %e?x` | 32-bit powers of 2 | clear register |
 | 4 | `mov $imm16, %?x` | 16-bit values | clear register |
