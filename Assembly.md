@@ -527,6 +527,18 @@ It's best to avoid the address size, operand size and REX prefixes when possible
 
 Registers should of course be selected to minimize moves and minimize instruction length (in particular, operations with `al` and immediates are shorter). System calls and several instructions use specific registers, so rename your registers accordingly. Remember that `syscall` clobbers `rcx` (and `rax` and `r11`).
 
+These instructions have been reported by either `CatsAreFluffy` or `JakobVarmose` as being used in their solutions:
+```
+adc, add, and, bsf, bswap, bt, btr, bts, call, cbtw, clc, cld, cltd, cmc, cmova, cmovb, cmovbe, cmovc, cmove, cmovg, cmovl, cmovnc, cmovnz, cmovz, cmp, cmpsb, cqto, dec, div, hlt, idiv, imul, inc, int, ja, jae, jb, jbe, jc, je, jg, jge, jl, jle, jmp, jnc, jne, jno, jnp, jns, jnz, jo, jp, jrcxz, js, jz, lahf, lea, lodsb, lodsl, lodsq, lodsw, loop, loope, loopne, mov, movsb, movsbl, movsl, movsq, movsw, movsxd, movups, movzbl, movzwl, mul, neg, not, or, pcmpistrm, pdep, pop, popcnt, push, rcl, rdrand, ret, sahf, sar, sbb, scasb, scasl, scasq, scasw, setc, sete, setne, setnp, sets, shl, shr, std, stosb, stosl, stosw, sub, syscall, test, xadd, xchg, xlat, xor
+```
+
+Others potentially useful could be:
+```
+andn, bextr, blsi, blsmsk, blsr, bsr, btc, bzhi, cmpxchg, cmpxchg16b, cpuid, lzcnt, movbe, mulx, pext, popf, pushf, rol, ror, sarx, shld, shlx, shrd, shrx, smsw, tzcnt, xgetbv, xrstor, xsave
+``
+
+SSE and VEX/EVEX-encoded instructions can perhaps be useful in some cases.
+
 ## Writing output from memory to stdout
 
 There are 3 ways to make a `write` syscall: `syscall`, `int 0x80` and `sysenter`.
@@ -537,7 +549,7 @@ There are 3 ways to make a `write` syscall: `syscall`, `int 0x80` and `sysenter`
 
 `sysenter`, which is probably not useful, is like int 0x80, but it returns to an address in the vdso with code that pops three registers and returns.
 
-In argument-less holes, the 1 constant can be created with a simple `pop rdi'. The length can be computed by subtraction, or alternatively the length can be constant and the start can be computed by subtraction if needed.
+In argument-less holes, the 1 constant can be created with a simple `pop rdi'. The length can be computed by subtraction, or alternatively the length can be constant and the start can be computed by subtraction if needed. When starting the output at -1 (32-bit), if an extra byte is written, the length can then be computed by simply copying the output end pointer to the `rdx` register (since the subtraction would be subtracting zero after adjusting for the extra byte written).
 
 ## Reading the input and writing the output in memory
 
