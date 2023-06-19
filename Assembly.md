@@ -655,6 +655,7 @@ Note: this list may not be exhaustive
 | 1 | `cltd` | 0 | in `edx`, if `eax` is zero or positive |
 | 1 | `cltd` | -1 | in `edx`, if `eax` is negative |
 | 1 | `lahf` | 2 plus flags | in `ah`, if all clear or the flag register value otherwise |
+| |
 | 2 | `xor %e?x, %e?x` | 0 | |
 | 2 | `inc %e?x` | 1 | clear register |
 | 2 | `dec %e?x` | -1 (32-bit) | clear register |
@@ -667,6 +668,7 @@ Note: this list may not be exhaustive
 | 2 | `pushf; pop %r?x` | 0x202 plus flags | needs stack |
 | 2 | `cpuid` | a bunch of constants | assuming `eax` = 0 |
 | 2 | `cpuid` | zeroes in `eax`, `ebx`, `ecx`, `edx` | for most values of `eax` != 0 |
+| |
 | 3 | `dec %r?x` | -1 (64-bit) | clear register |
 | 3 | `push $-1; pop %r?x` | -1 (64-bit) | needs stack |
 | 3 | `push $imm; pop %r?x` | 8-bit values, sign-extended to 64-bit | needs stack |
@@ -681,6 +683,7 @@ Note: this list may not be exhaustive
 | 3 | `str %e?x` | 0x40 | (OS-dependent?) |
 | 3 | `xgetbv` | 0x207 | in `eax`, if `ecx` clear (OS-dependent?) |
 | 3 | `add $-imm, %e?x` | negative 8-bit values, sign-extended to 32-bit | clear register |
+| |
 | 4 | `xor %eax, %eax; mov $imm, %al` | 8-bit values | in `eax` |
 | 4 | `lea $imm8(%other), %r?x` | 64-bit values close to another constant in `other` |
 | 4 | `imul $imm, %other, %r?x` | 64-bit multiples of another constant in `other` | |
@@ -691,8 +694,12 @@ Note: this list may not be exhaustive
 | 4 | `syscall; mov $imm, %cl` | any program offset in a 256-byte window | assuming syscall does nothing |
 | 4 | `mov $5, %al; cpuid` | `eax` = `ebx` = 0x40, `ecx` = 3, `edx` = 0x11 |
 | 4 | `mov $6, %al; cpuid` | `eax` = 4, `ebx` = 0, `ecx` = 1, `edx` = 0 |
+| |
 | 5 | `bts $bit, %r?x` | 64-bit powers of 2 | clear register |
 | 5 | `mov $imm32, %e?x` | 32-bit values | |
+| |
 | 6 | `push $-imm32; pop %r?x` | negative 32-bit values, sign-extended to 64-bit | needs stack |
+| |
 | 7 | `mov $-imm32, %r?x` | negative 32-bit values, sign-extended to 64-bit | |
+| |
 | 10 | `mov $imm64, %r?x` | 64-bit values | |
