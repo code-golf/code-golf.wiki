@@ -515,11 +515,17 @@ Programs are ran as usual by the Linux kernel, meaning that at the start the reg
 
 ## Program structure
 
-The example code is quite a poor example, because it doesn't matter what happens after you write correct output (as long as you don't randomly make extra correct write syscalls), so you don't need to call exit or in fact usually do anything after making the write syscall (if you do, then a one-byte invalid instruction is optimal).
+The example code is quite a poor example, because it doesn't matter what happens after you write correct output (as long as you don't randomly make extra correct write syscalls), so you don't need to call exit or in fact usually do anything after making the write syscall (if you do, then use `hlt`).
 
 You also usually don't need to terminate the argument loop in any way and can thus usually ignore argc, as your solution will generally crash after the last argument since you will pop a null pointer, which is perfectly fine. Furthermore, sometimes you only need to pop and ignore the argument count since it can be fine to pass argv[0] to your argument logic.
 
 You can either compose the whole output in memory and write it, or use multiple write calls.
+
+## Debugging
+
+To debug code, add an `hlt` or `ud2` instruction to have the evaluator fail at that point, dumping register values. If you want to inspect anything, move it to the r8-r15 registers. You can also run the code locally under a debugger such as gdb.
+
+If you see "exit status 31", you probably made a system call with incorrect value.
 
 ## General instruction selection
 
