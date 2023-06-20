@@ -758,3 +758,11 @@ Note: this list may not be exhaustive
 | 7 | `mov $-imm32, %r?x` | negative 32-bit values, sign-extended to 64-bit | |
 | |
 | 10 | `mov $imm64, %r?x` | 64-bit values | |
+
+## Entering 32-bit mode
+
+While by default programs run in 64-bit mode, i.e. with a 64-bit code segment, it is also possible to switch to 32-bit compatibility mode by executing a far jump/call/return to selector 0x23 (or using `sysenter`, which returns in 32-bit mode, but seems unavailable on codegolf's AMD processor), which will make available the 1-byte BCD instructions (AA*, DA*) and the 1-byte encodings for INC and DEC (while of course disabling all 64-bit features).
+
+Unfortunately the shortest code sequence to do so seems to be 6-9 bytes. The base version is `push $0x23; call to32; [...]; to32: .byte 0x48; to64: .byte 0xcb`, using `push $0x33; call to64` to return to 64-bit mode.
+
+It can be shortened to 6 bytes as `.section mytext1, "wax"; push $0x23; .byte 0xe8, 0x1; .section mytext2, "wax"; .byte 0x48, 0xcb` which requires `rax` to be a valid pointer and an even number of bytes to be present in section mytext1 before this: this will result in the call executing `00 00` = `add %al, (%rax)` instructions until the far return in the next section; then the return will be one byte back, so `00 48 cb` = `add %cl,-0x35(%eax)` will be executed, continuing execution after the far return once in 32-bit mode.
