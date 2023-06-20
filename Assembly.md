@@ -505,6 +505,8 @@ mov ch, 2    ; B5 02
 </tr>
 </table>
 
+# Advanced golfing tips
+
 ## Program layout and startup
 
 The program as a whole is always loaded at `0x400000`. However, it's possible to set a start address with `.globl _start; _start:` and it's possible to create extra sections to move the actual bytes in the solution with `.section` directive (you need to use `.section <name>, "wax"` to make them readable, writable and executable). Up to 70 custom sections seem to be supported, allowing to have a section that starts at addresses up to `0x448000` (it's not clear why more than 70 sections don't seem to work); this can be useful if a shorter way of initializing an address is available for such values. Common symbols up to around `.comm x, 0xf78000000` (not clear why there seems to be such a limit) can be declared to enlarge the bss section and thus make a lot of address space usable at no code size cost, but it seems impossible to have any data be placed after the bss section. Note that .text (i.e. the program code) is writable by default unlike normal Linux executables.
