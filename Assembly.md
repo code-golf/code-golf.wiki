@@ -684,6 +684,50 @@ The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction
 
 It's also of course even better to reorder the code to eliminate unconditional jumps. If that's impossible, it's good to see if there are opportunities to reorder the code so that the previously described optimization can be applied.
 
+Here is a script to find appropriate bytes for this:
+```
+#/bin/bash
+asm="$1"
+
+re="$2"
+if test -z "$re"; then
+re='\(bad\)|.byte|\.\.|'"$(tr '\n' ';' <<<"$asm"|sed -re '
+s/\s+/ /g
+s/\s*;\s*/;/g
+s/^;*\s*//
+s/\s*;*$//
+s/;/\n/g
+s/[^^[:space:]]/[&]/g
+s/\n/|/g
+s/([a-zA-Z0-9_]\])\s+(\[[a-zA-Z0-9])/\1\\s+\2/g
+s/([a-zA-Z0-9_]\])\s+(\[[a-zA-Z0-9])/\1\\s+\2/g
+s/([^a-zA-Z0-9_]\])\s*(\[[a-zA-Z0-9])/\1\\s*\2/g
+s/([a-zA-Z0-9_]\])\s*(\[[^a-zA-Z0-9])/\1\\s*\2/g
+s/([^a-zA-Z0-9_]\])\s*(\[[^a-zA-Z0-9])/\1\\s*\2/g
+s/([^a-zA-Z0-9_]\])\s*(\[[^a-zA-Z0-9])/\1\\s*\2/g
+s/\s/\\s*/g
+s/\^/\\^/g
+')"
+fi
+
+echo "All except matching: $re"
+
+out="$(mktemp)"
+if ! as --64 -o "$out" <<<"$asm"; then
+	echo "Input fails to assemble"
+	exit $?
+fi
+
+dis="$(mktemp)"
+for((i=0;i<256;++i)); do
+	echo ".byte $i"$'\n'"$asm"|as --64 -o "$out";
+	dis="$(objdump -d "$out")"
+	if ! grep -qE "$re" <<<"$dis"; then
+		sed -e '/^Disassembly/d; /^\s*$/d; /:\s*file format/d;' <<<"$dis"
+	fi
+done
+```
+
 ## Function calls and bytecode/bitcode interpretation
 
 Function calls are often not efficient, since it takes 5 bytes for CALL, plus possible argument setup: it is often better to structure repeated tasks as a loop and read the input values from an arrays.
