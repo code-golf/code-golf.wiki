@@ -639,11 +639,66 @@ The sign flag can often be used to check for special values.
 
 The `div` and `idiv` instruction are documented to have undefined effect on flags: in fact, it seems they clear all flags except CF, which is preserved. The `imul` instruction is documented to have an undefined effect on non-CF/OF flags; in fact, it seems that it preserves them.
 
+Note that a single `cmp` instruction with `x` lets you discriminate, with only conditional jumps, between `x - 2` (jb/jl/js and jnp), `x - 1` (jb/jl/js and jp), `x` (je), `x + 1` (ja/jg and jnp) and `x + 3` (ja/jg and jp).
+
+Among range of values, a `cmp` with `x` lets you discriminate between numeric intervals like this (assuming `x` between 1 and 0x7f):
+
+| 0..x-1 | x | x..0x7f | 0x80..(0x7f+x) | (0x80+x)..0xff |
+| --- | --- | --- | --- | --- |
+| CF, SF | ZF | | OF | SF |
+| jb | jz | jg | jo | jnb+js |
+| | | | | | 
+| jnz | jz | jnz | jnz | jnz |
+| jc | jnc | jnc | jnc | jnc |
+| jb | jae | jae | jae | jae |
+| jbe | jbe | ja | ja | ja |
+| jle | jle | jg | jle | jle |
+| jl | jge | jge | jl | jl |
+| jno | jno | jno | jo | jno |
+| js | jns | jns | jns | js |
+
+For negative `x` = `0x100 - y`:
+
+| 0..x-0x80 | x-0x7f..0x7f | 0x80..x | x | x..0xff |
+| --- | --- | --- | --- | --- |
+| 0..0x80-y | 0x81-y..0x7f | 0x80..-y | -y | -y..0xff |
+| CF | CF, SF, OF | CF, SF | ZF |  |
+| jna+jns | jo | jl | jz | ja
+| | | | | | 
+| jnz | jnz | jnz | jz | jnz |
+| jc | jc | jc | jnc | jnc |
+| jb | jb | jb | jae | jae |
+| jbe | jbe | jbe | jbe | ja |
+| jge | jge | jl | jge | jge |
+| jg | jg | jle | jle | jg |
+| jno | jo | jno | jno | jno |
+| jns | js | js | jns | jns |
+
+In addition, the parity flag further splits each interval into two sets.
+
 ## Unconditional short forward jumps
 
 The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction. However, it can often be done in one byte by outputting a byte that causes the machine code in the next instruction to change to an instruction that does nothing relevant, possibly setting flags desirably. It's best to try them all with a script; often the `rex`, `mov imm`, `op al, imm` and 0x0f opcodes are good for this.
 
 It's also of course even better to reorder the code to eliminate unconditional jumps. If that's impossible, it's good to see if there are opportunities to reorder the code so that the previously described optimization can be applied.
+
+## Function calls and bytecode/bitcode interpretation
+
+Function calls are often not efficient, since it takes 5 bytes for CALL, plus possible argument setup: it is often better to structure repeated tasks as a loop and read the input values from an arrays.
+
+If that's not straightforward, it's usually possible to first conceptually structure the program as a sequence of function calls, then transform the functions in a single meta-function that dispatches to the functions, then transform the calls to a meta function into a loop that reads data from arrays, and then finally inline everything.
+
+When reading data in this fashion, it can be beneficial to compress the data, effectively creating a bytecode or bitcode interpreter.
+
+In this case, there is of course a tradeoff between a more powerful interpreter that takes more code but allows shorter bytecode and a simpler interpreter with longer bytecode, and a lot of experimentation can be done to find the best tradeoff.
+
+The most generic tradeoff is the one between byte-aligned bytecode (which wastes space if you need than a multiple of 8 bits), word-aligned bitcode (i.e. each opcode is N bits and goes across byte boundaries, but it don't straddle across "word" boundaries where words are usually 16/32/64-bit, or even 128/256/512 with SSE/AVX2/AVX-512 - for instance you can have 5 6-bit opcodes in a 32-bit word, wasting 2 bits every 32), fully unaligned bitcode (which wastes little space, but is the most complex to read) and even forms of arithmetic/range coding (optimal, but most complex, probably not worth it unless there's a hole with a ton of data). 
+
+Here are some tips for using bytecode/bitcode:
+1. It is possible to test and consume a flag by putting it in the low bit and using `shr/sar $1, %reg` followed by testing the carry flag (other shift/rotate instruction work as well); note that `shr` instructions also puts the high bit in the overflow flag and you can test for zero and parity as well
+2. It is possible to split a bitfield with 2 value by shifting it so that the higher part ends up in `ah` and the lower in `al`
+3. It's usually faster to test for the end of bytecode by checking for zero somewhere in the loop rather than using a counter; of course, this requires to engineer the bytecode so that there are no zeroes in normal bytecode. Note that you don't need to specify the final zero as long as the bytecode is at the end of a section
+4. You might to be able to choose the encoding so that the start or end of bytecode is identical to either the end or start of program code or another data constant, so that you can save bytes by overlapping
 
 ## Constructing constants
 
