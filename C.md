@@ -135,34 +135,6 @@ main(){
 }
 ```
 
-## Use `break` instead of `return` to exit loops prematurely
-Instead of:
-```c
-a;
-Testloop(b)
-{
-    for(;a<10;a++)
-        if(a==b)return a;
-}
-main()
-{
-    printf("%i\n", Testloop(5));
-}
-```
-Use:
-```c
-a;
-Testloop(b)
-{
-    for(;a<10;a++)
-        if(a==b)break;
-}
-main()
-{
-    printf("%i\n", Testloop(5));
-}
-```
-
 # Example: print all arguments
 - K&R-style syntax is used to declare the type of `v`, while leaving `c` as implicit int
 - `v` is declared as `int**` instead of `char**`. This works fine as long as we never index `*v` or perform arithmetic on it
