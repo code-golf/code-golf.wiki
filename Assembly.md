@@ -537,7 +537,7 @@ Registers should of course be selected to minimize moves and minimize instructio
 
 These instructions have been reported by either `CatsAreFluffy` or `JakobVarmose` as being used in their solutions: adc, add, and, bsf, bswap, bt, btr, bts, call, cbtw, clc, cld, cltd, cmc, cmova, cmovb, cmovbe, cmovc, cmove, cmovg, cmovl, cmovnc, cmovnz, cmovz, cmp, cmpsb, cqto, dec, div, hlt, idiv, imul, inc, int, ja, jae, jb, jbe, jc, je, jg, jge, jl, jle, jmp, jnc, jne, jno, jnp, jns, jnz, jo, jp, jrcxz, js, jz, lahf, lea, lodsb, lodsl, lodsq, lodsw, loop, loope, loopne, mov, movsb, movsbl, movsl, movsq, movsw, movsxd, movups, movzbl, movzwl, mul, neg, not, or, pcmpistrm, pdep, pop, popcnt, push, rcl, rdrand, ret, sahf, sar, sbb, scasb, scasl, scasq, scasw, setc, sete, setne, setnp, sets, shl, shr, std, stosb, stosl, stosw, sub, syscall, test, xadd, xchg, xlat, xor
 
-Others potentially useful could be: andn, bextr, blsi, blsmsk, blsr, bsr, btc, bzhi, cmpxchg, cmpxchg16b, cpuid, lzcnt, movbe, mulx, pext, popf, pushf, rol, ror, sarx, shld, shlx, shrd, shrx, smsw, tzcnt, xgetbv, xrstor, xsave
+Others potentially useful could be: andn, bextr, blsi, blsmsk, blsr, bsr, btc, bzhi, cmpxchg, cmpxchg16b, cpuid, crc32, lzcnt, movbe, mulx, pext, popf, pushf, rol, ror, sarx, shld, shlx, shrd, shrx, smsw, tzcnt, xgetbv, xrstor, xsave
 
 SSE and VEX/EVEX-encoded instructions can perhaps be useful in some cases.
 
