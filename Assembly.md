@@ -694,11 +694,20 @@ It's also of course even better to reorder the code to eliminate unconditional j
 Here is a script to find appropriate bytes for this:
 ```
 #/bin/bash
+#asm="$(</dev/stdin)"
 asm="$1"
+
+out="$(mktemp)"
+if ! as --64 -o "$out" <<<"$asm"; then
+	echo "Input fails to assemble" >&2
+	exit 1
+fi
+
+disasm="$(objdump --no-show-raw-insn --no-addresses -w -d "$out"|grep -E '^\s+')"
 
 re="$2"
 if test -z "$re"; then
-re='\(bad\)|.byte|\.\.|'"$(tr '\n' ';' <<<"$asm"|sed -re '
+re='\(bad\)|.byte|\.\.|'"$(tr '\n' ';' <<<"$disasm"|sed -re '
 s/\s+/ /g
 s/\s*;\s*/;/g
 s/^;*\s*//
@@ -719,16 +728,9 @@ fi
 
 echo "All except matching: $re"
 
-out="$(mktemp)"
-if ! as --64 -o "$out" <<<"$asm"; then
-	echo "Input fails to assemble"
-	exit $?
-fi
-
-dis="$(mktemp)"
 for((i=0;i<256;++i)); do
 	echo ".byte $i"$'\n'"$asm"|as --64 -o "$out";
-	dis="$(objdump -d "$out")"
+	dis="$(objdump -w -d "$out")"
 	if ! grep -qE "$re" <<<"$dis"; then
 		sed -e '/^Disassembly/d; /^\s*$/d; /:\s*file format/d;' <<<"$dis"
 	fi
