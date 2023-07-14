@@ -817,7 +817,38 @@ Note: this list may not be exhaustive
 | |
 | 10 | `mov $imm64, %r?x` | 64-bit values | |
 
-## Entering 32-bit mode (and 16-bit mode)
+## Using instructions unusually
+
+In addition to writing and reading output and using lookup tables for `xlatb`, string instructions can shorten more general tasks:
+- `rsi` can be incremented with `lods`
+- `rdi` can be incremented with `scas`
+- `rsi` and `rdi` can be both incremented with `cmps`
+- `rep lods` can add `ecx` to `esi`, optionally scaled by 1/2/4/8
+- `rep scas` can add `ecx` to `edi`, optionally scaled by 1/2/4/8
+- `rep cmps` can add `ecx` to both `esi` and `edi`, optionally scaled by 1/2/4/8
+- Reading a byte at `ebx` can be done with `xlatb` if eax is clear
+
+The `loop` instruction can be used to decrement `rcx` preserving flags with a target on the next instruction.
+
+The `cpuid` instruction, especially in the `lahf; cpuid` variant, can be used to clear all main registers at once.
+
+The `syscall` instruction can be used to get the current IP in rcx.
+
+## Special functionality
+
+### BCD integers via the FPU
+
+It's possibly to convert an integer into a packed BCD (meaning that every 4 bits hold a decimal digit) with this code:
+```
+push %rax
+fildq (%rsp)
+fbstp (%rsp)
+pop %rax
+```
+
+There is also `fbld` for the inverse operation
+
+### Entering 32-bit mode (and 16-bit mode)
 
 While by default programs run in 64-bit mode, i.e. with a 64-bit code segment, it is also possible to switch to 32-bit compatibility mode by executing a far jump/call/return to selector 0x23 (or using `sysenter`, which returns in 32-bit mode, but seems unavailable on codegolf's AMD processor), which will make available the 1-byte BCD instructions (AA*, DA*) and the 1-byte encodings for INC and DEC (while of course disabling all 64-bit features).
 
