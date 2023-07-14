@@ -739,9 +739,11 @@ done
 
 ## Function calls and bytecode/bitcode interpretation
 
-Function calls are often not efficient, since it takes 5 bytes for CALL, plus possible argument setup: it is often better to structure repeated tasks as a loop and read the input values from an arrays. Storing the function address in a register allows to make use of the 2-byte register CALL version, although that's also usually likely to be worse than a loop.
+Function calls are in most cases not efficient, since it takes 5 bytes for `call symbol`, plus possible argument setup: it is often better to structure repeated tasks as a loop and read the input values from an arrays.
 
-If that's not straightforward, it's usually possible to first conceptually structure the program as a sequence of function calls, then transform the functions in a single meta-function that dispatches to the functions, then transform the calls to a meta function into a loop that reads data from arrays, and then finally inline everything.
+If using function calls anyway, 2-byte `call *%r?x` is preferable to 5-byte `call symbol`, and so it can be efficient to, using the syscall trick, set up a register pointing to program data and offset it so that it points to the most used function: this will allow to both address your data, if any, relative to that register and call that function with two bytes.
+
+If structuring the repeated tasks as a loop is not straightforward, it's usually possible to first conceptually structure the program as a sequence of function calls, then transform the functions in a single meta-function that dispatches to the functions, then transform the calls to a meta function into a loop that reads data from arrays, and then finally inline everything.
 
 When reading data in this fashion, it can be beneficial to compress the data, effectively creating a bytecode or bitcode interpreter.
 
