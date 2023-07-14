@@ -739,7 +739,7 @@ done
 
 ## Function calls and bytecode/bitcode interpretation
 
-Function calls are often not efficient, since it takes 5 bytes for CALL, plus possible argument setup: it is often better to structure repeated tasks as a loop and read the input values from an arrays.
+Function calls are often not efficient, since it takes 5 bytes for CALL, plus possible argument setup: it is often better to structure repeated tasks as a loop and read the input values from an arrays. Storing the function address in a register allows to make use of the 2-byte register CALL version, although that's also usually likely to be worse than a loop.
 
 If that's not straightforward, it's usually possible to first conceptually structure the program as a sequence of function calls, then transform the functions in a single meta-function that dispatches to the functions, then transform the calls to a meta function into a loop that reads data from arrays, and then finally inline everything.
 
