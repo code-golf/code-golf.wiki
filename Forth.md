@@ -42,6 +42,7 @@ This loop behaves similarly to `do ... loop`. It takes the top value from the st
 
 - `/mod` performs a div-mod that splits a number into `n%x` and `n/x`
 - `1+` and `1-` saves a byte over `1 +` and `1 -`
+- `2*` and `2/` saves a byte over `2 *` and `2 -`
 - **Double-cell words used on integers**
   - `d+` takes two four integers from the stack `a b c d` and returns `a+c b+d`
   - `m+` takes three integers from the stack `a b c` and returns `a+c b`
@@ -50,3 +51,13 @@ This loop behaves similarly to `do ... loop`. It takes the top value from the st
 
  - The `'c` prefix defines a number whose value is equal to the ASCII value of `c`. This can save a byte on 3-digit integers (e.g. `100 -> 'd`)
  - The `$` prefix denotes a hexadecimal integer, which may help on sufficiently large integer constants (e.g. `100 -> $64`)
+ - An integer literal with a decimal point on the end adds a zero to the stack (e.g. `9 0` -> `9.`)
+
+## Substitutions
+
+ - `CELLS` is (usually) equivalent to `8 *`
+ - `DROP` might be replaceable by `+`, `-`, `*`, `max`, or `min` depending on what assumptions can be made about the top 2 values on the stack.
+
+## Strings
+
+You can print a string using `." Hello"` or put it on the stack using `s" Hello"` (There must be a space between the first double quote and the start of your string). To use backslash escapes inside a string literal, precede the first double quote with a backslash, e.g. `.\" Hi\nBye"` or `s\" Hi\nBye"`
