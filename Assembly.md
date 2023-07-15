@@ -776,17 +776,19 @@ Note: this list may not be exhaustive
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
 | 1 | `cltd` | 0 | in `edx`, if `eax` is zero or positive |
+| 1 | `pop %r?x` | 1 | needs stack, only if there are no input arguments, only once |
 | 2 | `syscall` | `rip` | in `rcx`, also sets `r11` to 0x202 or the flag register |
 | 2 | `xor %e?x, %e?x` | 0 | |
 | 2 | `dec %e?x` | -1 (32-bit) | clear register |
 | 2 | `sbb %e?x, %e?x` | -1 (32-bit) | if the carry flag is set |
 | 3 | `stc; sbb %e?x, %e?x` | -1 (32-bit) | |
+| 3 | `lahf; cpuid` | zeroes in `eax`, `ebx`, `ecx`, `edx` |
+| 3 | `imul $imm, %other, %e?x` | 32-bit multiples of another constant in `other` | |
 
 ### Other patterns
 
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
-| 1 | `pop %r?x` | 1 | needs stack, only if there are no input arguments, only once |
 | 1 | `cltd` | -1 | in `edx`, if `eax` is negative |
 | 1 | `lahf` | 2 plus flags | in `ah`, if all clear or the flag register value otherwise |
 | |
@@ -803,9 +805,7 @@ Note: this list may not be exhaustive
 | 3 | `dec %r?x` | -1 (64-bit) | clear register |
 | 3 | `mov $imm, %al; cwtl` | 8-bit values | in `eax`, if `ah` is clear |
 | 3 | `lea $imm8(%other), %e?x` | 32-bit values close to another constant in `other` |
-| 3 | `imul $imm, %other, %e?x` | 32-bit multiples of another constant in `other` | |
 | 3 | `stc; pushf; pop %r?x` | 0x203 plus flags | |
-| 3 | `lahf; cpuid` | zeroes in `eax`, `ebx`, `ecx`, `edx` |
 | 3 | `smsw %e?x` | 0x80050033 | (in common OSes) |
 | 3 | `rdpkru` | 0x55555554 | in `eax`, if `ecx` clear (OS-dependent?) |
 | 3 | `str %e?x` | 0x40 | (OS-dependent?) |
