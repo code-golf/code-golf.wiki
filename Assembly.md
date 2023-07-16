@@ -658,6 +658,8 @@ This code will parse a tuple of integers separated by space and terminated by ne
 for_number_in_input:
 cltd
 
+# use mov %edx, %e?x for just 2 numbers
+
 for_digit_in_input_number:
 lodsb
 sub $'0', %al
@@ -667,13 +669,14 @@ add %eax, %edx
 jmp for_digit_in_input_number
 break_digit_in_input_number:
 
-push %rdx
+push %rdx # delete this for just 2 numbers
 
 # or loop for_number_in_input
 cmp $'\n'-'0', %al
 jne for_number_in_input
 
 # pop as many numbers as are present in the input
+# or have them already in %edx and %e?x for just 2 numbers
 pop %rbx
 pop %rdx
 ```
