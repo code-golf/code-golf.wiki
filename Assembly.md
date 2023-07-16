@@ -672,7 +672,8 @@ pop %rdx
 String hashing can be done with `crc32` or with FNV hashing.
 
 ## Common tasks and optimizations
-### Loops
+### Control flow
+#### Loops
 
 There are 3 main ways to loop for a given number of iterations:
 1. Backwards with `loop`. This is the shortest, but can only loop backwards in `ecx` with 0 excluded, and doesn't set flags in the decrement. You can also get a conditional exit for free with `loopne`/`loope`.
@@ -683,7 +684,7 @@ It's also possible to loop until a stop condition (if there is no natural condit
 1. With a normal conditional jump
 2. Using `loopne` to get a free `rcx`/`ecx` decrement - note that you can use .byte 0x67 before the `loopne` to get a 32-bit decrement (this goes well with backwards `int $0x80` output starting at 4GB)
 
-### Conditional jumps and flags
+#### Conditional jumps and flags
 
 It's possible to shorten conditional branches in several ways:
 - Put the value in `rcx` and use `jrcxz` or `loop`
@@ -744,7 +745,7 @@ For negative `x` = `0x100 - y`:
 
 In addition, the parity flag further splits each interval into two sets.
 
-### Unconditional short forward jumps
+#### Unconditional short forward jumps
 
 The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction. However, it can often be done in one byte by outputting a byte that causes the machine code in the next instruction to change to an instruction that does nothing relevant, possibly setting flags desirably. It's best to try them all with a script; often the `rex`, `mov imm`, `op al, imm` and 0x0f opcodes are good for this.
 
@@ -796,7 +797,7 @@ for((i=0;i<256;++i)); do
 done
 ```
 
-### Non-short jumps
+#### Non-short jumps
 
 In long programs, some jumps may have a displacement outside the -128 to 127 bytes range, which will result in a 5-byte instruction instead of a 2-byte one.
 
@@ -807,7 +808,7 @@ You can try to solve the issue as follows:
 4. Save the jump destination by executing a syscall earlier at the jump destination and then using `jCC *%rcx`
 5. Have a data table start in the trailing `ff` bytes of the jump
 
-### Function calls and bytecode/bitcode interpretation
+#### Function calls and bytecode/bitcode interpretation
 
 Function calls are in most cases not efficient, since it takes 5 bytes for `call symbol`, plus possible argument setup: it is often better to structure repeated tasks as a loop and read the input values from an arrays.
 
@@ -826,6 +827,25 @@ Here are some tips for using bytecode/bitcode:
 2. It is possible to split a bitfield with 2 value by shifting it so that the higher part ends up in `ah` and the lower in `al`
 3. It's usually faster to test for the end of bytecode by checking for zero somewhere in the loop rather than using a counter; of course, this requires to engineer the bytecode so that there are no zeroes in normal bytecode. Note that you don't need to specify the final zero as long as the bytecode is at the end of a section
 4. You might to be able to choose the encoding so that the start or end of bytecode is identical to either the end or start of program code or another data constant, so that you can save bytes by overlapping
+
+### Copying or moving values between registers
+
+| Bytes | Instruction | Values | Side effect | Condition |
+| --- | --- | --- | --- | --- |
+| **1** | **`xchg %e?x, %eax`** | **32-bit values** | **exchanges data** | **only to/from `eax`** |
+| 2 | `xchg %e?x, %e?x` | 32-bit values | exchanges data | |
+| **2** | **`push %r?x; pop %r?x`** | **64-bit values** | | **needs stack** |
+| 2 | `mov %?[lh], %?[lh]` | 8-bit values | | |
+| 2 | `mov %e?x, %e?x` | 32-bit values | | |
+| 2 | `lea (%r?x), %e?x` | 32-bit values | | |
+| 2 | `add/or/xor %e?x, %e?x` | 32-bit values | sets flags | clear register |
+| 2 | `add/or/xor %?[lh], %?[lh]` | 8-bit values | sets flags | clear register |
+| 3 | `mov %r?x, %r?x` | 64-bit values | | |
+| 3 | `lea (%r?x), %r?x` | 64-bit values | | |
+| 3 | `add/or/xor %r?x, %r?x` | 64-bit values | sets flags | clear register |
+| 3 | `xchg %r?x, %r?x` | 64-bit values | exchanges data | |
+| 3 | `movzbl/movsbl %?[lh], %e?x` | 8-bit into 32-bit values | | |
+| 4 | `movsx %?[lh], %r?x` | 8-bit into 64-bit values | | |
 
 ### Constructing constants
 
