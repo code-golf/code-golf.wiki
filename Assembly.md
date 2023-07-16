@@ -835,7 +835,8 @@ Here are some tips for using bytecode/bitcode:
 | **1** | **`xchg %e?x, %eax`** | **32-bit values** | **exchanges data** | **only to/from `eax`** |
 | 2 | `xchg %e?x, %e?x` | 32-bit values | exchanges data | |
 | **2** | **`push %r?x; pop %r?x`** | **64-bit values** | | **needs stack** |
-| 2 | `mov %?[lh], %?[lh]` | 8-bit values | | |
+| 2 | `xchg %r?x, %rax` | 64-bit values | exchanges data | only to/from `rax` |
+| **2** | **`mov %?[lh], %?[lh]`** | **8-bit values** | | |
 | 2 | `mov %e?x, %e?x` | 32-bit values | | |
 | 2 | `lea (%r?x), %e?x` | 32-bit values | | |
 | 2 | `add/or/xor %e?x, %e?x` | 32-bit values | sets flags | clear register |
