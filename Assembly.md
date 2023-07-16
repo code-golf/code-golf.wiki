@@ -857,7 +857,7 @@ Here are some tips for using bytecode/bitcode:
 | |
 | 4 | `movzbw/movsbw %?[lh], %r?x` | 8-bit into 16-bit values | extends | |
 | 4 | `movsbq %?[lh], %r?x` | 8-bit into 64-bit values | extends | |
-| 4 | `movswq %?x, %e?x` | 16-bit into 32-bit values | extends | |
+| 4 | `movswq %?x, %r?x` | 16-bit into 64-bit values | extends | |
 
 ### Constructing constants
 
