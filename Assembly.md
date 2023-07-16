@@ -579,7 +579,9 @@ The output can be put in many places, which are mostly chosen so that initializi
 
 Note that placements on the stack and at 4GB going forwards consist of 64-bit addresses that don't fit in 32 bits, which means that you must use syscall instead of int 0x80 and you must increment/decrement with REX prefixes or string instructions.
 
-## Writing integers
+## Common subroutines
+
+### Writing integers
 
 When writing integers, it's usually a good idea to write the output backwards, since it makes the routine easier.
 
@@ -611,7 +613,47 @@ sub %esi, %edx
 syscall
 ```
 
-More efficient versions can be possible in special cases.
+If the output is overwritten multiple times, the xchg needs to be replaced or augmented with `cltd` to clear `edx` (or something to clear `ah` if using 8-bit division)
+
+Possible variants:
+- Can use 8-bit division `div %bl` instead of `div %ebx`
+- Can put '\n' in `bh` and the number in `bl` and copy them both to `eax` with a `mov %ebx, %eax`
+- Can put the output pointer in `ecx`, use `int 0x80` to print and use `loopne` to decrement and exit at the same time
+- Can change the order of instructions in the loop, possibly using `cmp $1, %eax` to use the carry flag and thread it through other operations
+
+### Parsing integers
+
+This code will parse a tuple of integers separated by space and terminated by newline; variants are possible.
+
+```
+# mov $..., %cl
+
+for_number_in_input:
+xor %ebx, %ebx
+
+for_digit_in_input_number:
+lodsb
+sub $'0', %al
+jb break_digit_in_input_number
+imul $10, %ebx, %ebx
+add %eax, %ebx
+jmp for_digit_in_input_number
+break_digit_in_input_number:
+
+push %rbx
+
+# or loop for_number_in_input
+cmp $'\n'-'0', %al
+jne for_number_in_input
+
+# pop as many numbers as are present in the input
+pop %rbx
+pop %rdx
+```
+
+### String hashing
+
+String hashing can be done with `crc32` or with FNV hashing.
 
 ## Loops
 
