@@ -567,7 +567,7 @@ There are 3 ways to make a `write` syscall: `syscall`, `int 0x80` and `sysenter`
 
 `sysenter`, which is probably not useful, is like int 0x80, but it returns to an address in the vdso with code that pops three registers and returns.
 
-In argument-less holes, the 1 constant can be created with a simple `pop rdi'. The length can be computed by subtraction, or alternatively the length can be constant and the start can be computed by subtraction if needed. When starting the output at -1 (32-bit), if an extra byte is written, the length can then be computed by simply copying the output end pointer to the `rdx` register (since the subtraction would be subtracting zero after adjusting for the extra byte written).
+In argument-less holes, the 1 constant can be created with a simple `pop rax`. The length can be computed by subtraction, or alternatively the length can be constant and the start can be computed by subtraction if needed. When starting the output at -1 (32-bit), if an extra byte is written, the length can then be computed by simply copying the output end pointer to the `rdx` register (since the subtraction would be subtracting zero after adjusting for the extra byte written).
 
 ### Reading the input and writing the output in memory
 
