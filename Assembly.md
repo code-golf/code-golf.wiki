@@ -842,14 +842,22 @@ Here are some tips for using bytecode/bitcode:
 | 2 | `lea (%r?x), %e?x` | 32-bit values | | |
 | 2 | `add/or/xor %e?x, %e?x` | 32-bit values | sets flags | clear register |
 | 2 | `add/or/xor %?[lh], %?[lh]` | 8-bit values | sets flags | clear register |
+| 2 | (`movsxd %e?x, %e?x`) | 32-bit values | | (encode with .byte, not supported by defasm) |
 | |
 | 3 | `mov %r?x, %r?x` | 64-bit values | | |
 | 3 | `lea (%r?x), %r?x` | 64-bit values | | |
 | 3 | `add/or/xor %r?x, %r?x` | 64-bit values | sets flags | clear register |
 | 3 | `xchg %r?x, %r?x` | 64-bit values | exchanges data | |
-| 3 | `movzbl/movsbl %?[lh], %e?x` | 8-bit into 32-bit values | | |
+| 3 | `mov %?x, %?x` | 16-bit values | | |
+| 3 | `add/or/xor %?x, %?x` | 16-bit values | sets flags | clear register |
+| 3 | `xchg %?x, %?x` | 16-bit values | exchanges data | |
+| 3 | `movzbl/movsbl %?[lh], %e?x` | 8-bit into 32-bit values | extends | |
+| 3 | `movslq %?[lh], %r?x` | 32-bit into 64-bit values | extends | |
+| 3 | `movzwl/movswl %?x, %e?x` | 16-bit into 32-bit values | extends | |
 | |
-| 4 | `movsx %?[lh], %r?x` | 8-bit into 64-bit values | | |
+| 4 | `movzbw/movsbw %?[lh], %r?x` | 8-bit into 16-bit values | extends | |
+| 4 | `movsbq %?[lh], %r?x` | 8-bit into 64-bit values | extends | |
+| 4 | `movswq %?x, %e?x` | 16-bit into 32-bit values | extends | |
 
 ### Constructing constants
 
