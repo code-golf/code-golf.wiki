@@ -656,18 +656,18 @@ This code will parse a tuple of integers separated by space and terminated by ne
 # mov $..., %cl
 
 for_number_in_input:
-xor %ebx, %ebx
+cltd
 
 for_digit_in_input_number:
 lodsb
 sub $'0', %al
 jb break_digit_in_input_number
-imul $10, %ebx, %ebx
-add %eax, %ebx
+imul $10, %edx, %edx
+add %eax, %edx
 jmp for_digit_in_input_number
 break_digit_in_input_number:
 
-push %rbx
+push %rdx
 
 # or loop for_number_in_input
 cmp $'\n'-'0', %al
