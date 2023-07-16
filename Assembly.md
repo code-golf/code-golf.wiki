@@ -507,13 +507,14 @@ mov ch, 2    ; B5 02
 
 # Advanced golfing tips
 
-## Program layout and startup
+## General information
+### Program layout and startup
 
 The program as a whole is always loaded at `0x400000`. However, it's possible to set a start address with `.globl _start; _start:` and it's possible to create extra sections to move the actual bytes in the solution with `.section` directive (you need to use `.section <name>, "wax"` to make them readable, writable and executable). Up to 70 custom sections seem to be supported, allowing to have a section that starts at addresses up to `0x448000` (it's not clear why more than 70 sections don't seem to work); this can be useful if a shorter way of initializing an address is available for such values. Common symbols up to around `.comm x, 0xf78000000` (not clear why there seems to be such a limit) can be declared to enlarge the bss section and thus make a lot of address space usable at no code size cost, but it seems impossible to have any data be placed after the bss section. Note that .text (i.e. the program code) is writable by default unlike normal Linux executables.
 
 Programs are ran as usual by the Linux kernel, meaning that at the start the registers are zeroed except for %esp (as better described in the x86-64 psABI), the stack contains argc (1 for no argument), then argv[0] which is always "/tmp/asm" and then the pointers to the arguments terminated by 0, followed by another 0 due to no environment being present, then the ELF auxiliary entries. The arguments starting with argv[0] are laid out sequentially in memory separated by '\0', starting at a variable offset after the end of the ELF auxilary entries on the stack and after the arguments, the null-terminated executable name, "/tmp/asm" is present, followed by 8 null bytes and then the stack ends and access past that point will cause a page fault.
 
-## Program structure
+### Program structure
 
 The example code is quite a poor example, because it doesn't matter what happens after you write correct output (as long as you don't randomly make extra correct write syscalls), so you don't need to call exit or in fact usually do anything after making the write syscall (if you do, then use `hlt`).
 
@@ -521,13 +522,13 @@ You also usually don't need to terminate the argument loop in any way and can th
 
 You can either compose the whole output in memory and write it, or use multiple write calls.
 
-## Debugging
+### Debugging
 
 To debug code, add an `hlt` or `ud2` instruction to have the evaluator fail at that point, dumping register values. If you want to inspect anything, move it to the r8-r15 registers. You can also run the code locally under a debugger such as gdb.
 
 If you see "exit status 31", you probably made a system call with incorrect value.
 
-## General instruction selection
+### General instruction selection
 
 Optimal code will usually be composed mostly of 1 and 2-byte instructions, and 3+ bytes instructions should be checked for optimization opportunities.
 
@@ -541,7 +542,8 @@ Others potentially useful could be: andn, bextr, blsi, blsmsk, blsr, bsr, btc, b
 
 SSE and VEX/EVEX-encoded instructions can perhaps be useful in some cases.
 
-## Writing output from memory to stdout
+## Options for main program tasks
+### Writing output from memory to stdout
 
 There are 3 ways to make a `write` syscall: `syscall`, `int 0x80` and `sysenter`.
 
@@ -553,7 +555,7 @@ There are 3 ways to make a `write` syscall: `syscall`, `int 0x80` and `sysenter`
 
 In argument-less holes, the 1 constant can be created with a simple `pop rdi'. The length can be computed by subtraction, or alternatively the length can be constant and the start can be computed by subtraction if needed. When starting the output at -1 (32-bit), if an extra byte is written, the length can then be computed by simply copying the output end pointer to the `rdx` register (since the subtraction would be subtracting zero after adjusting for the extra byte written).
 
-## Reading the input and writing the output in memory
+### Reading the input and writing the output in memory
 
 There are a few ways to access memory sequentially, to read the input or write the output. Usually string instructions are the best for reading input, while the output depends on the exact hole.
 
@@ -564,7 +566,7 @@ There are a few ways to access memory sequentially, to read the input or write t
 
 If writing backwards, not using a separate index registers can save code in the syscall by using `rsi` as the register. If writing forwards, using a separate index register can save code in the write syscall if using `rsi` as the immutable start offset,
 
-## Placing the output in memory
+### Placing the output in memory
 
 The output can be put in many places, which are mostly chosen so that initializing the address is cheaper than the simple 5-byte immediate load. Also, if you have a precomputed table, you may want to put the table at the end of the program, followed by the output buffer with index-based addressing, so that a single register can access both the table and the output.
 
@@ -655,7 +657,8 @@ pop %rdx
 
 String hashing can be done with `crc32` or with FNV hashing.
 
-## Loops
+## Common tasks and optimizations
+### Loops
 
 There are 3 main ways to loop for a given number of iterations:
 1. Backwards with `loop`. This is the shortest, but can only loop backwards in `ecx` with 0 excluded, and doesn't set flags in the decrement. You can also get a conditional exit for free with `loopne`/`loope`.
@@ -666,7 +669,7 @@ It's also possible to loop until a stop condition (if there is no natural condit
 1. With a normal conditional jump
 2. Using `loopne` to get a free `rcx`/`ecx` decrement - note that you can use .byte 0x67 before the `loopne` to get a 32-bit decrement (this goes well with backwards `int $0x80` output starting at 4GB)
 
-## Conditional jumps and flags
+### Conditional jumps and flags
 
 It's possible to shorten conditional branches in several ways:
 - Put the value in `rcx` and use `jrcxz` or `loop`
@@ -727,7 +730,7 @@ For negative `x` = `0x100 - y`:
 
 In addition, the parity flag further splits each interval into two sets.
 
-## Unconditional short forward jumps
+### Unconditional short forward jumps
 
 The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction. However, it can often be done in one byte by outputting a byte that causes the machine code in the next instruction to change to an instruction that does nothing relevant, possibly setting flags desirably. It's best to try them all with a script; often the `rex`, `mov imm`, `op al, imm` and 0x0f opcodes are good for this.
 
@@ -779,7 +782,7 @@ for((i=0;i<256;++i)); do
 done
 ```
 
-## Function calls and bytecode/bitcode interpretation
+### Function calls and bytecode/bitcode interpretation
 
 Function calls are in most cases not efficient, since it takes 5 bytes for `call symbol`, plus possible argument setup: it is often better to structure repeated tasks as a loop and read the input values from an arrays.
 
@@ -799,11 +802,11 @@ Here are some tips for using bytecode/bitcode:
 3. It's usually faster to test for the end of bytecode by checking for zero somewhere in the loop rather than using a counter; of course, this requires to engineer the bytecode so that there are no zeroes in normal bytecode. Note that you don't need to specify the final zero as long as the bytecode is at the end of a section
 4. You might to be able to choose the encoding so that the start or end of bytecode is identical to either the end or start of program code or another data constant, so that you can save bytes by overlapping
 
-## Constructing constants
+### Constructing constants
 
 Note: this list may not be exhaustive
 
-### Common generic patterns
+#### Common generic patterns
 
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
@@ -813,7 +816,7 @@ Note: this list may not be exhaustive
 | 5 | `mov $imm32, %e?x` | 32-bit values | |
 | 10 | `mov $imm64, %r?x` | 64-bit values | |
 
-### Common patterns for specific constants
+#### Common patterns for specific constants
 
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
@@ -827,7 +830,7 @@ Note: this list may not be exhaustive
 | 3 | `lahf; cpuid` | zeroes in `eax`, `ebx`, `ecx`, `edx` |
 | 3 | `imul $imm, %other, %e?x` | 32-bit multiples of another constant in `other` | |
 
-### Other patterns
+#### Other patterns
 
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
@@ -871,7 +874,7 @@ Note: this list may not be exhaustive
 | |
 | 7 | `mov $-imm32, %r?x` | negative 32-bit values, sign-extended to 64-bit | |
 
-## Using instructions unusually
+### Using instructions unusually
 
 In addition to writing and reading output and using lookup tables for `xlatb`, string instructions can shorten more general tasks:
 - `rsi` can be incremented with `lods`
