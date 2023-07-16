@@ -691,7 +691,7 @@ It's possible to shorten conditional branches in several ways:
 - Replace a `mov` into a cleared register with an `add`, `or`, `xor` or possibly `adc` so that flags are set for free
 - Reuse flags generated from a previous operation instead of doing `test` or `cmp`
 - `test` a register with itself instead of using `cmp` with 0 when checking for 0
-- Use `ror $1` to check the lowest bit instead of `test $1`, if possible
+- Use `shr $1`, `ror $1` or `rcr $1` to check the lowest bit instead of `test $1`, if possible. `shr $1` can be useful because it also clears it.
 - Use `loope` or `loopne` to get a free `rcx`/`ecx` decrement in addition to a je/jne jump - note that you can use .byte 0x67 before the `loopne` to get a 32-bit decrement
 
 Flags can be saved and restored with `pushf`/`popf` or `sahf`/`lahf`.
@@ -728,9 +728,9 @@ Among range of values, a `cmp` with `x` lets you discriminate between numeric in
 
 For negative `x` = `0x100 - y`:
 
-| 0..x-0x80 | x-0x7f..0x7f | 0x80..x | x | x..0xff |
+| 0..x-0x81 | x-0x80..0x7f | 0x80..x | x | x..0xff |
 | --- | --- | --- | --- | --- |
-| 0..0x80-y | 0x81-y..0x7f | 0x80..-y | -y | -y..0xff |
+| 0..0x7f-y | 0x80-y..0x7f | 0x80..-y | -y | -y..0xff |
 | CF | CF, SF, OF | CF, SF | ZF |  |
 | jna+jns | jo | jl | jz | ja
 | | | | | | 
@@ -744,6 +744,10 @@ For negative `x` = `0x100 - y`:
 | jns | js | js | jns | jns |
 
 In addition, the parity flag further splits each interval into two sets.
+
+Applying the above, you can for instance:
+- Match 0, 1, 2, 3, 5, 0x80, 0x81, 0x82, 0x83 with a single cmp with 2, then 4, 6, 7, 8, 10, 0x85, 0x86, 0x87, 0x88 with a cmp with 7 and so on
+- Match 0x7a, 0x7b, 0x7c, 0x7d, 0xfa, 0xfb, 0xfc, 0xfd, 0xff with a single cmp with 0xfc.
 
 #### Unconditional short forward jumps
 
