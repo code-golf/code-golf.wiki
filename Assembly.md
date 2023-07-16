@@ -577,7 +577,7 @@ The output can be put in many places, which are mostly chosen so that initializi
 5. On the stack from the stack pointer. This requires 0 bytes for initialization if using `rsp` as index, or 2 bytes to move `rsp` to another register (using `push %rsp; pop %r?p`)
 6. At the end of the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (use `.globl _start; _start` right before the final `syscall` and then `jmp` to the actual code; the `syscall` will set `rcx` to the address after the `syscall`), 4 with the syscall trick plus a move, or 5 bytes for a 32-bit immediate load.
 7. Overwriting the program code. This requires 2 bytes for initialization in `rcx` with the syscall trick (start the program with a `syscall`), or 4 with the syscall trick plus a move or with `bts $22, %reg`
-8. At some other easily constructible 32-bit address, using `.comm x, 0xf78000000` to make it valid. There are lots of ways to do this, such as the 3-byte `add $-128, %reg`, 4-byte `bts $23, %reg`, the 2-byte `cpuid`, 3-byte `imul imm, reg, reg`, etc.
+8. At some other easily constructible 32-bit address, using `.comm x, 0xf78000000` to make it valid. The main way is to get the one address with either `mov %esp, %e?x` or `dec e?x` and then double it with `lea (%r?x, %r?x), %e?x` or similar. There are a lot of other ways to do this, such as the 3-byte `add $-128, %reg`, 4-byte `bts $23, %reg`, the 2-byte `cpuid`, 3-byte `imul imm, reg, reg`, etc.
 
 Note that placements on the stack and at 4GB going forwards consist of 64-bit addresses that don't fit in 32 bits, which means that you must use syscall instead of int 0x80 and you must increment/decrement with REX prefixes or string instructions.
 
