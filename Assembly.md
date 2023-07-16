@@ -603,10 +603,19 @@ When writing integers, it's usually a good idea to write the output backwards, s
 
 This is an example of a routine that prints a number backwards (from JakobVarmose, modified) with a newline:
 ```
+# required at the start of the file
 .comm x, 0xf78000000
+
+# sample code
 mov $123456789, %eax
+
+# only needed if edx != 0
+cltd 
+
+# initialization
 mov $10, %bl
 
+# start of the subroutine
 # if you need to print 0
 dec %esi
 mov %bl, (%rsi)
@@ -615,14 +624,16 @@ mov %bl, (%rsi)
 ## turn div %ebx into test %dh, %bh, use first iteration to print the \n
 # .byte 0x84
 
-l1:
+# inner loop
+for_digit_in_num:
 div %ebx
 dec %esi
 or $'0', %dl
 xchg %dl, (%rsi)
 test %eax, %eax
-jnz l1
+jnz for_digit_in_num
 
+# sample code to print it
 mov $1, %al
 mov %eax, %edi
 sub %esi, %edx
@@ -635,7 +646,7 @@ Possible variants:
 - Can use 8-bit division `div %bl` instead of `div %ebx`
 - Can put '\n' in `bh` and the number in `bl` and copy them both to `eax` with a `mov %ebx, %eax`
 - Can put the output pointer in `ecx`, use `int 0x80` to print and use `loopne` to decrement and exit at the same time
-- Can change the order of instructions in the loop, possibly using `cmp $1, %eax` to use the carry flag and thread it through other operations
+- Can change the order of instructions in the loop, possibly using `cmp $1, %eax` to use the carry flag and thread it through other operations that don't affect it
 
 ### Parsing integers
 
