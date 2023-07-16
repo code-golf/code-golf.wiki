@@ -55,6 +55,7 @@ This loop behaves similarly to `do ... loop`. It takes the top value from the st
 
 ## Substitutions
 
+ - `UNDER+` is equivalent to `0 d+`
  - `CELLS` is (usually) equivalent to `8 *`
  - `DROP` might be replaceable by `+`, `-`, `*`, `max`, or `min` depending on what assumptions can be made about the top 2 values on the stack.
 
