@@ -563,7 +563,7 @@ There are 3 ways to make a `write` syscall: `syscall`, `int 0x80` and `sysenter`
 
 `syscall` is the default one, works with 64-bit addresses, and needs `eax` = `edi` = 1, `esi` = buffer, `edx` = length. It sets `rcx` to the return `rip` value and `r12` to the return flags value, and `rax` to the return value (which is the length assuming it succeeded)
 
-`int 0x80` is the other main one, only works with 32-bit addresses, and needs `eax` = 4, `edi` = 1, `ecx` = buffer, `edx` = length. It doesn't support 64-bit addresses, but has the advantage of not clobbering extra registers, which can be better if you call it in a loop.
+`int 0x80` is the other main one, only works with 32-bit addresses, and needs `eax` = 4, `ebx` = 1, `ecx` = buffer, `edx` = length. It doesn't support 64-bit addresses, but has the advantage of not clobbering extra registers, which can be better if you call it in a loop.
 
 `sysenter`, which is probably not useful, is like int 0x80, but it returns to an address in the vdso with code that pops three registers and returns.
 
