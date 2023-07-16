@@ -542,6 +542,20 @@ Others potentially useful could be: andn, bextr, blsi, blsmsk, blsr, bsr, btc, b
 
 SSE and VEX/EVEX-encoded instructions can perhaps be useful in some cases.
 
+### Hole solving workflow
+
+1. If the algorithm is complex or you are unsure about it, you may write a solution in C (or perhaps Rust or Zig) first until it works. You can also compile it to assembly to get a first version, even though this is less useful than it seems as you will have to mostly rewrite it anyway to be competitive. When compiling, try both gcc and clang, try both 64-bit and 32-bit (to force it to not use the 64-bit registers that need a prefix) and try different optimization levels.
+2. Find the most similar hole you have solved and copy the code, removing the hole-specific details
+3. Write your solution until it works (this is the "draw the rest of the owl" part). When writing code, mark any instructions that may not be necessary or could be shortened with a comment (mostly instructions that clear registers or initialize them and could be shortened if the register happens to be clear or have the upper bits clear). Possibly write a comment describing what registers are used for. This might involve writing and running an extra program to generate data if applicable.
+4. If your solution unexpectedly doesn't work, debug it as described in the "debugging" section and correct it until it works
+5. For each of the instructions you marked and any others you notice, try to delete them one by one and see if the solution still works (you could also write a script that tries to delete every single instruction in the program)
+6. Check the code for any extra unnecessary address size, REX prefix or debugging code and remove them
+7. Check if it is possible to shorten the code by reallocating registers
+8. Check any instruction longer than 2 bytes for optimization opportunities, and look for other optimization opportunities like the ones described in this page
+9. Check any unconditional jumps, reorganize the code flow so that they jump forwards, and then replace them with disabling bytes as described in "unconditional forward jumps"
+10. Check whether any constant data can be changed to start or end within another constant, within the program code or within the zeroes before and after a section (you may need to create extra sections to have zeroes before)
+11. Check for any jumps that are longer than 2 bytes due to having a displacement outside -128 to 127 and fix them as described in "Long jumps"
+
 ## Options for main program tasks
 ### Writing output from memory to stdout
 
@@ -781,6 +795,17 @@ for((i=0;i<256;++i)); do
 	fi
 done
 ```
+
+### Non-short jumps
+
+In long programs, some jumps may have a displacement outside the -128 to 127 bytes range, which will result in a 5-byte instruction instead of a 2-byte one.
+
+You can try to solve the issue as follows:
+1. Rearrange (or optimize!) the program so that you don't have jumps that are so long
+2. Change the jump to jump to another jump so that both jumps are short. This only needs 2 or 4 bytes, but you need an existing jump to the same destination or a place to put the jump without needing to jump around or disable it.
+3. Compute the jump destination by setting the lower byte in a register holding an instruction pointer and then using the "jCC *%r?x" jump instruction variant. This is particularly useful for the backward jump that closes the argument loop.
+4. Save the jump destination by executing a syscall earlier at the jump destination and then using `jCC *%rcx`
+5. Have a data table start in the trailing `ff` bytes of the jump
 
 ### Function calls and bytecode/bitcode interpretation
 
