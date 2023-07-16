@@ -672,6 +672,7 @@ break_digit_in_input_number:
 push %rdx # delete this for just 2 numbers
 
 # or loop for_number_in_input
+# can often just use jp here instead of cmp; jne
 cmp $'\n'-'0', %al
 jne for_number_in_input
 
