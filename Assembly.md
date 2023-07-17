@@ -540,6 +540,8 @@ These instructions have been reported by either `CatsAreFluffy`, `JakobVarmose` 
 
 Others potentially useful could be: andn, bextr, blsi, blsmsk, blsr, bsr, btc, bzhi, cmpxchg16b, lzcnt, movbe, mulx, pext, sarx, shld, shlx, shrd, shrx, smsw, tzcnt, xgetbv, xrstor, xsave
 
+The following directives can be useful: .ascii, .asciz, .byte, .comm, .data, .globl _start, .long, .word, .section
+
 SSE and VEX/EVEX-encoded instructions can perhaps be useful in some cases.
 
 ### Hole solving workflow
