@@ -724,7 +724,7 @@ table: .byte s_ - S, s0 - S, s1 - S
 #### With a table of start offsets
 
 ```
-S = 0
+S: # must be at offset 0
 
 s0: .ascii "a"
 s1: .ascii "bcd"
