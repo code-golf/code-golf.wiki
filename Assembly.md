@@ -847,6 +847,55 @@ Here are some tips for using bytecode/bitcode:
 3. It's usually faster to test for the end of bytecode by checking for zero somewhere in the loop rather than using a counter; of course, this requires to engineer the bytecode so that there are no zeroes in normal bytecode. Note that you don't need to specify the final zero as long as the bytecode is at the end of a section
 4. You might to be able to choose the encoding so that the start or end of bytecode is identical to either the end or start of program code or another data constant, so that you can save bytes by overlapping
 
+
+### Using instructions unusually
+
+In addition to writing and reading output and using lookup tables for `xlatb`, string instructions can shorten more general tasks:
+- `rsi` can be incremented with `lods`
+- `rdi` can be incremented with `scas`
+- `rsi` and `rdi` can be both incremented with `cmps`
+- `rep lods` can add `ecx` to `esi`, optionally scaled by 1/2/4/8
+- `rep scas` can add `ecx` to `edi`, optionally scaled by 1/2/4/8
+- `rep cmps` can add `ecx` to both `esi` and `edi`, optionally scaled by 1/2/4/8
+- Reading a byte at `ebx` can be done with `xlatb` if eax is clear
+
+The `loop` instruction can be used to decrement `rcx` preserving flags with a target on the next instruction.
+
+The `cpuid` instruction, especially in the `lahf; cpuid` variant, can be used to clear all main registers at once.
+
+The `syscall` instruction can be used to get the current IP in rcx.
+
+## Instructions
+### Effective addressing with ModR/M and SIB bytes
+`r8`-`r15` registers need an extra REX byte if not already present
+
+`rsp` can never be used as an index register, but all other forms are possible, albeit sometimes with an extra byte (or 3-4 extra bytes in case of `(,%r?x,#)`, which can usually be replaced with `(%r?x,%r?x,#)` where the first register is cleared).
+
+RIP-relative addressing is usually suboptimal since there is no disp8 variant; instead, use `syscall` at the start of loop and then index from `ecx` which will have the address following the `syscall` instruction.
+
+| Bytes | Value | Condition |
+| --- | --- | --- |
+| **+0** | **`%e?x`** | |
+| **+0** | **`(%r?x)`** | **not `rbp` or `rsp` or `r12` or `r13`** |
+| |
+| **+1** | **`disp8(%r?x)`** | **not `rsp` or `r12`** |
+| **+1** | **`(%r?x,%r?x,#)`** | **base (1st reg) not `rbp` or `r13`, index (2nd reg) not `rsp`** |
+| +1 | `(%rsp)` | |
+| +1 | `(%rbp)` | |
+| |
+| **+2** | **`disp8(%r?x,%r?x,#)`** | **index (2nd reg) not `rsp`** |
+| +2 | `disp8(%rsp)` | |
+| +2 | `disp8(%r12)` | |
+| |
+| **+4** | **`disp32(%r?x)`** | **not `rsp` or `r12`** |
+| +4 | `disp32(%rip)` | |
+| |
+| **+5** | **`disp32(%r?x,%r?x,#)`** | **index (2nd reg) not `rsp`** |
+| +5 | `disp32(,%r?x,#)` | not `rsp` |
+| +5 | `addr32` | |
+| +5 | `disp32(%rsp)` | |
+| +5 | `disp32(%r12)` | |
+
 ### Copying or moving values between registers
 
 | Bytes | Instruction | Values | Side effect | Condition |
@@ -949,23 +998,6 @@ Note: this list may not be exhaustive
 | 6 | `push $-imm32; pop %r?x` | negative 32-bit values, sign-extended to 64-bit | needs stack |
 | |
 | 7 | `mov $-imm32, %r?x` | negative 32-bit values, sign-extended to 64-bit | |
-
-### Using instructions unusually
-
-In addition to writing and reading output and using lookup tables for `xlatb`, string instructions can shorten more general tasks:
-- `rsi` can be incremented with `lods`
-- `rdi` can be incremented with `scas`
-- `rsi` and `rdi` can be both incremented with `cmps`
-- `rep lods` can add `ecx` to `esi`, optionally scaled by 1/2/4/8
-- `rep scas` can add `ecx` to `edi`, optionally scaled by 1/2/4/8
-- `rep cmps` can add `ecx` to both `esi` and `edi`, optionally scaled by 1/2/4/8
-- Reading a byte at `ebx` can be done with `xlatb` if eax is clear
-
-The `loop` instruction can be used to decrement `rcx` preserving flags with a target on the next instruction.
-
-The `cpuid` instruction, especially in the `lahf; cpuid` variant, can be used to clear all main registers at once.
-
-The `syscall` instruction can be used to get the current IP in rcx.
 
 ## Special functionality
 
