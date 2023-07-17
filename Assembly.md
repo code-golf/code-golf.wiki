@@ -810,6 +810,12 @@ test %al, %al
 jne for_byte_in_str
 ```
 
+#### Non-sequential strings
+
+The approaches above require to store the strings sequentially: removing this constraint costs an extra byte per string, but can save memory if several strings are substrings of each other, or otherwise present in other constants.
+
+It is possible instead to use 2 bytes per string for start and length and adapt the routines by adding a scale of 2 in the address computation and removing the length subtraction (or in the terminated case, remove the first loop and instead directly load the start).
+
 ### String hashing
 
 String hashing can be done with `crc32` or with FNV hashing.
