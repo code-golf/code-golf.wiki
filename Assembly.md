@@ -873,6 +873,8 @@ The `syscall` instruction can be used to get the current IP in rcx.
 
 RIP-relative addressing is usually suboptimal since there is no disp8 variant; instead, use `syscall` at the start of loop and then index from `ecx` which will have the address following the `syscall` instruction.
 
+`#` can be 1, 2, 4 or 8; by specifying the same register as both base and index, you can multiply it by 2, 3, 5 or 9.
+
 | Bytes | Value | Condition |
 | --- | --- | --- |
 | **+0** | **`%e?x`** | |
