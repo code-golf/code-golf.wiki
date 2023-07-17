@@ -758,7 +758,7 @@ mov %ecx, %edi
 # put index in eax
 
 for_earlier_str_in_table:
-stc; sbb %ecx, %ecx
+mov $0xff, %cl
 repne scasb
 dec %eax
 jne for_earlier_str_in_table
