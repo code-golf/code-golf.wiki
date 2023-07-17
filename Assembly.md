@@ -658,10 +658,9 @@ This code will parse a tuple of integers separated by space and terminated by ne
 # mov $..., %cl
 
 for_number_in_input:
-cltd
-
 # use mov %edx, %e?x for just 2 numbers
 
+cltd
 for_digit_in_input_number:
 lodsb
 sub $'0', %al
