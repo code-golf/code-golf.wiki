@@ -684,6 +684,96 @@ pop %rbx
 pop %rdx
 ```
 
+### Printing a string from a table of strings
+
+The start offset version is more flexible, although the one with terminators might be shorter in optimal conditions.
+
+#### With a table of start offsets
+
+```
+S = 0
+
+s0: .ascii "a"
+s1: .ascii "bcd"
+s2: .ascii "ef"
+s3:
+
+table: .byte s0 - S, s1 - S, s2 - S, s3 - S
+
+.globl _start
+_start:
+syscall
+rip:
+
+mov %ecx, %esi
+
+# put index in eax, can also reallocate register
+
+first_value = 0
+mov table-rip-first_value(%rcx,%rax), %edx
+movb %dl, %sil
+movzbl %dh, %ecx
+sub %dl, %cl
+```
+
+#### With terminators
+
+```
+s0: .asciz "a"
+s1: .asciz "bcd"
+s2: .asciz "ef"
+
+.globl _start
+_start:
+syscall
+rip:
+
+mov %ecx, %esi
+# or lea s0(%rcx), %esi if the table doesn't start at 0
+
+# put index in ecx, you'll need a mov for other registers
+for_earlier_str_in_table:
+for_byte_in_earlier_str:
+lodsb
+test %al, %al
+jne for_byte_in_earlier_str
+loop for_earlier_str_in_table
+
+# turn stosb into test $0xaa, %al
+.byte 0xa8
+for_byte_in_str:
+stosb
+lodsb
+test %al, %al
+jne for_byte_in_str
+```
+
+Another approach:
+```
+push %rdi
+mov %ecx, %edi
+# or lea s0(%rcx), %esi if the table doesn't start at 0
+
+# put index in eax
+
+for_earlier_str_in_table:
+stc; sbb %ecx, %ecx
+repne scasb
+dec %eax
+jne for_earlier_str_in_table
+
+mov %edi, %esi
+pop %rdi
+
+# turn stosb into test $0xaa, %al
+.byte 0xa8
+for_byte_in_str:
+stosb
+lodsb
+test %al, %al
+jne for_byte_in_str
+```
+
 ### String hashing
 
 String hashing can be done with `crc32` or with FNV hashing.
