@@ -875,6 +875,8 @@ RIP-relative addressing is usually suboptimal since there is no disp8 variant; i
 
 `#` can be 1, 2, 4 or 8; by specifying the same register as both base and index, you can multiply it by 2, 3, 5 or 9.
 
+An address size prefix can be used to use 32-bit registers in the address calculation: this is usually only useful when referring to `esp` or derived values in `edi` or `esi` to store a table at the address corrisponding to the lower 32-bits of `esp` and only if done up to 2 times (otherwise moving to a register is shorter).
+
 | Bytes | Value | Condition |
 | --- | --- | --- |
 | **+0** | **`%e?x`** | |
