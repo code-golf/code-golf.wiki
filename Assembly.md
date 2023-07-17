@@ -696,10 +696,10 @@ s1: .ascii "bcd"
 s0: .ascii "a"
 s_:
 
-table: .byte s_ - S, s0 - S, s1 - S, s2 - S
-
 .globl _start
 _start:
+
+for_arg_in_args:
 syscall
 rip:
 
@@ -712,6 +712,13 @@ movzwl table-rip-first_value(%rcx,%rdx), %ecx
 sub %ch, %cl
 xchg %al, %ch
 xchg %eax, %esi
+rep movsb
+
+[...]
+jmp for_arg_in_args
+
+table: .byte s_ - S, s0 - S, s1 - S
+# omit last entry since it is zero
 ```
 
 #### With a table of start offsets
