@@ -687,7 +687,7 @@ pop %rdx
 
 The version with backwards start offset is shorter if it needs to be used once, while the forwards one should be shorter if called multiple times, and the one with terminators might be best in special conditions.
 
-#### With a table of start offsets, backwards (shortest)
+##### With a table of start offsets, backwards (shortest)
 ```
 S: # must be at offset 0
 
@@ -815,6 +815,12 @@ jne for_byte_in_str
 The approaches above require to store the strings sequentially: removing this constraint costs an extra byte per string, but can save memory if several strings are substrings of each other, or otherwise present in other constants.
 
 It is possible instead to use 2 bytes per string for start and length and adapt the routines by adding a scale of 2 in the address computation and removing the length subtraction (or in the terminated case, remove the first loop and instead directly load the start).
+
+#### Fixed-length string table
+
+Another approach is to reserve a constant number of bytes in the string table, allowing to compute the start address by multiplication or preferably with SIB byte scale; if the strings are not fixed-length, then an additional table storing the lengths can be used.
+
+This will of course be profitable if the strings are constant length or close to it.
 
 ### String hashing
 
