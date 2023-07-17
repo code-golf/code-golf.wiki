@@ -714,6 +714,7 @@ mov table-rip-first_value(%rcx,%rax), %edx
 movb %dl, %sil
 movzbl %dh, %ecx
 sub %dl, %cl
+rep movsb
 ```
 
 #### With terminators
