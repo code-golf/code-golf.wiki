@@ -685,7 +685,34 @@ pop %rdx
 
 ### Printing a string from a table of strings
 
-The start offset version is more flexible, although the one with terminators might be shorter in optimal conditions.
+The version with backwards start offset is shorter if it needs to be used once, while the forwards one should be shorter if called multiple times, and the one with terminators might be best in special conditions.
+
+#### With a table of start offsets, backwards (shortest)
+```
+S: # must be at offset 0
+
+s2: .ascii "ef"
+s1: .ascii "bcd"
+s0: .ascii "a"
+s_:
+
+table: .byte s_ - S, s0 - S, s1 - S, s2 - S
+
+.globl _start
+_start:
+syscall
+rip:
+
+lea S-rip(%rcx), %eax
+
+# put index in edx, can also reallocate register
+
+first_value = 0
+movzwl table-rip-first_value(%rcx,%rdx), %ecx
+sub %ch, %cl
+xchg %al, %ch
+xchg %eax, %esi
+```
 
 #### With a table of start offsets
 
@@ -715,6 +742,8 @@ movzbl %dh, %ecx
 sub %dl, %cl
 rep movsb
 ```
+
+`esi` can be computed in many other equivalent ways, and it's possible to add the byte instead of replacing the lower byte; however, all variants seem to be the same code size, and this variant allows to only do the `mov %ecx, %esi` once if the code is executed multiple times.
 
 #### With terminators
 
