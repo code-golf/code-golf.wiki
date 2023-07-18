@@ -630,7 +630,7 @@ mov %bl, (%rsi)
 for_digit_in_num:
 div %ebx
 dec %esi
-or $'0', %dl
+add $'0', %dl
 xchg %dl, (%rsi)
 test %eax, %eax
 jnz for_digit_in_num
