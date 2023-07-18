@@ -1108,7 +1108,7 @@ Note: this list may not be exhaustive
 | |
 | 2 | `inc %e?x` | 1 | clear register |
 | 2 | `mov $imm, %?h` | 16-bit values divisible by 256 | clear register |
-| 2 | `mov %esp, %e?x | large value usable as address | |
+| 2 | `mov %esp, %e?x` | large value usable as address | |
 | 2 | `int $0x80` | -4 (64-bit) | in `eax`, if `eax` clear
 | 2 | `syscall` | 0x202 plus flags | in `r11` |
 | 2 | `pushf; pop %r?x` | 0x202 plus flags | needs stack |
