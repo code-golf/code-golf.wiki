@@ -142,8 +142,8 @@ Form-feed can be typed in the editor by typing "0c" while holding down the Alt k
 Repeating a macro several times is often shorter than a loop.
 
 ```tex
-\newcount\i\loop\ifnum10>\i\the\i,\advance\i1\repeat
-% compare (though kinda cheating because it uses ~)
+\newcount~\loop\ifnum10>~\the~,\advance~1\repeat
+% compare (uses an extra variable)
 \newcount\i\def~{\the\i\advance\i1,}~~~~~~~~~~
 ```
 
