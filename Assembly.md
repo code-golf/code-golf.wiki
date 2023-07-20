@@ -1102,7 +1102,7 @@ Note: this list may not be exhaustive
 
 syscall is free in holes with multiple arguments where you write output in a loop for each argument, since you can start the argument loop with the syscall.
 
-`%esp` and `%rsp` can be used directly as addresses.
+`%esp` and `%rsp` can be used directly as addresses, and argument addresses can be popped off the stack.
 
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
