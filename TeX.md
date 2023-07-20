@@ -2,6 +2,8 @@ Your best resource for TeX is the TeXBook, particularly chapter 20 ("Definitions
 
 [The reference for plain TeX at tug.org](https://tug.org/utilities/plain/cseq.html#top-ai) is also a good resource.
 
+[TeX-autogolfer](https://github.com/jared-hughes/tex-autogolfer) is a work-in-progress tool to help in golfing TeX. It's a combo of a simple minifier (remove whitespace, etc.) and a meta-macro system; for example you can write `\usegolf{rebind\advance}`, and it creates (effectively) `\let\A\advance` and replaces all of your uses of `\advance` with `\A`. 
+
 ## Basics
 
 ### Differences from Plain TeX
