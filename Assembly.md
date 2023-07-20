@@ -687,7 +687,7 @@ pop %rdx
 
 The version with backwards start offset is shorter if it needs to be used once, while the forwards one should be shorter if called multiple times, and the one with terminators might be best in special conditions.
 
-##### With a table of start offsets, backwards (shortest)
+#### With a table of start offsets, backwards (shortest)
 ```
 S: # must be at offset 0
 
