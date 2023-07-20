@@ -1091,13 +1091,34 @@ Note: this list may not be exhaustive
 | --- | --- | --- | --- |
 | 1 | `cltd` | 0 | in `edx`, if `eax` is zero or positive |
 | 1 | `pop %r?x` | 1 | needs stack, only if there are no input arguments, only once |
-| 2 | `syscall` | `rip` | in `rcx`, also sets `r11` to 0x202 or the flag register |
 | 2 | `xor %e?x, %e?x` | 0 | |
 | 2 | `dec %e?x` | -1 (32-bit) | clear register |
 | 2 | `sbb %e?x, %e?x` | -1 (32-bit) | if the carry flag is set |
 | 3 | `stc; sbb %e?x, %e?x` | -1 (32-bit) | |
 | 3 | `lahf; cpuid` | zeroes in `eax`, `ebx`, `ecx`, `edx` |
 | 3 | `imul $imm, %other, %e?x` | 32-bit multiples of another constant in `other` | |
+
+#### Addresses
+
+syscall is free in holes with multiple arguments where you write output in a loop for each argument, since you can start the argument loop with the syscall.
+
+`%esp` and `%rsp` can be used directly as addresses.
+
+| Bytes | Instruction | Values | Condition |
+| --- | --- | --- | --- |
+| 0-2 | `syscall` | `rip` | in `rcx`, also sets `r11` to flags and `rax` |
+| 1 | `pop %r?x` | argv[0] | must be 2nd pop instruction |
+| 2 | `mov %esp, %e?x` | even <4G address usually after end of program but before other areas | |
+| 2 | `dec %e?x` | `0xffffffff`, odd <4G address after end of program | clear register |
+| 2 | `sbb %e?x, %e?x` | `0xffffffff`, odd <4G address after end of program | if the carry flag is set |
+| 2-4 | `syscall; mov %ecx, %e?x` | `rip` | also sets `r11` to flags and `rax` |
+| 3 | `stc; sbb %e?x, %e?x` | `0xffffffff`, odd <4G address after end of program | |
+| 3-5 | `syscall; lea imm8(%rcx), %e?x` | `rip+imm8` | also sets `r11` to flags and `rax` |
+| 4 | `bts $22, %e?x` | `0x400000` | clear register |
+| 4 | `btc $22, %e?x` | `0x400000` | clear register |
+| 4 | `mov $0x4?, %?h; bswap %e?x` | `0x4?0000` | clear register except `?h` |
+| 4 | `lahf; shl $13, %eax` | `0x400000` | in `eax` clear register, clear flags |
+| 5 | `mov $address, %e?x` | any address | |
 
 #### Other patterns
 
