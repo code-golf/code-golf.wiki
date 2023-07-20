@@ -1080,6 +1080,7 @@ Note: this list may not be exhaustive
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
 | 2 | `mov $imm, %?[lh]` | 8-bit values | clear register |
+| 2 | `mov $imm, %?h` | 16-bit values divisible by 256 | clear register |
 | 3 | `push $imm; pop %r?x` | 8-bit values, sign-extended to 64-bit | needs stack |
 | 4 | `mov $imm16, %?x` | 16-bit values | clear register |
 | 5 | `mov $imm32, %e?x` | 32-bit values | |
@@ -1128,7 +1129,6 @@ syscall is free in holes with multiple arguments where you write output in a loo
 | 1 | `lahf` | 2 plus flags | in `ah`, if all clear or the flag register value otherwise |
 | |
 | 2 | `inc %e?x` | 1 | clear register |
-| 2 | `mov $imm, %?h` | 16-bit values divisible by 256 | clear register |
 | 2 | `mov %esp, %e?x` | large value usable as address | |
 | 2 | `int $0x80` | -4 (64-bit) | in `eax`, if `eax` clear
 | 2 | `syscall` | 0x202 plus flags | in `r11` |
