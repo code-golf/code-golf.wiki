@@ -906,11 +906,16 @@ Applying the above, you can for instance:
 
 #### Unconditional short forward jumps
 
-The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction. However, it can often be done in one byte by outputting a byte that causes the machine code in the next instruction to change to an instruction that does nothing relevant, possibly setting flags desirably. It's best to try them all with a script; often the `rex`, `mov imm`, `op al, imm` and 0x0f opcodes are good for this.
+The simplest way to jump forward unconditionally is the 2-byte `jmp` instruction. However, it can often be done in one byte by outputting a byte that causes the machine code in the next instruction to change to an instruction that does nothing relevant, possibly setting flags desirably.
 
 It's also of course even better to reorder the code to eliminate unconditional jumps. If that's impossible, it's good to see if there are opportunities to reorder the code so that the previously described optimization can be applied.
 
-Here is a script to find appropriate bytes for this:
+The following generally applicable disabling bytes are available:
+- 1-byte: `test $imm8, %al` or `mov $imm8, %?[lh]`
+- 4-byte: `test $imm32, %eax` or `mov $imm32, %e?x`
+- Single instructions: REX prefix (usually)
+
+In general, a great way to find such bytes is to try them all, since there are only 256 choices. Here is a script to do so:
 ```
 #/bin/bash
 #asm="$(</dev/stdin)"
