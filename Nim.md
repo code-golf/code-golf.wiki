@@ -147,3 +147,17 @@ Furthermore, depending on what modules you need, you can find some module that i
 | json 			| hashes, tables, strutils, lexbase, streams, macros, parsejson, options, since			|
 | oids 			| hashes, times, endians, random, decode_helpers		|
 | re 			| pcre, strutils, rtarrays		|
+
+# Looping `n` times
+
+The usual way to execute some code a fixed number of times is via a for loop:
+
+```nim
+for i in..n:do something
+```
+
+However, if the index variable isn't needed, there is a neat trick to save a byte:
+
+```nim
+for()in..n:do something
+```
