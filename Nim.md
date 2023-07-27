@@ -148,7 +148,7 @@ Furthermore, depending on what modules you need, you can find some module that i
 | oids 			| hashes, times, endians, random, decode_helpers		|
 | re 			| pcre, strutils, rtarrays		|
 
-# Looping `n` times
+# Looping a fixed amount
 
 The usual way to execute some code a fixed number of times is via a for loop:
 
