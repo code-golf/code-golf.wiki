@@ -1099,6 +1099,7 @@ Note: this list may not be exhaustive
 | 1 | `pop %r?x` | 1 | needs stack, only if there are no input arguments, only once |
 | 2 | `xor %e?x, %e?x` | 0 | |
 | 2 | `dec %e?x` | -1 (32-bit) | clear register |
+| 2 | `mul %e?x` | 0 in `eax` and `edx` | `%e?x` must be zero |
 | 2 | `sbb %e?x, %e?x` | -1 (32-bit) | if the carry flag is set |
 | 3 | `stc; sbb %e?x, %e?x` | -1 (32-bit) | |
 | 3 | `lahf; cpuid` | zeroes in `eax`, `ebx`, `ecx`, `edx` |
