@@ -146,7 +146,7 @@ By using square brackets, you can do += instead of append, saving 5 bytes:
 ```python
 a.append(b)
 # vs
-a+=[b]
+a+=b,
 ```
 
 # Walrus operator
