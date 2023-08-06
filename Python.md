@@ -141,7 +141,7 @@ print(a,b)
 
 # Appending to a list
 
-By using square brackets, you can do += instead of append, saving 5 bytes:
+By creating a tuple, you can do += instead of append, saving 5 bytes:
 
 ```python
 a.append(b)
