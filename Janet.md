@@ -11,7 +11,7 @@
 # Looping over arguments
 ```
 (reduce2|(do(f $1)(g $1))(dyn :args))
-(map|(do(f $)(g $))(drop 1(dyn :args)))
+(map|[(f $)(g $)](drop 1(dyn :args)))
 (each a(drop 1(dyn :args))(f a)(g a))
 ```
 `each` is good when you have multiple statements and/or nested functions, otherwise `map`/`reduce2` is better. `reduce2` avoids the first argument, but is slightly longer and you have to use $1 instead $ which evens up after 4 uses.
