@@ -10,7 +10,7 @@
 
 # Looping over arguments
 ```
-(reduce2|(do(f $1)(g $1))(dyn :args))
+(reduce2|[(f $1)(g $1)](dyn :args))
 (map|[(f $)(g $)](drop 1(dyn :args)))
 (each a(drop 1(dyn :args))(f a)(g a))
 ```
