@@ -122,18 +122,18 @@ For example,
 ```cobol
 program-id.p.
 procedure division.
-display"a"with no advancing
-display"b"with no advancing
-display"c"with no advancing
+display"a"
+display"b"
+display"c"
 ```
 is equivalent to
 ```cobol
-replace ==[==by==display====]==by==with no advancing==.
+replace ==!==by==display==.
 program-id.p.
 procedure division.
-["a"]
-["b"]
-["c"]
+!"a"
+!"b"
+!"c"
 ```
 This is similar to functionality provided by C's `#define`, but there is some unique behavior:
 ```cobol
