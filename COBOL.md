@@ -17,7 +17,7 @@ local-storage section.
 procedure division.
 display i
 display j
-display k.
+display k
 ```
 
 ```
@@ -111,4 +111,34 @@ set i to 1 add+1to n
 becomes this (19 chars):
 ```cobol
 set i to+1add+1to n
+```
+
+---
+### Replace
+
+The replace preprocessor directive performs one or more global string substitutions on your source code before executing it.
+
+For example,
+```cobol
+program-id.p.
+procedure division.
+display"a"with no advancing
+display"b"with no advancing
+display"c"with no advancing
+```
+is equivalent to
+```cobol
+replace ==[==by==display====]==by==with no advancing==.
+program-id.p.
+procedure division.
+["a"]
+["b"]
+["c"]
+```
+This is similar to functionality provided by C's `#define`, but there is some unique behavior:
+```cobol
+replace ==@==by==pro==.
+@gram-id.p.
+@cedure division.
+display 1
 ```
