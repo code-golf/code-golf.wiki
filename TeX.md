@@ -2,7 +2,7 @@ Your best resource for TeX is the TeXBook, particularly chapter 20 ("Definitions
 
 [The reference for plain TeX at tug.org](https://tug.org/utilities/plain/cseq.html#top-ai) is also a good resource.
 
-[TeX-autogolfer](https://github.com/jared-hughes/tex-autogolfer) is a work-in-progress tool to help in golfing TeX. It's a combo of a simple minifier (remove whitespace, etc.) and a meta-macro system; for example you can write `\usegolf{rebind\advance}`, and it creates (effectively) `\let\A\advance` and replaces all of your uses of `\advance` with `\A`. 
+[TeX-autogolfer](https://github.com/jared-hughes/tex-autogolfer) is a tool to help in golfing TeX. It's a combo of a simple minifier (remove whitespace, etc.) and a meta-macro system; for example you can write `\usegolf{rebind\advance}`, and it creates (effectively) `\let\A\advance` and replaces all of your uses of `\advance` with `\A`. 
 
 ## Basics
 
@@ -16,18 +16,61 @@ The TeX language on the site is very similar to Knuth's plain TeX, with a few sm
 
 ### Looping over a string
 
-The following code loops over all tokens until `\relax`, replacing all `-` tokens with `(DASH)`
+The following code loops over all tokens until `;`, replacing all `-` tokens with `(DASH)`
 ```tex
-\def\f#1{\ifx#1\relax%
+\def\f#1{\ifx#1;%
     \let\n\relax%
 \else%
     \let\n\f%
-    \ifx#1- (DASH)%
+    \ifx#1-(DASH)%
     \else #1%
     \fi%
 \fi\n}
 
-\f 0-185186-70-\relax
+\f 0-185186-70-;
+```
+
+#### Improvement: an extra stop token
+
+The following code loops over all tokens until `,;`, replacing all `-` tokens with `(DASH)`
+```tex
+\def\f#1#2;{\ifx#1,\else
+    \ifx#1-(DASH)%
+    \else #1%
+    \fi%
+    \f#2;
+\fi}
+
+\f 0-185186-70-,;
+```
+
+#### Looping over two strings
+
+The following code prints "Equal!" if two input token lists are equal.
+```tex
+\def\streq#1#2;#3#4;{
+  \if#1,
+    \if#3,
+      % strings are equal, done
+      Equal!
+    \else
+      % left string is shorter than right string
+    \fi
+  \else
+    \if#3,
+      % right string is shorter than left string
+    \else
+      %#1 and #3 are both not ','
+      \if#1#3
+        \streq#2;#4;
+      \fi
+    \fi
+  \fi
+}
+
+\streq ABC,;DEF,; % (empty output)
+
+\streq ABC,;ABC,; % outputs "Equal!"
 ```
 
 ### Spaces
