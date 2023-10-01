@@ -801,11 +801,6 @@ test %eax, %eax
 jnz for_digit_in_num
 ```
 
-
-#### Other variants
-- Can put the output pointer in `ecx`, use `int 0x80` to print and use `loopne` to decrement and exit at the same time
-- Can change the order of instructions in the loop, possibly using `cmp $1, %eax` to use the carry flag and thread it through other operations that don't affect it
-
 ### Parsing integers
 
 This code will parse a tuple of integers separated by space and terminated by newline; variants are possible.
