@@ -826,6 +826,43 @@ This will of course be profitable if the strings are constant length or close to
 
 String hashing can be done with `crc32` or with FNV hashing.
 
+
+### Divisibility check
+
+In addition to using `div`, it is possible to use a subtraction loop to check for divisibility, like this:
+```
+divisibility_loop:
+sub %e?x, %e?x
+je is_divisor
+jns divisibility_loop
+```
+
+Or this:
+```
+divisibility_loop:
+sub %e?x, %e?x
+js not_divisor
+jne divisibility_loop
+```
+
+Instead of:
+```
+cltd # if edx != 0
+div %e?x
+test %edx, %edx
+je is_divisor
+```
+
+Advantages compared to division:
+1. Saves one byte if `cltd` would be required for division
+2. Can use any register or memory location for the number to divide rather than having to use `eax`
+3. Can divide by immediates without extra instructions to load them
+
+Disadvantages compared to division:
+1. Doesn't produce a quotient unless 2-4 more bytes are used
+2. Doesn't produce a nonnegative remainder (but rather a nonpositive one) unless 2 more bytes are used
+3. Execution time is proportional to quotient rather than constant
+
 ## Common tasks and optimizations
 ### Control flow
 #### Loops
@@ -991,7 +1028,6 @@ Here are some tips for using bytecode/bitcode:
 2. It is possible to split a bitfield with 2 value by shifting it so that the higher part ends up in `ah` and the lower in `al`
 3. It's usually faster to test for the end of bytecode by checking for zero somewhere in the loop rather than using a counter; of course, this requires to engineer the bytecode so that there are no zeroes in normal bytecode. Note that you don't need to specify the final zero as long as the bytecode is at the end of a section
 4. You might to be able to choose the encoding so that the start or end of bytecode is identical to either the end or start of program code or another data constant, so that you can save bytes by overlapping
-
 
 ### Using instructions unusually
 
