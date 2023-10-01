@@ -605,9 +605,7 @@ Note that placements on the stack and at 4GB going forwards consist of 64-bit ad
 
 When writing integers, it's usually a good idea to write the output backwards, since it makes the routine easier.
 
-#### General purpose version
-
-This is an example of a routine that prints a number backwards (from JakobVarmose, modified) with a newline:
+Here is an example of a program structure to do so:
 ```
 # required at the start of the file
 .comm x, 0xf78000000
@@ -615,22 +613,26 @@ This is an example of a routine that prints a number backwards (from JakobVarmos
 # sample code
 mov $123456789, %eax
 
-# only needed if edx != 0
-cltd 
+### insert code to print integers here
 
-# initialization
+# sample code to print it
+mov $1, %al # or pop %eax if the hole is argumentless
+mov %eax, %edi
+sub %esi, %edx
+syscall
+```
+
+
+#### For any integer
+
+```
+cltd # only needed if edx != 0
+
 mov $10, %bl
 
-# start of the subroutine
-# if you need to print 0
 dec %esi
 mov %bl, (%rsi)
-# if you don't need to print 0
-# mov $'\n'-'0',%dl
-## turn div %ebx into test %dh, %bh, use first iteration to print the \n
-# .byte 0x84
 
-# inner loop
 for_digit_in_num:
 div %ebx
 dec %esi
@@ -638,15 +640,31 @@ add $'0', %dl
 xchg %dl, (%rsi)
 test %eax, %eax
 jnz for_digit_in_num
-
-# sample code to print it
-mov $1, %al
-mov %eax, %edi
-sub %esi, %edx
-syscall
 ```
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
+
+#### For integers between 1 and 2^32-1
+
+```
+cltd # only needed if edx != 0
+
+mov $10, %bl
+
+mov $'\n'-'0',%dl
+# turn div %ebx into test %dh, %bh, use first iteration to print the \n
+.byte 0x84
+for_digit_in_num:
+div %ebx
+dec %esi
+add $'0', %dl
+xchg %dl, (%rsi)
+test %eax, %eax
+jnz for_digit_in_num
+```
+
+If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
+
 
 #### For integers between 1 and 255:
 ```
