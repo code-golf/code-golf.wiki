@@ -1139,8 +1139,9 @@ syscall is free in holes with multiple arguments where you write output in a loo
 | 2 | `int $0x80` | -4 (64-bit) | in `eax`, if `eax` clear
 | 2 | `syscall` | 0x202 plus flags | in `r11` |
 | 2 | `pushf; pop %r?x` | 0x202 plus flags | needs stack |
-| 2 | `cpuid` | a bunch of constants | assuming `eax` = 0 |
 | 2 | `cpuid` | zeroes in `eax`, `ebx`, `ecx`, `edx` | for most values of `eax` != 0 |
+| 2 | `cpuid` | a bunch of constants | assuming `eax` = 0 |
+| 2 | `div %eax` | 1 in `eax` | assuming `edx` = 0 |
 | 2 | `rdtsc` | time-dependent value | in `eax` and in `edx` |
 | |
 | 3 | `dec %r?x` | -1 (64-bit) | clear register |
