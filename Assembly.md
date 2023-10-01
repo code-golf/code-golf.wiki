@@ -625,6 +625,7 @@ syscall
 
 #### For any integer
 
+##### Output pointer in `esi`
 ```
 cltd # only needed if edx != 0
 
@@ -643,6 +644,27 @@ jnz for_digit_in_num
 ```
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
+
+##### Output pointer in `ecx`
+```
+cltd # only needed if edx != 0
+
+mov $10, %bl
+
+dec %ecx
+mov %bl,(%rcx)
+
+digits:
+# can also use 8-bit division if number is <= 2559
+div %ebx
+
+add $'0',%dl
+xchg %dl,-1(%rcx)
+test %eax,%eax
+loopne digits
+```
+
+This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
 
 #### For integers between 1 and 2^32-1
 
@@ -666,15 +688,91 @@ jnz for_digit_in_num
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
 
 
-#### For integers between 1 and 255:
+#### For integers between 0 and 2559 (useful if `edx` != 0)
+
+##### Output pointer in `esi`
+```
+mov $10, %bl
+
+dec %esi
+mov %bl, (%rsi)
+
+for_digit_in_num:
+div %bl
+dec %esi
+add $'0', %ah
+xchg %ah, (%rsi)
+test %al, %al
+jnz for_digit_in_num
+```
+
+If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
+
+##### Output pointer in `ecx`
+```
+mov $10, %bl
+
+dec %ecx
+mov %bl, (%rcx)
+
+digits:
+div %bl
+
+add $'0', %ah
+xchg %ah, -1(%rcx)
+test %al, %al
+loopne digits
+```
+
+This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
+
+#### For integers between 0 and 255
+
+#### Number in `al`, `bl` = 0
+```
+or $10, %bl # clear CF and OF
+mov %bl, %ah
+
+# turns add $'0',%ah; cmp $1,%al into jo 0x13c30c4
+.byte 0x0f
+for_digit_in_num:
+add $'0', %ah
+cmp $1, %al # set CF if al == 0
+
+dec %esi # preserves CF
+xchg %ah, (%rsi) # preserves CF
+div %bh # preserves CF (undocumented)
+jnc for_digit_in_num
+```
+
+#### Number in `bl` (or `cl` or `dl`), `eax` = 0
+```
+mov $10, %bh
+
+or %ebx, %eax # clear CF and OF
+
+# turns add $'0',%ah; cmp $1,%al into jo 0x13c30c4
+.byte 0x0f
+for_digit_in_num:
+add $'0', %ah
+cmp $1, %al # set CF if al == 0
+
+dec %esi # preserves CF
+xchg %ah,(%rsi) # preserves CF
+div %bh # preserves CF (undocumented)
+jnc for_digit_in_num
+```
+
+#### For integers between 1 and 255
+##### Number in `al`
 ```
 mov $10, %bl
 
 mov $'\n'-'0',%ah
 
 for_digit_in_num:
-dec %esi
 add $'0', %ah
+dec %esi
 xchg %ah, (%rsi)
 div %bl
 # break if both the quotient and remainder are 0
@@ -684,8 +782,27 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with an instruction to clear `ah`.
 
+##### Number in `bl` (or `cl` or `dl`)
+```
+mov $10, %bh
+
+mov %ebx, %eax
+
+# set ah = bh = 10 = '\n'
+# turn add $'0', %ah into add $'0', %r12b
+.byte 0x41
+for_digit_in_num:
+add $'0', %ah
+dec %esi
+xchg %ah, (%rsi)
+div %bh
+# break if both the quotient and remainder are 0
+test %eax, %eax
+jnz for_digit_in_num
+```
+
+
 #### Other variants
-- Can put '\n' in `bh` and the number in `bl` and copy them both to `eax` with a `mov %ebx, %eax`
 - Can put the output pointer in `ecx`, use `int 0x80` to print and use `loopne` to decrement and exit at the same time
 - Can change the order of instructions in the loop, possibly using `cmp $1, %eax` to use the carry flag and thread it through other operations that don't affect it
 
