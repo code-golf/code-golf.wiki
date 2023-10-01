@@ -728,7 +728,7 @@ This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi 
 
 #### For integers between 0 and 255
 
-#### Number in `al`, `bl` = 0
+##### Number in `al`, `bl` = 0
 ```
 or $10, %bl # clear CF and OF
 mov %bl, %ah
@@ -745,7 +745,7 @@ div %bh # preserves CF (undocumented)
 jnc for_digit_in_num
 ```
 
-#### Number in `bl` (or `cl` or `dl`), `eax` = 0
+##### Number in `bl` (or `cl` or `dl`), `eax` = 0
 ```
 mov $10, %bh
 
