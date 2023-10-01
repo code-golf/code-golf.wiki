@@ -601,7 +601,11 @@ Note that placements on the stack and at 4GB going forwards consist of 64-bit ad
 
 ### Writing integers
 
+#### General code structure
+
 When writing integers, it's usually a good idea to write the output backwards, since it makes the routine easier.
+
+#### General purpose version
 
 This is an example of a routine that prints a number backwards (from JakobVarmose, modified) with a newline:
 ```
@@ -642,7 +646,9 @@ sub %esi, %edx
 syscall
 ```
 
-This is one byte shorter and works for integers between 1 and 2559:
+If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
+
+#### For integers between 1 and 255:
 ```
 mov $10, %bl
 
@@ -658,11 +664,9 @@ test %eax, %eax
 jnz for_digit_in_num
 ```
 
+If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with an instruction to clear `ah`.
 
-If the output is overwritten multiple times, the xchg needs to be replaced or augmented with `cltd` to clear `edx` (or something to clear `ah` if using 8-bit division)
-
-Possible variants:
-- Can use 8-bit division `div %bl` instead of `div %ebx`
+#### Other variants
 - Can put '\n' in `bh` and the number in `bl` and copy them both to `eax` with a `mov %ebx, %eax`
 - Can put the output pointer in `ecx`, use `int 0x80` to print and use `loopne` to decrement and exit at the same time
 - Can change the order of instructions in the loop, possibly using `cmp $1, %eax` to use the carry flag and thread it through other operations that don't affect it
