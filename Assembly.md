@@ -642,6 +642,23 @@ sub %esi, %edx
 syscall
 ```
 
+This is one byte shorter and works for integers between 1 and 2559:
+```
+mov $10, %bl
+
+mov $'\n'-'0',%ah
+
+for_digit_in_num:
+dec %esi
+add $'0', %ah
+xchg %ah, (%rsi)
+div %bl
+# break if both the quotient and remainder are 0
+test %eax, %eax
+jnz for_digit_in_num
+```
+
+
 If the output is overwritten multiple times, the xchg needs to be replaced or augmented with `cltd` to clear `edx` (or something to clear `ah` if using 8-bit division)
 
 Possible variants:
