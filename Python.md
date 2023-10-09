@@ -294,4 +294,19 @@ will be the shortest option. But let's take a look at this alternative:
 while 1:f(sys.argv.pop(1))
 ```
 
-Both of these contain the same amount of bytes, except the second one is less useful as it is not stored in a variable. The advantage with the second option is that the `while 1` *might* have room to fit a walrus operator (as discussed in [this tip](#walrus-operator)). Under these specific circumstances, it can usually save one byte. 
+Both of these contain the same amount of bytes, except the second one is less useful as it is not stored in a variable. The advantage with the second option is that the `while 1` *might* have room to fit a walrus operator (as discussed in [this tip](#walrus-operator)). Under these specific circumstances, it can usually save one byte.
+
+# Removing multiple imports
+
+Suppose you want functions `x` and `y` from modules `a` and `b`. It may just so happen that `a` itself imports `b`, wherein you can write
+```py
+import a
+a.x()
+a.b.y()
+```
+This will work so long as `a` does not `del b` in its own code. If `"b"` appears in `a.__all__`, you can also use
+```py
+from a import*
+x()
+b.y()
+```
