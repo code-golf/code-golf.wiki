@@ -299,13 +299,13 @@ Both of these contain the same amount of bytes, except the second one is less us
 # Removing multiple imports
 
 Suppose you want functions `x` and `y` from modules `a` and `b`. It may just so happen that `a` itself imports `b`, wherein you can write
-```py
+```python
 import a
 a.x()
 a.b.y()
 ```
 This will work so long as `a` does not `del b` in its own code. If `"b"` appears in `a.__all__`, you can also use
-```py
+```python
 from a import*
 x()
 b.y()
