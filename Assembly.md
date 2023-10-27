@@ -625,7 +625,7 @@ syscall
 
 #### For any integer
 
-##### Output pointer in `esi`
+##### 19-20: Output pointer in `esi`
 ```
 cltd # only needed if edx != 0
 
@@ -645,28 +645,28 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
 
-##### Output pointer in `ecx`
+##### 18-19: Output pointer in `ecx`
 ```
 cltd # only needed if edx != 0
 
 mov $10, %bl
 
 dec %ecx
-mov %bl,(%rcx)
+mov %bl, (%rcx)
 
 digits:
 # can also use 8-bit division if number is <= 2559
 div %ebx
 
-add $'0',%dl
-xchg %dl,-1(%rcx)
-test %eax,%eax
+add $'0', %dl
+xchg %dl, -1(%rcx)
+test %eax, %eax
 loopne digits
 ```
 
 This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
 
-#### For integers between 1 and 2^32-1
+#### 18-19: For integers between 1 and 2^32-1
 
 ```
 cltd # only needed if edx != 0
@@ -690,7 +690,7 @@ If the output is overwritten multiple times, the xchg needs to be possibly repla
 
 #### For integers between 0 and 2559 (useful if `edx` != 0)
 
-##### Output pointer in `esi`
+##### 19: Output pointer in `esi`
 ```
 mov $10, %bl
 
@@ -708,7 +708,7 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
 
-##### Output pointer in `ecx`
+##### 18: Output pointer in `ecx`
 ```
 mov $10, %bl
 
@@ -728,7 +728,7 @@ This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi 
 
 #### For integers between 0 and 255
 
-##### Number in `al`, `bl` = 0
+##### 19: Number in `al`, `bl` = 0
 ```
 or $10, %bl # clear CF and OF
 mov %bl, %ah
@@ -745,7 +745,7 @@ div %bh # preserves CF (undocumented)
 jnc for_digit_in_num
 ```
 
-##### Number in `bl` (or `cl` or `dl`), `eax` = 0
+##### 18: Number in `bl` (or `cl` or `dl`), `eax` = 0
 ```
 mov $10, %bh
 
@@ -764,7 +764,7 @@ jnc for_digit_in_num
 ```
 
 #### For integers between 1 and 255
-##### Number in `al`
+##### 17: Number in `al`
 ```
 mov $10, %bl
 
@@ -782,7 +782,7 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with an instruction to clear `ah`.
 
-##### Number in `bl` (or `cl` or `dl`)
+##### 18: Number in `bl` (or `cl` or `dl`)
 ```
 mov $10, %bh
 
