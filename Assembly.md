@@ -622,10 +622,11 @@ sub %esi, %edx
 syscall
 ```
 
+#### Backwards output
 
-#### For any integer
+##### For any integer
 
-##### 19-20: Output pointer in any register
+###### 19-20: Output pointer in any register
 ```
 cltd # only needed if edx != 0
 
@@ -645,7 +646,7 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
 
-##### 18-19: Output pointer in `ecx`
+###### 18-19: Output pointer in `ecx`
 ```
 cltd # only needed if edx != 0
 
@@ -666,8 +667,8 @@ loopne for_digit_in_num
 
 This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
 
-#### For integers between 1 and 2^32-1
-##### 18-19: Output pointer in any register
+##### For integers between 1 and 2^32-1
+###### 18-19: Output pointer in any register
 
 ```
 cltd # only needed if edx != 0
@@ -689,9 +690,9 @@ jnz for_digit_in_num
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
 
 
-#### For integers between 0 and 2559 (useful if `edx` != 0)
+##### For integers between 0 and 2559 (useful if `edx` != 0)
 
-##### 19: Output pointer in any register
+###### 19: Output pointer in any register
 ```
 mov $10, %bl
 
@@ -709,7 +710,7 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
 
-##### 18: Output pointer in `ecx`
+###### 18: Output pointer in `ecx`
 ```
 mov $10, %bl
 
@@ -727,9 +728,9 @@ loopne digits
 
 This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
 
-#### For integers between 0 and 255
+##### For integers between 0 and 255
 
-##### 19: Number in `al`, `bl` = 0
+###### 19: Number in `al`, `bl` = 0
 ```
 or $10, %bl # clear CF and OF
 mov %bl, %ah
@@ -746,7 +747,7 @@ div %bh # preserves CF (undocumented)
 jnc for_digit_in_num
 ```
 
-##### 18: Number in `bl` (or `cl` or `dl`), `eax` = 0
+###### 18: Number in `bl` (or `cl` or `dl`), `eax` = 0
 ```
 mov $10, %bh
 
@@ -764,8 +765,8 @@ div %bh # preserves CF (undocumented)
 jnc for_digit_in_num
 ```
 
-#### For integers between 1 and 255
-##### 17: Number in `al`
+##### For integers between 1 and 255
+###### 17: Number in `al`
 ```
 mov $10, %bl
 
@@ -783,7 +784,7 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with an instruction to clear `ah`.
 
-##### 18: Number in `bl` (or `cl` or `dl`)
+###### 18: Number in `bl` (or `cl` or `dl`)
 ```
 mov $10, %bh
 
@@ -801,6 +802,72 @@ div %bh
 test %eax, %eax
 jnz for_digit_in_num
 ```
+
+##### For integers between 10 and 99
+###### 17: Number in `al`
+```
+mov $10, %bl
+
+div %bl
+add $'00', %ax
+sub $3, %esi
+mov %bl, 2(%rsi)
+xchg %ax, (%rsi)
+```
+
+#### Forwards output
+##### For integers between 0 and 99
+###### 18: Number in `al`
+```
+mov $10, %bl
+div %bl
+
+test %al, %al
+je no_high_digit
+add $'0', %al
+stosb
+no_high_digit:
+
+mov %ah, %al
+add $'0', %al
+stosb
+
+xchg %ebx,%eax
+stosb
+```
+
+###### 17: Number in `al`, `edx` = 0
+```
+mov $10, %bl
+div %ebx
+
+test %al, %al
+je no_high_digit
+add $'0', %al
+stosb
+no_high_digit:
+
+xchg %edx, %eax
+add $'0', %al
+stosb
+
+xchg %ebx,%eax
+stosb
+```
+
+
+##### For integers between 10 and 99
+###### 12: Number in `al`
+```
+mov $10, %bl
+
+div %bl
+add $'00', %ax
+stosw
+xchg %ebx, %eax
+stosb
+```
+
 
 ### Parsing integers
 
