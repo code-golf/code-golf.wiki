@@ -625,7 +625,7 @@ syscall
 
 #### For any integer
 
-##### 19-20: Output pointer in `esi`
+##### 19-20: Output pointer in any register
 ```
 cltd # only needed if edx != 0
 
@@ -654,19 +654,20 @@ mov $10, %bl
 dec %ecx
 mov %bl, (%rcx)
 
-digits:
+for_digit_in_num:
 # can also use 8-bit division if number is <= 2559
 div %ebx
 
 add $'0', %dl
 xchg %dl, -1(%rcx)
 test %eax, %eax
-loopne digits
+loopne for_digit_in_num
 ```
 
 This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
 
-#### 18-19: For integers between 1 and 2^32-1
+#### For integers between 1 and 2^32-1
+##### 18-19: Output pointer in any register
 
 ```
 cltd # only needed if edx != 0
@@ -690,7 +691,7 @@ If the output is overwritten multiple times, the xchg needs to be possibly repla
 
 #### For integers between 0 and 2559 (useful if `edx` != 0)
 
-##### 19: Output pointer in `esi`
+##### 19: Output pointer in any register
 ```
 mov $10, %bl
 
