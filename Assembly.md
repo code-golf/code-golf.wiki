@@ -1366,6 +1366,8 @@ syscall is free in holes with multiple arguments where you write output in a loo
 
 `%esp` and `%rsp` can be used directly as addresses, and argument addresses can be popped off the stack.
 
+Note that the program start address is actually present on the stack as part of the AT_ENTRY auxv entry; however, the offset from either esp or argv0 doesn't fit in an 8-bit immediate, and it's thus not clear if there is any short generic way of reading it.
+
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
 | 0-2 | `syscall` | `rip` | in `rcx`, also sets `r11` to flags and `rax` |
