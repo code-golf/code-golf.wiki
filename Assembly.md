@@ -667,6 +667,40 @@ loopne for_digit_in_num
 
 This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
 
+##### For any integer, FPU BCD version
+Needs extra code to print a newline
+
+###### 19+: Value in memory, output pointer in any register, clobberable pointer in any register
+```
+fildl (%r.x)
+fbstp (%r?x)
+
+for_digit_in_num:
+mov (%r?x), %al
+and $0xf, %al
+or $'0', %al
+dec %esi
+mov %al, (%rsi)
+shrl $4, (%r?x)
+jne for_digit_in_num
+```
+
+###### 18+: al = 0, value in memory, output pointer in any register, clobberable pointer in %rbx
+```
+fildl (%r?x)
+fbstp (%rbx)
+
+for_digit_in_num:
+xlatb
+and $0xf, %al
+or $'0', %al
+dec %esi
+xchg %al, (%rsi)
+shrl $4, (%rbx)
+jne for_digit_in_num
+```
+
+
 ##### For integers between 1 and 2^32-1
 ###### 18-19: Output pointer in any register
 
@@ -816,8 +850,27 @@ xchg %ax, (%rsi)
 ```
 
 #### Forwards output
+##### For any integer
+###### 18: number in `eax`, clobbers `edx`
+```
+mov $10, %bl
+push $'\n'-'0'
+
+for_digit_in_num:
+cltd
+div %ebx
+push %rdx
+test %eax, %eax
+jnz for_digit_in_num
+
+for_char_in_output:
+pop %rax
+add $'0', %al
+stosb
+jnc for_char_in_output
+```
 ##### For integers between 0 and 99
-###### 18: Number in `al`
+###### 18: Number in `al`, preserves `edx`
 ```
 mov $10, %bl
 div %bl
@@ -836,7 +889,7 @@ xchg %ebx,%eax
 stosb
 ```
 
-###### 17: Number in `al`, `edx` = 0
+###### 17: Number in `al`, `edx` = 0, clobbers `edx`
 ```
 mov $10, %bl
 div %ebx
