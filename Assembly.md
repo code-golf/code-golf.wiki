@@ -1366,7 +1366,7 @@ syscall is free in holes with multiple arguments where you write output in a loo
 
 `%esp` and `%rsp` can be used directly as addresses, and argument addresses can be popped off the stack.
 
-Note that the program start address is actually present on the stack as part of the AT_ENTRY auxv entry; however, the offset from either esp or argv0 doesn't fit in an 8-bit immediate, and it's thus not clear if there is any short generic way of reading it.
+Note that the program start address is actually present on the stack as part of the AT_ENTRY auxv entry (at `0xc8(%rsp)` in argument-less holes); however, the offset from either `rsp` or `argv[0]` doesn't fit in an 8-bit immediate, and it's thus not clear if there is any short generic way of reading it (the naive `mov $0xc8, %bl; mov (%rsp,%rbx), %ebx` is 5 bytes, the same as simply loading the value with a `mov`).
 
 | Bytes | Instruction | Values | Condition |
 | --- | --- | --- | --- |
