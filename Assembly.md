@@ -665,40 +665,6 @@ loopne for_digit_in_num
 
 This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
 
-##### For any integer, FPU BCD version
-Needs extra code to print a newline
-
-###### 19+: Value in memory, output pointer in any register, clobberable pointer in any register
-```
-fildl (%r.x)
-fbstp (%r?x)
-
-for_digit_in_num:
-mov (%r?x), %al
-and $0xf, %al
-or $'0', %al
-dec %esi
-mov %al, (%rsi)
-shrl $4, (%r?x)
-jne for_digit_in_num
-```
-
-###### 18+: al = 0, value in memory, output pointer in any register, clobberable pointer in %rbx
-```
-fildl (%r?x)
-fbstp (%rbx)
-
-for_digit_in_num:
-xlatb
-and $0xf, %al
-or $'0', %al
-dec %esi
-xchg %al, (%rsi)
-shrl $4, (%rbx)
-jne for_digit_in_num
-```
-
-
 ##### For integers between 1 and 2^32-1
 ###### 18-19: Output pointer in any register
 
@@ -1514,8 +1480,27 @@ fbstp (%rsp)
 pop %rax
 ```
 
-There is also `fbld` for the inverse operation
+There is also `fbld` for the inverse operation.
 
+This is some example code for writing integers, which is however longer than the alternatives listed above.
+
+#### 23-24: Any integer, value in memory, output pointer in any register, clobberable pointer in any register
+```
+fildl (%r.x)
+fbstp (%r?x)
+
+dec %esi
+mov $'\n', (%rsi)
+
+for_digit_in_num:
+mov (%r?x), %al # can save 1 byte with xlatb if eax clear and r?x is rbx
+and $0xf, %al
+or $'0', %al
+dec %esi
+mov %al, (%rsi)  # or xchg if you use xlatb
+shrl $4, (%r?x)
+jne for_digit_in_num
+```
 ### Entering 32-bit mode (and 16-bit mode)
 
 While by default programs run in 64-bit mode, i.e. with a 64-bit code segment, it is also possible to switch to 32-bit compatibility mode by executing a far jump/call/return to selector 0x23 (or using `sysenter`, which returns in 32-bit mode, but seems unavailable on codegolf's AMD processor), which will make available the 1-byte BCD instructions (AA*, DA*) and the 1-byte encodings for INC and DEC (while of course disabling all 64-bit features).
