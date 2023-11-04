@@ -599,13 +599,13 @@ Note that placements on the stack and at 4GB going forwards consist of 64-bit ad
 
 ## Common subroutines
 
-### Writing integers
+### Writing integers with a newline
 
-#### General code structure
+#### Backwards output
 
-When writing integers, it's usually a good idea to write the output backwards, since it makes the routine easier.
+Backwards output is usually shorter if only integers need to be printed.
 
-Here is an example of a program structure to do so:
+Here is an example of a program structure to write integers backwards:
 ```
 # required at the start of the file
 .comm x, 0xf78000000
@@ -621,8 +621,6 @@ mov %eax, %edi
 sub %esi, %edx
 syscall
 ```
-
-#### Backwards output
 
 ##### For any integer
 
@@ -850,6 +848,29 @@ xchg %ax, (%rsi)
 ```
 
 #### Forwards output
+
+Here is an example of a program structure to write integers forwards:
+```
+# required at the start of the file
+.comm x, 0xf78000000
+
+# initialize edi to 0xffffffff
+dec %edi
+push %rdi
+
+# sample code
+mov $123456789, %eax
+
+### insert code to print integers here
+
+# sample code to print it
+# this will skip the last newline, but it's ok because trailing whitespace is ignored
+pop %rsi
+mov %edi, %edx # edi is length-1
+mov $1, %al # or pop %eax if the hole is argumentless
+mov %eax, %edi
+syscall
+```
 ##### For any integer
 ###### 18: number in `eax`, clobbers `edx`
 ```
