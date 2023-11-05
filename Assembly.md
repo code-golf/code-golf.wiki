@@ -645,6 +645,7 @@ T: <TEST>
 <J> for_digit_in_num
 ```
 
+- H is the concatenation of D and C, where D=""/"l"/"c" and C=""/"?"
 - Base size is 12 + {1 if J!=loopne} + sizeof(DEC) + sizeof(NEWLINE) + sizeof(S) + sizeof(TEST)
 - Extra 0-2 size bytes are 1 if C=? and cltd has to be added and 1 if dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace
 - REM is ah if DIV is a 8-bit register, or dl otherwise
@@ -656,22 +657,22 @@ T: <TEST>
 
 Variants:
 
-|Size|Num|R|O|D|C|NEWLINE|S|OPS|DIV|TEST|J|Conds|
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17-19|any|eax|ecx|l|?|mov&nbsp;%bl,&nbsp;(%rcx)||DAPT|ebx|test&nbsp;%eax,&nbsp;%eax|loopne||
-|17-18|>0|eax|esi||?|mov&nbsp;$'\n'-'0',&nbsp;%dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
-|17-18|>0**|eax|esi||?|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz||
-|17-18|0-2559|eax|ecx|l||mov %bl, (%rsi)||DAPT|bl|test %al, %al|loopne||
-|17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
-|18|any|eax|esi|||mov %ebx, %edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
-|18|any|eax|esi|||mov %ebx, %edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobber ecx|
-|18|any|eax|esi|||mov %ebx, %edx|a9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, ecx=ptr|
-|18-19|>0|eax|esi||?|mov $'\n'-'0', %dl|84|(D)APT|ebx|test %eax, %eax|jnz||
-|18|0-255|ax|esi|||or %bl, %ah|0f|(AT)PD|bl|cmp $1, %al|jnc||
-|18|0-255|bl|esi|||or %ebx, %eax|0f|(AT)PD|bh|cmp $1, %al|jnc|eax = 0||
-|18|1-255|bl|esi|||mov %ebx, %eax|41|(A)PDT|bh|test %eax, %eax|jnz|clobber r12|
-|19-20|any|eax|esi|d|?|mov %bl, (%rsi)||DAPT|ebx|test %eax, %eax|jnz||
-|19|0-2559|eax|esi|d|?|mov %bl, (%rsi)||DAPT|bl|test %al, %al|jnz||
+|Size|Num|R|O|H|NEWLINE|S|OPS|DIV|TEST|J|Conds|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|17+|any|eax|ecx|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|test&nbsp;%eax,&nbsp;%eax|loopne||
+|17+|>0|eax|esi|?|mov&nbsp;$'\n'-'0',%dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
+|17+|>0**|eax|esi|?|mov $'\n'-'0',%dl||APDT|ebx|cmp %eax, %edx|jnz||
+|17+|0-2559|eax|ecx|l|mov %bl,(%rsi)||DAPT|bl|test %al, %al|loopne||
+|17|1-255|al|esi||mov $'\n'-'0',%ah||APDT|bl|test %eax, %eax|jnz||
+|18|any|eax|esi||mov %ebx,%edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
+|18|any|eax|esi||mov %ebx,%edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobber ecx|
+|18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, ecx=ptr|
+|18+|>0|eax|esi|?|mov $'\n'-'0',%dl|84|(D)APT|ebx|test %eax, %eax|jnz||
+|18|0-255|ax|esi||or %bl,%ah|0f|(AT)PD|bl|cmp $1, %al|jnc||
+|18|0-255|bl|esi||or %ebx,%eax|0f|(AT)PD|bh|cmp $1, %al|jnc|eax = 0||
+|18|1-255|bl|esi||mov %ebx,%eax|41|(A)PDT|bh|test %eax, %eax|jnz|clobber r12|
+|19+|any|eax|esi|d?|mov %bl,(%rsi)||DAPT|ebx|test %eax, %eax|jnz||
+|19|0-2559|eax|esi|d?|mov %bl,(%rsi)||DAPT|bl|test %al, %al|jnz||
 
 ** = last two digits different
 
