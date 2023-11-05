@@ -626,7 +626,9 @@ syscall
 ```
 # compute number and put it into register R
 
-<DEC>
+addr32 loopne [...] # replacing a j(n)e in the program, if <D>=l
+dec %<O> # if <D>=d
+
 cltd # if C=? and cltd is needed, add 1 to the cost
 mov $10, %<SET10>
 
@@ -654,12 +656,12 @@ T: <TEST>
 
 Variants:
 
-|Size|Num|R|O|DEC|C|NEWLINE|S|OPS|DIV|TEST|J|Conds|
+|Size|Num|R|O|D|C|NEWLINE|S|OPS|DIV|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17-19|any|eax|ecx|a32loop|?|mov&nbsp;%bl,&nbsp;(%rcx)||DAPT|ebx|test&nbsp;%eax,&nbsp;%eax|loopne||
-|17-18|>0|eax|esi||?|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
+|17-19|any|eax|ecx|l|?|mov&nbsp;%bl,&nbsp;(%rcx)||DAPT|ebx|test&nbsp;%eax,&nbsp;%eax|loopne||
+|17-18|>0|eax|esi||?|mov&nbsp;$'\n'-'0',&nbsp;%dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
 |17-18|>0**|eax|esi||?|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz||
-|17-18|0-2559|eax|ecx|a32 loop||mov %bl, (%rsi)||DAPT|bl|test %al, %al|loopne||
+|17-18|0-2559|eax|ecx|l||mov %bl, (%rsi)||DAPT|bl|test %al, %al|loopne||
 |17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
 |18|any|eax|esi|||mov %ebx, %edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
 |18|any|eax|esi|||mov %ebx, %edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobber ecx|
@@ -668,8 +670,8 @@ Variants:
 |18|0-255|ax|esi|||or %bl, %ah|0f|(AT)PD|bl|cmp $1, %al|jnc||
 |18|0-255|bl|esi|||or %ebx, %eax|0f|(AT)PD|bh|cmp $1, %al|jnc|eax = 0||
 |18|1-255|bl|esi|||mov %ebx, %eax|41|(A)PDT|bh|test %eax, %eax|jnz|clobber r12|
-|19-20|any|eax|esi|dec %esi|?|mov %bl, (%rsi)||DAPT|ebx|test %eax, %eax|jnz||
-|19|0-2559|eax|esi|dec %esi|?|mov %bl, (%rsi)||DAPT|bl|test %al, %al|jnz||
+|19-20|any|eax|esi|d|?|mov %bl, (%rsi)||DAPT|ebx|test %eax, %eax|jnz||
+|19|0-2559|eax|esi|d|?|mov %bl, (%rsi)||DAPT|bl|test %al, %al|jnz||
 
 ** = last two digits different
 
