@@ -622,270 +622,66 @@ sub %esi, %edx
 syscall
 ```
 
-##### For any integer
-
-###### 19-20: Output pointer in any register
+##### 17-20: Division loop with direct output
 ```
-cltd # only needed if edx != 0
+# compute number and put it into REG
 
-mov $10, %bl
+<DEC>
+<CLTD> # if needed, add 1 to the cost
+mov $10, %<SET10>
 
-dec %esi
-mov %bl, (%rsi)
+<NEWLINE>
 
+.byte <SKIP> # if SKIP non-empty
 for_digit_in_num:
-div %ebx
-dec %esi
-add $'0', %dl
-xchg %dl, (%rsi)
-test %eax, %eax
-jnz for_digit_in_num
+# D/A/P/T in order specified by ORDER field
+D: div %<DIV> # preserves CF (undocumented)
+A: add $'0', %<REM> # can also use or, xor, lea or adc although the skip may change/not work
+P: dec (%<OUT>); xchg %<REM>, (%<OUT>) # if JCC != loopne
+P: xchg %<REM>, -1(%rcx) # if JCC = loopne, OUT = ecx
+T: <TEST>
+<LOOP> for_digit_in_num
 ```
 
-If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
+- Base size is 12 + {1 if LOOP!=loopne} + sizeof(DEC) + sizeof(NEWLINE) + sizeof(SKIP) + sizeof(TEST)
+- Extra 0-2 size bytes are 1 if cltd has to be added and 1 if dec %ecx needs to be used instead of a32loop because there is no suitable je/jne to replace
+- REM is ah if DIV is a 8-bit register, or dl otherwise
+- SET10 is DIV if DIV is a 8-bit register or the low byte of DIV otherwise
+- DEC=a32loop means replacing a je/jne elsewhere (usually the main loop, with _start in the middle of it) while addr32 loop(n)e, where we only count 1 byte since we turn a 2 byte je/jne into a 3 byte addr32 loop(n)e; the addr32 is required to decrement ecx=0 into ecx=0xffffffff rather than rcx=-1
+- DIV can be replaced with cl/ch/ecx if it's not the output register at no cost, or if DIV!=bh with other registers at cost of extra REX prefixes
+- OUT=esi can be replaced with edi or ebx or ecx if unused, or other registers at cost of extra SIB bytes (for esp and ebp) or REX prefixes
+- If the output is written multiple times, then xchg no longer clears the register, so an extra cltd or xor may need to be added at 0-2 bytes extra cost
 
-###### 18: Output pointer in any register, needs `edi` = 1
+Variants:
 
-Note that `edi` = 1 is usually free because it's needed for syscall arguments, although it means losing the `edi` register.
+|Size|Num|REG|OUT|DEC|CLTD|NEWLINE|SKIP|ORDER|DIV|TEST|LOOP|Conditions, skip details|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|19-20|any|eax|esi|dec %esi|cltd|mov %bl, (%rsi)||DAPT|ebx|test %eax, %eax|jnz||
+|18|any|eax|esi|||mov %ebx, %edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
+|18|any|eax|esi|||mov %ebx, %edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobbers ecx|
+|18|any|eax|esi|||mov %ebx, %edx|a9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, valid pointer in ecx|
+|17-19|any|eax|ecx|a32loop|cltd|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loopne||
+|18-19|>0|eax|esi||cltd|mov $'\n'-'0', %dl|84|(D)APT|ebx|test %eax, %eax|jnz||
+|17-18|>0|eax|esi||cltd|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
+|17-18|>0*|eax|esi||cltd|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz|*last two digits different|
+|19|0-2559|eax|esi|dec %esi|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|jnz||
+|17-18|0-2559|eax|ecx|a32loop|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|loopne||
+|18|0-255|ax|esi|||or %bl, %ah|0f|(AT)PD|bl|cmp $1, %al|jnc||
+|18|0-255|bl|esi|||or %ebx, %eax|0f|(AT)PD|bh|cmp $1, %al|jnc|eax = 0||
+|17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
+|18|1-255|bl|esi|||mov %ebx, %eax|41|(A)PDT|bh|test %eax, %eax|jnz|clobbers r12|
 
-```
-mov $10, %bl
-mov %ebx, %edx
+This is what the SKIP disables do:
+|SKIP|skips|Turns into|
+| --- | --- | --- |
+|a9|AT|test $..., %eax|
+|b9|DAT|mov $..., %ecx; xor %bh, (%rcx); clc|
+|a9|DAT|test $..., %eax; xor %bh, (%rcx); clc|
+|84|D|test %dh, %bh|
+|0f|AT|jo 0x...|
+|41|A|add $'0', %r12b|
 
-# turn add $'0', %dl; cmp %edi, %eax into test $...,%eax which sets CF=0
-.byte 0xa9
-for_digit_in_num:
-add $'0', %dl
-cmp %edi, %eax
-
-dec %esi # preserves CF
-xchg %dl, (%rsi)
-div %ebx # preserves CF (undocumented)
-jnc for_digit_in_num
-
-```
-
-###### 18: Output pointer in `esi`, needs `edi` = 1, clobbers `rcx` (or needs a valid pointer in `rcx`)
-
-Note that `edi` = 1 is usually free because it's needed for syscall arguments, although it means losing the `edi` register.
-
-```
-mov $10, %bl
-mov %ebx, %edx
-
-# turn div %ebx; add $'0', %dl; cmp %edi, %eax into mov $0xc280f5f7,%ecx; xor %bh, (%rcx); clc, which sets CF=0
-.byte 0xb9
-# or turn div %ebx; add $'0', %dl; cmp %edi, %eax into test $0xc280f5f7,%eax; xor %bh, (%rcx); clc, which sets CF=0
-#.byte 0xa9
-for_digit_in_num:
-div %ebx
-add $'0', %dl # can also use or, xor or lea, only changes the constant written into ecx
-cmp %edi, %eax
-
-dec %esi # preserves CF
-xchg %dl, (%rsi)
-jnc for_digit_in_num
-```
-
-###### 17-19: Output pointer in `ecx`
-```
-# counted as 1 byte, replaces je/jne already in the program
-# otherwise, just use dec %ecx
-addr32 loop(n)e [...]
-cltd # only needed if edx != 0
-
-mov $10, %bl
-
-mov %bl, (%rcx)
-
-for_digit_in_num:
-# can also use 8-bit division if number is <= 2559
-div %ebx
-
-add $'0', %dl
-xchg %dl, -1(%rcx)
-test %eax, %eax
-loopne for_digit_in_num
-```
-
-This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
-
-##### For integers between 1 and 2^32-1
-###### 18-19: Output pointer in any register
-
-```
-cltd # only needed if edx != 0
-
-mov $10, %bl
-
-mov $'\n'-'0',%dl
-# turn div %ebx into test %dh, %bh, use first iteration to print the \n
-.byte 0x84
-for_digit_in_num:
-div %ebx
-dec %esi
-add $'0', %dl
-xchg %dl, (%rsi)
-test %eax, %eax
-jnz for_digit_in_num
-```
-
-If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
-
-###### 17-18: Output pointer in any register, `edi` = 1
-```
-cltd # only needed if edx != 0
-
-mov $10, %bl
-
-mov $'\n'-'0',%dl
-
-for_digit_in_num:
-add $'0', %dl
-dec %esi
-xchg %dl, (%rsi)
-cmp %edi, %eax # sets CF iff eax=0
-div %ebx # preserves CF
-jnc for_digit_in_num
-```
-
-##### For integers between 1 and 2^32-1 with the last two digits different
-###### 17-18: Output pointer in any register
-```
-cltd # only needed if edx != 0
-
-mov $10, %bl
-
-mov $'\n'-'0',%dl
-
-for_digit_in_num:
-add $'0', %dl
-dec %esi
-xchg %dl, (%rsi)
-div %ebx
-# break if quotient != remainder, i.e. either both zero or the number ends with the same two digits
-cmp %eax, %edx
-jne for_digit_in_num
-```
-
-##### For integers between 0 and 2559 (useful if `edx` != 0)
-
-###### 19: Output pointer in any register
-```
-mov $10, %bl
-
-dec %esi
-mov %bl, (%rsi)
-
-for_digit_in_num:
-div %bl
-dec %esi
-add $'0', %ah
-xchg %ah, (%rsi)
-test %al, %al
-jnz for_digit_in_num
-```
-
-If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
-
-###### 17-18: Output pointer in `ecx`
-```
-# counted as 1 byte, replaces je/jne already in the program
-# otherwise, just use dec %ecx
-addr32 loop(n)e [...]
-
-mov $10, %bl
-
-mov %bl, (%rcx)
-
-digits:
-div %bl
-
-add $'0', %ah
-xchg %ah, -1(%rcx)
-test %al, %al
-loopne digits
-```
-
-This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
-
-##### For integers between 0 and 255
-
-###### 19: Number in `al`, `bl` = 0
-```
-or $10, %bl # clear CF and OF
-mov %bl, %ah
-
-# turns add $'0',%ah; cmp $1,%al into jo 0x13c30c4
-.byte 0x0f
-for_digit_in_num:
-add $'0', %ah
-cmp $1, %al # set CF if al == 0
-
-dec %esi # preserves CF
-xchg %ah, (%rsi) # preserves CF
-div %bh # preserves CF (undocumented)
-jnc for_digit_in_num
-```
-
-###### 18: Number in `bl` (or `cl` or `dl`), `eax` = 0
-```
-mov $10, %bh
-
-or %ebx, %eax # clear CF and OF
-
-# turns add $'0',%ah; cmp $1,%al into jo 0x13c30c4
-.byte 0x0f
-for_digit_in_num:
-add $'0', %ah
-cmp $1, %al # set CF if al == 0
-
-dec %esi # preserves CF
-xchg %ah,(%rsi) # preserves CF
-div %bh # preserves CF (undocumented)
-jnc for_digit_in_num
-```
-
-##### For integers between 1 and 255
-###### 17: Number in `al`
-```
-mov $10, %bl
-
-mov $'\n'-'0',%ah
-
-for_digit_in_num:
-add $'0', %ah
-dec %esi
-xchg %ah, (%rsi)
-div %bl
-# break if both the quotient and remainder are 0
-test %eax, %eax
-jnz for_digit_in_num
-```
-
-If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with an instruction to clear `ah`.
-
-###### 18: Number in `bl` (or `cl` or `dl`)
-```
-mov $10, %bh
-
-mov %ebx, %eax
-
-# set ah = bh = 10 = '\n'
-# turn add $'0', %ah into add $'0', %r12b
-.byte 0x41
-for_digit_in_num:
-add $'0', %ah
-dec %esi
-xchg %ah, (%rsi)
-div %bh
-# break if both the quotient and remainder are 0
-test %eax, %eax
-jnz for_digit_in_num
-```
-
-##### For integers between 10 and 99
-###### 17: Number in `al`
+##### 17: for integers between 10 and 99, number in `al`
 ```
 mov $10, %bl
 
