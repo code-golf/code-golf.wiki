@@ -660,7 +660,7 @@ Variants:
 |Size|Num|R|O|H|NEWLINE|S|OPS|DIV|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+|any|eax|ecx|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|test&nbsp;%eax,&nbsp;%eax|loopne||
-|17+|>0|eax|esi|?|mov&nbsp;$'\n'-'0',%dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
+|17+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
 |17+|>0**|eax|esi|?|mov $'\n'-'0',%dl||APDT|ebx|cmp %eax, %edx|jnz||
 |17+|0-2559|eax|ecx|l|mov %bl,(%rsi)||DAPT|bl|test %al, %al|loopne||
 |17|1-255|al|esi||mov $'\n'-'0',%ah||APDT|bl|test %eax, %eax|jnz||
