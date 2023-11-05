@@ -674,6 +674,7 @@ Variants (not necessarily exhaustive):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+|any|eax|ecx|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|*|test&nbsp;%eax,%eax|loopne||
 |17+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
+|17+|>0*|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%al|jnc||
 |17+|>0**|eax|esi|?|mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
 |17+|0-2559|eax|ecx|l|mov %bl,(%rcx)||DAPT|bl|*|test %al,%al|loopne||
 |17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
@@ -687,14 +688,17 @@ Variants (not necessarily exhaustive):
 |19+|any|eax|esi|d?|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
 |19|0-2559|eax|esi|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
 
+\* = no decimal prefix of the number must be a multiple of 256
+
+** = last two digits different
+
+
 Generally worse variants:
 |#|Num|R|O|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+|>0**|eax|esi|?|mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
 |18|any|eax|esi||mov&nbsp;%ebx,%edx|b9|(DAT)P|ebx|*|cmp&nbsp;%edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
 |18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
-
-** = last two digits different
 
 This is what the S disables do:
 |S|skips|Turns into|Notes|
