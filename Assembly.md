@@ -664,6 +664,7 @@ Variants:
 |17+|>0**|eax|esi|?|mov $'\n'-'0',%dl||APDT|ebx|cmp&nbsp;%eax,%edx|jnz||
 |17+|0-2559|eax|ecx|l|mov %bl,(%rsi)||DAPT|bl|test %al,%al|loopne||
 |17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|test %eax,%eax|jnz||
+|17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|cmp $1,%al|jnc||
 |18|any|eax|esi||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|cmp %edi,%eax|jnc|edi=1|
 |18|any|eax|esi||mov %ebx,%edx|b9|(DAT)P|ebx|cmp %edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
 |18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
