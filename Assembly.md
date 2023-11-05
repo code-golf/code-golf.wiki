@@ -681,6 +681,7 @@ Variants (not necessarily exhaustive):
 |17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp $1,%al|jnc||
 |18|any|eax|esi||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
 |18+|>0|eax|esi|?|mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
+|18+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%eax|jnc||
 |18|0-255|ax|esi||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
 |18|0-255|bl|esi||or %ebx,%eax|0f|(AT)PD|bh|op|cmp $1,%al|jnc|eax = 0||
 |18|1-255|bl|esi||mov %ebx,%eax|41|(A)PDT|bh|*|test %eax,%eax|jnz|clobber&nbsp;r12|
