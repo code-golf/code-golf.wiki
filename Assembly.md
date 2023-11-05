@@ -667,6 +667,29 @@ loopne for_digit_in_num
 
 This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
 
+###### 18: Output pointer in `esi`, needs `edi` = 1, clobbers `rcx` (or needs a valid pointer in `rcx` to a clobberable value)
+
+Note that `edi` = 1 is usually free because it's needed for syscall arguments, although it means losing the `edi` register.
+
+```
+mov $10, %bl
+mov %ebx, %edx
+
+# turn div %ebx; add $'0', %dl; cmp %edi, %eax into mov $0xc280f5f7,%ecx; xor %bh, (%rcx); clc
+.byte 0xb9
+# or turn div %ebx; add $'0', %dl; cmp %edi, %eax into test $0xc280f5f7,%eax; xor %bh, (%rcx); clc
+#.byte 0xa9
+for_digit_in_num:
+div %ebx
+add $'0', %dl # can also use or, xor or lea, only changes the constant written into ecx
+cmp %edi, %eax
+
+dec %esi
+xchg %dl, (%rsi)
+jnc for_digit_in_num
+
+```
+
 ##### For integers between 1 and 2^32-1
 ###### 18-19: Output pointer in any register
 
