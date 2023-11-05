@@ -658,12 +658,12 @@ Variants:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17-19|any|eax|ecx|a32 loop|?|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loop ne||
 |17-18|>0|eax|esi||?|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
-|17-18|>0*|eax|esi||?|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz||
+|17-18|>0**|eax|esi||?|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz||
 |17-18|0-2559|eax|ecx|a32 loop||mov %bl, (%rsi)||DAPT|bl|test %al, %al|loop ne||
 |17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
 |18|any|eax|esi|||mov %ebx, %edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
 |18|any|eax|esi|||mov %ebx, %edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobber ecx|
-|18|any|eax|esi|||mov %ebx, %edx|a9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, ecx=valid ptr|
+|18|any|eax|esi|||mov %ebx, %edx|a9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, ecx=ptr|
 |18-19|>0|eax|esi||?|mov $'\n'-'0', %dl|84|(D)APT|ebx|test %eax, %eax|jnz||
 |18|0-255|ax|esi|||or %bl, %ah|0f|(AT)PD|bl|cmp $1, %al|jnc||
 |18|0-255|bl|esi|||or %ebx, %eax|0f|(AT)PD|bh|cmp $1, %al|jnc|eax = 0||
@@ -671,7 +671,7 @@ Variants:
 |19-20|any|eax|esi|dec %esi|?|mov %bl, (%rsi)||DAPT|ebx|test %eax, %eax|jnz||
 |19|0-2559|eax|esi|dec %esi|?|mov %bl, (%rsi)||DAPT|bl|test %al, %al|jnz||
 
-* = last two digits different
+** = last two digits different
 
 This is what the S disables do:
 |S|skips|Turns into|Notes|
