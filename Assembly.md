@@ -659,7 +659,7 @@ Variants:
 |17-19|any|eax|ecx|a32 loop|cltd|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loop ne||
 |17-18|>0|eax|esi||cltd|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
 |17-18|>0*|eax|esi||cltd|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz|*last two digits different|
-|17-18|0-2559|eax|ecx|a32 loop|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|loop ne||
+|17-18|0-2559|eax|ecx|a32 loop||mov %bl, (%rsi)||DAPT|bl|test %al, %al|loop ne||
 |17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
 |18|any|eax|esi|||mov %ebx, %edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
 |18|any|eax|esi|||mov %ebx, %edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobbers ecx|
