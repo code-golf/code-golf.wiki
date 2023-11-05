@@ -636,12 +636,23 @@ mov $10, %<SET10>
 
 .byte <S> # if S non-empty
 for_digit_in_num:
+
 # D/A/P/T in order specified by OPS field
+
 D: div %<DIV> # preserves CF (undocumented)
-A: add $'0', %<REM> # can also use or, xor, lea or adc although the skip may change/not work
+[D: idiv %<DIV> # if S!=84, preserves CF (undocumented)]
+
+A: add $'0', %<REM> if A=add or A=op or A=*
+A: lea '0'(%rdx), %edx if REM=dl and (A=lea or A=*)
+[A: or $'0', %<REM> if A=* or A=op]
+[A: xor $'0', %<REM> if A=add or A=op or A=*; need to change - into ^ in NEWLINE]
+[A: adc $'0', %<REM> if (A=add or A=op or A=*) and CF=0 is guaranteed)]
+
 P: dec (%<O>); xchg %<REM>, (%<O>) # if J!=loopne
 P: xchg %<REM>, -1(<O>) # if J=loopne, O=ecx
+
 T: <TEST>
+
 <J> for_digit_in_num
 ```
 
@@ -657,35 +668,75 @@ T: <TEST>
 
 Variants:
 
-|#|Num|R|O|H|NEWLINE|S|OPS|DIV|TEST|J|Conds|
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17+|any|eax|ecx|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|test&nbsp;%eax,%eax|loopne||
-|17+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|cmp&nbsp;%edi,%eax|jnc|edi=1|
-|17+|>0**|eax|esi|?|mov $'\n'-'0',%dl||APDT|ebx|cmp&nbsp;%eax,%edx|jnz||
-|17+|0-2559|eax|ecx|l|mov %bl,(%rsi)||DAPT|bl|test %al,%al|loopne||
-|17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|test %eax,%eax|jnz||
-|17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|cmp $1,%al|jnc||
-|18|any|eax|esi||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|cmp %edi,%eax|jnc|edi=1|
-|18|any|eax|esi||mov %ebx,%edx|b9|(DAT)P|ebx|cmp %edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
-|18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
-|18+|>0|eax|esi|?|mov $'\n'-'0',%dl|84|(D)APT|ebx|test %eax,%eax|jnz||
-|18|0-255|ax|esi||or %bl,%ah|0f|(AT)PD|bl|cmp $1,%al|jnc||
-|18|0-255|bl|esi||or %ebx,%eax|0f|(AT)PD|bh|cmp $1,%al|jnc|eax = 0||
-|18|1-255|bl|esi||mov %ebx,%eax|41|(A)PDT|bh|test %eax,%eax|jnz|clobber&nbsp;r12|
-|19+|any|eax|esi|d?|mov&nbsp;%bl,(%rsi)||DAPT|ebx|test %eax,%eax|jnz||
-|19|0-2559|eax|esi|d?|mov %bl,(%rsi)||DAPT|bl|test %al,%al|jnz||
+|#|Num|R|O|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|17+|any|eax|ecx|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|*|test&nbsp;%eax,%eax|loopne||
+|17+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
+|17+|>0|eax|esi|?|mov&nbsp;%bl,%dl||PTDA|ebx|lea|cmp&nbsp;%edi,%eax|jnc|edi=1|
+|17+|>0**|eax|esi|?|mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
+|17+|>0**|eax|esi|?|mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
+|17+|0-2559|eax|ecx|l|mov %bl,(%rcx)||DAPT|bl|*|test %al,%al|loopne||
+|17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
+|17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp $1,%al|jnc||
+|18|any|eax|esi||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
+|18+|>0|eax|esi|?|mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
+|18|0-255|ax|esi||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
+|18|0-255|bl|esi||or %ebx,%eax|0f|(AT)PD|bh|op|cmp $1,%al|jnc|eax = 0||
+|18|1-255|bl|esi||mov %ebx,%eax|41|(A)PDT|bh|*|test %eax,%eax|jnz|clobber&nbsp;r12|
+|19+|any|eax|esi|d?|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
+|19+|any|eax|esi|d?|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
+|19|0-2559|eax|esi|d?|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
+
+Strictly worse variants:
+|#|Num|R|O|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|18|any|eax|esi||mov %ebx,%edx|b9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
+|18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
 
 ** = last two digits different
 
 This is what the S disables do:
 |S|skips|Turns into|Notes|
 | --- | --- | --- | --- |
-|a9|AT|test $..., %eax||
+|a9|AT|test $..., %eax; clc||
 |b9|DAT|mov $..., %ecx; xor %bh, (%rcx); clc|clobbers rcx|
 |a9|DAT|test $..., %eax; xor %bh, (%rcx); clc|rcx must be valid pointer|
-|84|D|test %dh, %bh||
+|84|D|test %dh, %bh; rep||
 |0f|AT|jo 0x...|needs OF=0, set by the or|
 |41|A|add $'0', %r12b|clobbers r12|
+
+###### Constructing variants
+Ops order rules:
+- Must be DAP or APD or PDA since adjustment must be between division and printing
+- If PDT then DTA or TAD or ADT since A must not be between D and T as it would interfere with testing remainder=0
+
+Implications of ops order:
+- If T is followed by P or A when not testing remainder, then a disable that includes T and not the following operation must be used, since otherwise moving T after A or P gives a strictly better result due to less flags clobbering
+- If T < A, lea (and thus ebx) must be used, since otherwise A clobbers all flags
+- If T < D, jnc must be used, since DIV clobbers non-CF flags
+- If T < P , jnc or loope must be used, since without loope P uses dec %esi clobbers non-CF flags and thus requires jnc
+- If D < P,T or if T,P < D, quotient=0 must be tested
+- If PDT quotient=remainder=0 must be tested
+- If TDP, then quotient<10 must be tested
+- If D < P then to print the newline either a dec+mov '\n',(%rsi) must be used, or loopne+mov '\n', (%ecx) must be used, or a disable must be used
+- If q=0 or q=r=0 and jne can be used, there is no point in using jnc
+- If q=r=0, jnc can't be used
+
+Hence these are the possibilities:
+- DAPT q=0 with jnz/loope, bl/ebx
+- (DAT)P q=0 with jnc/loope, bl/ebx
+- DTAP q=0 with jnc, lea, ebx
+- TDAP q<10 with jnc, lea, ebx and dec or a disable - can't find a disable for TDA and a TD disable doesn't work with lea due to carry into dh
+
+- APDT q=r=0 with jnz/loope, bl/ebx
+- APTD q=0 with jnc
+- (AT)PD q=0
+- (T)APD q=0
+
+- PDTA q=r=0 with lea, ebx
+- PDAT q=r=0 - NO, A interferes with remainder testing
+- PTDA q=0 with lea, jnc, ebx
+- (T)PDA q=0
 
 ##### 17: for integers between 10 and 99, number in `al`
 ```
