@@ -652,10 +652,10 @@ Note that `edi` = 1 is usually free because it's needed for syscall arguments, a
 mov $10, %bl
 mov %ebx, %edx
 
-# turn add $'0', %dl; cmp %edi, %eax into test $...,%eax
-#.byte 0xa9
+# turn add $'0', %dl; cmp %edi, %eax into test $...,%eax which sets CF=0
+.byte 0xa9
 for_digit_in_num:
-add $'0', %dl # can also use or, xor or lea, only changes the constant written into ecx
+add $'0', %dl
 cmp %edi, %eax
 
 dec %esi # preserves CF
@@ -673,9 +673,9 @@ Note that `edi` = 1 is usually free because it's needed for syscall arguments, a
 mov $10, %bl
 mov %ebx, %edx
 
-# turn div %ebx; add $'0', %dl; cmp %edi, %eax into mov $0xc280f5f7,%ecx; xor %bh, (%rcx); clc
+# turn div %ebx; add $'0', %dl; cmp %edi, %eax into mov $0xc280f5f7,%ecx; xor %bh, (%rcx); clc, which sets CF=0
 .byte 0xb9
-# or turn div %ebx; add $'0', %dl; cmp %edi, %eax into test $0xc280f5f7,%eax; xor %bh, (%rcx); clc
+# or turn div %ebx; add $'0', %dl; cmp %edi, %eax into test $0xc280f5f7,%eax; xor %bh, (%rcx); clc, which sets CF=0
 #.byte 0xa9
 for_digit_in_num:
 div %ebx
