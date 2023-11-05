@@ -637,13 +637,13 @@ for_digit_in_num:
 # D/A/P/T in order specified by OPS field
 D: div %<DIV> # preserves CF (undocumented)
 A: add $'0', %<REM> # can also use or, xor, lea or adc although the skip may change/not work
-P: dec (%<O>); xchg %<REM>, (%<O>) # if JCC != loopne
-P: xchg %<REM>, -1(<O>) # if JCC = loopne, O = ecx
+P: dec (%<O>); xchg %<REM>, (%<O>) # if J!=loopne
+P: xchg %<REM>, -1(<O>) # if J=loopne, O=ecx
 T: <TEST>
-<LOOP> for_digit_in_num
+<J> for_digit_in_num
 ```
 
-- Base size is 12 + {1 if LOOP!=loopne} + sizeof(DEC) + sizeof(NEWLINE) + sizeof(S) + sizeof(TEST)
+- Base size is 12 + {1 if J!=loopne} + sizeof(DEC) + sizeof(NEWLINE) + sizeof(S) + sizeof(TEST)
 - Extra 0-2 size bytes are 1 if C=? and cltd has to be added and 1 if dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace
 - REM is ah if DIV is a 8-bit register, or dl otherwise
 - SET10 is DIV if DIV is a 8-bit register or the low byte of DIV otherwise
@@ -654,7 +654,7 @@ T: <TEST>
 
 Variants:
 
-|Size|Num|R|O|DEC|C|NEWLINE|S|OPS|DIV|TEST|LOOP|Conditions|
+|Size|Num|R|O|DEC|C|NEWLINE|S|OPS|DIV|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17-19|any|eax|ecx|a32 loop|?|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loop ne||
 |17-18|>0|eax|esi||?|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
