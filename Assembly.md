@@ -654,32 +654,32 @@ T: <TEST>
 
 Variants:
 
-|Size|Num|REG|OUT|DEC|CLTD|NEWLINE|SKIP|ORDER|DIV|TEST|LOOP|Conditions, skip details|
+|Size|Num|REG|OUT|DEC|CLTD|NEWLINE|SKIP|ORDER|DIV|TEST|LOOP|Conditions|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|19-20|any|eax|esi|dec %esi|cltd|mov %bl, (%rsi)||DAPT|ebx|test %eax, %eax|jnz||
+|17-19|any|eax|ecx|a32loop|cltd|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loopne||
+|17-18|>0|eax|esi||cltd|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
+|17-18|>0*|eax|esi||cltd|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz|*last two digits different|
+|17-18|0-2559|eax|ecx|a32loop|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|loopne||
+|17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
 |18|any|eax|esi|||mov %ebx, %edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
 |18|any|eax|esi|||mov %ebx, %edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobbers ecx|
 |18|any|eax|esi|||mov %ebx, %edx|a9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, valid pointer in ecx|
-|17-19|any|eax|ecx|a32loop|cltd|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loopne||
 |18-19|>0|eax|esi||cltd|mov $'\n'-'0', %dl|84|(D)APT|ebx|test %eax, %eax|jnz||
-|17-18|>0|eax|esi||cltd|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
-|17-18|>0*|eax|esi||cltd|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz|*last two digits different|
-|19|0-2559|eax|esi|dec %esi|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|jnz||
-|17-18|0-2559|eax|ecx|a32loop|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|loopne||
 |18|0-255|ax|esi|||or %bl, %ah|0f|(AT)PD|bl|cmp $1, %al|jnc||
 |18|0-255|bl|esi|||or %ebx, %eax|0f|(AT)PD|bh|cmp $1, %al|jnc|eax = 0||
-|17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
 |18|1-255|bl|esi|||mov %ebx, %eax|41|(A)PDT|bh|test %eax, %eax|jnz|clobbers r12|
+|19-20|any|eax|esi|dec %esi|cltd|mov %bl, (%rsi)||DAPT|ebx|test %eax, %eax|jnz||
+|19|0-2559|eax|esi|dec %esi|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|jnz||
 
 This is what the SKIP disables do:
-|SKIP|skips|Turns into|
-| --- | --- | --- |
-|a9|AT|test $..., %eax|
-|b9|DAT|mov $..., %ecx; xor %bh, (%rcx); clc|
-|a9|DAT|test $..., %eax; xor %bh, (%rcx); clc|
-|84|D|test %dh, %bh|
-|0f|AT|jo 0x...|
-|41|A|add $'0', %r12b|
+|SKIP|skips|Turns into|Notes|
+| --- | --- | --- | --- |
+|a9|AT|test $..., %eax||
+|b9|DAT|mov $..., %ecx; xor %bh, (%rcx); clc|clobbers rcx|
+|a9|DAT|test $..., %eax; xor %bh, (%rcx); clc|rcx must be valid pointer|
+|84|D|test %dh, %bh||
+|0f|AT|jo 0x...|needs OF=0, set by the or|
+|41|A|add $'0', %r12b|clobbers r12|
 
 ##### 17: for integers between 10 and 99, number in `al`
 ```
