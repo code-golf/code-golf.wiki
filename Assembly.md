@@ -627,7 +627,7 @@ syscall
 # compute number and put it into register R
 
 <DEC>
-<CLTD> # if needed, add 1 to the cost
+cltd # if C=? and cltd is needed, add 1 to the cost
 mov $10, %<SET10>
 
 <NEWLINE>
@@ -644,7 +644,7 @@ T: <TEST>
 ```
 
 - Base size is 12 + {1 if LOOP!=loopne} + sizeof(DEC) + sizeof(NEWLINE) + sizeof(S) + sizeof(TEST)
-- Extra 0-2 size bytes are 1 if cltd has to be added and 1 if dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace
+- Extra 0-2 size bytes are 1 if C=? and cltd has to be added and 1 if dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace
 - REM is ah if DIV is a 8-bit register, or dl otherwise
 - SET10 is DIV if DIV is a 8-bit register or the low byte of DIV otherwise
 - DEC="a32 loop" means replacing a je/jne elsewhere (usually the main loop, with _start in the middle of it) while addr32 loop(n)e, where we only count 1 byte since we turn a 2 byte je/jne into a 3 byte addr32 loop(n)e; the addr32 is required to decrement ecx=0 into ecx=0xffffffff rather than rcx=-1
@@ -654,17 +654,17 @@ T: <TEST>
 
 Variants:
 
-|Size|Num|R|O|DEC|CLTD|NEWLINE|S|ORDER|DIV|TEST|LOOP|Conditions|
+|Size|Num|R|O|DEC|C|NEWLINE|S|ORDER|DIV|TEST|LOOP|Conditions|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17-19|any|eax|ecx|a32 loop|cltd|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loop ne||
-|17-18|>0|eax|esi||cltd|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
-|17-18|>0*|eax|esi||cltd|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz|*last two digits different|
+|17-19|any|eax|ecx|a32 loop|?|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loop ne||
+|17-18|>0|eax|esi||?|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
+|17-18|>0*|eax|esi||?ltd|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz|*last two digits different|
 |17-18|0-2559|eax|ecx|a32 loop||mov %bl, (%rsi)||DAPT|bl|test %al, %al|loop ne||
 |17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
 |18|any|eax|esi|||mov %ebx, %edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
 |18|any|eax|esi|||mov %ebx, %edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobbers ecx|
 |18|any|eax|esi|||mov %ebx, %edx|a9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, valid pointer in ecx|
-|18-19|>0|eax|esi||cltd|mov $'\n'-'0', %dl|84|(D)APT|ebx|test %eax, %eax|jnz||
+|18-19|>0|eax|esi||?|mov $'\n'-'0', %dl|84|(D)APT|ebx|test %eax, %eax|jnz||
 |18|0-255|ax|esi|||or %bl, %ah|0f|(AT)PD|bl|cmp $1, %al|jnc||
 |18|0-255|bl|esi|||or %ebx, %eax|0f|(AT)PD|bh|cmp $1, %al|jnc|eax = 0||
 |18|1-255|bl|esi|||mov %ebx, %eax|41|(A)PDT|bh|test %eax, %eax|jnz|clobbers r12|
