@@ -666,7 +666,7 @@ T: <TEST>
 - O=esi can be replaced with edi or ebx or ecx if unused, or other registers at cost of extra SIB bytes (for esp and ebp) or REX prefixes
 - If the output is written multiple times, then xchg no longer clears the register, so an extra cltd or xor may need to be added at 0-2 bytes extra cost
 
-Variants:
+Variants (not necessarily exhaustive):
 
 |#|Num|R|O|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -687,10 +687,10 @@ Variants:
 |19+|any|eax|esi|d?|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
 |19|0-2559|eax|esi|d?|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
 
-Strictly worse variants:
+Generally worse variants:
 |#|Num|R|O|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|18|any|eax|esi||mov %ebx,%edx|b9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
+|18|any|eax|esi||mov&nbsp;%ebx,%edx|b9|(DAT)P|ebx|*|cmp&nbsp;%edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
 |18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
 
 ** = last two digits different
