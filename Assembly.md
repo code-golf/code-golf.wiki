@@ -656,10 +656,10 @@ Variants:
 
 |Size|Num|R|O|DEC|C|NEWLINE|S|OPS|DIV|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17-19|any|eax|ecx|a32 loop|?|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loop ne||
+|17-19|any|eax|ecx|a32loop|?|mov&nbsp;%bl,&nbsp;(%rcx)||DAPT|ebx|test&nbsp;%eax,&nbsp;%eax|loopne||
 |17-18|>0|eax|esi||?|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
 |17-18|>0**|eax|esi||?|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz||
-|17-18|0-2559|eax|ecx|a32 loop||mov %bl, (%rsi)||DAPT|bl|test %al, %al|loop ne||
+|17-18|0-2559|eax|ecx|a32 loop||mov %bl, (%rsi)||DAPT|bl|test %al, %al|loopne||
 |17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
 |18|any|eax|esi|||mov %ebx, %edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
 |18|any|eax|esi|||mov %ebx, %edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobber ecx|
