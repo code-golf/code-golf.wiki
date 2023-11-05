@@ -685,7 +685,7 @@ Variants (not necessarily exhaustive):
 |18|1-255|bl|esi||mov %ebx,%eax|41|(A)PDT|bh|*|test %eax,%eax|jnz|clobber&nbsp;r12|
 |19+|any|eax|esi|d?|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
 |19+|any|eax|esi|d?|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
-|19|0-2559|eax|esi|d?|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
+|19|0-2559|eax|esi|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
 
 Generally worse variants:
 |#|Num|R|O|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
