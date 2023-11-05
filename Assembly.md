@@ -644,13 +644,15 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
 
-###### 18-19: Output pointer in `ecx`
+###### 17-19: Output pointer in `ecx`
 ```
+# counted as 1 byte, replaces je/jne already in the program
+# otherwise, just use dec %ecx
+addr32 loop(n)e [...]
 cltd # only needed if edx != 0
 
 mov $10, %bl
 
-dec %ecx
 mov %bl, (%rcx)
 
 for_digit_in_num:
@@ -708,11 +710,14 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
 
-###### 18: Output pointer in `ecx`
+###### 17-8: Output pointer in `ecx`
 ```
+# counted as 1 byte, replaces je/jne already in the program
+# otherwise, just use dec %ecx
+addr32 loop(n)e [...]
+
 mov $10, %bl
 
-dec %ecx
 mov %bl, (%rcx)
 
 digits:
