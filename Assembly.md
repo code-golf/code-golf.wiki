@@ -674,8 +674,6 @@ Variants (not necessarily exhaustive):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+|any|eax|ecx|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|*|test&nbsp;%eax,%eax|loopne||
 |17+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
-|17+|>0|eax|esi|?|mov&nbsp;%bl,%dl||PTDA|ebx|lea|cmp&nbsp;%edi,%eax|jnc|edi=1|
-|17+|>0**|eax|esi|?|mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
 |17+|>0**|eax|esi|?|mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
 |17+|0-2559|eax|ecx|l|mov %bl,(%rcx)||DAPT|bl|*|test %al,%al|loopne||
 |17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
@@ -692,6 +690,7 @@ Variants (not necessarily exhaustive):
 Generally worse variants:
 |#|Num|R|O|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|17+|>0**|eax|esi|?|mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
 |18|any|eax|esi||mov&nbsp;%ebx,%edx|b9|(DAT)P|ebx|*|cmp&nbsp;%edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
 |18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
 
@@ -709,7 +708,7 @@ This is what the S disables do:
 
 ###### Constructing variants
 Ops order rules:
-- Must be DAP or APD or PDA since adjustment must be between division and printing
+- Must be DAP or APD or PDA since adjustment must be between division and printing (but PDA ends with edx!=0 and is thus often not useful)
 - If PDT then DTA or TAD or ADT since A must not be between D and T as it would interfere with testing remainder=0
 
 Implications of ops order:
@@ -723,6 +722,7 @@ Implications of ops order:
 - If D < P then to print the newline either a dec+mov '\n',(%rsi) must be used, or loopne+mov '\n', (%ecx) must be used, or a disable must be used
 - If q=0 or q=r=0 and jne can be used, there is no point in using jnc
 - If q=r=0, jnc can't be used
+- A < D or A < P is highly preferable since otherwise edx!=0 at the end of the loop, which can require extra code
 
 Hence these are the possibilities:
 - DAPT q=0 with jnz/loope, bl/ebx
@@ -735,6 +735,7 @@ Hence these are the possibilities:
 - (AT)PD q=0
 - (T)APD q=0
 
+These end with edx!=0:
 - PDTA q=r=0 with lea, ebx
 - PDAT q=r=0 - NO, A interferes with remainder testing
 - PTDA q=0 with lea, jnc, ebx
