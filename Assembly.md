@@ -663,14 +663,14 @@ Variants:
 |17+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
 |17+|>0**|eax|esi|?|mov $'\n'-'0',%dl||APDT|ebx|cmp %eax, %edx|jnz||
 |17+|0-2559|eax|ecx|l|mov %bl,(%rsi)||DAPT|bl|test %al, %al|loopne||
-|17|1-255|al|esi||mov $'\n'&#8209;'0',%ah||APDT|bl|test %eax, %eax|jnz||
+|17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|test %eax, %eax|jnz||
 |18|any|eax|esi||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
-|18|any|eax|esi||mov %ebx,%edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobber ecx|
-|18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, ecx=ptr|
+|18|any|eax|esi||mov %ebx,%edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1,clobber&nbsp;ecx|
+|18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1,ecx=ptr|
 |18+|>0|eax|esi|?|mov $'\n'-'0',%dl|84|(D)APT|ebx|test %eax, %eax|jnz||
 |18|0-255|ax|esi||or %bl,%ah|0f|(AT)PD|bl|cmp $1, %al|jnc||
 |18|0-255|bl|esi||or %ebx,%eax|0f|(AT)PD|bh|cmp $1, %al|jnc|eax = 0||
-|18|1-255|bl|esi||mov %ebx,%eax|41|(A)PDT|bh|test %eax, %eax|jnz|clobber r12|
+|18|1-255|bl|esi||mov %ebx,%eax|41|(A)PDT|bh|test %eax, %eax|jnz|clobber&nbsp;r12|
 |19+|any|eax|esi|d?|mov&nbsp;%bl,(%rsi)||DAPT|ebx|test %eax, %eax|jnz||
 |19|0-2559|eax|esi|d?|mov %bl,(%rsi)||DAPT|bl|test %al, %al|jnz||
 
