@@ -634,7 +634,7 @@ mov $10, %<SET10>
 
 .byte <S> # if S non-empty
 for_digit_in_num:
-# D/A/P/T in order specified by ORDER field
+# D/A/P/T in order specified by OPS field
 D: div %<DIV> # preserves CF (undocumented)
 A: add $'0', %<REM> # can also use or, xor, lea or adc although the skip may change/not work
 P: dec (%<O>); xchg %<REM>, (%<O>) # if JCC != loopne
@@ -654,7 +654,7 @@ T: <TEST>
 
 Variants:
 
-|Size|Num|R|O|DEC|C|NEWLINE|S|ORDER|DIV|TEST|LOOP|Conditions|
+|Size|Num|R|O|DEC|C|NEWLINE|S|OPS|DIV|TEST|LOOP|Conditions|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17-19|any|eax|ecx|a32 loop|?|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loop ne||
 |17-18|>0|eax|esi||?|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
