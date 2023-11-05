@@ -732,6 +732,41 @@ jnz for_digit_in_num
 
 If the output is overwritten multiple times, the xchg needs to be possibly replaced and augmented with `cltd` to clear `edx`.
 
+###### 17-18: Output pointer in any register, `edi` = 1
+```
+cltd # only needed if edx != 0
+
+mov $10, %bl
+
+mov $'\n'-'0',%dl
+
+for_digit_in_num:
+add $'0', %dl
+dec %esi
+xchg %dl, (%rsi)
+cmp %edi, %eax # sets CF iff eax=0
+div %ebx # preserves CF
+jnc for_digit_in_num
+```
+
+##### For integers between 1 and 2^32-1 with the last two digits different
+###### 17-18: Output pointer in any register
+```
+cltd # only needed if edx != 0
+
+mov $10, %bl
+
+mov $'\n'-'0',%dl
+
+for_digit_in_num:
+add $'0', %dl
+dec %esi
+xchg %dl, (%rsi)
+div %ebx
+# break if quotient != remainder, i.e. either both zero or the number ends with the same two digits
+cmp %eax, %edx
+jne for_digit_in_num
+```
 
 ##### For integers between 0 and 2559 (useful if `edx` != 0)
 
