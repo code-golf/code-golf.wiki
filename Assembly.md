@@ -657,7 +657,7 @@ T: <TEST>
 
 Variants:
 
-|Size|Num|R|O|H|NEWLINE|S|OPS|DIV|TEST|J|Conds|
+|#|Num|R|O|H|NEWLINE|S|OPS|DIV|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+|any|eax|ecx|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|test&nbsp;%eax,%eax|loopne||
 |17+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|cmp&nbsp;%edi,%eax|jnc|edi=1|
