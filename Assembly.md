@@ -667,7 +667,7 @@ loopne for_digit_in_num
 
 This is to be used with `int $0x80`. Saves one byte compared to the syscall/esi version, but uses `ecx` that is often used as a loop counter instead.
 
-###### 18: Output pointer in `esi`, needs `edi` = 1, clobbers `rcx` (or needs a valid pointer in `rcx` to a clobberable value)
+###### 18: Output pointer in `esi`, needs `edi` = 1, clobbers `rcx` (or needs a valid pointer in `rcx`)
 
 Note that `edi` = 1 is usually free because it's needed for syscall arguments, although it means losing the `edi` register.
 
