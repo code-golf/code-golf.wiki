@@ -624,7 +624,7 @@ syscall
 
 ##### 17-20: Division loop with direct output
 ```
-# compute number and put it into REG
+# compute number and put it into register R
 
 <DEC>
 <CLTD> # if needed, add 1 to the cost
@@ -632,34 +632,34 @@ mov $10, %<SET10>
 
 <NEWLINE>
 
-.byte <SKIP> # if SKIP non-empty
+.byte <S> # if S non-empty
 for_digit_in_num:
 # D/A/P/T in order specified by ORDER field
 D: div %<DIV> # preserves CF (undocumented)
 A: add $'0', %<REM> # can also use or, xor, lea or adc although the skip may change/not work
-P: dec (%<OUT>); xchg %<REM>, (%<OUT>) # if JCC != loopne
-P: xchg %<REM>, -1(%rcx) # if JCC = loopne, OUT = ecx
+P: dec (%<O>); xchg %<REM>, (%<O>) # if JCC != loopne
+P: xchg %<REM>, -1(<O>) # if JCC = loopne, O = ecx
 T: <TEST>
 <LOOP> for_digit_in_num
 ```
 
-- Base size is 12 + {1 if LOOP!=loopne} + sizeof(DEC) + sizeof(NEWLINE) + sizeof(SKIP) + sizeof(TEST)
-- Extra 0-2 size bytes are 1 if cltd has to be added and 1 if dec %ecx needs to be used instead of a32loop because there is no suitable je/jne to replace
+- Base size is 12 + {1 if LOOP!=loopne} + sizeof(DEC) + sizeof(NEWLINE) + sizeof(S) + sizeof(TEST)
+- Extra 0-2 size bytes are 1 if cltd has to be added and 1 if dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace
 - REM is ah if DIV is a 8-bit register, or dl otherwise
 - SET10 is DIV if DIV is a 8-bit register or the low byte of DIV otherwise
-- DEC=a32loop means replacing a je/jne elsewhere (usually the main loop, with _start in the middle of it) while addr32 loop(n)e, where we only count 1 byte since we turn a 2 byte je/jne into a 3 byte addr32 loop(n)e; the addr32 is required to decrement ecx=0 into ecx=0xffffffff rather than rcx=-1
+- DEC="a32 loop" means replacing a je/jne elsewhere (usually the main loop, with _start in the middle of it) while addr32 loop(n)e, where we only count 1 byte since we turn a 2 byte je/jne into a 3 byte addr32 loop(n)e; the addr32 is required to decrement ecx=0 into ecx=0xffffffff rather than rcx=-1
 - DIV can be replaced with cl/ch/ecx if it's not the output register at no cost, or if DIV!=bh with other registers at cost of extra REX prefixes
-- OUT=esi can be replaced with edi or ebx or ecx if unused, or other registers at cost of extra SIB bytes (for esp and ebp) or REX prefixes
+- O=esi can be replaced with edi or ebx or ecx if unused, or other registers at cost of extra SIB bytes (for esp and ebp) or REX prefixes
 - If the output is written multiple times, then xchg no longer clears the register, so an extra cltd or xor may need to be added at 0-2 bytes extra cost
 
 Variants:
 
-|Size|Num|REG|OUT|DEC|CLTD|NEWLINE|SKIP|ORDER|DIV|TEST|LOOP|Conditions|
+|Size|Num|R|O|DEC|CLTD|NEWLINE|S|ORDER|DIV|TEST|LOOP|Conditions|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17-19|any|eax|ecx|a32loop|cltd|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loopne||
+|17-19|any|eax|ecx|a32 loop|cltd|mov %bl, (%rcx)||DAPT|ebx|test %eax, %eax|loopne||
 |17-18|>0|eax|esi||cltd|mov $'\n'-'0', %dl||APTD|ebx|cmp %edi, %eax|jnc|edi=1|
 |17-18|>0*|eax|esi||cltd|mov $'\n'-'0', %dl||APDT|ebx|cmp %eax, %edx|jnz|*last two digits different|
-|17-18|0-2559|eax|ecx|a32loop|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|loopne||
+|17-18|0-2559|eax|ecx|a32 loop|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|loopne||
 |17|1-255|al|esi|||mov $'\n'-'0', %ah||APDT|bl|test %eax, %eax|jnz||
 |18|any|eax|esi|||mov %ebx, %edx|a9|(AT)PD|ebx|cmp %edi, %eax|jnc|edi=1|
 |18|any|eax|esi|||mov %ebx, %edx|b9|(DAT)P|ebx|cmp %edi, %eax|jnc|edi=1, clobbers ecx|
@@ -671,8 +671,8 @@ Variants:
 |19-20|any|eax|esi|dec %esi|cltd|mov %bl, (%rsi)||DAPT|ebx|test %eax, %eax|jnz||
 |19|0-2559|eax|esi|dec %esi|cltd|mov %bl, (%rsi)||DAPT|bl|test %al, %al|jnz||
 
-This is what the SKIP disables do:
-|SKIP|skips|Turns into|Notes|
+This is what the S disables do:
+|S|skips|Turns into|Notes|
 | --- | --- | --- | --- |
 |a9|AT|test $..., %eax||
 |b9|DAT|mov $..., %ecx; xor %bh, (%rcx); clc|clobbers rcx|
