@@ -1265,6 +1265,16 @@ The `cpuid` instruction, especially in the `lahf; cpuid` variant, can be used to
 
 The `syscall` instruction can be used to get the current IP in rcx.
 
+### Short vs long numeric holes
+
+Non-long numeric holes can usually be done in less code than long versions due to:
+1. Obviously, shorter instructions to load the initial value for backwards iteration
+2. Shorter instructions when applying immediates to %al instead of %eax
+3. The ability to select a different shorter variant of integer printing code
+4. cltd not needed before div
+5. The edx register being available due to using 8-bit division instead of 32-bit, and possibly extra 8-bit registers being available
+6. The ability to set the output length directly via `mov $..., %dl` rather than using `sub %esi/%ecx, %edx` at the same code size, which then allows to start backwards iteration at any point and thus either initialize with `mov $..., %ch/%bh` or mov from another constant-initialized register, or even starting with a decrement from 0 allowing to use no code at all to initialize the loop counter (which is usually in %bl since loop will decrement to 2^64-1 or 2^32-1 with an addr32 prefix)
+
 ## Instructions
 ### Effective addressing with ModR/M and SIB bytes
 `r8`-`r15` registers need an extra REX byte if not already present
