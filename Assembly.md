@@ -1250,7 +1250,7 @@ Here are some tips for using bytecode/bitcode:
 
 ### Using instructions unusually
 
-In addition to writing and reading output and using lookup tables for `xlatb`, string instructions can shorten more general tasks:
+In addition to writing and reading output and using lookup tables for `xlatb`, string instructions can shorten more general tasks (as long as the registers are valid pointers):
 - `rsi` can be incremented with `lods`
 - `rdi` can be incremented with `scas`
 - `rsi` and `rdi` can be both incremented with `cmps`
