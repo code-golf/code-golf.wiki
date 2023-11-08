@@ -624,10 +624,10 @@ syscall
 
 ##### 17-20: Division loop with direct output
 ```
-# compute number and put it into register R
+# compute number and put it into register <NUM>
 
 addr32 loopne [...] # replacing a j(n)e in the program, if <D>=l
-dec %<O> # if <D>=d
+dec %<OUT> # if <D>=d
 
 cltd # if C=? and cltd is needed, add 1 to the cost
 mov $10, %<SET10>
@@ -648,8 +648,8 @@ A: lea '0'(%rdx), %edx if REM=dl and (A=lea or A=*)
 [A: xor $'0', %<REM> if A=add or A=op or A=*; need to change - into ^ in NEWLINE]
 [A: adc $'0', %<REM> if (A=add or A=op or A=*) and CF=0 is guaranteed)]
 
-P: dec (%<O>); xchg %<REM>, (%<O>) # if J!=loopne
-P: xchg %<REM>, -1(<O>) # if J=loopne, O=ecx
+P: dec %<OUT>; xchg %<REM>, (%<OUT>) # if J!=loopne
+P: xchg %<REM>, -1(<OUT>) # if J=loopne, OUT=ecx
 
 T: <TEST>
 
@@ -668,26 +668,42 @@ T: <TEST>
 - 64-bit integers can be printed by using div %rbx instead of div %ebx, at cost of one more byte; note that 32-bit registers usually still work (by luck) for the tests, otherwise another REX prefix is needed there
 - Bignums can be printed by replacing the division with a division loop from MSB to LSB
 
-Variants (not necessarily exhaustive):
+**NUM=bl, DIV=bh, OUT=esi:**
 
-|#|Num|R|O|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17+|any|eax|ecx|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|*|test&nbsp;%eax,%eax|loopne||
-|17+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
-|17+|>0*|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%al|jnc||
-|17+|>0**|eax|esi|?|mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
-|17+|0-2559|eax|ecx|l|mov %bl,(%rcx)||DAPT|bl|*|test %al,%al|loopne||
-|17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
-|17|1-255|al|esi||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp $1,%al|jnc||
-|18|any|eax|esi||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
-|18+|>0|eax|esi|?|mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
-|18+|>0|eax|esi|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%eax|jnc||
-|18|0-255|ax|esi||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
-|18|0-255|bl|esi||or %ebx,%eax|0f|(AT)PD|bh|op|cmp $1,%al|jnc|eax = 0||
-|18|1-255|bl|esi||mov %ebx,%eax|41|(A)PDT|bh|*|test %eax,%eax|jnz|clobber&nbsp;r12|
-|19+|any|eax|esi|d?|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
-|19+|any|eax|esi|d?|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
-|19|0-2559|eax|esi|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
+Usually the best if having the input in %bl rather than %al/%ax/%eax saves code size.
+
+|#|Num|H|NEWLINE|S|OPS|A|TEST|J|Conds|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|18|0-255||or %ebx,%eax|0f|(AT)PD|op|cmp $1,%al|jnc|eax = 0||
+|18|1-255||mov %ebx,%eax|41|(A)PDT|*|test %eax,%eax|jnz|clobber&nbsp;r12|
+
+**NUM=eax, DIV=bl/ebx, OUT=ecx:**
+
+Usually the best if 0 or numbers up to 2559 need to be printed and ecx is not otherwise needed.
+
+|#|Num|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|17+|any|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|*|test&nbsp;%eax,%eax|loopne||
+|17+|0-2559|l|mov %bl,(%rcx)||DAPT|bl|*|test %al,%al|loopne||
+
+**NUM=al/ax/eax, DIV=bl/ebx, OUT=esi:**
+
+Usually the best if the conditions for using the other options don't hold.
+
+|#|Num|R|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|17+|>0|eax|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
+|17+|>0*|eax|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%al|jnc||
+|17+|>0**|eax|?|mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
+|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
+|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp $1,%al|jnc||
+|18|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
+|18+|>0|eax|?|mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
+|18+|>0|eax|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%eax|jnc||
+|18|0-255|ax||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
+|19+|any|eax|d?|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
+|19+|any|eax|d?|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
+|19|0-2559|ax|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
 
 \* = no decimal prefix of the number must be a multiple of 256
 
