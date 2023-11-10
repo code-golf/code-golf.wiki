@@ -1511,3 +1511,88 @@ Unfortunately the shortest code sequence to do so seems to be 6-9 bytes. The bas
 It can be shortened to 6 bytes as `.section mytext1, "wax"; push $0x23; .byte 0xe8, 0x1; .section mytext2, "wax"; .byte 0x48, 0xcb` which requires `rax` to be a valid pointer and an even number of bytes to be present in section mytext1 before this: this will result in the call executing `00 00` = `add %al, (%rax)` instructions until the far return in the next section; then the return will be one byte back, so `00 48 cb` = `add %cl,-0x35(%eax)` will be executed, continuing execution after the far return once in 32-bit mode.
 
 It is also possible to enter 16-bit mode the same way, by first using the modify_ldt syscall to set up a 16-bit code segment, and jumping there, although of course this is quite unlikely to be profitable.
+
+### Deleted solutions
+
+jakobvarmose deleted all their solutions, which included several optimal assembly solutions.
+
+These are known possible solutions that might be better than the current optimal solution.
+
+|Hole|Bytes|
+| --- | --- |
+|12 Days of Christmas|405 ← 406 ← 407 ← 409 ← 411 ← 413 ← 416 ← 417 ← 419 ← 420 ← 426 ← 428 ← 433 ← 435|
+|99 Bottles of Beer|238 ← 239 ← 242 ← 245 ← 246 ← 252 ← 253 ← 275|
+|ASCII Table|74 ← 75 ← 76 ← 78 ← 80 ← 81 ← 82 ← 83 ← 94 ← 95 ← 97 ← 98 ← 100 ← 102 ← 288|
+|Abundant Numbers|46 ← 47 ← 48 ← 49 ← 50 ← 51 ← 52 ← 53 ← 54 ← 56 ← 58 ← 59 ← 60 ← 62|
+|Abundant Numbers (Long)|50 ← 51|
+|Arithmetic Numbers|55 ← 56 ← 57|
+|CSS Colors|516 ← 517 ← 519 ← 520 ← 522 ← 523 ← 525 ← 527 ← 529 ← 530 ← 590|
+|Catalan’s Constant|463 ← 1017|
+|Christmas Trees|51 ← 52 ← 53 ← 54 ← 55 ← 56 ← 57 ← 58 ← 59 ← 61 ← 64 ← 65 ← 66 ← 68 ← 344|
+|Collatz|48 ← 49 ← 50 ← 51 ← 52 ← 54 ← 55 ← 57 ← 3240|
+|Cubes|292 ← 294 ← 308 ← 309 ← 310 ← 315 ← 318 ← 322 ← 332 ← 339 ← 342 ← 348 ← 354 ← 360 ← 362 ← 363 ← 371 ← 372 ← 375 ← 384 ← 386 ← 395 ← 4114|
+|Day of Week|143 ← 145 ← 148 ← 151 ← 152 ← 154|
+|Diamonds|62 ← 63 ← 64 ← 65 ← 67 ← 77 ← 115 ← 116 ← 117 ← 120 ← 122 ← 124 ← 125 ← 127 ← 129 ← 130 ← 131 ← 132 ← 138 ← 191|
+|Divisors|44 ← 45 ← 46 ← 47 ← 49 ← 51 ← 54 ← 55 ← 57 ← 59 ← 60 ← 61 ← 63|
+|Emirp Numbers|73 ← 75 ← 76 ← 77 ← 78 ← 79 ← 80 ← 82 ← 118 ← 122 ← 123 ← 124 ← 129 ← 136 ← 148 ← 149|
+|Emirp Numbers (Long)|74 ← 75 ← 76 ← 77 ← 78 ← 79 ← 528|
+|Emojify|105 ← 106 ← 107 ← 108 ← 111 ← 112 ← 114 ← 168 ← 235 ← 236 ← 237 ← 238 ← 239 ← 243 ← 253 ← 266 ← 312 ← 366|
+|Evil Numbers|33 ← 34 ← 35|
+|Evil Numbers (Long)|40 ← 41 ← 42 ← 1964|
+|Fibonacci|37 ← 39|
+|Fizz Buzz|63 ← 64 ← 65 ← 66 ← 67 ← 68 ← 69 ← 71|
+|Foo Fizz Buzz Bar|82 ← 83 ← 84 ← 86 ← 87 ← 88 ← 90 ← 92 ← 93 ← 94 ← 96 ← 97 ← 98 ← 99 ← 100 ← 101 ← 102 ← 103 ← 129|
+|Fractions|73 ← 74 ← 75 ← 78 ← 79 ← 81 ← 82 ← 84 ← 85 ← 86|
+|Happy Numbers|51 ← 52 ← 53 ← 54 ← 56 ← 58 ← 60 ← 62|
+|Happy Numbers (Long)|53 ← 54 ← 55 ← 56 ← 58 ← 64 ← 569|
+|Hexdump|107 ← 108 ← 109 ← 110 ← 111 ← 112 ← 113 ← 116 ← 117 ← 119 ← 122 ← 124 ← 127 ← 128 ← 129 ← 134 ← 136 ← 138 ← 143 ← 146 ← 148 ← 149 ← 151 ← 152 ← 154 ← 396|
+|ISBN|53 ← 54 ← 56 ← 58 ← 59 ← 60 ← 69 ← 72|
+|Intersection|102 ← 103 ← 104|
+|Inventory Sequence|44 ← 46 ← 47 ← 48 ← 50 ← 51 ← 53 ← 55 ← 56 ← 57 ← 1041|
+|Jacobi Symbol|92 ← 94 ← 95 ← 96 ← 98 ← 99 ← 100 ← 101|
+|Kolakoski Constant|63 ← 65 ← 66 ← 68 ← 70 ← 463 ← 466 ← 471 ← 1016|
+|Kolakoski Sequence|30 ← 35 ← 36 ← 37 ← 38 ← 39 ← 72 ← 76 ← 80 ← 84 ← 88 ← 91 ← 93 ← 2013|
+|Leap Years|46 ← 47 ← 54 ← 56 ← 58 ← 59 ← 61 ← 78 ← 79 ← 743|
+|Leyland Numbers|85 ← 87 ← 88 ← 89 ← 91 ← 92 ← 94 ← 95|
+|Look and Say|36 ← 38 ← 39 ← 41 ← 44 ← 45 ← 46 ← 47 ← 49 ← 50 ← 51 ← 53 ← 54 ← 55 ← 59 ← 62 ← 63 ← 65 ← 434|
+|Lucky Numbers|69 ← 70 ← 80 ← 81 ← 83 ← 86 ← 87 ← 88 ← 91 ← 94 ← 99|
+|Maze|57 ← 58 ← 60 ← 62 ← 63 ← 65 ← 66 ← 67 ← 68|
+|Morse Encoder|98 ← 99 ← 101 ← 103 ← 104 ← 106 ← 109 ← 110 ← 112 ← 114 ← 116 ← 118 ← 120 ← 121 ← 122 ← 123 ← 129|
+|Niven Numbers|45 ← 46 ← 47 ← 48 ← 49 ← 51|
+|Niven Numbers (Long)|46 ← 48 ← 49 ← 50 ← 53 ← 55 ← 56 ← 57 ← 58 ← 63|
+|Number Spiral|69 ← 70 ← 71 ← 73 ← 77 ← 80 ← 81 ← 82 ← 87 ← 89 ← 97 ← 314|
+|Odious Numbers|30 ← 31 ← 32 ← 33 ← 34 ← 35|
+|Odious Numbers (Long)|37 ← 38 ← 40 ← 42 ← 43 ← 1959|
+|Ordinal Numbers|64 ← 66 ← 67 ← 68 ← 71 ← 73 ← 74 ← 76 ← 77 ← 78 ← 87 ← 136 ← 175|
+|Pangram Grep|32 ← 33 ← 34 ← 35 ← 36 ← 37 ← 39|
+|Pascal’s Triangle|51 ← 52 ← 53 ← 55 ← 56 ← 58 ← 68 ← 779 ← 782|
+|Pernicious Numbers|33 ← 34 ← 35 ← 37 ← 39 ← 40 ← 41|
+|Pernicious Numbers (Long)|42 ← 43 ← 44 ← 45 ← 47 ← 48 ← 51 ← 53 ← 8556|
+|Poker|208 ← 211 ← 212 ← 213 ← 215 ← 216 ← 227 ← 228 ← 229 ← 231 ← 232 ← 236 ← 239 ← 240 ← 241 ← 242 ← 243 ← 245 ← 246 ← 248 ← 249 ← 250 ← 252 ← 253 ← 254 ← 256 ← 257 ← 258 ← 259 ← 260 ← 262 ← 264 ← 265 ← 266 ← 268 ← 269 ← 271 ← 279 ← 283 ← 295|
+|Prime Numbers|40 ← 41 ← 43 ← 44 ← 45 ← 47 ← 49 ← 51|
+|Prime Numbers (Long)|43 ← 44 ← 45 ← 47 ← 60 ← 68|
+|QR Decoder|85 ← 86 ← 89 ← 90 ← 91 ← 92 ← 94 ← 97 ← 98 ← 99 ← 100 ← 102 ← 104 ← 109 ← 110 ← 111 ← 112 ← 114 ← 123 ← 128 ← 131 ← 134 ← 135 ← 137 ← 141 ← 148 ← 151 ← 153 ← 162 ← 165|
+|Quine|28 ← 29 ← 30 ← 31 ← 32 ← 33 ← 34 ← 35 ← 36 ← 38 ← 40 ← 41 ← 42 ← 43 ← 44 ← 45 ← 46 ← 48 ← 50 ← 64 ← 70 ← 73 ← 81 ← 85 ← 90 ← 113 ← 119 ← 121|
+|Recamán|54 ← 56 ← 58 ← 61 ← 62 ← 63|
+|Reverse Polish Notation|90 ← 95 ← 96 ← 97 ← 99 ← 100 ← 102 ← 104 ← 106 ← 107 ← 109 ← 110 ← 116 ← 160|
+|Rock-paper-scissors-Spock-lizard|233 ← 234 ← 235 ← 239 ← 271 ← 283 ← 285 ← 287 ← 292 ← 294 ← 658|
+|Roman to Arabic|86 ← 88 ← 89 ← 92 ← 94 ← 95 ← 96 ← 97 ← 98 ← 99 ← 100 ← 103 ← 105 ← 107 ← 109 ← 594|
+|Rule 110|51 ← 53 ← 54 ← 58 ← 60 ← 62 ← 68 ← 74|
+|Seven Segment|68 ← 69 ← 70 ← 71 ← 72 ← 73 ← 75 ← 76 ← 77 ← 78 ← 79 ← 81 ← 83 ← 84 ← 85 ← 87 ← 89 ← 90 ← 91 ← 92 ← 94|
+|Sierpiński Triangle|45 ← 46 ← 60 ← 61 ← 63 ← 65 ← 68 ← 70 ← 77 ← 79 ← 84 ← 87 ← 88 ← 92 ← 100 ← 113 ← 567|
+|Smith Numbers|76 ← 77 ← 79 ← 80 ← 81 ← 82 ← 83 ← 84 ← 85 ← 86 ← 87 ← 88 ← 90 ← 91 ← 93 ← 96 ← 98 ← 102 ← 103 ← 1836 ← 1841|
+|Spelling Numbers|416 ← 47570|
+|Star Wars Opening Crawl|155 ← 158 ← 160 ← 164 ← 165 ← 167 ← 171 ← 177 ← 5407|
+|Tongue-twisters|254 ← 255 ← 256 ← 258 ← 259 ← 260 ← 261 ← 262 ← 263 ← 264 ← 267 ← 269 ← 271 ← 535 ← 536|
+|United States|77 ← 78 ← 79 ← 80 ← 81 ← 82 ← 90 ← 91 ← 92 ← 93 ← 94 ← 96 ← 135 ← 137 ← 138 ← 150 ← 151 ← 152 ← 154 ← 155 ← 156|
+|Vampire Numbers|118 ← 120 ← 121 ← 123 ← 124 ← 126 ← 130 ← 131 ← 133 ← 137 ← 140 ← 141 ← 142 ← 153 ← 154 ← 175 ← 176 ← 177 ← 222 ← 230 ← 232 ← 239 ← 242 ← 244 ← 247 ← 373 ← 1083 ← 1084|
+|Van Eck Sequence|53 ← 54 ← 2567 ← 2568|
+|Zodiac Signs|110 ← 111 ← 116 ← 118 ← 120 ← 121 ← 123 ← 125 ← 127 ← 128 ← 129 ← 130 ← 132 ← 148 ← 515|
+|brainfuck|64 ← 66 ← 67 ← 68 ← 69 ← 70 ← 71|
+|γ|459 ← 461 ← 463 ← 480|
+|λ|459 ← 463 ← 466 ← 467 ← 469 ← 470 ← 471 ← 477 ← 480 ← 482 ← 484 ← 486 ← 492 ← 535|
+|π|58 ← 60 ← 63 ← 64 ← 65 ← 66 ← 67 ← 68 ← 69 ← 70 ← 73 ← 75 ← 77 ← 82 ← 86 ← 121 ← 463 ← 466 ← 471 ← 477 ← 480 ← 535|
+|τ|58 ← 66 ← 76 ← 81 ← 83 ← 84 ← 86 ← 166 ← 463 ← 466 ← 471 ← 477 ← 480 ← 535|
+|φ|463 ← 464 ← 466 ← 471 ← 477 ← 480 ← 535|
+|√2|110 ← 111 ← 112 ← 113 ← 115 ← 116 ← 118 ← 122 ← 123 ← 124 ← 126 ← 286 ← 296 ← 316 ← 346 ← 348 ← 349 ← 355 ← 463 ← 466 ← 468 ← 469 ← 471 ← 477 ← 480 ← 535|
+|𝑒|47 ← 48 ← 50 ← 53 ← 54 ← 55 ← 56 ← 58 ← 59 ← 61 ← 62 ← 63 ← 64 ← 65 ← 67 ← 70 ← 71 ← 73 ← 76 ← 77 ← 84 ← 471 ← 473 ← 474 ← 475 ← 476 ← 479 ← 480 ← 1016|
