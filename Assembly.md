@@ -1512,7 +1512,7 @@ It can be shortened to 6 bytes as `.section mytext1, "wax"; push $0x23; .byte 0x
 
 It is also possible to enter 16-bit mode the same way, by first using the modify_ldt syscall to set up a 16-bit code segment, and jumping there, although of course this is quite unlikely to be profitable.
 
-### Deleted solutions
+# Deleted solutions
 
 jakobvarmose deleted all their solutions, which included several optimal assembly solutions.
 
