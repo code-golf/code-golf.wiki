@@ -707,7 +707,7 @@ Usually the best if the conditions for using the other options don't hold.
 
 \* = no decimal prefix of the number must be a multiple of 256
 
-** = last two digits different
+** = most significant two digits different
 
 
 Generally worse variants:
