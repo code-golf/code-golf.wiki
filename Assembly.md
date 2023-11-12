@@ -626,15 +626,17 @@ syscall
 ```
 # compute number and put it into register <NUM>
 
-addr32 loopne [...] # replacing a j(n)e in the program, if <D>=l
+addr32 loopne [...] # if <D>=l, replacing a j(n)e in the program, if there is one to replace
+dec %<OUT> # if <D>=l and there is no j(n)e in the program to replace, add 1 to the cost, recorded as "+l" in <#>
 dec %<OUT> # if <D>=d
 
-cltd # if C=? and cltd is needed, add 1 to the cost
-mov $10, %<SET10>
+cltd # if <#> has "+c" and cltd is needed, add 1 to the cost
+
+mov $10, %<DIVbyte> # DIVbyte is DIV if DIV is a 8-bit register or the low byte of DIV otherwise
 
 <NEWLINE>
 
-.byte <S> # if S non-empty
+.byte <S> # if <#> has "+s"/S non-empty and can't jump into the loop for free, add 1 to the cost
 for_digit_in_num:
 
 # D/A/P/T in order specified by OPS field
@@ -642,6 +644,7 @@ for_digit_in_num:
 D: div %<DIV> # preserves CF (undocumented)
 [D: idiv %<DIV> # if S!=84, preserves CF (undocumented)]
 
+# REM is ah if DIV is a 8-bit register, or dl otherwise
 A: add $'0', %<REM> if A=add or A=op or A=*
 A: lea '0'(%rdx), %edx if REM=dl and (A=lea or A=*)
 [A: or $'0', %<REM> if A=* or A=op]
@@ -656,15 +659,15 @@ T: <TEST>
 <J> for_digit_in_num
 ```
 
-- H is the concatenation of D and C, where D=""/"l"/"c" and C=""/"?"
-- Base size is 12 + {1 if J!=loopne} + sizeof(DEC) + sizeof(NEWLINE) + sizeof(S) + sizeof(TEST)
-- Extra 0-2 size bytes are 1 if C=? and cltd has to be added and 1 if dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace
-- REM is ah if DIV is a 8-bit register, or dl otherwise
-- SET10 is DIV if DIV is a 8-bit register or the low byte of DIV otherwise
-- DEC="a32 loop" means replacing a je/jne elsewhere (usually the main loop, with _start in the middle of it) while addr32 loop(n)e, where we only count 1 byte since we turn a 2 byte je/jne into a 3 byte addr32 loop(n)e; the addr32 is required to decrement ecx=0 into ecx=0xffffffff rather than rcx=-1
-- DIV can be replaced with cl/ch/ecx if it's not the output register at no cost, or if DIV!=bh with other registers at cost of extra REX prefixes
-- O=esi can be replaced with edi or ebx or ecx if unused, or other registers at cost of extra SIB bytes (for esp and ebp) or REX prefixes
+Size:
+- Base size is 12 + {1 if J!=loopne} + sizeof(D) + sizeof(NEWLINE) + sizeof(TEST)
+- Extra 0-3 size bytes are 1 if # has "+c" and cltd has to be added, 1 if # has "+d" and dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace, 1 if # has "+s" and the skip has to be used rather than jumping for free inside the loop
 - If the output is written multiple times, then xchg no longer clears the register, so an extra cltd or xor may need to be added at 0-2 bytes extra cost
+- For input in rax, the input is clobbered, so 2 extra bytes are needed if it needs to be saved, which also needed in general if the number needs to be moved to the input register (or only 1 if xchg can be used)
+
+Notes:
+- DIV can be replaced with cl/ch/ecx if it's not the output register at no cost, or if DIV!=bh with other registers at cost of extra REX prefixes
+- OUT=esi can be replaced with edi or ebx or ecx if unused, or other registers at cost of extra SIB bytes (for esp and ebp) or REX prefixes
 - 64-bit integers can be printed by using div %rbx instead of div %ebx, at cost of one more byte; note that 32-bit registers usually still work (by luck) for the tests, otherwise another REX prefix is needed there
 - Bignums can be printed by replacing the division with a division loop from MSB to LSB
 
@@ -672,37 +675,37 @@ T: <TEST>
 
 Usually the best if having the input in %bl rather than %al/%ax/%eax saves code size.
 
-|#|Num|H|NEWLINE|S|OPS|A|TEST|J|Conds|
+|#|Num|D|NEWLINE|S|OPS|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|18|0-255||or %ebx,%eax|0f|(AT)PD|op|cmp $1,%al|jnc|eax = 0||
-|18|1-255||mov %ebx,%eax|41|(A)PDT|*|test %eax,%eax|jnz|clobber&nbsp;r12|
+|17+s|0-255||or %ebx,%eax|0f|(AT)PD|op|cmp $1,%al|jnc|eax = 0||
+|17+s|1-255||mov %ebx,%eax|41|(A)PDT|*|test %eax,%eax|jnz|clobber&nbsp;r12|
 
 **NUM=eax, DIV=bl/ebx, OUT=ecx:**
 
 Usually the best if 0 or numbers up to 2559 need to be printed and ecx is not otherwise needed.
 
-|#|Num|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+|#|Num|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17+|any|l?|mov&nbsp;%bl,(%rcx)||DAPT|ebx|*|test&nbsp;%eax,%eax|loopne||
-|17+|0-2559|l|mov %bl,(%rcx)||DAPT|bl|*|test %al,%al|loopne||
+|17+cd|any|l|mov&nbsp;%bl,(%rcx)||DAPT|ebx|*|test&nbsp;%eax,%eax|loopne||
+|17+d|0-2559|l|mov %bl,(%rcx)||DAPT|bl|*|test %al,%al|loopne||
 
 **NUM=al/ax/eax, DIV=bl/ebx, OUT=esi:**
 
 Usually the best if the conditions for using the other options don't hold.
 
-|#|Num|R|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+|#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17+|>0|eax|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
-|17+|>0*|eax|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%al|jnc||
-|17+|>0**|eax|?|mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
+|17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
+|17+c|>0*|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%al|jnc||
+|17+c|>0**|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp $1,%al|jnc||
-|18|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
-|18+|>0|eax|?|mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
-|18+|>0|eax|?|mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%eax|jnc||
-|18|0-255|ax||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
-|19+|any|eax|d?|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
-|19+|any|eax|d?|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
+|17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
+|17+cs|>0|eax||mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
+|17+s|0-255|ax||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
+|18+cs|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%eax|jnc||
+|19+c|any|eax|d|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
+|19+c|any|eax|d|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
 |19|0-2559|ax|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
 
 \* = no decimal prefix of the number must be a multiple of 256
@@ -714,10 +717,10 @@ Generally worse variants:
 |#|Num|R|O|H|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+|>0**|eax|esi|?|mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
-|18|any|eax|esi||mov&nbsp;%ebx,%edx|b9|(DAT)P|ebx|*|cmp&nbsp;%edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
-|18|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
+|17+|any|eax|esi||mov&nbsp;%ebx,%edx|b9|(DAT)P|ebx|*|cmp&nbsp;%edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
+|17+|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
 
-This is what the S disables do:
+This is what the S disables do (note that it's better to avoid them and jump inside the loop from an outer loop, starting the program inside the outer loop):
 |S|skips|Turns into|Notes|
 | --- | --- | --- | --- |
 |a9|AT|test $..., %eax; clc||
