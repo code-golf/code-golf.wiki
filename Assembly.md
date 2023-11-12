@@ -802,8 +802,7 @@ mov $1, %al # or pop %eax if the hole is argumentless
 mov %eax, %edi
 syscall
 ```
-##### For any integer
-###### 18: number in `eax`, clobbers `edx`
+##### 18: for any integer, number in `eax`, clobbers `edx`
 ```
 mov $10, %bl
 push $'\n'-'0'
@@ -821,11 +820,10 @@ add $'0', %al
 stosb
 jnc for_char_in_output
 ```
-##### For integers between 0 and 99
-###### 18: Number in `al`, preserves `edx`
+##### 17-18: for integers between 0 and 99, number in `al`/`eax`
 ```
 mov $10, %bl
-div %bl
+div %ebx # or div %bl
 
 test %al, %al
 je no_high_digit
@@ -833,36 +831,15 @@ add $'0', %al
 stosb
 no_high_digit:
 
-mov %ah, %al
+xchg %edx, %eax # or mov %ah, %al
 add $'0', %al
 stosb
 
-xchg %ebx,%eax
+xchg %ebx, %eax
 stosb
 ```
 
-###### 17: Number in `al`, `edx` = 0, clobbers `edx`
-```
-mov $10, %bl
-div %ebx
-
-test %al, %al
-je no_high_digit
-add $'0', %al
-stosb
-no_high_digit:
-
-xchg %edx, %eax
-add $'0', %al
-stosb
-
-xchg %ebx,%eax
-stosb
-```
-
-
-##### For integers between 10 and 99
-###### 12: Number in `al`
+##### 12: for integers between 10 and 99, number in `al`
 ```
 mov $10, %bl
 
@@ -872,7 +849,6 @@ stosw
 xchg %ebx, %eax
 stosb
 ```
-
 
 ### Parsing integers
 
