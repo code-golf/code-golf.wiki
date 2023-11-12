@@ -603,7 +603,7 @@ Note that placements on the stack and at 4GB going forwards consist of 64-bit ad
 
 #### Backwards output
 
-Backwards output is usually shorter if only integers need to be printed.
+Backwards output is usually shorter if only integers need to be printed because, compared to forwards output with string operations, it saves a "dec" at the beginning of the program to initialize the output register, a move from edi to esi, and the actual output routine is shorter (17 base size compared to 18 for stack-based forwarsd output).
 
 Here is an example of a program structure to write integers backwards:
 ```
