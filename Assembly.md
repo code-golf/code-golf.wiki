@@ -716,7 +716,7 @@ Usually the best if the conditions for using the other options don't hold.
 
 **Generally worse variants with OUT=esi:**
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+c|>0**|eax||mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
 |17+s|any|eax||mov&nbsp;%ebx,%edx|b9|(DAT)P|ebx|*|cmp&nbsp;%edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
 |17+s|any|eax||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
