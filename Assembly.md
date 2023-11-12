@@ -661,7 +661,9 @@ T: <TEST>
 
 Size:
 - Base size is 12 + {1 if J!=loopne} + sizeof(D) + sizeof(NEWLINE) + sizeof(TEST)
-- Extra 0-3 size bytes are 1 if # has "+c" and cltd has to be added, 1 if # has "+d" and dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace, 1 if # has "+s" and the skip has to be used rather than jumping for free inside the loop
+- 1 extra byte if # has "+c" and cltd has to be added
+- 1 extra byte if # has "+d" and dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace
+- 1 extra byte if # has "+s" and the skip disable in <S> has to be used rather than jumping for free inside the loop by having an outer loop jump inside the print loop and starting with _start inside the outer loop
 - If the output is written multiple times, then xchg no longer clears the register, so an extra cltd or xor may need to be added at 0-2 bytes extra cost
 - For input in rax, the input is clobbered, so 2 extra bytes are needed if it needs to be saved, which also needed in general if the number needs to be moved to the input register (or only 1 if xchg can be used)
 
@@ -671,7 +673,7 @@ Notes:
 - 64-bit integers can be printed by using div %rbx instead of div %ebx, at cost of one more byte; note that 32-bit registers usually still work (by luck) for the tests, otherwise another REX prefix is needed there
 - Bignums can be printed by replacing the division with a division loop from MSB to LSB
 
-**NUM=bl, DIV=bh, OUT=esi:**
+**R=bl, DIV=bh, OUT=esi:**
 
 Usually the best if having the input in %bl rather than %al/%ax/%eax saves code size.
 
@@ -680,7 +682,7 @@ Usually the best if having the input in %bl rather than %al/%ax/%eax saves code 
 |17+s|0-255||or %ebx,%eax|0f|(AT)PD|op|cmp $1,%al|jnc|eax = 0||
 |17+s|1-255||mov %ebx,%eax|41|(A)PDT|*|test %eax,%eax|jnz|clobber&nbsp;r12|
 
-**NUM=eax, DIV=bl/ebx, OUT=ecx:**
+**R=eax, DIV=bl/ebx, OUT=ecx:**
 
 Usually the best if 0 or numbers up to 2559 need to be printed and ecx is not otherwise needed.
 
@@ -689,7 +691,7 @@ Usually the best if 0 or numbers up to 2559 need to be printed and ecx is not ot
 |17+cd|any|l|mov&nbsp;%bl,(%rcx)||DAPT|ebx|*|test&nbsp;%eax,%eax|loopne||
 |17+d|0-2559|l|mov %bl,(%rcx)||DAPT|bl|*|test %al,%al|loopne||
 
-**NUM=al/ax/eax, DIV=bl/ebx, OUT=esi:**
+**R=al/ax/eax, DIV=bl/ebx, OUT=esi:**
 
 Usually the best if the conditions for using the other options don't hold.
 
@@ -712,12 +714,12 @@ Usually the best if the conditions for using the other options don't hold.
 
 ** = most significant two digits different
 
-Generally worse variants:
-|#|Num|R|O|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+**Generally worse variants with OUT=esi:**
+|#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17+c|>0**|eax|esi||mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
-|17+s|any|eax|esi||mov&nbsp;%ebx,%edx|b9|(DAT)P|ebx|*|cmp&nbsp;%edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
-|17+s|any|eax|esi||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
+|17+c|>0**|eax||mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
+|17+s|any|eax||mov&nbsp;%ebx,%edx|b9|(DAT)P|ebx|*|cmp&nbsp;%edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
+|17+s|any|eax||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
 
 This is what the S disables do (note that it's better to avoid them and jump inside the loop from an outer loop, starting the program inside the outer loop):
 |S|skips|Turns into|Notes|
