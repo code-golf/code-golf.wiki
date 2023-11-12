@@ -624,7 +624,7 @@ syscall
 
 ##### 17-20: Division loop with direct output
 ```
-# compute number and put it into register <NUM>
+# compute number and put it into register <R>
 
 addr32 loopne [...] # if <D>=l, replacing a j(n)e in the program, if there is one to replace
 dec %<OUT> # if <D>=l and there is no j(n)e in the program to replace, add 1 to the cost, recorded as "+l" in <#>
@@ -636,10 +636,11 @@ mov $10, %<DIVbyte> # DIVbyte is DIV if DIV is a 8-bit register or the low byte 
 
 <NEWLINE>
 
-.byte <S> # if <#> has "+s"/S non-empty and can't jump into the loop for free, add 1 to the cost
+.byte <S> # if <#> has "+s"/S ds non-empty and can't jump into the loop for free, add 1 to the cost
+
 for_digit_in_num:
 
-# D/A/P/T in order specified by OPS field
+# D/A/P/T in order specified by OPS field; those in parenthesis must be skipped in the first iteration, either with a free jump or the skip disable above
 
 D: div %<DIV> # preserves CF (undocumented)
 [D: idiv %<DIV> # if S!=84, preserves CF (undocumented)]
