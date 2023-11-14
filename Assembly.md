@@ -1510,7 +1510,6 @@ These are known possible solutions that might be better than the current optimal
 |Happy Numbers|51 ← 52 ← 53 ← 54 ← 56 ← 58 ← 60 ← 62|
 |Happy Numbers (Long)|53 ← 54 ← 55 ← 56 ← 58 ← 64 ← 569|
 |Hexdump|107 ← 108 ← 109 ← 110 ← 111 ← 112 ← 113 ← 116 ← 117 ← 119 ← 122 ← 124 ← 127 ← 128 ← 129 ← 134 ← 136 ← 138 ← 143 ← 146 ← 148 ← 149 ← 151 ← 152 ← 154 ← 396|
-|ISBN|53 ← 54 ← 56 ← 58 ← 59 ← 60 ← 69 ← 72|
 |Inventory Sequence|44 ← 46 ← 47 ← 48 ← 50 ← 51 ← 53 ← 55 ← 56 ← 57 ← 1041|
 |Kolakoski Sequence|30 ← 35 ← 36 ← 37 ← 38 ← 39 ← 72 ← 76 ← 80 ← 84 ← 88 ← 91 ← 93 ← 2013|
 |Leyland Numbers|85 ← 87 ← 88 ← 89 ← 91 ← 92 ← 94 ← 95|
