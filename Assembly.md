@@ -664,7 +664,7 @@ Size:
 - Base size is 12 + {1 if J!=loopne} + sizeof(D) + sizeof(NEWLINE) + sizeof(TEST)
 - 1 extra byte if # has "+c" and cltd has to be added
 - 1 extra byte if # has "+d" and dec %ecx needs to be used instead of addr32 loop because there is no suitable je/jne to replace
-- 1 extra byte if # has "+s" and the skip disable in S has to be used rather than jumping for free inside the loop by having an outer loop jump inside the print loop and starting with _start inside the outer loop (note that sometimes it's possible to jump inside an instruction in the loop to clear flags)
+- 1 extra byte if # has "+s" and the skip disable in S has to be used rather than jumping for free inside the loop by having an outer loop jump inside the print loop and starting with _start inside the outer loop (note that sometimes it's possible to jump inside an instruction in the loop to clear flags), or 2 extra bytes if # has "+ss" and a 2-byte jump is used instead of a disable
 - If the output is written multiple times, then xchg no longer clears the register, so an extra cltd or xor may need to be added at 0-2 bytes extra cost
 - For input in rax, the input is clobbered, so 2 extra bytes are needed if it needs to be saved, which also needed in general if the number needs to be moved to the input register (or only 1 if xchg can be used)
 
@@ -701,19 +701,24 @@ Usually the best if the conditions for using the other options don't hold.
 |17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
 |17+c|>0*|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%al|jnc||
 |17+c|>0**|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
+|17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%e?x,%edx|jnz|e?x=0|
+|17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%?[lh],%dl|jnz|?[lh]=0|
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp $1,%al|jnc||
 |17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
+|17+css|any|eax||mov %ebx,%edx|?|(TDA)P|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
+|17+css|any|eax||mov $'\n'-'0',%dl|?|(TD)AP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
 |17+cs|>0|eax||mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
 |17+s|0-255|ax||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
 |18+cs|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%eax|jnc||
 |19+c|any|eax|d|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
-|19+c|any|eax|d|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
 |19|0-2559|ax|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
 
 \* = no decimal prefix of the number must be a multiple of 256
 
 ** = most significant two digits different
+
+*** = no zero digits
 
 **Generally worse variants with OUT=esi:**
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
@@ -721,6 +726,7 @@ Usually the best if the conditions for using the other options don't hold.
 |17+c|>0**|eax||mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
 |17+s|any|eax||mov&nbsp;%ebx,%edx|b9|(DAT)P|ebx|*|cmp&nbsp;%edi,%eax|jnc|edi=1,clobber&nbsp;ecx|
 |17+s|any|eax||mov %ebx,%edx|a9|(DAT)P|ebx|*|cmp %edi,%eax|jnc|edi=1,ecx=ptr|
+|19+c|any|eax|d|mov %bl, (%rsi)||TDAP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
 
 This is what the S disables do (note that it's better to avoid them and jump inside the loop from an outer loop, starting the program inside the outer loop):
 |S|skips|Turns into|Notes|
