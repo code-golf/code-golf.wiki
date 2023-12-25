@@ -1514,7 +1514,6 @@ These are known possible solutions that might be better than the current optimal
 |Fizz Buzz|63 ← 64 ← 65 ← 66 ← 67 ← 68 ← 69 ← 71|
 |Foo Fizz Buzz Bar|82 ← 83 ← 84 ← 86 ← 87 ← 88 ← 90 ← 92 ← 93 ← 94 ← 96 ← 97 ← 98 ← 99 ← 100 ← 101 ← 102 ← 103 ← 129|
 |Happy Numbers|51 ← 52 ← 53 ← 54 ← 56 ← 58 ← 60 ← 62|
-|Happy Numbers (Long)|53 ← 54 ← 55 ← 56 ← 58 ← 64 ← 569|
 |Hexdump|107 ← 108 ← 109 ← 110 ← 111 ← 112 ← 113 ← 116 ← 117 ← 119 ← 122 ← 124 ← 127 ← 128 ← 129 ← 134 ← 136 ← 138 ← 143 ← 146 ← 148 ← 149 ← 151 ← 152 ← 154 ← 396|
 |Inventory Sequence|44 ← 46 ← 47 ← 48 ← 50 ← 51 ← 53 ← 55 ← 56 ← 57 ← 1041|
 |Kolakoski Sequence|30 ← 35 ← 36 ← 37 ← 38 ← 39 ← 72 ← 76 ← 80 ← 84 ← 88 ← 91 ← 93 ← 2013|
