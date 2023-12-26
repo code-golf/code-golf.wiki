@@ -1207,7 +1207,7 @@ done
 
 #### Non-short jumps
 
-In long programs, some jumps may have a displacement outside the -128 to 127 bytes range, which will result in a 5-byte instruction instead of a 2-byte one.
+In long programs, some jumps may have a displacement outside the -128 to 127 bytes range, which will result in a 5-byte or 6-byte instruction instead of a 2-byte one.
 
 You can try to solve the issue as follows:
 1. Rearrange (or optimize!) the program so that you don't have jumps that are so long
