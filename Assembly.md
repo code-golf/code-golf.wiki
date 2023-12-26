@@ -1340,6 +1340,7 @@ An address size prefix can be used to use 32-bit registers in the address calcul
 | 2 | `add/or/xor %?[lh], %?[lh]` | 8-bit values | sets flags | clear register |
 | 2 | (`{load} mov %e?x, %e?x`) | 32-bit values | | (encode with .byte, not supported by defasm, it's the form where the r/m operand is the source) |
 | 2 | (`movsxd %e?x, %e?x`) | 32-bit values | | (encode with .byte, not supported by defasm, it's movsxd without a REX prefix) |
+| 2 | (`{load} mov %?[lh], %?[lh]`) | 8-bit values | | (encode with .byte, not supported by defasm, it's the form where the r/m operand is the source) |
 | |
 | 3 | `mov %r?x, %r?x` | 64-bit values | | |
 | 3 | `lea (%r?x), %r?x` | 64-bit values | | |
