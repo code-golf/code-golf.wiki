@@ -1252,15 +1252,31 @@ The `cpuid` instruction, especially in the `lahf; cpuid` variant, can be used to
 
 The `syscall` instruction can be used to get the current IP in rcx.
 
-### Aliasing pre-loop instructions with the loop (e.g. eliding arbitrary instruction immediates)
+### Aliasing/overlapping instructions
 
-In addition to disabling some instructions in a loop, aliasing pre-loop instructions with the start of the loop can be useful in other cases to save 1 byte (or in theory more, but it's unlikely to be possible), in particular when the pre-loop instruction does something useful and the in-loop instructions are useless or unneeded in the first loop iteration.
+It is sometimes possible to save bytes by having instructions overlap, or equivalently by writing code that jumps in the middle of an instruction; this is best accomplished by using ".byte" to encode the relevant code so that labels can be placed appropriately, although computed labels are also possible.
+
+This technique heavily depends on the exact instruction encodings and order, so it may be needed to try to permute instructions and to use equivalent opcodes and different instruction forms.
+
+#### Unconditional short forward jumps / instruction disables
+
+As explained above, it can be very useful to perform forward jumps in 1 byte by choosing a byte that results in do-nothing instructions that overlap the instructions to be jumped over.
+
+#### Aliasing pre-loop instructions with the loop (e.g. eliding arbitrary instruction immediates)
+
+In addition to disabling some instructions in a loop, aliasing pre-loop instructions with the start of the loop can be useful in other cases to save 1 byte (or in theory more, but it's unlikely to be possible), in particular when the pre-loop instruction does something useful and the in-loop instructions are useless or harmful in the first loop iteration.
 
 A particularly important case is when an instruction takes an immediate that can be arbitrarily chosen in a given range, such as in initialization of byte registers in short holes (or holes with fixed output size < 256), where the exact value is not important, because extra output is cut off by explicitly setting the length before the syscall.
 
-### Jumping in the middle of an instruction (e.g. to set flags)
+#### Jumping in the middle of an instruction (e.g. to set flags)
 
 Sometimes it is possible to jump in the middle of an instruction that comes before a label rather than to the label in case the resulting instruction is valid and of the desired size; this can sometimes be useful to be able to conditionally jump and change flags, and also possibly in other cases.
+
+#### Saving leading or trailing 00 bytes in instructions
+
+If an instruction starts or ends with 00 bytes, it may be possible to save those bytes by putting the instruction at the start of end of a section (by using custom sections like `.section mytext23`, "wax").
+
+In the trailing case and in the leading case if it's not the start of the program, this means that zero padding is executed, which means executing `00 00` instructions, which are `add %al, (%rax)` and thus require `rax` to be a valid pointer (and clobberable if `al != 0`).
 
 ### Short vs long numeric holes
 
@@ -1322,6 +1338,7 @@ An address size prefix can be used to use 32-bit registers in the address calcul
 | 2 | `lea (%r?x), %e?x` | 32-bit values | | |
 | 2 | `add/or/xor %e?x, %e?x` | 32-bit values | sets flags | clear register |
 | 2 | `add/or/xor %?[lh], %?[lh]` | 8-bit values | sets flags | clear register |
+| 2 | (`{load} mov %e?x, %e?x`) | 32-bit values | | (encode with .byte, not supported by defasm, it's the form where the r/m operand is the source) |
 | 2 | (`movsxd %e?x, %e?x`) | 32-bit values | | (encode with .byte, not supported by defasm) |
 | |
 | 3 | `mov %r?x, %r?x` | 64-bit values | | |
@@ -1334,6 +1351,8 @@ An address size prefix can be used to use 32-bit registers in the address calcul
 | 3 | `movzbl/movsbl %?[lh], %e?x` | 8-bit into 32-bit values | extends | |
 | 3 | `movslq %?[lh], %r?x` | 32-bit into 64-bit values | extends | |
 | 3 | `movzwl/movswl %?x, %e?x` | 16-bit into 32-bit values | extends | |
+| 3 | (`{load} mov %r?x, %r?x`) | 64-bit values | | (encode with .byte, not supported by defasm, it's the form where the r/m operand is the source) |
+| 3 | (`{load} mov %?x, %?x`) | 16-bit values | | (encode with .byte, not supported by defasm, it's the form where the r/m operand is the source) |
 | |
 | 4 | `movzbw/movsbw %?[lh], %r?x` | 8-bit into 16-bit values | extends | |
 | 4 | `movsbq %?[lh], %r?x` | 8-bit into 64-bit values | extends | |
