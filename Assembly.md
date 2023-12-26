@@ -673,7 +673,7 @@ Notes:
 - OUT=esi can be replaced with edi or ebx or ecx if unused, or other registers at cost of extra SIB bytes (for esp and ebp) or REX prefixes
 - 64-bit integers can be printed by using div %rbx instead of div %ebx, at cost of one more byte; note that 32-bit registers usually still work (by luck) for the tests, otherwise another REX prefix is needed there
 - Bignums can be printed by replacing the division with a division loop from MSB to LSB
-- It's possible to compare with 0x80000001 and use jno instead of comparing with 1 and using jnc
+- It's possible to compare with 0x80000001 and use jo instead of comparing with 1 and using jnc
 
 **R=bl, DIV=bh, OUT=esi:**
 
