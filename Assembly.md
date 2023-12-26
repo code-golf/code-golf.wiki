@@ -1252,6 +1252,16 @@ The `cpuid` instruction, especially in the `lahf; cpuid` variant, can be used to
 
 The `syscall` instruction can be used to get the current IP in rcx.
 
+### Aliasing pre-loop instructions with the loop (e.g. eliding arbitrary instruction immediates)
+
+In addition to disabling some instructions in a loop, aliasing pre-loop instructions with the start of the loop can be useful in other cases to save 1 byte (or in theory more, but it's unlikely to be possible), in particular when the pre-loop instruction does something useful and the in-loop instructions are useless or unneeded in the first loop iteration.
+
+A particularly important case is when an instruction takes an immediate that can be arbitrarily chosen in a given range, such as in initialization of byte registers in short holes (or holes with fixed output size < 256), where the exact value is not important, because extra output is cut off by explicitly setting the length before the syscall.
+
+### Jumping in the middle of an instruction (e.g. to set flags)
+
+Sometimes it is possible to jump in the middle of an instruction that comes before a label rather than to the label in case the resulting instruction is valid and of the desired size; this can sometimes be useful to be able to conditionally jump and change flags, and also possibly in other cases.
+
 ### Short vs long numeric holes
 
 Non-long numeric holes can usually be done in less code than long versions due to:
@@ -1260,7 +1270,8 @@ Non-long numeric holes can usually be done in less code than long versions due t
 3. The ability to select a different shorter variant of integer printing code
 4. cltd not needed before div
 5. The edx register being available due to using 8-bit division instead of 32-bit, and possibly extra 8-bit registers being available
-6. The ability to set the output length directly via `mov $..., %dl` rather than using `sub %esi/%ecx, %edx` at the same code size, which then allows to start backwards iteration at any point and thus either initialize with `mov $..., %ch/%bh` or mov from another constant-initialized register, or even starting with a decrement from 0 allowing to use no code at all to initialize the loop counter (which is usually in %bl since loop will decrement to 2^64-1 or 2^32-1 with an addr32 prefix)
+6. The ability to set the output length directly via `mov $..., %dl` rather than using `sub %esi/%ecx, %edx` at the same code size, which then allows to start backwards iteration at any point and thus either initialize with `mov $..., %ch/%bh` or mov from another constant-initialized register, or even starting with a decrement from 0 allowing to use no code at all to initialize the loop counter (which is usually in %bl since loop will decrement to 2^64-1 or 2^32-1 with an addr32 prefix), or using instruction immediate aliasing
+
 
 ## Instructions
 ### Effective addressing with ModR/M and SIB bytes
