@@ -1429,7 +1429,8 @@ Note that the program start address is actually present on the stack as part of 
 | 2 | `cpuid` | a bunch of constants | assuming `eax` = 0 |
 | 2 | `div %eax` | 1 in `eax` | assuming `edx` = 0 and `eax` != 0 |
 | 2 | `rdtsc` | time-dependent value | in `eax` and in `edx` |
-| 2 | `fnstsw %ax` | 0 in `ax` |
+| 2 | `fnstsw %ax` | 0 in `ax` | |
+| 2 | `mul %?[lh]` | 0 in `ax` | `%?[lh]` must be zero |
 | |
 | 3 | `dec %r?x` | -1 (64-bit) | clear register |
 | 3 | `mov $imm, %al; cwtl` | 8-bit values | in `eax`, if `ah` is clear |
