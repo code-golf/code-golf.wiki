@@ -83,6 +83,14 @@ I tried to catalogue only the "open secrets" that tend to come up on Discord.
 </details>
 
 <details>
+<summary>Mahjong</summary>
+
+* There's a way to compute the correct melds without trying every combination.
+* OK, here are some [bigger spoilers](https://codegolf.stackexchange.com/a/265513/78410).
+
+</details>
+
+<details>
 <summary>Niven Numbers</summary>
 
 * There is a shorter formula for two-digit numbers, that also happens to work for 100.
@@ -109,7 +117,7 @@ I tried to catalogue only the "open secrets" that tend to come up on Discord.
 <details>
 <summary>Proximity Grid</summary>
 
-* Snake-like path length in a maze https://oeis.org/A331968/
+* [OEIS A331968](https://oeis.org/A331968)
 
 </details>
 
