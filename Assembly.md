@@ -1372,7 +1372,7 @@ Note: this list may not be exhaustive
 | 2 | `mov $imm, %?[lh]` | 8-bit values | clear register |
 | 2 | `mov $imm, %?h` | 16-bit values divisible by 256 | clear register |
 | 3 | `push $imm; pop %r?x` | 8-bit values, sign-extended to 64-bit | needs stack |
-| 3 | `lea $imm(%r?x), %e?x` | 8-bit values, sign-extended to 32-bit | r?x = 0 |
+| 3 | `lea imm(%r?x), %e?x` | 8-bit values, sign-extended to 32-bit | r?x = 0 |
 | 4 | `mov $imm16, %?x` | 16-bit values | clear register |
 | 5 | `mov $imm32, %e?x` | 32-bit values | |
 | 10 | `mov $imm64, %r?x` | 64-bit values | |
