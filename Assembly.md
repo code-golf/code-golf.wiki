@@ -1562,7 +1562,6 @@ These are known possible solutions that might be better than the current optimal
 |Maze|57 ← 58 ← 60 ← 62 ← 63 ← 65 ← 66 ← 67 ← 68|
 |Pangram Grep|32 ← 33 ← 34 ← 35 ← 36 ← 37 ← 39|
 |Pernicious Numbers|33 ← 34 ← 35 ← 37 ← 39 ← 40 ← 41|
-|Pernicious Numbers (Long)|42 ← 43 ← 44 ← 45 ← 47 ← 48 ← 51 ← 53 ← 8556|
 |Poker|208 ← 211 ← 212 ← 213 ← 215 ← 216 ← 227 ← 228 ← 229 ← 231 ← 232 ← 236 ← 239 ← 240 ← 241 ← 242 ← 243 ← 245 ← 246 ← 248 ← 249 ← 250 ← 252 ← 253 ← 254 ← 256 ← 257 ← 258 ← 259 ← 260 ← 262 ← 264 ← 265 ← 266 ← 268 ← 269 ← 271 ← 279 ← 283 ← 295|
 |Prime Numbers|40 ← 41 ← 43 ← 44 ← 45 ← 47 ← 49 ← 51|
 |Prime Numbers (Long)|43 ← 44 ← 45 ← 47 ← 60 ← 68|
