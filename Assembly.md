@@ -1385,6 +1385,7 @@ Note: this list may not be exhaustive
 | --- | --- | --- | --- |
 | 1 | `cltd` | 0 | in `edx`, if `eax` is zero or positive |
 | 1 | `pop %r?x` | 1 | needs stack, only if there are no input arguments, only once |
+| 1 | `xchg %eax, %edi` | 1 (for syscall) | clobberable eax=1 anywhere in the program |
 | 2 | `xor %e?x, %e?x` | 0 | |
 | 2 | `dec %e?x` | -1 (32-bit) | clear register |
 | 2 | `mul %e?x` | 0 in `eax` and `edx` | `%e?x` must be zero |
