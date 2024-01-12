@@ -699,6 +699,7 @@ Usually the best if the conditions for using the other options don't hold.
 
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%eax,%e?x|jc|e?x=0|
 |17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
 |17+c|>0*|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%al|jnc||
 |17+c|>0**|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
@@ -706,6 +707,7 @@ Usually the best if the conditions for using the other options don't hold.
 |17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%?[lh],%dl|jnz|?[lh]=0|
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp $1,%al|jnc||
+|17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %eax,%e?x|jc|e?x=0|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
 |17+css|any|eax||mov %ebx,%edx|?|(TDA)P|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
 |17+css|any|eax||mov $'\n'-'0',%dl|?|(TD)AP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
