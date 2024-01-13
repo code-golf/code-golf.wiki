@@ -722,8 +722,18 @@ Usually the best if the conditions for using the other options don't hold.
 |17+s|0-255|ax||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
 |17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp %eax,%e?x|jc|e?x=0,#|
+|17+s|any|eax||mov&nbsp;%ebx,%edx|81|(TA)PD|ebx|lea|cmp %eax,%e?x|jc|e?x=0,##|
+|17+cs|any*|eax||or&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp $1,%al|jnc||
+|17+s|any*|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp $1,%al|jnc|CF=OF=0|
+|17+s|any*|eax||or&nbsp;%ebx,%edx|84|(AT)PD|ebx|lea|cmp $1,%al|jnc|###|
 
 \# = CF=1 and OF=0
+
+\## = (%rcx) must point to a 32-bit value less than around 0x30528d??; alternatively using the load encoding of cmp, (%rbx) must be so
+
+\### = (%rbp) must be valid
+
+\* = no decimal prefix of the number must be a multiple of 256
 
 **Worse or equivalent variants with OUT=esi unless you need to end with specific flags:**
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
@@ -765,12 +775,14 @@ Usually the best if the conditions for using the other options don't hold.
 This is what the S disables do (note that it's better to avoid them and jump inside the loop from an outer loop, starting the program inside the outer loop):
 |S|skips|Turns into|Notes|
 | --- | --- | --- | --- |
-|a9|AT|test $..., %eax; clc||
-|b9|DAT|mov $..., %ecx; xor %bh, (%rcx); clc|clobbers rcx|
-|a9|DAT|test $..., %eax; xor %bh, (%rcx); clc|rcx must be valid pointer|
-|84|D|test %dh, %bh; rep||
 |0f|AT|jo 0x...|needs OF=0, set by the or|
 |41|A|add $'0', %r12b|clobbers r12|
+|81|TA|cmp %eax, %e?x; lea '0'(%rdx), %edx|cmp $0x30528d??, (%rcx)|(%rcx) must point to 32-bit value less than 0x30528d??|
+|84|D|test %dh, %bh; rep||
+|84|TA|test %cl, 0x13c3052(%rbp)|0x13c3052(%rbp) must be valid pointer|
+|a9|AT|test $..., %eax; clc||
+|a9|DAT|test $..., %eax; xor %bh, (%rcx); clc|rcx must be valid pointer|
+|b9|DAT|mov $..., %ecx; xor %bh, (%rcx); clc|clobbers rcx|
 
 ###### Constructing variants
 Ops order rules:
