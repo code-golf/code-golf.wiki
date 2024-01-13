@@ -750,7 +750,6 @@ Usually the best if the conditions for using the other options don't hold.
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+ss|any|eax||mov %ebx,%edx|?|(TDA)P|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
-|17+css|any|eax||mov $'\n'-'0',%dl|?|(TD)AP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
 |17+cs|>0|eax||mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
 |19+c|any|eax|d|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
 |19|0-2559|ax|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
