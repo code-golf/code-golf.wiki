@@ -623,6 +623,24 @@ syscall
 ```
 
 ##### 17-20: Division loop with direct output
+
+Example (for numbers > 0 in eax):
+```
+mov $10, %bl
+
+mov $'\n'-'0', %dl
+
+for_digit_in_num:
+add $'0', %dl
+dec %esi
+xchg %dl, (%rsi)
+cmp %eax, %edx
+div %ebx
+jc for_digit_in_num
+```
+
+
+General version:
 ```
 # compute number and put it into register <R>
 
@@ -699,25 +717,21 @@ Usually the best if the conditions for using the other options don't hold.
 
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%eax,%edx|jc|#|
-|17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%eax,%e?x|jc|e?x=0|
+|17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%eax,%edx|jc||
+|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp $1,%al|jnc||
+|17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %eax,%edx|jc||
+
+**Worse or equivalent variants with OUT=esi unless you need to end with specific flags:**
+|#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
 |17+c|>0*|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%al|jnc||
 |17+c|>0**|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
 |17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%e?x,%edx|jnz|e?x=0|
 |17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%?[lh],%dl|jnz|?[lh]=0|
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
-|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp $1,%al|jnc||
-|17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %eax,%edx|jc|#|
-|17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %eax,%e?x|jc|e?x=0|
+|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp %al,%ah|jc||
 |17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
-|17+css|any|eax||mov %ebx,%edx|?|(TDA)P|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
-|17+css|any|eax||mov $'\n'-'0',%dl|?|(TD)AP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
-|17+cs|>0|eax||mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
-|17+s|0-255|ax||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
-|18+cs|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%eax|jnc||
-|19+c|any|eax|d|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
-|19|0-2559|ax|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
 
 \* = no decimal prefix of the number must be a multiple of 256
 
@@ -725,9 +739,18 @@ Usually the best if the conditions for using the other options don't hold.
 
 *** = no zero digits
 
-\# = upper part of edx must be 0, or cltd used in the loop
+**Different options that are usually worse with OUT=esi:**
+|#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|17+ss|any|eax||mov %ebx,%edx|?|(TDA)P|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
+|17+css|any|eax||mov $'\n'-'0',%dl|?|(TD)AP|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
+|17+cs|>0|eax||mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
+|17+s|0-255|ax||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
+|18+cs|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%eax|jnc||
+|19+c|any|eax|d|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
+|19|0-2559|ax|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
 
-**Generally worse variants with OUT=esi:**
+**Generally worse or equivalent variants with OUT=esi:**
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+c|>0**|eax||mov $'\n',%dl||PDTA|ebx|lea|cmp&nbsp;%eax,%edx|jnz||
