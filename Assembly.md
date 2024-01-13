@@ -719,7 +719,10 @@ Usually the best if the conditions for using the other options don't hold.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|*|cmp&nbsp;%eax,%edx|jc||
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|op|cmp $1,%al|jnc||
-|17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %eax,%edx|jc||
+|17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
+|17+s|any|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp %eax,%e?x|jc|e?x=0,*|
+
+\* = CF=1 and OF=0
 
 **Worse or equivalent variants with OUT=esi unless you need to end with specific flags:**
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
@@ -731,7 +734,6 @@ Usually the best if the conditions for using the other options don't hold.
 |17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|*|cmp&nbsp;%?[lh],%dl|jnz|?[lh]=0|
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|op|test %eax,%eax|jnz||
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|op|cmp %al,%ah|jc||
-|17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
 |18+cs|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|*|cmp&nbsp;$1,%eax|jnc||
 
 \* = no decimal prefix of the number must be a multiple of 256
