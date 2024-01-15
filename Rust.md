@@ -1,4 +1,4 @@
-See [Tips for golfing in Rust](https://codegolf.stackexchange.com/questions/74096/tips-for-golfing-in-rust).
+See [Tips for golfing in Rust on CGSE](https://codegolf.stackexchange.com/questions/74096/tips-for-golfing-in-rust).
 
 # Program structure examples
 
@@ -36,6 +36,7 @@ fn main(){f(1)}fn f(k:i16){print!("{k}␊");f(k*3)}          // uses i16 overflo
 
 # Random tips
 
+* Use `@` to assign multiple variables to the same value. For example `let a@mut b=12` or `for a@mut b in 0..=12 {}` or `let [a,..@b]=[1;99]`.
 * `[b,a][i%5/4]` instead of `if i%5==4 then{a}else{b}` (for example)
 * `print!` with newline in the format string instead of `println!`
   * However `println!()` is shorter than `print!("␊")`
