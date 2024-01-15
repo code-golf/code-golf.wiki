@@ -57,4 +57,5 @@ fn main(){f(1)}fn f(k:i16){print!("{k}␊");f(k*3)}          // uses i16 overflo
 * Digit sum: `n.to_string().chars().fold(0,|a,c|a+c as i32-48)`
 * It's often better to think of Rust golf as functional golf (`.fold` is really darn good).
 * `x as i32 as usize` etc can eat a lot of bytes, so try to use one numeric type for everything?
+* If you need to iterate 10, 100, or a 1000 times but don't care about the iterator variable, `for _ in-1..99` is shorter than `for _ in 0..100{}`
 * `use std::println as p;` is useful in Cubes :)
