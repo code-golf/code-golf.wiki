@@ -725,6 +725,8 @@ Usually the best if the conditions for using the other options don't hold.
 
 **R=al/ax/eax, DIV=bl/ebx, OUT=esi with any number and disables/skips:**
 
+|#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp %eax,%e?x|jc|e?x=0,#|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|81|(TA)PD|ebx|lea|cmp %eax,%e?x|jc|e?x=0,##|
@@ -732,7 +734,7 @@ Usually the best if the conditions for using the other options don't hold.
 |17+s|any*|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp $1,%al|jnc|CF=OF=0|
 |17+s|any*|eax||or&nbsp;%ebx,%edx|84|(AT)PD|ebx|lea|cmp $1,%al|jnc|###|
 
-Note that these are better than the "sbb %eax, %edx; cltd" variant only if the skip is free due to a jump, or if you need CF=1 after the loop.
+Note that these are better than the "sbb %eax, %edx; cltd" variant only if the skip is free due to a free jump that can be changed to point after the skip, or if you need CF=1 after the loop.
 
 \# = CF=1 and OF=0
 
