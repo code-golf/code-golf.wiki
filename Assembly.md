@@ -664,10 +664,10 @@ D: div %<DIV> # preserves CF (undocumented)
 [D: idiv %<DIV> # if S!=84, preserves CF (undocumented)]
 
 # REM is ah if DIV is a 8-bit register, or dl otherwise
-A: add $'0', %<REM> if A=add or A=op or A=*
+A: add $'0', %<REM> if A=add or A=a/x OR A=op or A=*
 A: lea '0'(%rdx), %edx if REM=dl and (A=lea or A=*)
 [A: or $'0', %<REM> if A=* or A=op]
-[A: xor $'0', %<REM> if A=add or A=op or A=*; need to change - into ^ in NEWLINE]
+[A: xor $'0', %<REM> if A=add or A=a/x OR A=op or A=*; need to change - into ^ in NEWLINE]
 [A: adc $'0', %<REM> if (A=add or A=op or A=*) and CF=0 is guaranteed)]
 
 P: dec %<OUT>; xchg %<REM>, (%<OUT>) # if J!=loopne
@@ -718,23 +718,25 @@ Usually the best if the conditions for using the other options don't hold.
 
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp %al,%ah|jc||
-|17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%eax,%edx|jc||
+|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|a/x|cmp %al,%ah|jc||
+|17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|a/x|cmp&nbsp;%eax,%edx|jc||
 |17+s|0-255|ax||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
-|18|any|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|sbb %eax,%edx; cltd|jc||
+|18|0-2^31|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|sbb %eax,%edx; cltd|jc||
 
-**R=al/ax/eax, DIV=bl/ebx, OUT=esi with any number and disables/skips:**
+**R=al/ax/eax, DIV=bl/ebx, OUT=esi with any number, other variants:**
 
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|18|any|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|sbb %eax,(%rsi,%rsi,4)|jc|no rewrite|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp %eax,%e?x|jc|e?x=0,#|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|81|(TA)PD|ebx|lea|cmp %eax,%e?x|jc|e?x=0,##|
 |17+cs|any*|eax||or&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp $1,%al|jnc||
 |17+s|any*|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp $1,%al|jnc|CF=OF=0|
 |17+s|any*|eax||or&nbsp;%ebx,%edx|84|(AT)PD|ebx|lea|cmp $1,%al|jnc|###|
+|17+s|0-255|ax||mov %bl,%ah|0f|(AT)PD|bl|op|cmp %al,%?[lh]|jc|?[lh]=0,#|
 
-Note that these are better than the "sbb %eax, %edx; cltd" variant only if the skip is free due to a free jump that can be changed to point after the skip, or if you need CF=1 after the loop.
+Note that these are better than the "sbb %eax, %edx; cltd" variant only if you need numbers larger than 2^31 or if the skip is free due to a free jump that can be changed to point after the skip, or if you need CF=1 after the loop.
 
 \# = CF=1 and OF=0
 
@@ -744,19 +746,20 @@ Note that these are better than the "sbb %eax, %edx; cltd" variant only if the s
 
 \* = no decimal prefix of the number must be a multiple of 256
 
-**Worse or equivalent variants with OUT=esi unless you need to end with specific flags:**
+**R=al/ax/eax, DIV=bl/ebx, OUT=esi for positive numbers, other variants:**
 
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
-|17+c|>0*|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%al|jnc||
-|17+c|>0**|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%eax,%edx|jnz||
-|17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%e?x,%edx|jnz|e?x=0|
-|17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|add|cmp&nbsp;%?[lh],%dl|jnz|?[lh]=0|
-|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|op|cmp $1,%al|jnc||
-|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|add|test %eax,%eax|jnz||
-|17+s|0-255|ax||mov %bl,%ah|0f|(AT)PD|bl|op|cmp %al,%?[lh]|jc|?[lh]=0,#|
-|18+cs|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;$1,%eax|jnc||
+|17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|a/x|cmp&nbsp;%edi,%eax|jnc|edi=1|
+|17+c|>0*|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|a/x|cmp&nbsp;$1,%al|jnc||
+|17+c|>0**|eax||mov $'\n'-'0',%dl||APDT|ebx|a/x|cmp&nbsp;%eax,%edx|jnz||
+|17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|a/x|cmp&nbsp;%e?x,%edx|jnz|e?x=0|
+|17+c|>0***|eax||mov $'\n'-'0',%dl||APDT|ebx|a/x|cmp&nbsp;%?[lh],%dl|jnz|?[lh]=0|
+|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|a/x|cmp $1,%al|jnc||
+|17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APDT|bl|a/x|test %eax,%eax|jnz||
+|18+cs|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|a/x|cmp&nbsp;$1,%eax|jnc||
+
+There are usually only better than the main variants if you need different flags after the loop.
 
 \# = CF=1 and OF=0
 
@@ -770,7 +773,7 @@ Note that these are better than the "sbb %eax, %edx; cltd" variant only if the s
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+ss|any|eax||mov %ebx,%edx|?|(TDA)P|ebx|lea|cmp&nbsp;%ebx,%eax|jnc||
-|17+cs|>0|eax||mov $'\n'-'0',%dl|84|(D)APT|ebx|add|test %eax,%eax|jnz||
+|17+cs|>0|eax||mov $'\n'-'0',%dl|84|(D)APT|ebx|a/x|test %eax,%eax|jnz||
 |19+c|any|eax|d|mov&nbsp;%bl,(%rsi)||DAPT|ebx|*|test %eax,%eax|jnz||
 |19|0-2559|ax|d|mov %bl,(%rsi)||DAPT|bl|*|test %al,%al|jnz||
 
