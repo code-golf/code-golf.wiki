@@ -727,7 +727,7 @@ Usually the best if the conditions for using the other options don't hold.
 
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|18|any|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|sbb %eax,(%rsi,%rsi,4)|jc|no rewrite|
+|18|any|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|sbb %eax, (%rsi,%rsi,4)|jc|no rewrite|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp %eax,%e?x|jc|e?x=0,#|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|81|(TA)PD|ebx|lea|cmp %eax,%e?x|jc|e?x=0,##|
