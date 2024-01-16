@@ -692,6 +692,7 @@ Notes:
 - 64-bit integers can be printed by using div %rbx instead of div %ebx, at cost of one more byte; note that 32-bit registers usually still work (by luck) for the tests, otherwise another REX prefix is needed there
 - Bignums can be printed by replacing the division with a division loop from MSB to LSB
 - It's possible to compare with 0x80000001 and use jo instead of comparing with 1 and using jnc
+- Numbers larger or equal than 2^31 don't work if cltd is needed since it will set %edx to -1 instead of 0
 
 **R=bl, DIV=bh, OUT=esi:**
 
@@ -720,12 +721,18 @@ Usually the best if the conditions for using the other options don't hold.
 |17|1-255|al||mov&nbsp;$'\n'&#8209;'0',%ah||APTD|bl|add|cmp %al,%ah|jc||
 |17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%eax,%edx|jc||
 |17+s|0-255|ax||or %bl,%ah|0f|(AT)PD|bl|op|cmp $1,%al|jnc||
+|18|any|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|sbb %eax,%edx; cltd|jc||
+
+**R=al/ax/eax, DIV=bl/ebx, OUT=esi with any number and disables/skips:**
+
 |17+s|any|eax||mov&nbsp;%ebx,%edx|a9|(AT)PD|ebx|*|cmp %edi,%eax|jnc|edi=1|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp %eax,%e?x|jc|e?x=0,#|
 |17+s|any|eax||mov&nbsp;%ebx,%edx|81|(TA)PD|ebx|lea|cmp %eax,%e?x|jc|e?x=0,##|
 |17+cs|any*|eax||or&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp $1,%al|jnc||
 |17+s|any*|eax||mov&nbsp;%ebx,%edx|0f|(AT)PD|ebx|*|cmp $1,%al|jnc|CF=OF=0|
 |17+s|any*|eax||or&nbsp;%ebx,%edx|84|(AT)PD|ebx|lea|cmp $1,%al|jnc|###|
+
+Note that these are better than the "sbb %eax, %edx; cltd" variant only if the skip is free due to a jump, or if you need CF=1 after the loop.
 
 \# = CF=1 and OF=0
 
@@ -736,6 +743,7 @@ Usually the best if the conditions for using the other options don't hold.
 \* = no decimal prefix of the number must be a multiple of 256
 
 **Worse or equivalent variants with OUT=esi unless you need to end with specific flags:**
+
 |#|Num|R|D|NEWLINE|S|OPS|DIV|A|TEST|J|Conds|
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |17+c|>0|eax||mov&nbsp;$'\n'&#8209;'0',%dl||APTD|ebx|add|cmp&nbsp;%edi,%eax|jnc|edi=1|
