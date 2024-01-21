@@ -24,5 +24,14 @@ print(42,"Coconuts")
 Use the implicit form of the `=>` operator in anonymised lambdas with one parameter (can be accessed via `_`).
 ```coconut
 map(x=>print(x+21),range 5)
+
 map(=>print(_+21),range 5)
+```
+
+## Arguments
+There is no need to import `sys` to get the list of arguments, as it's possible to access it via an already imported module `os`.
+```coconut
+import sys;map(print,sys.argv)
+
+map(print,os.sys.argv)
 ```
