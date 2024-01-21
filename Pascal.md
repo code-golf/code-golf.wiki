@@ -121,6 +121,39 @@ var i:word;{...}for i:=1to 100do begin doSomething(i);doSomethingElse(i)end;
 var i:word;{...}repeat i+=1;doSomething(i);doSomethingElse(i)until i=100;
 ```
 
+## Functions and procedures
+* If a function/procedure doesn't take any arguments, parentheses are not required and can be skipped.
+* Function's name is a valid variable (of the return type) and can be used inside of the function body.
+
+##### Example I (no args)
+
+```pascal
+begin writeln()end.
+```
+
+```pascal
+begin writeln;end.
+```
+
+##### Example II (func name)
+
+```pascal
+function f(x:word):word;
+var i:word;
+begin
+  for i:=1to x do doSomething(i);
+  f:=x*x;
+end;
+```
+
+```pascal
+function f(x:word):word;
+begin
+  for f:=1to x do doSomething(f);
+  f:=x*x;
+end;
+```
+
 ## Arguments number
 * `argc` is an integer variable (not a constant), which is always available, even if a hole doesn't need arguments to extract (in this case, `argc = 1`).
 * If you need only one integer variable and you use it three (or fewer) times, consider `argc` as it's already predefined, and there is no need to write the `var` section.
@@ -131,35 +164,6 @@ var i:word;begin for i:=1 to 100 do doSomething(i);end.
 ```
 ```pascal
 begin for argc:=1 to 100 do doSomething(argc);end.
-```
-
-## String to Number parsing
-* There are at least 5 different ways to parse a string as an integer:
-  * `Val` is the simplest way to do this. This procedure lives in `system` unit, so you don't need to import anything. The main difference, it saves the result of parsing in the second argument and returns nothing (because of the "procedural" nature).
-  * `StrToInt` is a function in `sysutils` which transforms a string to a single integer value.
-  * `Numb2Dec` is a function in `strutils`, does the same as `StrToInt` but also requires an integer base.
-  * `TStringHelper.toInt64()` is a string method, available when the directive for long strings is enabled (`{$H ON}` or `{$H+}`).
-  * `Sscanf` is a function in `sysutils`, works in the same way as in C and C++. It is longer than the other methods, but it allows you to parse complex strings and simultaneously initialise more than one variable.
-* To decide what procedure, function or method to use, consider a few things:
-  * Do you need the result of this parsing returned from a function and available immediately to process or should it be stored in a variable?
-  * What units are already imported? Are long strings already available?
-  * How many values are need to be parsed from one line/string?
-
-##### Example
-```pascal
-var x:int32;s:string='90210';begin val(s,x);writeln(x+1)end.
-```
-```pascal
-uses sysutils;var s:string='90210';begin writeln(strtoint(s)+2)end.
-```
-```pascal
-uses strutils;var s:string='90210';begin writeln(numb2dec(s,10)+3)end.
-```
-```pascal
-uses{$H+}sysutils;var s:string='90210';begin writeln(s.toint64()+4)end.
-```
-```pascal
-uses sysutils;var x:int32;s:string='90210';begin sscanf(s,'%d',[@x]);writeln(x+5)end.
 ```
 
 ## CTRL-format for characters
@@ -218,6 +222,39 @@ begin
   writeln(s);
  end;
 end.
+```
+
+## String to Number parsing
+* There are at least 6 different ways to parse a string as an integer:
+  * `Val` is the simplest way to do this. This procedure lives in `system` unit, so you don't need to import anything. The main difference, it saves the result of parsing in the second argument and returns nothing (because of the "procedural" nature).
+  * `StrToInt` is a function in `sysutils` which transforms a string to a single integer value.
+  * `TStringHelper.toInt64()` is a string method, available when the directive for long strings is enabled (`{$H ON}` or `{$H+}`).
+  * `Numb2Dec` is a function in `strutils`, does the same as `StrToInt` but also requires an integer base.
+  * `Variant` data type. Throw a string into a `variant` variable and hope for implicit conversion to be correct.
+  * `Sscanf` is a function in `sysutils`, works in the same way as in C and C++. It is longer than the other methods, but it allows you to parse complex strings and simultaneously initialise more than one variable.
+* To decide what procedure, function or method to use, consider a few things:
+  * Do you need the result of this parsing returned from a function and available immediately to process or should it be stored in a variable?
+  * What units are already imported? Are long strings already available?
+  * How many values are need to be parsed from one line/string?
+
+##### Example
+```pascal
+var x:int32;s:string='69419';begin val(s,x);writeln(x+1)end.
+```
+```pascal
+uses sysutils;var s:string='69418';begin writeln(strtoint(s)+2)end.
+```
+```pascal
+uses{$H+}sysutils;var s:string='69417';begin writeln(s.toint64+3)end.
+```
+```pascal
+uses strutils;var s:string='69416';begin writeln(numb2dec(s,10)+4)end.
+```
+```pascal
+var v:variant;x:int32;s:string='69415';begin v:=s;x:=v;writeln(x+5)end.
+```
+```pascal
+uses sysutils;var x:int32;s:string='69414';begin sscanf(s,'%d',[@x]);writeln(x+6)end.
 ```
 
 ## Packer
