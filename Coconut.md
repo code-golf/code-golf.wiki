@@ -4,14 +4,14 @@ All tips on the [Python wiki page](./python) also apply to Coconut.
 Documentation for Coconut is available here [🥥](https://coconut.readthedocs.io/en/latest/DOCS.html#).
 
 ## Functions
-Use implicit function application (`f x` instead of `f(x)`) when every parameter is represented by a variable or constant value.
+Use implicit function application (`f x` instead of `f(x)`) when every parameter is represented by a variable or constant value, with the exception of string literals.
 ```coconut
 print(100)
 print 100
 
 i="Coconuts"
-print(42,"🥥",i)
-print 42"🥥"i
+print(42,i)
+print 42 i
 ```
 
 Use infix representation for functions with two parameters.
