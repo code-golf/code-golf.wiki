@@ -1,5 +1,6 @@
 ## General
 All tips on the [Python wiki page](./python) also apply to Coconut.
+
 Documentation for Coconut is available here [🥥](https://coconut.readthedocs.io/en/latest/DOCS.html#).
 
 ## Functions
