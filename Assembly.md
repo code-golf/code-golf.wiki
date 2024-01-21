@@ -536,13 +536,13 @@ It's best to avoid the address size, operand size and REX prefixes when possible
 
 Registers should of course be selected to minimize moves and minimize instruction length (in particular, operations with `al` and immediates are shorter). System calls and several instructions use specific registers, so rename your registers accordingly. Remember that `syscall` clobbers `rcx` (and `rax` and `r11`).
 
-These instructions have been reported by either `CatsAreFluffy`, `JakobVarmose` or `lyphyser` as being used in their solutions: adc, add, aesenclast, and, bsf, bswap, bt, btr, bts, call, cbtw, clc, cld, cltd, cmc, cmovCC, cmp, cmpsb, cmpxchg, cpuid, cqto, crc32, dec, div, hlt, idiv, imul, inc, int $0x80, jCC, jmp, jrcxz, lahf, lea, lodsb, lodsl, lodsq, lodsw, loop, loope, loopne, mov, movsb, movsbl, movsbq, movsl, movsq, movsw, movsxd, movups, movzbl, movzwl, mul, neg, not, or, pcmpistrm, pdep, pop, popcnt, popf, push, pushf, rcl, rcr, rdrand, rep, repe, repne, ret, rol, ror, sahf, sar, sbb, scasb, scasl, scasq, scasw, setCC, shl, shr, stc, std, stosb, stosl, stosw, sub, syscall, test, xadd, xchg, xlatb, xor
+These instructions have been reported by either `CatsAreFluffy`, `JakobVarmose` or `lyphyser` as being used in their solutions: adc, add, aesenclast, and, bsf, bswap, bt, btr, bts, call, cbtw, clc, cld, cltd, cmc, cmovCC, cmp, cmpsb, cmpxchg, cpuid, cqto, crc32, dec, div, hlt, fadd, fdiv, fild, fistp, fld, fmul, fstp, fsub, idiv, imul, inc, int $0x80, jCC, jmp, jrcxz, lahf, lea, lodsb, lodsl, lodsq, lodsw, loop, loope, loopne, mov, movsb, movsbl, movsbq, movsl, movsq, movsw, movsxd, movups, movzbl, movzwl, mul, neg, not, or, pcmpistrm, pdep, pop, popcnt, popf, push, pushf, rcl, rcr, rdrand, rep, repe, repne, ret, rol, ror, sahf, sar, sbb, scasb, scasl, scasq, scasw, setCC, shl, shr, stc, std, stosb, stosl, stosw, sub, syscall, test, xadd, xchg, xlatb, xor
 
-Others potentially useful could be: andn, bextr, blsi, blsmsk, blsr, bsr, btc, bzhi, cmpxchg16b, lzcnt, movbe, mulx, pext, sarx, shld, shlx, shrd, shrx, smsw, tzcnt, xgetbv, xrstor, xsave
+Others potentially useful could be other x87 instructions and andn, bextr, blsi, blsmsk, blsr, bsr, btc, bzhi, cmpxchg16b, lzcnt, movbe, mulx, pext, sarx, shld, shlx, shrd, shrx, smsw, tzcnt, xgetbv, xrstor, xsave.
 
 The following directives can be useful: .ascii, .asciz, .byte, .comm, .data, .globl _start, .long, .word, .section
 
-SSE and VEX/EVEX-encoded instructions can perhaps be useful in some cases.
+SSE and VEX/EVEX-encoded instructions can perhaps be useful in some cases, although ALU and x87 instructions is usually shorter for integer and floating point respectively.
 
 ### Hole solving workflow
 
@@ -1349,6 +1349,76 @@ Non-long numeric holes can usually be done in less code than long versions due t
 
 
 ## Instructions
+
+### Floating point and the x87
+
+The x87 is the shortest way to do floating point since all x87 instructions use simple 2 byte ModR/M encodings, while "ps" SSE variants take 3 bytes, other non-AVX-512 SSE/AVX forms take 4 bytes and AVX-512 EVEX-coded instructions take 6 bytes.
+
+x87 instructions are 2 or more bytes shorter for these tasks:
+- Division by a potentially zero value (no check required, the x87 just gives an infinite or QNaN result)
+- Fixed point multiplication and division (saves shifts for scaling)
+- Any computations that actually require a variable exponent
+- Arithmetic on IEEE-754 floating point values
+- 80-bit memory loads and stores (1 operation instead of 2)
+- Converting to/from packed BCD (although that seems not very useful)
+- Taking the absolute value (fabs vs test+js+neg)
+- Trigonometric functions, exponentiation, logarithm, square root
+
+x87 instructions are 1 byte shorter for these tasks:
+- 64-bit non-wrapping add/sub/mul/div/rem without immediates that fit the x87 stack model, loads and stores (saves REX)
+- 16-bit memory loads and stores (saves operand size prefix)
+- Stack-like push/pop, if it fits the FPU register stack (no/op instead of push/pop)
+- Conditional moves (fcmov vs cmov)
+
+x87 instructions are the same length (but can save GPR registers):
+- 32-bit memory loads and stores
+- 8/16/32-bit non-wrapping add/sub/mul/div/rem without immediates that fit the x87 stack model
+- Setting and testing a boolean, setting done once (set with fld1, test with fucomi and jpe/jpo vs mov + test + je/jne)
+- Setting and testing a boolean, setting done multiple times, pointer available (set with fldenv (%ptr), clear with fninit, test with fucomi + jp/jpe vs mov + test + j/jne)
+- Operations with immediates that happen to be pointed by a non-rsp register (e.g. 1 in argument-less holes or the byte following a syscall instructions)
+- Arithmetic with values computed by ALU instructions, if they can be put in (%r?x) for free
+
+x87 instructions are 1 byte longer for these tasks:
+- Operations with immediate 1 in argument-less holes or 2 in single argument holes (%(rsp) requires an extra byte)
+
+x87 instructions are 2 byte longer for these tasks:
+- Pushing/popping to the stack, if it doesn't fit the FPU register stack (dummy push/pop + FP load/store)
+- Loads at (%rsi) or stores at (%rdi) with increment (dummy string instructon + FP load/store)
+- Increment/decrement by 1 the first time (fld1 + faddp/fsubp vs inc/dec)
+- Getting both quotient and remainder of a division (2 ops instead of 1)
+- Operations with immediates, if immediate is 0/1 or pointer to code already available (either need an extra instruction like fld1 or need at least 1 byte of memory and 1 byte for the displacement to the immediate)
+- Arithmetic with values computed by ALU instructions if they can't be put in (%r?X) for free (load and store to/from memory)
+
+x87 instructions are more than 2 bytes longer for these tasks:
+- Operations with immediates, if immediate is not 0/1 and a pointer to code is not already available (.byte + syscall + displacement)
+- Wrapping arithmetic (needs explicit remainder computation)
+- Looping for a given number of iterations (fld1 + fadd/fsub + fucomi + jcc + loading the limit or initial value vs mov + loop)
+- 8-bit memory loads and stores (can't do directly)
+- Conversion between integers and floating point in memory (FP load + store)
+- Bignum arithmetic (no carry flag or extending/two-word multiplication and division)
+
+#### Constructing constants in x87 registers
+
+Note that when specifying floating-point immediates, usually only the top 2 bytes of a 32-bit floating point number need to be specified, and the others can be zeroes coming from the ending padding of the previous section.
+
+| Bytes | Instruction | Values | Condition |
+| --- | --- | --- | --- |
+| 0 | fi... (%r?x) | 0 | ?r?x pointing to clear memory |
+| +1 | fi... disp(%rsp) | 1 | argument-less holes |
+| +1 | fi... disp(%rsp) | 2 | 1 argument holes |
+| 2 | fldz | 0 | |
+| 2 | fld1 | 1 | |
+| +2-9 | `fi... disp8(%r?x); label: .byte $imm, ...` | 8 to 64-bit integers or floating point values | code pointer available |
+| 4 | fld1; fadd %st(0), %st(0) | 2 | |
+| 4 | fldpi; frndint | 3 | |
+| 4 | fld1; fchs | -1 | |
+| +4-11 | `syscall; fi... disp8(%rcx); label: .byte $imm, ...` | 8 to 64-bit integers or floating point values | syscall valid |
+| +5-12 | `fi... disp32(%rip); .section .data.imm, "a"; label: .byte $imm, ...` | 8 to 64-bit integers or floating point values | |
+| 6 | fld1; fadd %st(0), %st(0); fadd %st(0), %st(0) | 4 | |
+| 6 | fldpi; frndint; fadd %st(0), %st(0) | 6 | |
+| 6 | fld1; fchs; fadd %st(0), %st(0) | -2 | |
+| 6 | fld1; fchs; f2xm1 | -0.5 | |
+
 ### Effective addressing with ModR/M and SIB bytes
 `r8`-`r15` registers need an extra REX byte if not already present
 
