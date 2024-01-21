@@ -1,28 +1,26 @@
 ## General
-* All tips on the [Python wiki page](./python) also apply to Coconut.
-* Documentation for Coconut is available here [🥥](https://coconut.readthedocs.io/en/latest/DOCS.html#).
+All tips on the [Python wiki page](./python) also apply to Coconut.
+Documentation for Coconut is available here [🥥](https://coconut.readthedocs.io/en/latest/DOCS.html#).
 
 ## Functions
-* Use implicit function application (`f x` instead of `f(x)`) when every parameter is represented by a variable or constant value.
-
+Use implicit function application (`f x` instead of `f(x)`) when every parameter is represented by a variable or constant value.
 ```coconut
 print(100)
 print 100
 
-i = "Coconuts"
+i="Coconuts"
 print(42,"🥥",i)
 print 42"🥥"i
 ```
 
-* Use infix representation for functions with two parameters.
-
+Use infix representation for functions with two parameters.
 ```coconut
 print(42,"Coconuts")
 
 42`print`"Coconuts"
 ```
 
-* Use the implicit form of the `=>` operator in anonymised lambdas with one parameter (can be accessed via `_`).
+Use the implicit form of the `=>` operator in anonymised lambdas with one parameter (can be accessed via `_`).
 ```coconut
 map(x=>print(x+21),range 5)
 map(=>print(_+21),range 5)
