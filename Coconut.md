@@ -10,7 +10,7 @@ print(100)
 print 100
 
 c="Coconuts"
-print(42,i)
+print(42,c)
 print 42c
 ```
 
