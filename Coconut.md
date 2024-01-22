@@ -38,3 +38,6 @@ import sys;map(print,sys.argv)
 
 map(print,os.sys.argv)
 ```
+
+## Unicode operators
+Some operators have unicode alternatives that could be useful for chars scoring, full list [here](https://coconut.readthedocs.io/en/latest/DOCS.html#unicode-alternatives)
