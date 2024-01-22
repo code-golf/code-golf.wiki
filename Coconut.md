@@ -9,9 +9,9 @@ Use implicit function application (`f x` instead of `f(x)`) when every parameter
 print(100)
 print 100
 
-i="Coconuts"
+c="Coconuts"
 print(42,i)
-print 42 i
+print 42c
 ```
 
 Use infix representation for functions with two parameters.
