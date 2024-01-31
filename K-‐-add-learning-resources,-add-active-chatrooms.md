@@ -1,6 +1,9 @@
 K is like APL with fewer built-ins. The syntax is ASCII-only, and most built-in functions are heavily overloaded single bytes of ASCII punctuation.
 
-There are several implementations with subtly varying behavior. code.golf uses [ngn/k](https://codeberg.org/ngn/k), which is not so well-documented. Your best bet might be to [read the oK Manual](https://github.com/JohnEarnest/ok/blob/gh-pages/docs/Manual.md) as a general introduction to K, and then click "help" [here](https://ngn.codeberg.page/k) to see an overview of ngn/k specifically.
+There are several implementations with subtly varying behavior. code.golf uses [ngn/k](https://codeberg.org/ngn/k), which is documented with the reference card found under "help" at the [online interpreter](https://ngn.codeberg.page/k). If you're new to K (and J, APL, etc...), this style of documentation might not be very helpful, but other learning material is available:
+* Razetime has put together an [extensive tutorial](https://razetime.github.io/ngn-k-tutorial/) which introduces the language in multiple chapters, and then spends some time on solving larger tasks (including a Sudoku solver!).
+* If you're looking for something in between the ref-card and a full blown tutorial, Stefan Kruger's [kbook](https://xpqz.github.io/kbook/) might be a good a fit.
+* Another implementation of a similar K version is oK which comes with a more extensive [manual](https://github.com/JohnEarnest/ok/blob/gh-pages/docs/Manual.md)
 
 ## Example
 Let's look at a program that outputs all of the input arguments with their length appended to them: `` `0:{x,$#x}'x ``
@@ -30,4 +33,6 @@ You can see that K is essentially read and written "right-to-left", much like J 
 
 
 ## External resources
-* [The K tree](https://chat.stackexchange.com/rooms/info/90748/the-k-tree), a StackExchange chatroom about K.
+* [Matrix chat room](https://matrix.to/#/#ngnk:matrix.org) specifically for ngn/k,
+* The [APL Farm](https://aplwiki.com/wiki/APL_Farm) has a room for K discussion,
+* [The K tree](https://chat.stackexchange.com/rooms/info/90748/the-k-tree), a StackExchange chatroom about K. (inactive)
