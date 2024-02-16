@@ -1562,19 +1562,23 @@ Note that the program start address is actually present on the stack as part of 
 | 2 | `rdtsc` | time-dependent value | in `eax` and in `edx` |
 | 2 | `fnstsw %ax` | 0 in `ax` | |
 | 2 | `mul %?[lh]` | 0 in `ax` | `%?[lh]` must be zero |
+| 2 | `mov %?s, %e?x` | 0 | preserves flags, `%?s`=`%ds`, `%es`, on some OSes `%fs`, `%gs` |
+| 2 | `mov %cs, %e?x` | 0x33 | OS-dependent |
+| 2 | `mov %ss, %e?x` | 0x2b | OS-dependent |
 | |
 | 3 | `dec %r?x` | -1 (64-bit) | clear register |
 | 3 | `mov $imm, %al; cwtl` | 8-bit values | in `eax`, if `ah` is clear |
 | 3 | `lea $imm8(%other), %e?x` | 32-bit values close to another constant in `other` |
 | 3 | `stc; pushf; pop %r?x` | 0x203 plus flags | |
-| 3 | `smsw %e?x` | 0x80050033 | (in common OSes) |
+| 3 | `smsw %e?x` | 0x80050033 | only sets low 32 bits (in common OSes) |
 | 3 | `rdpkru` | 0x55555554 | in `eax`, if `ecx` clear (OS-dependent?) |
-| 3 | `str %e?x` | 0x40 | (OS-dependent?) |
+| 3 | `str %e?x` | 0x40 | only sets low 32 bits (OS-dependent?) |
 | 3 | `xgetbv` | 0x207 | in `eax`, if `ecx` clear (OS-dependent?) |
 | 3 | `add $-imm, %e?x` | negative 8-bit values, sign-extended to 32-bit | clear register |
 | 3 | `rdrand %e?x` | random value | |
+| 4 | `cltd; mov $imm, %dl` | 8-bit values | in `edx`, if `eax` positive |
 | |
-| 4 | `xor %eax, %eax; mov $imm, %al` | 8-bit values | in `eax` |
+| 4 | `xor %e?x, %e?x; mov $imm, %?l` | 8-bit values | in `eax`, `ebx`, `ecx`, `edx` |
 | 4 | `lea $imm8(%other), %r?x` | 64-bit values close to another constant in `other` |
 | 4 | `imul $imm, %other, %r?x` | 64-bit multiples of another constant in `other` | |
 | 4 | `bts $bit, %e?x` | 32-bit powers of 2 | clear register |
