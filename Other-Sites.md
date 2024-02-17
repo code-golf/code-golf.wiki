@@ -6,10 +6,6 @@ This site has code golfing challenges as well as other coding challenges. You ca
 
 Weekly code golfing contests are held in the contests section from Sunday to Wednesday. Piston is used to verify solutions. Solutions are revealed at the end of the contest.
 
-## [WeekGolf](https://www.weekgolf.net)
-
-This site has weekly problems. The top 50 solutions in each language for each user are revealed at the end of the end of the week.
-
 ## [Anarchy Golf](http://golf.shinh.org)
 
 Here anyone can submit problems. Some go on forever with hidden solutions and others are timed contests where solutions are revealed after the time runs out.
