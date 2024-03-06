@@ -62,3 +62,12 @@ Julia supports comparison chaining like Python, so this also means you can somet
 x>0&&println(x) # 15 chars, 15 bytes
 x>0≠println(x) # 14 chars, 16 bytes
 ```
+
+## Symbols instead of string literals
+
+Using a symbol instead of a string literal can save one byte:
+
+```julia
+println("FizzBuzz")
+println(:FizzBuzz)
+```
