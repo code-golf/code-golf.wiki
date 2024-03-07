@@ -1624,6 +1624,10 @@ Functions not listed return all zeroes.
 |`80000022`|`       7`|`   84106`|`       3`|`       0`|
 |`80000026`|`       0`|`       0`|`      ef`|`       4`|
 
+## Hole-specific tips
+
+See [[Spigot algorithms]] for several mathematical constant holes.
+
 ## Special functionality
 
 ### BCD integers via the FPU
