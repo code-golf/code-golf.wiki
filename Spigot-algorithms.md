@@ -69,6 +69,8 @@ Instead, we modify the constant by adding a "buffer" term:
 
 $`A = a_0 + \frac{1}{B} (a_1 + \frac{n'_1}{d'_1} (a_2 + \frac{n'_2}{d'_2} (a_3 + \frac{n'_3}{d'_3} \dots `$
 
+The idea is that instead of printing digits right away, we hold them in the buffer term $a_1$, and only output them once the value is larger than $B$, which for large enough $B$ will result in the digits not "changing" and thus not requiring a pre-digit mechanism.
+
 More formally, we express the constant $`\frac{C}{10^r}`$ as $a_0 = 0$, $`a_j = \frac{B}{10^r} a'_{j-1}`$, $n_1 = 1$, $d_1 = B$, $`n_j = n'_{j-1}`$, $`d_j = d'_{j-1}`$, where $a'_j$, $n'_j$, $d'_j$ is the basic expression for the constant $C$.
 
 We then have that as required:
@@ -103,13 +105,13 @@ Depending on the language used, it may be most efficient to set $`B = 10^r`$ for
  
 $$ \pi = 2 \sum_{k=0}^\infty\frac{k!}{(2k+1)!!} = \lim\limits_{P\to\infty} \sum\limits_{k=0}^{P} 2 \prod\limits_{j=1}^k \frac{j}{2j + 1} $$
 
-Hence $a_j = 2$, $n_j = j$, $d_j = 2j + 1$ expresses $\pi$. For $\tau$, set $a_j = 4$ instead.
+Hence $a_j = 2$, $n_j = j$, $d_j = 2j + 1$ expresses $\pi$. For $\tau$, set $a_j = 4$ instead. You'll need to apply buffering as described above.
 
 ## Computing $\ln 2$
 
 $$ \frac{\ln 2}{10} = \frac{1}{10} \sum_{n=1}^\infty \frac{1}{2^{n}n} = \frac{1}{10} \lim\limits_{P\to\infty} \sum\limits_{k=0}^{P} 5 \prod\limits_{j=1}^k \frac{j}{2j + 2} $$
 
-Hence $a_j = 2$, $n_j = j$, $d_j = 2j + 2$ expresses $\frac{\ln 2}{10}$.
+Hence $a_j = 2$, $n_j = j$, $d_j = 2j + 2$ expresses $\frac{\ln 2}{10}$. You'll need to apply buffering as described above.
 
 # Negative values
 
@@ -136,7 +138,7 @@ In this case, we need to calculate $S'$ using $a_j = \pm (d_j - 1)$ choosing the
 \end{aligned}
 ```
 
-Hence $a_j = 1$, $n_j = -j^3(3j+2)$, $d_j = (2j+1)^3(3j-1)$ expresses $G$.
+Hence $a_j = 1$, $n_j = -j^3(3j+2)$, $d_j = (2j+1)^3(3j-1)$ expresses $G$. You'll need to apply buffering as described above.
 
 # Multiple spigots and mixed-radix arithmetic
 
