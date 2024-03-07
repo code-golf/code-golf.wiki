@@ -140,9 +140,9 @@ Hence $a_j = 1$, $n_j = -j^3(3j+2)$, $d_j = (2j+1)^3(3j-1)$ expresses $G$.
 
 # Multiple spigots and mixed-radix arithmetic
 
-## Computing \gamma
+## Computing $\gamma$
 
-The Euler-Mascheroni constant $\gamma$ can be also computed by a Spigot algorithm, but it's more complicated.
+The Euler-Mascheroni constant $\gamma$ can also be computed by a Spigot algorithm, but it's more complicated.
 
 This identity holds for exponential integrals:
 
