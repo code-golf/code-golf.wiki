@@ -1337,6 +1337,22 @@ If an instruction starts or ends with 00 bytes, it may be possible to save those
 
 In the trailing case and in the leading case if it's not the start of the program, this means that zero padding is executed, which means executing `00 00` instructions, which are `add %al, (%rax)` and thus require `rax` to be a valid pointer (and clobberable if `al != 0`).
 
+### Optimizing arbitrary immediates / removing degrees of freedom
+
+Sometimes a solution can have immediate constants that can be set to a range of values, or in other words there are "degrees of freedom" in the solution.
+
+It can be beneficial to remove those degrees of freedom, by selecting values that allow to have a shorter solution. These are the possible ways:
+
+1. Find a way to rearrange previous code to leave an acceptable value in the required register
+
+2. Alias the immediate with the start of a loop, as described before
+
+3. Load only the high 8-bit register part, if a multiple of 256 is acceptable
+
+4. Use a value that can be produced cheaply; for example, copying `%esp` into the register for a large value, or using one of the instructions that make a special value
+
+5. Select a value that results in leaving desired values in registers at the end of computation, thus saving later instructions that set those registers (these are usually the registers needed to perform the final print syscall). This might require exhaustive search by running the program with any possible initial value to find those that produce the desired final values
+
 ### Short vs long numeric holes
 
 Non-long numeric holes can usually be done in less code than long versions due to:
