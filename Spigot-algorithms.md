@@ -78,9 +78,9 @@ We then have that as required:
 ```math
 \begin{aligned}
 &\lim\limits_{P\to\infty} \sum\limits_{k=0}^{P} a_k \prod\limits_{j=1}^k \frac{n_j}{d_j} \\
-&= \lim\limits_{P\to\infty} 0 + \frac{B}{10^r} \frac{1}{B} + \sum\limits_{k=2}^{P} \frac{B}{10^r} \frac{1}{B} a'_{k-1} \prod\limits_{j=2}^k \frac{n'_{j-1}}{d_{j-1}} \\
-&= \lim\limits_{P\to\infty} \frac{1}{10^r} + \sum\limits_{k=2}^{P} \frac{1}{10^r} a'_{k-1} \prod\limits_{j=2}^k \frac{n'_{j-1}}{d_{j-1}} \\
-&= \lim\limits_{P\to\infty} \frac{1}{10^r} + \sum\limits_{k'=1}^{P-1} a'_{k'} \prod\limits_{j'=1}^{k'} \frac{n'_{j'}}{d_{j'}}` \\
+&= \lim\limits_{P\to\infty} 0 + \frac{B}{10^r} \frac{1}{B} + \sum\limits_{k=2}^{P} \frac{B}{10^r} \frac{1}{B} a'_{k-1} \prod\limits_{j=2}^k \frac{n'_{j-1}}{d'_{j-1}} \\
+&= \lim\limits_{P\to\infty} \frac{1}{10^r} + \sum\limits_{k=2}^{P} \frac{1}{10^r} a'_{k-1} \prod\limits_{j=2}^k \frac{n'_{j-1}}{d'_{j-1}} \\
+&= \lim\limits_{P\to\infty} \frac{1}{10^r} + \sum\limits_{k'=1}^{P-1} a'_{k'} \prod\limits_{j'=1}^{k'} \frac{n'_{j'}}{d'_{j'}} \\
 &= \frac{1}{10^r}C
 \end{aligned}
 ```
