@@ -4,6 +4,8 @@ This is probably the most efficient way to solve the holes for the mathematical 
 
 If you do have built-in bignum support, then it's probably more efficient to compute $10^k C$ directly in bignums using the series expressions detailed here (unless the language has built-in arbitrary-precision math), using add/multiply loops if you choose the "sum of product" versions.
 
+Note that depending on how exactly you implement and optimize the loops in your language, you might need to replace $j$ with $j \pm 1$ or $j \pm 2$ in $n_j$ and $d_j$.
+
 # Basic spigot algorithm for e
 
 The idea of spigot algorithms is to express numbers as this sum, known as a "mixed-base representation", which is an extension of the customary base-N notation (the special case of $n_j = 1$ and $d_j = N$): 
