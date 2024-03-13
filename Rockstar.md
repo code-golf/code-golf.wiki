@@ -6,3 +6,4 @@
   - To get x remainder y: `t = x/y`, `turn down t`, `x-t*y` is the remainder
   - Or to just check for divisibility, you can use `turn up` instead
 - [Steal stuff from Java](https://github.com/gaborsch/rocky/blob/master/docs/native_java.md): `off java,math play BigDecimal`
+- `means` to alias: e.g. you use `taking` a lot to call a function, use `t means taking` and then use `t`
