@@ -1,0 +1,1 @@
+- [Tips for golfing in Wren](https://codegolf.stackexchange.com/questions/256512/tips-for-golfing-in-wren/271947)
