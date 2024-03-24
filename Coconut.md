@@ -23,9 +23,9 @@ print(42,"Coconuts")
 
 Use the implicit form of the `=>` operator in anonymised lambdas with one parameter (can be accessed via `_`).
 ```coconut
-map(x=>print(x+21),range 5)
+*map(x=>print(x+21),range 5)
 
-map(=>print(_+21),range 5)
+*map(=>print(_+21),range 5)
 ```
 
 ## Integer coefficients
@@ -36,7 +36,7 @@ There is no need to import `sys` to get the list of arguments, as it's possible 
 ```coconut
 import sys;map(print,sys.argv)
 
-map(print,os.sys.argv)
+*map(print,os.sys.argv)
 ```
 
 ## Unicode operators
