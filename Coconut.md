@@ -34,7 +34,7 @@ When multiplying an integer literal and a variable, `*` can be omitted, such as 
 ## Arguments
 There is no need to import `sys` to get the list of arguments, as it's possible to access it via an already imported module `os`.
 ```coconut
-import sys;map(print,sys.argv)
+import sys;*map(print,sys.argv)
 
 *map(print,os.sys.argv)
 ```
