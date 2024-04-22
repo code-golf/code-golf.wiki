@@ -3,7 +3,7 @@
 Here is the shortest way to print a string
 
 ```zig
-_=&@import("std").os.write(1,"Hello!");
+_=&@import("std").posix.write(1,"Hello!");
 ```
 And the shortest way to print anything that isn't a string.
 ```zig
