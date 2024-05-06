@@ -1,0 +1,35 @@
+[Tips for golfing in Factor](https://codegolf.stackexchange.com/questions/75610/tips-for-golfing-in-factor) on codegolf.stackexchange.com
+
+See [the official handbook](https://docs.factorcode.org/content/article-handbook-language-reference.html) for docs and to search for words. Note that the docs represent the latest development version, and so might differ occasionally from the stable version used by code.golf.
+
+## Imports
+
+Code.golf uses [Factor stable release 0.99](https://re.factorcode.org/2023/08/factor-0-99-now-available.html) ***with the `extras` vocab root removed***. You can see if a vocab is available by looking at its docs page, under the `Files` section. If the file paths begin with `resource:extra/`, then that vocab is not available on code.golf. [For example](https://docs.factorcode.org/content/vocab-sudoku.html).
+
+Code.golf runs in "auto-use" mode, so many vocabularies will be automatically imported when a word in that vocab is used. Some vocabs will not automatically import, in which case they must be explicitly imported using: `USE: some-vocab`, or for multiple vocabs: `USING: vocab1 vocab2 ;`.
+
+### Name clashes
+
+Sometimes words will fail to load even other the vocabulary itself does automatically load. This happens when *multiple* different, auto-use vocabs all contain words with the same name. This can be resolved by either importing the desired vocab beforehand (explicitly *or* implicitly), or using the qualified form of the word (eg `ascii:>lower`).
+
+## Strings
+
+Strings in factors are just sequences of integers. This means you can (usually) treat a string as an array, or an array as a string.
+
+To use character point `0` in a string, use the escape code `\0`. Strings in Factor are multi-line, so `\n` can be replaced with literal newlines.
+
+## Useful words
+
+- `on`, `+@` are shorter than `drop` and `2drop` respectively.
+- `stack.` for printing a list of numbers, one number per line.
+- `>dec` is a short version of `number>string`.
+
+## Useful vocabs
+
+- [generalizations](https://docs.factorcode.org/content/vocab-generalizations.html)
+- [math.primes](https://docs.factorcode.org/content/vocab-math.primes.html)
+- [math.vectors](https://docs.factorcode.org/content/vocab-math.vectors.html)
+- [math.functions](https://docs.factorcode.org/content/vocab-math.functions.html)
+- [math.primes.factors](https://docs.factorcode.org/content/vocab-math.primes.factors.html) (*not auto-use*)
+- [sets](https://docs.factorcode.org/content/vocab-sets.html)
+
