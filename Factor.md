@@ -18,11 +18,13 @@ Strings in factors are just sequences of integers. This means you can (usually) 
 
 To use character point `0` in a string, use the escape code `\0`. Strings in Factor are multi-line, so `\n` can be replaced with literal newlines.
 
-## Useful words
+## Useful words / other tips
 
 - `on`, `+@` are shorter than `drop` and `2drop` respectively.
 - `stack.` for printing a list of numbers, one number per line.
 - `>dec` is a short version of `number>string`.
+- `printf` prints formatted strings. It can print numbers to arbitrary decimal places (eg. `"%.1000f" printf`)
+- `f` is a [sequence](https://docs.factorcode.org/content/article-sequence-protocol.html).
 
 ## Useful vocabs
 
@@ -32,4 +34,5 @@ To use character point `0` in a string, use the escape code `\0`. Strings in Fac
 - [math.functions](https://docs.factorcode.org/content/vocab-math.functions.html)
 - [math.primes.factors](https://docs.factorcode.org/content/vocab-math.primes.factors.html) (*not auto-use*)
 - [sets](https://docs.factorcode.org/content/vocab-sets.html)
+- [prettyprint](https://docs.factorcode.org/content/vocab-prettyprint.html)
 
