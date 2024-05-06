@@ -27,12 +27,21 @@ Let's look at a program that outputs all of the input arguments with their lengt
 You can see that K is essentially read and written "right-to-left", much like J and APL. `x,$#x` means `(x,($(#x)))`. There's no operator precedence.
 
 ## Golf tips
-* `\` preceded by a space is "trace" (an identity function for debugging that prints its argument to STDOUT). This can be shorter than using `` `0:``. Trace however passes its argument through the K formatter before printing, so this may only be useful for numbers.
+* `\` preceded by a space is "trace" (an identity function for debugging that prints its argument to STDOUT). This can be shorter than using `` `0: ``. Trace however passes its argument through the K formatter before printing, so this may only be useful for numbers.
 * `$[x;T;F]` can become `x{T}/F` when `x` is a non-negative integer, or `(F;T)x` if `x` is 0/1 and lazy evaluation is not needed.
 * `x` in the global scope is a list of the command line args.
 * Folds can take an optional left argument to use as a seed value. This can often save a byte: `1-+/x` → `1-/x`, `"1.",,/$x` → `"1.",/$x`, ...
 * Calling primitives with brackets can sometimes save a byte on parentheses: `((A)+B),C` -> `+[A;B],C` (assume A, B and C are longer expressions).
 * Strings are sequences of (signed) bytes and can be used in place of a list of small integers in many cases.
+* Each type has its own null value which indicates a *missing* value, for example *not found* in the result of *find*, or out-of-bounds indexing:
+
+| Type | Null | Meaning |
+| ---- | ---- | ------- |
+| int | `0N` | $-2^{63}$ |
+| float | `0n` | *NaN* |
+| char | `" "` | space |
+| function | `::` | identity function |
+| symbols | `` ` `` | empty symbol |
 
 ### Base Conversion
 
