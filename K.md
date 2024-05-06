@@ -32,6 +32,22 @@ You can see that K is essentially read and written "right-to-left", much like J 
 * `x` in the global scope is a list of the command line args.
 * Folds can take an optional left argument to use as a seed value. This can often save a byte: `1-+/x` -> `1-/x`, `"1.",,/$x` -> `"1.",/$x`, ...
 
+### Base Conversion
+
+These come up *a lot*, almost in every other problem. A few ideas can be found on the [APL tips](https://codegolf.stackexchange.com/questions/17665/tips-for-golfing-in-apl) and [J tips](https://codegolf.stackexchange.com/questions/6596/tips-for-golfing-in-j) page on StackExchange, so here is a quick translation table:
+
+| | K | J | APL |
+| - | - | - | - |
+| Convert from base | `/` | `#.` | `⊥` |
+| Convert to base | `\` | `#:` or `#.inv` | `⊤` or `⊥⍣¯1` |
+
+* `n\` combined with strings is very effective at compressing sequences of integers. Example:
+
+```k
+28+,/4\">>/"  / days in a month (the string is `c$62 11 62 47)
+```
+* `0/x` gets the last value of `x`. Compared to `*|x`, it can be combined with other adverbs, e.g. `0/'` (last of each), and it returns `0` instead of `0N` for an empty `x`.
+
 ## External resources
 * [Matrix chat room](https://matrix.to/#/#ngnk:matrix.org) specifically for ngn/k,
 * The [APL Farm](https://aplwiki.com/wiki/APL_Farm) has a room for K discussion,
