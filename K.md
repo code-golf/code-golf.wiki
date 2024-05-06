@@ -32,6 +32,7 @@ You can see that K is essentially read and written "right-to-left", much like J 
 * `x` in the global scope is a list of the command line args.
 * Folds can take an optional left argument to use as a seed value. This can often save a byte: `1-+/x` → `1-/x`, `"1.",,/$x` → `"1.",/$x`, ...
 * Calling primitives with brackets can sometimes save a byte on parentheses: `((A)+B),C` -> `+[A;B],C` (assume A, B and C are longer expressions).
+* Strings are sequences of (signed) bytes and can be used in place of a list of small integers in many cases.
 
 ### Base Conversion
 
