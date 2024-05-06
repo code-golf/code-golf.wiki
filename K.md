@@ -31,6 +31,7 @@ You can see that K is essentially read and written "right-to-left", much like J 
 * `$[x;T;F]` can become `x{T}/F` when `x` is a non-negative integer, or `(F;T)x` if `x` is 0/1 and lazy evaluation is not needed.
 * `x` in the global scope is a list of the command line args.
 * Folds can take an optional left argument to use as a seed value. This can often save a byte: `1-+/x` → `1-/x`, `"1.",,/$x` → `"1.",/$x`, ...
+* Calling primitives with brackets can sometimes save a byte on parentheses: `((A)+B),C` -> `+[A;B],C` (assume A, B and C are longer expressions).
 
 ### Base Conversion
 
