@@ -26,6 +26,7 @@ To use character point `0` in a string, use the escape code `\0`. Strings in Fac
 - `>dec` is a short version of `number>string`.
 - `printf` prints formatted strings. It can print numbers to arbitrary decimal places (eg. `"%.1000f" printf`)
 - `f` is a [sequence](https://docs.factorcode.org/content/article-sequence-protocol.html).
+- `(command-line)` is sometimes the shortest way to access args
 
 ## Useful vocabs
 
