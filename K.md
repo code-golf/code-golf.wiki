@@ -48,6 +48,7 @@ These come up *a lot*, almost in every other problem. A few ideas can be found o
 28+,/4\">>/"  / days in a month (the string is `c$62 11 62 47)
 ```
 * `0/x` gets the last value of `x`. Compared to `*|x`, it can be combined with other adverbs, e.g. `0/'` (last of each), and it returns `0` instead of `0N` for an empty `x`.
+* `n/"..."` is a good starting point for a string hash.
 
 ## External resources
 * [Matrix chat room](https://matrix.to/#/#ngnk:matrix.org) specifically for ngn/k,
