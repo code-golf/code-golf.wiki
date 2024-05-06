@@ -28,9 +28,9 @@ You can see that K is essentially read and written "right-to-left", much like J 
 
 ## Golf tips
 * `\` preceded by a space is "trace" (an identity function for debugging that prints its argument to STDOUT). This can be shorter than using `` `0:``. Trace however passes its argument through the K formatter before printing, so this may only be useful for numbers.
-* `$[x;T;F]` can become `x{T}/F` when `x` is a non-negative integer.
+* `$[x;T;F]` can become `x{T}/F` when `x` is a non-negative integer, or `(F;T)x` if `x` is 0/1 and lazy evaluation is not needed.
 * `x` in the global scope is a list of the command line args.
-
+* Folds can take an optional left argument to use as a seed value. This can often save a byte: `1-+/x` -> `1-/x`, `"1.",,/$x` -> `"1.",/$x`, ...
 
 ## External resources
 * [Matrix chat room](https://matrix.to/#/#ngnk:matrix.org) specifically for ngn/k,
