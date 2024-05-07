@@ -23,6 +23,7 @@ To use character point `0` in a string, use the escape code `\0`. Strings in Fac
 - `on`, `+@` are shorter than `drop` and `2drop` respectively.
 - `stack.` for printing a list of numbers, one number per line.
 - `simple-table.` for printing numbers on a single line, or grid.
+- `[I` for printing fixed strings, optionally inserting computed values.
 - `>dec` is a short version of `number>string`.
 - `printf` prints formatted strings. It can print numbers to arbitrary decimal places (eg. `"%.1000f" printf`).
 - `f` is a [sequence](https://docs.factorcode.org/content/article-sequence-protocol.html).
@@ -33,9 +34,10 @@ To use character point `0` in a string, use the escape code `\0`. Strings in Fac
 
 - [generalizations](https://docs.factorcode.org/content/vocab-generalizations.html)
 - [math.primes](https://docs.factorcode.org/content/vocab-math.primes.html)
-- [math.vectors](https://docs.factorcode.org/content/vocab-math.vectors.html)
+- [math.vectors](https://docs.factorcode.org/content/vocab-math.vectors.html) (The words taking two vectors truncate to the length of the shortest, can occasionally be useful)
 - [math.functions](https://docs.factorcode.org/content/vocab-math.functions.html)
 - [math.primes.factors](https://docs.factorcode.org/content/vocab-math.primes.factors.html) (*not auto-use*)
 - [sets](https://docs.factorcode.org/content/vocab-sets.html)
 - [prettyprint](https://docs.factorcode.org/content/vocab-prettyprint.html)
+- [grouping](https://docs.factorcode.org/content/vocab-grouping.html)
 
