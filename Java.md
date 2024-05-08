@@ -26,6 +26,16 @@ var n=30000;
 var n='田';
 ```
 
+# Scientific Notation
+
+This can save a few chars when using large numbers that end in zeros
+
+```java
+var n=30000;
+// vs
+var n=3e4;
+```
+
 # Loop `n` times
 
 Compare these two ways of looping `n` times. The latter is 2 bytes shorter.
