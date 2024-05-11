@@ -12,15 +12,16 @@
 ### Rounding
 
 - `x+8e15-8e15` to round to the nearest integer
-- `x+8e15-8e15is x` to check if `x` is an integer
-- `x/y+8e15-8e15is x/y` to check if `x` is divisible by `y` (see another way in the next section)
+  - `x+8e15-8e15is x` to check if `x` is an integer
+  - `x/y+8e15-8e15is x/y` to check if `x` is divisible by `y` (see another way in the next section)
 
 ### String operators
 
 - `s/1` or `s-0` to cast the string `s` to a number
+  - `s--n` to cast and add `n`
 - `s*n` rounds `n` down before multiplying, i.e. `"a"*2.7` is equal to `"aa"`
-- `x/y*"a"` is truthy if `x` ≥ `y`
-- `x/y*"a"y's x*"a"` to check if `x` is divisible by `y` (might be slow)
+  - `x/y*"a"` is truthy if `x` ≥ `y`
+  - `x/y*"a"y's x*"a"` to check if `x` is divisible by `y` (might be slow)
 
 ### Array operators
 
@@ -34,6 +35,11 @@ t = x-2 (removes 2nd element: t = 2,3,5)
 Any other arithmetic operation converts the array to its length:
 ```
 t = 0-x (t = -4)
+```
+`void` returns an empty array, you can use it to generate an array on the fly:  
+```
+while void+2+3+5+7+11as x
+say x
 ```
 
 ### For each
