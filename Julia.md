@@ -71,3 +71,29 @@ Using a symbol instead of a string literal can save one byte:
 println("FizzBuzz")
 println(:FizzBuzz)
 ```
+
+## Case study
+
+Here is a weird program to demonstrate julia's strangest features.
+
+```julia
+n<* =0n,10>n+1<*
+1<println
+```
+
+What's going on? Even though we redefined `*`, julia will still understand `0n` as `0*n`.  **Julia can use symbols as arguments when defining a function**. We need a space between `*` and `=`. The symbol `~` is usually more useful, since no space is required after `~`.
+
+Renaming `*` to `p`:
+```julia
+n<p=p(0,n),10>n+1<p
+1<println
+```
+
+Next we can rewrite that chained comparison as `10>n+1 && n+1<p`, and rename `<` to `f`. Even though we have redefined `<`, the rules of comparison chains still apply!
+
+```julia
+f(n,p)=p(0,n),10>n && f(n+1,p)
+f(1,println)
+```
+
+So, the initial program defines a recursive function, which we use to iterate from 1 to 9, printing each number with a leading 0. Redefining a comparison operator in this fashion is often the shortest way to iterate in julia. Additionally passing auxiliary functions as symbols can save bytes in many situations.
