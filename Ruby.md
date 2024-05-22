@@ -185,6 +185,7 @@ It should be noted that there *are* situations where the latter is shorter, such
 
 ```ruby
 puts CODE.force_encoding('utf-16le').encode('utf-8')
+puts CODE.encode('utf-8', 'utf-16le')
 ```
 
 ### Decompressor
