@@ -91,7 +91,7 @@ When getting the first value from a list of one element, `list[]` saves one byte
 
 ## Grouping expressions
 
-You can use `(...;...)` as a way to group expressions that return the value of the last expression. Example: `sum(j->(x+=...;b+=...;s),x)` to sum `s` (`x` and `b` is ignored, but you can do calculations inside without counting towards that sum).
+You can use `(...;...)` as a way to group expressions that return the value of the last expression. Example: `sum(j->(x+=...;b+=...;s),list)` to sum `s` (`x` and `b` is ignored, but you can do calculations inside without counting towards that sum).
 
 ## Case study
 
