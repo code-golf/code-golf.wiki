@@ -78,7 +78,12 @@ Julia uses C-like `%` `/` `÷`, to get Python-like results use `mod` and `fld`.
 
 ## Using `first`
 
-When applying some transformation on every value, it can be beneficial to use a longer function and broadcasting, compare first.(a) to a.|>n->n[1].
+When applying some transformation on every value, it can be beneficial to use a longer function and broadcasting:
+
+```
+first.(a)
+a.|>n->n[1]
+```
 
 ## Getting the first value of a length-1 list
 
