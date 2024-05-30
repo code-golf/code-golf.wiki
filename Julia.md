@@ -1,6 +1,6 @@
 Check [CGSE Julia golfing tips](https://codegolf.stackexchange.com/questions/24407/tips-for-golfing-in-julia)
 
-## imperative/functional/array
+## Imperative/functional/array
 
 Julia syntax is flexible enough to allow different programming styles. A simple task as printing the numbers from 1 to 10 each on a new line can be written in several ways. 
 
@@ -71,6 +71,22 @@ Using a symbol instead of a string literal can save one byte:
 println("FizzBuzz")
 println(:FizzBuzz)
 ```
+
+## Python-like operators
+
+Julia uses C-like `%` `/` `÷`, to get Python-like results use `mod` and `fld`.
+
+## Using `first`
+
+When applying some transformation on every value, it can be beneficial to use a longer function and broadcasting, compare first.(a) to a.|>n->n[1].
+
+## Getting the first value of a length-1 list
+
+When getting the first value from a list of one element, `list[]` saves one byte instead of `list[1]`.
+
+## Grouping expressions
+
+You can use `(...;...)` as a way to group expressions that return the value of the last expression. Example: `sum(j->(x+=...;b+=...;s),x)` to sum `s` (`x` and `b` is ignored, but you can do calculations inside without counting towards that sum).
 
 ## Case study
 
