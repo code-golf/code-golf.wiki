@@ -1236,7 +1236,7 @@ The following generally applicable disabling bytes are available:
 - Single instructions: REX prefix (usually)
 
 In general, a great way to find such bytes is to try them all, since there are only 256 choices. Here is a script to do so:
-```
+```bash
 #/bin/bash
 #asm="$(</dev/stdin)"
 asm="$1"
