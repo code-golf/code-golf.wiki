@@ -87,10 +87,12 @@ In addition to the general-purpose registers, x86-64 processors also store a "fl
 Conditional branching in Assembly is done through conditional jump instructions, which jump to the given location depending on the flags (e.g. `jz` (`j`ump if `z`ero) will jump only if the zero flag is set to 1). Some conditional jumps also check multiple flags to form simpler conditions; these can be paired with the `cmp` instruction to create simple arithmetic conditions. For example, the following program will halt if and only if `edx` is less than or equal to `ebx`:
 
 <table>
+<thead>
 <tr>
 <th>AT&T syntax</th>
 <th>Intel syntax</th>
 </tr>
+<tbody>
 <tr>
 <td>
 
@@ -147,10 +149,12 @@ Input and output are not defined by Assembly; they way they are handled depends 
 ## Sample code
 
 <table>
+<thead>
 <tr>
 <th>AT&T syntax</th>
 <th>Intel syntax</th>
 </tr>
+<tbody>
 <tr>
 <td>
 
@@ -299,10 +303,12 @@ syscall
 The shortest way to move a value from one 64-bit register to another is using `push` and `pop`:
 
 <table>
+<thead>
 <tr>
 <th>AT&T syntax</th>
 <th>Intel syntax</th>
 </tr>
+<tbody>
 <tr>
 <td>
 
@@ -326,10 +332,12 @@ For any registers except `r8`-`r15` (for which an additional REX byte is require
 If the registers are 32-bit and one of them is `eax`, this may be shortened to a single byte with an `xchg` instruction:
 
 <table>
+<thead>
 <tr>
 <th>AT&T syntax</th>
 <th>Intel syntax</th>
 </tr>
+<tbody>
 <tr>
 <td>
 
@@ -362,10 +370,12 @@ Additionally, instructions that use 16-bit registers entail the encoding of a `6
 For arithmetic instructions (e.g. `add`, `sub`, `and`, `or`, `xor`), the 8-bit size form of the instruction with an immediate and a register (e.g. `add cl, 4`, `xor bl, 20`), is 1 byte shorter if the register being used is `al`.
 
 <table>
+<thead>
 <tr>
 <th>AT&T syntax</th>
 <th>Intel syntax</th>
 </tr>
+<tbody>
 <tr>
 <td>
 
@@ -393,10 +403,12 @@ In holes that have no arguments, the value at the top of the stack (argc) has th
 The second value from the top of the stack holds a pointer to `argv[0]`, which is a string containing the program's name (in DefAssembler this is always `/tmp/asm`). This memory area can be used for relatively small memory operations, such as printing numbers.
 
 <table>
+<thead>
 <tr>
 <th>AT&T syntax</th>
 <th>Intel syntax</th>
 </tr>
+<tbody>
 <tr>
 <td>
 
@@ -429,10 +441,12 @@ syscall                   ; 0F 05
 The shortest way to set a register's value to 0 is `xor`ing or `sub`ing it with itself, as in:
 
 <table>
+<thead>
 <tr>
 <th>AT&T syntax</th>
 <th>Intel syntax</th>
 </tr>
+<tbody>
 <tr>
 <td>
 
@@ -462,10 +476,12 @@ Occasionally, it is useful to place values divisible by 256 (or just arbitrary l
 Instead of:
 
 <table>
+<thead>
 <tr>
 <th>AT&T syntax</th>
 <th>Intel syntax</th>
 </tr>
+<tbody>
 <tr>
 <td>
 
@@ -485,10 +501,12 @@ mov cx, 512    ; 66 B9 00 02
 Use:
 
 <table>
+<thead>
 <tr>
 <th>AT&T syntax</th>
 <th>Intel syntax</th>
 </tr>
+<tbody>
 <tr>
 <td>
 
