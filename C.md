@@ -161,7 +161,7 @@ main()
 
 # Comparisons
 ## Replace logical `&&` by bitwise `&`
-Replacing `&&` by `&` does not work in any case, but can save one character.
+Replacing `&&` by `&` does not work in every case, but it can save one character.
 
 Instead of:
 ```c
