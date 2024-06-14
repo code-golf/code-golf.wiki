@@ -3,7 +3,7 @@ Check out [CGSE Powershell tips](https://codegolf.stackexchange.com/questions/19
 ## Left-operand casting
 
 Powershell will always take the type of the left operand to determine what the type of the final expression will be
-```
+```powershell
 1+"2"      # 3
 "1"+2      # "12"
 ```
@@ -11,7 +11,7 @@ Powershell will always take the type of the left operand to determine what the t
 ## Accessing static methods via instances
 
 You don't need to spell out the entire library name when using the method:
-```
+```powershell
 [Math]::pow(10,$x)
 (0n)::pow(10,$x)
 
@@ -27,7 +27,7 @@ $x::Reverse($x)
 
 ## Shortening Property Names (using wildcards)
 
-```
+```powershell
 $a.length
 $a|% le*
 
@@ -41,7 +41,7 @@ $a|% *wer
 ### Shortening Property Names (chars of string)
 
 This feature is also very useful when obtaining the characters of a string (if you're ok with getting the acsii values):
-```
+```powershell
 $a.tochararray()
 [char[]]$a
 $a|% t*y
@@ -50,7 +50,7 @@ $a|% t*y
 The `|% t*y` is short for `| ForEach-Object -Method ToCharArray`
 
 If you happen to want to use the characters (as numbers, e.g. if the string was "1738") instead, make sure to not use `($_-48)`
-```
+```powershell
 $a|% t*y|%{($_-48)...}
 $a|% t*y|%{+"$_"}
 ```
@@ -60,14 +60,14 @@ You can remove the `+` sometimes due to automatic casting.
 ### Shortening Property Names (regex)
 
 Don't use `-match`, instead use `sls` combined with a `m` wildcard:
-```
+```powershell
 if($x-match'pattern'){$matches}
 $x|sls 'pattern'|% m*
 ```
 
 ### Shortening Property Names with arguments
 
-```
+```powershell
 $a-replace'g','r'
 $a|% *ce g r
 ```
@@ -77,7 +77,7 @@ Note the string doesn't need quotes because they happen to be cmdlet arguments. 
 ## Aliases
 
 Aliases are incredibly useful in powershell golf, some of the main ones include:
-```
+```powershell
 ?         Where-Object
 %         ForEach-Object
 gu        Get-Unique
@@ -88,7 +88,7 @@ iex       Invoke-Expression
 ## `iex`
 
 `iex` is extremely useful in some cases:
-```
+```powershell
 (...|measure -s).Sum
 ...-join'+'|iex
 
@@ -98,14 +98,14 @@ iex       Invoke-Expression
 ```
 
 `...-join'+'|iex` may actually have a bigger save:
-```
+```powershell
 '+...'*$x|iex
 ```
 
 ## Char ranges
 
 Character ranges are pretty useful in the case that you need them:
-```
+```powershell
 32..68|%{[char]$_}
 ' '..'D'|%{$_}
 ```
@@ -113,7 +113,7 @@ Character ranges are pretty useful in the case that you need them:
 ## while loop
 
 Instead of the usual while loop:
-```
+```powershell
 while(condition){}
 for(;condition){}
 ```
@@ -123,26 +123,26 @@ You can even put code before the `;` to save another byte if you have any code b
 ## Joining
 
 If you want to join by spaces you can save a lot of bytes:
-```
+```powershell
 (...)-join" "
 "$(...)"
 ```
 
 Joining by nothing:
-```
+```powershell
 (...)-join""
 -join(...)
 ```
 
 If you are joining by a number, you don't need quotes around it. This works for `-split` too.
-```
+```powershell
 (...)-join'0'
 (...)-join0
 ```
 
 ## Getting the value of a regex match
 Use a interpolation string instead of the longer function:
-```
+```powershell
 (regex_match).value
 "$(regex_match)"
 ```
