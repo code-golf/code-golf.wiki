@@ -8,6 +8,23 @@ Powershell will always take the type of the left operand to determine what the t
 "1"+2      # "12"
 ```
 
+## Implicit casting
+
+You use a string in arithmetic operations, and you can interestingly use suffixes and prefixes too:
+```
+"0x$h"  # convert hex string to number
+"0b$b"  # convert binary string to number
+```
+
+The `n` suffix is useful to create large BigInts like powers of ten:
+```
+[bigint]::Pow(10,50)
+(0n)::Pow(10,50)
+'10n*'*50+1|iex
+"1$('0'*50)n"
+'9'*50+'n'
+```
+
 ## Accessing static methods via instances
 
 You don't need to spell out the entire library name when using the method:
