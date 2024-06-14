@@ -49,7 +49,7 @@ $a|% t*y
 
 The `|% t*y` is short for `| ForEach-Object -Method ToCharArray`
 
-If you happen to want to use the characters instead, make sure to not use `($_-48)`
+If you happen to want to use the characters (as numbers, e.g. if the string was "1738") instead, make sure to not use `($_-48)`
 ```
 $a|% t*y|%{($_-48)...}
 $a|% t*y|%{+"$_"}
