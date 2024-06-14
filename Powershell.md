@@ -60,7 +60,7 @@ MatchInfo.Matches          m*
 String.Indexof             i*f
 String.Split               sp*, s*t
 String.PadLeft             *ft
-ToString                   *g
+Convert.ToString           *g
 ```
 
 Note that it doesn't matter whether uppercase or lowercase Wildcards are used.
