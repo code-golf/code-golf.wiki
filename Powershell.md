@@ -44,22 +44,26 @@ $x::Reverse($x)
 
 ## Wildcards
 
-[Wildcards](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_wildcards?view=powershell-7.4) are super useful in powershell golf.
+[Wildcards](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_wildcards?view=powershell-7.4) are super useful in powershell golf. Here is a list of some of them:
 
 ```powershell
-$a.length
-$a|% le*
-
-$a.toupper()
-$a|% *per
-
-$a.tolower()
-$a|% *wer
+String.EnumerateRunes      *es
+Rune.Value                 V*
+String.ToCharArray         t*y
+String.Substring           Su*
+String.Replace             *ace
+String.Trim                *m
+String.ToLower             *wer
+String.length              le*
+String.ToUpper             *per
+MatchInfo.Matches          m*
 ```
+
+Note that it doesn't matter whether uppercase or lowercase Wildcards are used.
 
 ---
 
-This feature is also very useful when obtaining the characters of a string (if you're ok with getting the acsii values):
+This feature is very useful when obtaining the characters of a string (if you're ok with getting the acsii values):
 ```powershell
 $a.tochararray()
 [char[]]$a
@@ -84,15 +88,6 @@ if($x-match'pattern'){$matches}
 $x|sls 'pattern'|% m*
 $x|sls pattern|% m*             # if there's no | in pattern
 ```
-
----
-
-```powershell
-$a-replace'g','r'
-$a|% *ce g r
-```
-
-Note the string doesn't need quotes because they happen to be cmdlet arguments.
 
 ## Aliases
 
