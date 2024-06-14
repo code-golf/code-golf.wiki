@@ -104,6 +104,7 @@ gu        Get-Unique
 sort      Sort-Object
 iex       Invoke-Expression
 ```
+Use `Get-Alias` to see them all.
 
 ## `iex`
 
