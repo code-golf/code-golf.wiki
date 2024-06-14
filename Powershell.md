@@ -167,3 +167,11 @@ Use a interpolation string instead of the longer function:
 (regex_match).value
 "$(regex_match)"
 ```
+
+## List of strings
+
+Use `echo` instead of using a list of strings:
+```powershell
+("abc","cde","efg","hij")
+echo abc cde efg hij
+```
