@@ -42,7 +42,9 @@ $x::Reverse($x)
 "$x" # 4 3 2
 ```
 
-## Shortening Property Names (using wildcards)
+## Wildcards
+
+[Wildcards](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_wildcards?view=powershell-7.4) are super useful in powershell golf.
 
 ```powershell
 $a.length
@@ -55,7 +57,7 @@ $a.tolower()
 $a|% *wer
 ```
 
-### Shortening Property Names (chars of string)
+---
 
 This feature is also very useful when obtaining the characters of a string (if you're ok with getting the acsii values):
 ```powershell
@@ -74,7 +76,7 @@ $a|% t*y|%{+"$_"}
 
 You can remove the `+` sometimes due to automatic casting.
 
-### Shortening Property Names (regex)
+---
 
 Don't use `-match`, instead use `sls` combined with a `m` wildcard:
 ```powershell
@@ -82,14 +84,14 @@ if($x-match'pattern'){$matches}
 $x|sls 'pattern'|% m*
 ```
 
-### Shortening Property Names with arguments
+---
 
 ```powershell
 $a-replace'g','r'
 $a|% *ce g r
 ```
 
-Note the string doesn't need quotes because they happen to be cmdlet arguments. Usually you will require them.
+Note the string doesn't need quotes because they happen to be cmdlet arguments.
 
 ## Aliases
 
