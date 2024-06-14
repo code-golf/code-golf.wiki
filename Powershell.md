@@ -11,13 +11,13 @@ Powershell will always take the type of the left operand to determine what the t
 ## Implicit casting
 
 You use a string in arithmetic operations, and you can interestingly use suffixes and prefixes too:
-```
+```powershell
 "0x$h"  # convert hex string to number
 "0b$b"  # convert binary string to number
 ```
 
 The `n` suffix is useful to create large BigInts like powers of ten:
-```
+```powershell
 [bigint]::Pow(10,50)
 (0n)::Pow(10,50)
 '10n*'*50+1|iex
