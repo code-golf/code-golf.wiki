@@ -78,10 +78,11 @@ You can remove the `+` sometimes due to automatic casting.
 
 ---
 
-Don't use `-match`, instead use `sls` combined with a `m` wildcard:
+In some cases, using `sls` combined with a `m` wildcard can be shorter than using `-match`
 ```powershell
 if($x-match'pattern'){$matches}
 $x|sls 'pattern'|% m*
+$x|sls pattern|% m*             # if there's no | in pattern
 ```
 
 ---
