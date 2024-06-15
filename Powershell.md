@@ -60,6 +60,7 @@ MatchInfo.Matches          m*
 String.Indexof             i*f
 String.Split               sp*, s*t
 String.PadLeft             *ft
+String.PadRight            *ht
 Convert.ToString           *g
 ```
 
