@@ -1,0 +1,30 @@
+[Tips for golfing in D2](https://codegolf.stackexchange.com/questions/74359/tips-for-golfing-in-d2)
+
+# Function calls
+```d
+// use
+i.writeln;
+// instead of
+writeln(i);
+
+
+// use
+writeln;
+// instead of
+writeln();
+```
+
+# Conditions
+Use the ternary operator (`?:`) or `&&`/`||`:
+```d
+if(i>0)i.write;
+if(i)i.write;
+i?i.write:0;
+i&&i.write;
+```
+
+# `auto` keyword
+```d
+string s="foo";
+auto s="foo";
+```
