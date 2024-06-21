@@ -64,7 +64,7 @@ String.PadRight            *ht
 Convert.ToString           *g
 ```
 
-Note that it doesn't matter whether uppercase or lowercase Wildcards are used.
+Note that it doesn't matter whether uppercase or lowercase Wildcards are used (the entire language is case insensitive).
 
 ---
 
@@ -155,7 +155,7 @@ Joining by nothing:
 -join(...)
 ```
 
-If you are joining by a number, you don't need quotes around it. This works for `-split` too.
+If you are joining by a number, you don't need quotes around it. This works for `-split` and `-replace` too.
 ```powershell
 (...)-join'0'
 (...)-join0
