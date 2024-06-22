@@ -87,7 +87,7 @@ Here is a program that prints all arguments separated by newlines and then exits
      . . . . . . .
       . . . . . .
 ```
-[Run on Hexagony.net](https://hexagony.net/#lzN4Igxg9gJgpiBcIAELUDoka5zAdAdqitiTmgUaVXocWfVRTgHxICUSA5EvEgL5JAUIBIA3Ely4aSADRIAPElZjSAEnGSsTDAH0GezbX1Hyh4wybozJonWpoQ0kAEt8ABwCuAFwQgAggCEAYQIAERgAMwIAcwdnNy8AWWg4RAAnAEMAdxA+IA)
+[Run on Hexagony.net](https://hexagony.net/#lzN4Igxg9gJgpiBcIAELUDoka5zAdAdqitiTmgUaVXocWfVRTgHxICUSA5EvEgL5JAUIBIA3Ely4aSADRIAPElZjSAEnGSsTDAH0GezbX1Hyh4wybozJonWpoQ0kAEt8ABwCuAFwQgAggCEAYQIAERgAMwIAcwdnNy8AWWg4RAAnAEMAdxA+IA) (When running, make sure the editor is in `arguments` mode rather than `raw` mode.
 
 # Powers of ten
 Exponentiation can be useful in Hexagony, and powers of ten are particularly nice since multiplying a cell by ten can be accomplished by just using the `0` operator on the cell. Here is an exponentiation "subroutines" that can be called from the main IP with `]`, multiplying one cell adjacent to the cell it is called on `n` by `10**n`:
