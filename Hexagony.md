@@ -1,3 +1,89 @@
+# Termination
+Here are 3 programs that print the numbers 1-100 using different termination strategies:
+
+This program uses a straightforward conditional branch into an `@`.
+```
+       . . . . . . .
+      . . . . . . . .
+     . . . . . . . . .
+    . . . . . . . . . .
+   . . . . . . . . . . .
+  . . . . . . . . _ . . .
+ ) ! { Ċ ; d ' : < > . { =
+  . . . . . . . . @ . . .
+   . . . . . . . . . . .
+    . . . . . . . . . .
+     . . . . . . . . .
+      . . . . . . . .
+       . . . . . . .
+```
+
+This program uses the `#` operator, which is a no-op when the current memory cell is zero, but otherwise can change the instruction path.
+```
+       . . . . . . .
+      . . . . . . . @
+     . . . . . . . . .
+    . . . . . . . . . .
+   . . . . . . . . . . .
+  . . . . . . . . . . . .
+ ) ! { Ċ ; d ' : . # . { =
+  . . . . . . . . . . . .
+   . . . . . . . . . . .
+    . . . . . . . . . .
+     . . . . . . . . .
+      . . . . . . . .
+       . . . . . . .
+```
+
+This program exits via division by zero error. This has the advantage of not requiring any branching or control flow operators to terminate.
+```
+       . . . . . . .
+      . . . . . . . .
+     . . . . . . . . .
+    . . . . . . . . . .
+   . . . . . . . . . . .
+  . . . . . . . . . . . .
+ ) ! { Ċ ; d ' - ' : } { =
+  . . . . . . . . . . . .
+   . . . . . . . . . . .
+    . . . . . . . . . .
+     . . . . . . . . .
+      . . . . . . . .
+       . . . . . . .
+```
+
+Note that the first 2 programs work by redirecting control flow onto a path with an `@` on it. But with careful adjustment, or just luck, the path the IP is redirected on may happen to run into a division operator and die on a div by zero. For example, here's a slight modification on the first program that manages to reuse the division operator to terminate:
+```
+       . . . . . . .
+      . . . . . . . .
+     . . . . . . . . .
+    . . . . . . . . . .
+   . . . . . . . . . . .
+  . . . . . . . . _ . . .
+ ) ! { Ċ ; d ' : < > . { =
+  . . . . . . . . . . . .
+   . . . . . . . . . . .
+    . . . . . . . . . .
+     . . . . . . . . .
+      . . _ . . . . .
+       . . . . . . .
+```
+
+Here is a program that prints all arguments separated by newlines and then exits with a div by zero error. It uses the fact that all arguments are zero-byte-terminated, and after all args are exhausted, reading a byte yields -1.
+```
+      . . . . . .
+     . . . . . . .
+    . . . . . . . .
+   . . . . . . . . .
+  . > ) ' : } Ċ ; \ .
+ , < > . . . . $ \ . .
+  . _ . . . . . . . .
+   . . . . . . . . .
+    . . . . . . . .
+     . . . . . . .
+      . . . . . .
+``` 
+
 # Powers of ten
 Exponentiation can be useful in Hexagony, and powers of ten are particularly nice since multiplying a cell by ten can be accomplished by just using the `0` operator on the cell. Here is an exponentiation "subroutines" that can be called from the main IP with `]`, multiplying one cell adjacent to the cell it is called on `n` by `10**n`:
 
