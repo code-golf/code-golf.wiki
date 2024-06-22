@@ -52,7 +52,7 @@ This program exits via division by zero error. This has the advantage of not req
        . . . . . . .
 ```
 
-Note that the first 2 programs work by redirecting control flow onto a path with an `@` on it. But with careful adjustment, or just luck, the path the IP is redirected on may happen to run into a division operator and die on a div by zero. For example, here's a slight modification on the first program that manages to reuse the division operator to terminate:
+Note that the first 2 programs work by redirecting control flow onto a path with an `@` on it. But with careful adjustment, or just luck, the path the IP is redirected on may happen to run into a division by zero. For example, here's a slight modification on the first program that reuses the division operator to terminate:
 ```
        . . . . . . .
       . . . . . . . .
