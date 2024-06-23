@@ -3,6 +3,7 @@ Here are 3 programs that print the numbers 1-100 using different termination str
 
 This program uses a straightforward conditional branch into an `@`.
 ```hexagony
+
        . . . . . . .
       . . . . . . . .
      . . . . . . . . .
