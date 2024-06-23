@@ -9,7 +9,7 @@ And the shortest way to print anything that isn't a string.
 ```zig
 _=&@import("std").io.getStdOut().writer().print("{}",.{12345});
 ```
-Note that the string printer, `os.write`, takes a number as its first argument. If the number is 2, it prints to stderr, which code.golf ignores, so this can be used for conditional printing. Passing any number other than 1 or 2 crashes the program.
+Note that the string printer, `posix.write`, takes a number as its first argument. If the number is 2, it prints to stderr, which code.golf ignores, so this can be used for conditional printing. Passing any number other than 1 or 2 crashes the program.
 
 # Looping
 For looping with an incrementing variable, iterating indexes of an array (usually a string) is often better than a while loop
