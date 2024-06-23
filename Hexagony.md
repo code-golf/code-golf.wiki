@@ -2,7 +2,7 @@
 Here are 3 programs that print the numbers 1-100 using different termination strategies:
 
 This program uses a straightforward conditional branch into an `@`.
-```
+```hexagony
        . . . . . . .
       . . . . . . . .
      . . . . . . . . .
@@ -20,7 +20,7 @@ This program uses a straightforward conditional branch into an `@`.
 [Run on Hexagony.net](https://hexagony.net/#lzN4Igxg9gJgpiBcIAELVIHQa5nGA6AdmirqdvkWmddoVeTaXSQ69c46wPoN0CUSAIRJgSQFCASANxIoSAORJ4SADxIAfFlEBeDm1YABXpT2cczFqaPFLTY6hsViFkyAA0IAJYEADgFcALgggeL4ADOGhbp4+AQCy0HCIAE4AhgDuIAC+QA===)
 
 This program uses the `#` operator, which is a no-op when the current memory cell is zero, but otherwise can change the instruction path.
-```
+```hexagony
        . . . . . . .
       . . . . . . . @
      . . . . . . . . .
@@ -38,7 +38,7 @@ This program uses the `#` operator, which is a no-op when the current memory cel
 [Run on Hexagony.net](https://hexagony.net/#lzN4Igxg9gJgpiBcIAELVIHQa5nGA6AdmirqdkgAKHFm3bWp1P5EnnOkMfvvUCUSAIRJgSQFCASANxIoSAORJ4WAMRZRAXi49uOBtv2dWbHfSPGDp4hcNXrGEABoQASwIAHAK4AXBCDweABiCAxxd3bwBZaDhEACcAQwB3EABfIA==)
 
 This program exits via division by zero error. This has the advantage of not requiring any branching or control flow operators to terminate.
-```
+```hexagony
        . . . . . . .
       . . . . . . . .
      . . . . . . . . .
@@ -56,7 +56,7 @@ This program exits via division by zero error. This has the advantage of not req
 [Run on Hexagony.net](https://hexagony.net/#lzN4Igxg9gJgpiBcIAELVIHQa5nGA6AdmirqdvkWmddoVeTaXSQ69c42w3QJRICESYEkBQgEgDcSKEgDkSALSyk8JAF8hSALwcunHM12H0Bo2xOmmlenorEWekABoQASwIAHAK4AXBCDyeAAzBgU6uHj4AstBwiABOAIYA7iCqQA==)
 
 Note that the first 2 programs work by redirecting control flow onto a path with an `@` on it. But with careful adjustment, or just luck, the path the IP is redirected on may happen to run into a division by zero. For example, here's a slight modification on the first program that reuses the division operator to terminate:
-```
+```hexagony
        . . . . . . .
       . . . . . . . .
      . . . . . . . . .
@@ -74,7 +74,7 @@ Note that the first 2 programs work by redirecting control flow onto a path with
 [Run on Hexagony.net](https://hexagony.net/#lzN4Igxg9gJgpiBcIAELVIHQa5nGA6AdmirqdvkWmddoVeTaXSQ69c46wPoN0CUSAIRJgSQFCASANxIoSAORJ4SADxIAfFlEBeDmz1NK+o+mYtO7Q2eMVi5Ho1P1zIADQgAlgQAOAVwAuCCB4PgAMYSGuHt7+ALLQcIgATgCGAO4gAL5AA)
 
 Here is a program that prints all arguments separated by newlines and then exits with a div by zero error. It uses the fact that all arguments are zero-byte-terminated, and after all args are exhausted, reading a byte yields -1.
-```
+```hexagony
       . . . . . .
      . . . . . . .
     . . . . . . . .
@@ -92,7 +92,7 @@ Here is a program that prints all arguments separated by newlines and then exits
 # Powers of ten
 Exponentiation can be useful in Hexagony, and powers of ten are particularly nice since multiplying a cell by ten can be accomplished by just using the `0` operator on the cell. Here is an exponentiation "subroutines" that can be called from the main IP with `]`, multiplying one cell adjacent to the cell it is called on `n` by `10**n`:
 
-```
+```hexagony
         . . . . . / $ >
        . . . . . . > < $
       . . . . . . \ [ / .
