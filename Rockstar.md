@@ -3,7 +3,7 @@
 - Some operators like `+` take multiple arguments, so you can abuse it like `s+" "i` instead of `s+" "+i`
 - `turn up`/`turn down` to round
   - To get x remainder y: `t = x/y`, `turn down t`, `x-t*y` is the remainder
-  - Where possible, using `turn up` to get the remainder saves 2 bytes: ` t =-x/y`, `turn up t`, `x+t*y` is the remainder
+  - Where possible, using `turn up` to get the remainder saves 2 bytes: `t =-x/y`, `turn up t`, `x+t*y` is the remainder
   - Or to just check for divisibility, you can use `turn up` instead
 - In `rock x with y`, the with is unneeded, `rock x y` works
 - `cut` can split by an int, like `cut "a0b0c"with 0into x`
