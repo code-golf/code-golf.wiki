@@ -24,9 +24,9 @@
   - `x/y*"a"` is truthy if `x` ≥ `y`
   - `x/y*"a"y's x*"a"` to check if `x` is divisible by `y` (might be slow)
 - `x+"."is x` is another way to check if `x` is an integer, but is signficantly slower than using rounding
+- `0is "0e"+x` to check if `x` is an integer (might be useful if `x` is a string or if you don't want to repeat `x` twice)
 - `x+"0"is x` to check if `x` is a non-integer number (or 0)
   - `x+"0"-x` is truthy if `x` is an integer number (except for 0)
-- `x+"e-400"is 0` to check if the string `x` can be casted to a number
 
 ### Array operators
 
