@@ -15,6 +15,7 @@
 - `x+8e15-8e15` to round to the nearest integer
   - `x+8e15-8e15is x` to check if `x` is an integer
   - `x/y+8e15-8e15is x/y` to check if `x` is divisible by `y` (see another way in the next section)
+ - `x+"."is x` is another way to check if `x` is an integer, but is signficantly slower than using rounding
 
 ### String operators
 
