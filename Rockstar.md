@@ -15,9 +15,6 @@
 - `x+8e15-8e15` to round to the nearest integer
   - `x+8e15-8e15is x` to check if `x` is an integer
   - `x/y+8e15-8e15is x/y` to check if `x` is divisible by `y` (see another way in the next section)
-- `x+"."is x` is another way to check if `x` is an integer, but is signficantly slower than using rounding
-- `x+"0"is x` to check if `x` is a non-integer number (or 0)
-  - `x+"0"-x` is truthy if `x` is an integer number (except for 0)
 
 ### String operators
 
@@ -26,6 +23,10 @@
 - `s*n` rounds `n` down before multiplying, i.e. `"a"*2.7` is equal to `"aa"`
   - `x/y*"a"` is truthy if `x` ≥ `y`
   - `x/y*"a"y's x*"a"` to check if `x` is divisible by `y` (might be slow)
+- `x+"."is x` is another way to check if `x` is an integer, but is signficantly slower than using rounding
+- `x+"0"is x` to check if `x` is a non-integer number (or 0)
+  - `x+"0"-x` is truthy if `x` is an integer number (except for 0)
+- `x+"e-400"is 0` to check if the string `x` can be casted to a number
 
 ### Array operators
 
