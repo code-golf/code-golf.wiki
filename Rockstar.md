@@ -1,5 +1,6 @@
 - Replace ` is` with `'s` (removing the leading whitespace)
 - `n's-` is the shortest way to initialize a variable to one.
+  - similarly, a string starting with any of `,+-*/&` can be initialized with `say` to save one byte (`n say*` instead of `n = "*"`)
 - Some operators like `+` take multiple arguments, so you can abuse it like `s+" "i` instead of `s+" "+i`
 - `turn up`/`turn down` to round
   - To get x remainder y: `t = x/y`, `turn down t`, `x-t*y` is the remainder
