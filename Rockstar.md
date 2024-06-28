@@ -28,6 +28,7 @@
 - `0is "0e"+x` to check if `x` is an integer (might be useful if `x` is a string or if you don't want to repeat `x` twice)
 - `x+"0"is x` to check if `x` is a non-integer number (or 0)
   - `x+"0"-x` is truthy if `x` is an integer number (except for 0)
+- `""*""` (or `s*s` if `s` is a string) can be used to get the value `mysterious`.
 
 ### Array operators
 
