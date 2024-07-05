@@ -1,1 +1,3 @@
 - [Tips for golfing in Wren](https://codegolf.stackexchange.com/questions/256512/tips-for-golfing-in-wren/271947)
+- [Modules documentation](https://wren.io/modules/)
+- `System.printAll` and `System.writeAll` print all elements of a sequence.
