@@ -3,7 +3,7 @@
 The shortest Java boilerplate (valid program) is
 
 ```java
-interface I{static void main(String[]a){}}
+void main(){}
 ```
 
 # The `var` data type
@@ -41,6 +41,7 @@ var n=3e4;
 Compare these two ways of looping `n` times. The latter is 2 bytes shorter.
 
 ```java
-interface I{static void main(String[]s){for(int i=0;i++<n;)f();}}
+void main(){for(var m:new int[n])f();}
 // vs
-interface I{static void main(String[]s){for(I m:new I[n])f();}}
+void main(){for(int i=0;i++<n;)f();}
+```
