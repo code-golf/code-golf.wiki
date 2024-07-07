@@ -246,31 +246,51 @@ If you use lots of counters, alias `\count` to an active character and address c
 
 ### Count registers
 
+<details>
+<summary>Table</summary>
+
 | Register number | Initial value | Incrementer    | More                                                |
 | --------------: | :------------ | :------------- | :-------------------------------------------------- |
-|              0. | 1             |                | Page numbering.                                     |
-|         1 to 9. | 0             |                | Page number.                                        |
-|             10. | 25            | `\newcount`    | Count allocation.                                   |
-|             11. | 15            | `\newdimen`    | Dimen allocation.                                   |
-|             12. | 17            | `\newskip`     | Skip allocation.                                    |
-|             13. | 9             | `\newmuskip`   | Muskip allocation.                                  |
-|             14. | 15            | `\newbox`      | Box allocation.                                     |
-|             15. | 11            | `\newtoks`     | Toks allocation.                                    |
-|             16. | -1            | `\newread`     | Read file allocation.                               |
-|             17. | -1            | `\newwrite`    | Write file allocation.                              |
-|             18. | 7             | `\newfam`      | Math family allocation.                             |
-|             19. | 0             | `\newlanguage` | Language allocation.                                |
-|             20. | 253           | `\newinsert` (-1)  | Insert allocation. (count, dimen, skip are related) |
-|             21. | 26            |                | The most recently allocated number.                 |
-|             22. | -1            |                | `\countdef\m@ne=22 \m@ne=-1 % a handy constant`     |
-|             23. | 100           |                | Is `\interdisplaylinepenalty`                       |
-|             24. | 100           |                | Is `\interfootnotelinepenalty`                      |
-|      25 to 252. | 0             |                | Intended useful registers.                          |
-|            253. | 1000          |                | Is `\count\topins` (insert)                         |
-|            254. | 1000          |                | Is `\count\footins` (insert)                        |
-|            255. | 92            |                | Idk why 92. Used as scratch? `\count@`                 |
+|               0 | 1             |                | Page numbering.                                     |
+|          1 to 9 | 0             |                | Page number.                                        |
+|              10 | 25            | `\newcount`    | Count allocation.                                   |
+|              11 | 15            | `\newdimen`    | Dimen allocation.                                   |
+|              12 | 17            | `\newskip`     | Skip allocation.                                    |
+|              13 | 9             | `\newmuskip`   | Muskip allocation.                                  |
+|              14 | 15            | `\newbox`      | Box allocation.                                     |
+|              15 | 11            | `\newtoks`     | Toks allocation.                                    |
+|              16 | -1            | `\newread`     | Read file allocation.                               |
+|              17 | -1            | `\newwrite`    | Write file allocation.                              |
+|              18 | 7             | `\newfam`      | Math family allocation.                             |
+|              19 | 0             | `\newlanguage` | Language allocation.                                |
+|              20 | 253           | `\newinsert` (-1)  | Insert allocation. (count, dimen, skip are related) |
+|              21 | 26            |                | The most recently allocated number.                 |
+|              22 | -1            |                | `\countdef\m@ne=22 \m@ne=-1 % a handy constant`     |
+|              23 | 100           |                | Is `\interdisplaylinepenalty`                       |
+|              24 | 100           |                | Is `\interfootnotelinepenalty`                      |
+|       25 to 252 | 0             |                | Intended useful registers.                          |
+|             253 | 1000          |                | Is `\count\topins` (insert)                         |
+|             254 | 1000          |                | Is `\count\footins` (insert)                        |
+|             255 | 92            |                | Idk why 92. Used as scratch? `\count@`                 |
+</details>
+
+<details>
+<summary>Methodology</summary>
+
+```tex
+\count0 0
+\loop\ifnum\count0<256
+ |\ \the\count0\ |\ \the\count\count0\ |%
+ \vfil
+ \advance\count0 1
+\repeat
+```
+</details>
 
 ### Lengths
+
+<details>
+<summary>Expand</summary>
 
 | Unit | pt + sp        | sp        | pt         |
 | ---: | :------------- | :-------- | :--------- |
@@ -287,11 +307,12 @@ If you use lots of counters, alias `\count` to an active character and address c
 |  1sp | 0pt + 1sp      | 1sp       | 0.000015pt |
 
 Note the `ex` and `em` dimensions are font-specific, but code.golf only uses the one font `\octet`.
+</details>
 
 <details>
-<summary>Extracted by this code</summary>
+<summary>Methodology</summary>
 
-```
+```tex
 \newdimen\x%
 \x1in %
 \newcount\pt%
