@@ -241,3 +241,74 @@ If you use lots of counters, alias `\count` to an active character and address c
 % this way also allows using counters as small arrays:
 \the~~0  % index in \count0
 ```
+
+## Reference tables
+
+### Count registers
+
+| Register number | Initial value | Incrementer    | More                                                |
+| --------------: | :------------ | :------------- | :-------------------------------------------------- |
+|              0. | 1             |                | Page numbering.                                     |
+|         1 to 9. | 0             |                | Page number.                                        |
+|             10. | 25            | `\newcount`    | Count allocation.                                   |
+|             11. | 15            | `\newdimen`    | Dimen allocation.                                   |
+|             12. | 17            | `\newskip`     | Skip allocation.                                    |
+|             13. | 9             | `\newmuskip`   | Muskip allocation.                                  |
+|             14. | 15            | `\newbox`      | Box allocation.                                     |
+|             15. | 11            | `\newtoks`     | Toks allocation.                                    |
+|             16. | -1            | `\newread`     | Read file allocation.                               |
+|             17. | -1            | `\newwrite`    | Write file allocation.                              |
+|             18. | 7             | `\newfam`      | Math family allocation.                             |
+|             19. | 0             | `\newlanguage` | Language allocation.                                |
+|             20. | 253           | `\newinsert` (-1)  | Insert allocation. (count, dimen, skip are related) |
+|             21. | 26            |                | The most recently allocated number.                 |
+|             22. | -1            |                | `\countdef\m@ne=22 \m@ne=-1 % a handy constant`     |
+|             23. | 100           |                | Is `\interdisplaylinepenalty`                       |
+|             24. | 100           |                | Is `\interfootnotelinepenalty`                      |
+|      25 to 252. | 0             |                | Intended useful registers.                          |
+|            253. | 1000          |                | Is `\count\topins` (insert)                         |
+|            254. | 1000          |                | Is `\count\footins` (insert)                        |
+|            255. | 92            |                | Idk why 92. Used as scratch? `\count@`                 |
+
+### Lengths
+
+| Unit | pt + sp        | sp        | pt         |
+| ---: | :------------- | :-------- | :--------- |
+|  1in | 72pt + 17694sp | 4736286sp | 72.27pt    |
+|  1cm | 28pt + 29671sp | 1864679sp | 28.45pt    |
+|  1cc | 12pt + 55057sp | 841489sp  | 12.84pt    |
+|  1pc | 12pt + 0sp     | 786432sp  | 12pt       |
+|  1em | 10pt + 0sp     | 655360sp  | 10pt       |
+|  1ex | 4pt + 20024sp  | 282168sp  | 4.305pt    |
+|  1mm | 2pt + 55395sp  | 186467sp  | 2.845pt    |
+|  1dd | 1pt + 4588sp   | 70124sp   | 1.070pt    |
+|  1bp | 1pt + 245sp    | 65781sp   | 1.004pt    |
+|  1pt | 1pt + 0sp      | 65536sp   | 1pt        |
+|  1sp | 0pt + 1sp      | 1sp       | 0.000015pt |
+
+Note the `ex` and `em` dimensions are font-specific, but code.golf only uses the one font `\octet`.
+
+<details>
+<summary>Extracted by this code</summary>
+
+```
+\newdimen\x%
+\x1in %
+\newcount\pt%
+\newcount\sp%
+\def\div#1,#2;{%
+  \def\iterate{
+    \ifdim#1>\x\else%
+      \advance\x-#1%
+      \advance#2 1%
+      \expandafter%
+      \iterate%
+    \fi%
+  }%
+  \iterate%
+}%
+\div 1pt,\pt;
+\div 1sp,\sp;
+(\the\pt pt + \the\sp sp)
+```
+</details>
