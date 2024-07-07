@@ -192,7 +192,7 @@ The conventional way to make a new paragraph is the `\par` command. Two or more 
 
 Form feed (ASCII character 12 = 0x0C) is equivalent to `\par`, but it has one restriction: It is `\outer`, so it is disallowed in many contexts, such as the replacement text of `\def` definitions (unless the definition is declared as `\long\def`) and inside `\loop...\repeat` constructs. Form feed can be typed in the [code.golf](https://code.golf) editor by typing "0c" while holding down the Alt key.
 
-A few other commands are loosely equivalent to `\par` and useful over a double-newline in niche situations. Try playing around with these to get a feel for when they're useful: `\vfil`, `\eject`, `\char20`, `\endgraf`.
+A few other commands are loosely equivalent to `\par` and useful over a double-newline in niche situations. Try playing around with these to get a feel for when they're useful: `\vfil`, `\eject`, `\char20`, `\endgraf`. In particular, `\eject` forces a page break, so it flushes the output, so you can terminate by an error such as stack overflow.
 
 <details>
 <summary>
