@@ -216,3 +216,28 @@ The following prints 0 through 9 on their own lines by two approaches which are 
 
 \f\fi}\f
 ```
+
+### Counters
+
+TeX has a fixed set of 256 counters, accessible in a few different ways. Usually you would use `newcount` to be able to reference a previously unused by a name:
+```tex
+\newcount\i   \the\i  % 0, newcounts are initially 0
+\advance\i 3  \the\i  % 3
+```
+
+If you just need one or two counters, you can instead make use of predefined counters:
+
+```tex
+\day3 \the\day \the\fam % 3 0
+```
+
+If you use lots of counters, alias `\count` to an active character and address counters by their index (0-255):
+
+```tex
+\let~\count
+\the~0               % 1, if you use a counter that is already in use by TeX, it might have a non-zero value
+\advance~0 3 \the~0  % 4
+
+% this way also allows using counters as small arrays:
+\the~~0  % index in \count0
+```
