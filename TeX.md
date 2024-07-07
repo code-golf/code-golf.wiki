@@ -11,67 +11,8 @@ Your best resource for TeX is the TeXBook, particularly chapter 20 ("Definitions
 The TeX language on the site is very similar to Knuth's plain TeX, with a few small modifications:
 
 - output is through text rather than DVI or PDF, using [dvi-to-text](https://github.com/jared-hughes/dvi-to-text).
-- none of the default fonts support characters with code greater than 127, so it switches to a font `\octet` with a full code page
+- none of the default fonts support characters with code greater than 127, so we use font called `\octet` with a full code page
 - hole arguments are pre-filled by a `\argv#1` macro, with arg count given by `\argc`
-
-### Looping over a string
-
-The following code loops over all tokens until `;`, replacing all `-` tokens with `(DASH)`
-```tex
-\def\f#1{\ifx#1;%
-    \let\n\relax%
-\else%
-    \let\n\f%
-    \ifx#1-(DASH)%
-    \else #1%
-    \fi%
-\fi\n}
-
-\f 0-185186-70-;
-```
-
-#### Improvement: an extra stop token
-
-The following code loops over all tokens until `,;`, replacing all `-` tokens with `(DASH)`
-```tex
-\def\f#1#2;{\ifx#1,\else
-    \ifx#1-(DASH)%
-    \else #1%
-    \fi%
-    \f#2;
-\fi}
-
-\f 0-185186-70-,;
-```
-
-#### Looping over two strings
-
-The following code prints "Equal!" if two input token lists are equal.
-```tex
-\def\streq#1#2;#3#4;{
-  \if#1,
-    \if#3,
-      % strings are equal, done
-      Equal!
-    \else
-      % left string is shorter than right string
-    \fi
-  \else
-    \if#3,
-      % right string is shorter than left string
-    \else
-      %#1 and #3 are both not ','
-      \if#1#3
-        \streq#2;#4;
-      \fi
-    \fi
-  \fi
-}
-
-\streq ABC,;DEF,; % (empty output)
-
-\streq ABC,;ABC,; % outputs "Equal!"
-```
 
 ### Spaces
 
@@ -126,6 +67,79 @@ Convert a char code to corresponding character with `\char`: `\char97` gives the
 
 Convert a character to char code with a backtick: ``\number`a`` gives the two tokens `97`, and ``\newcount\x\x=`a`` assigns 97 as the value of the counter `\x`.
 
+### Looping over a string
+
+The following code loops over all tokens until `;`, replacing all `-` tokens with `(DASH)`
+```tex
+\def\f#1{\ifx#1;%
+    \let\n\relax%
+\else%
+    \let\n\f%
+    \ifx#1-(DASH)%
+    \else #1%
+    \fi%
+\fi\n}
+
+\f 0-185186-70-;
+```
+
+#### Improvement: an extra stop token
+
+The following code loops over all tokens until `,;`, replacing all `-` tokens with `(DASH)`
+```tex
+\def\f#1#2;{\ifx#1,\else
+    \ifx#1-(DASH)%
+    \else #1%
+    \fi%
+    \f#2;
+\fi}
+
+\f 0-185186-70-,;
+```
+
+#### Tweak: check for empty argument
+
+The following code loops over all tokens until `;`, replacing all `-` tokens with `(DASH)`. It assumes there are no `.`s in the input.
+```tex
+\def\f#1#2;{%
+    \ifx#1-(DASH)%
+    \else #1%
+    \fi%
+\if.#2.\else%
+    \f#2;%
+\fi}
+\f 0-185186-70-;
+```
+
+#### Looping over two strings
+
+The following code prints "Equal!" if two input token lists are equal.
+```tex
+\def\streq#1#2;#3#4;{
+  \if#1,
+    \if#3,
+      % strings are equal, done
+      Equal!
+    \else
+      % left string is shorter than right string
+    \fi
+  \else
+    \if#3,
+      % right string is shorter than left string
+    \else
+      %#1 and #3 are both not ','
+      \if#1#3
+        \streq#2;#4;
+      \fi
+    \fi
+  \fi
+}
+
+\streq ABC,;DEF,; % (empty output)
+
+\streq ABC,;ABC,; % outputs "Equal!"
+```
+
 ## Golfing
 
 ### One-byte macro ending
@@ -154,30 +168,12 @@ At the top of a long solution, you might see a block of `\let`s like `\let\N\new
 
 ### Tilde is active
 
-Tilde (`~`) is an active character (``\catcode`\~=\active``), so you can use it in lieu of one control sequences.
+Tilde (`~`) is an active character (``\catcode`\~=\active``), so you can use it in lieu of one control sequence.
 
 ```tex
 \let\N\newcount\N\a\N\b\N\c
 % compare
 \let~\newcount~\a~\b~\c
-```
-
-### Form Feed
-
-Form-feed (0x0c) is an active character (like tilde `~`) defined as `\par` (``\catcode`\^^L=\active \outer\def^^L{\par}``). It is "outer," so you can only use it outside of constructs such as definitions and loops.
-
-Form-feed can be typed in the editor by typing "0c" while holding down the Alt key.
-
-```tex
-1\par2\par3
-% compare
-1
-
-2
-
-3
-% compare
-1•2•3
 ```
 
 ### Repeated macro vs loop
@@ -190,14 +186,33 @@ Repeating a macro several times is often shorter than a loop.
 \newcount\i\def~{\the\i\advance\i1,}~~~~~~~~~~
 ```
 
-### Newline inside loop
+### Newlines
+
+The conventional way to make a new paragraph is the `\par` command. Two or more consecutive newlines are converted to a single `\par` and are the most common way to get a newline.
+
+Form feed (ASCII character 12 = 0x0C) is equivalent to `\par`, but it has one restriction: It is `\outer`, so it is disallowed in many contexts, such as the replacement text of `\def` definitions (unless the definition is declared as `\long\def`) and inside `\loop...\repeat` constructs. Form feed can be typed in the [code.golf](https://code.golf) editor by typing "0c" while holding down the Alt key.
+
+A few other commands are loosely equivalent to `\par` and useful over a double-newline in niche situations. Try playing around with these to get a feel for when they're useful: `\vfil`, `\eject`, `\char20`, `\endgraf`.
+
+<details>
+<summary>
+Relevant lines from <a href="https://ctan.org/tex-archive/systems/knuth/dist/lib">plain.tex</a>
+</summary>
 
 ```tex
-\newcount\i\loop\ifnum10>\i\the\i\endgraf\advance\i1\repeat
+\catcode`\^^L=\active \outer\def^^L{\par} % ascii form-feed is "\outer\par"
+\let\endgraf=\par
+\def\break{\penalty-\@M}
+\def\eject{\par\break}
+```
+`\vfil` and `\char` are primitive commands.
+</details>
+
+The following prints 0 through 9 on their own lines by two approaches which are the same length. The two approaches are a recursive approach using double-newline and a `\loop...\repeat` approach using `\vfil`.
+```tex
+\newcount\i\loop\ifnum10>\i\the\i\vfil\advance\i1\repeat
 % compare
 \newcount\i\def\f{\ifnum10>\i\the\i\advance\i1
 
 \f\fi}\f
 ```
-
-The recursive approach saves 3 bytes.
