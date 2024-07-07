@@ -290,7 +290,7 @@ If you use lots of counters, alias `\count` to an active character and address c
 ### Lengths
 
 <details>
-<summary>Expand</summary>
+<summary>Table</summary>
 
 | Unit | pt + sp        | sp        | pt         |
 | ---: | :------------- | :-------- | :--------- |
@@ -332,4 +332,146 @@ Note the `ex` and `em` dimensions are font-specific, but code.golf only uses the
 \div 1sp,\sp;
 (\the\pt pt + \the\sp sp)
 ```
+</details>
+
+### Primitive commands with `\the` usable
+
+<details>
+<summary>Table</summary>
+
+|               `\command` | `\the\command`                |
+| -----------------------: | :---------------------------- |
+|              `\lineskip` | 1.0pt                         |
+|          `\baselineskip` | 12.0pt                        |
+|               `\parskip` | 0.0pt plus 1.0pt              |
+|      `\abovedisplayskip` | 12.0pt plus 3.0pt minus 9.0pt |
+|      `\belowdisplayskip` | 12.0pt plus 3.0pt minus 9.0pt |
+| `\abovedisplayshortskip` | 0.0pt plus 3.0pt              |
+| `\belowdisplayshortskip` | 7.0pt plus 3.0pt minus 4.0pt  |
+|              `\leftskip` | 0.0pt                         |
+|             `\rightskip` | 0.0pt                         |
+|               `\topskip` | 10.0pt                        |
+|          `\splittopskip` | 10.0pt                        |
+|               `\tabskip` | 0.0pt                         |
+|             `\spaceskip` | 0.0pt                         |
+|            `\xspaceskip` | 0.0pt                         |
+|           `\parfillskip` | 0.0pt plus 1.0fil             |
+|            `\thinmuskip` | 3.0mu                         |
+|             `\medmuskip` | 4.0mu plus 2.0mu minus 4.0mu  |
+|           `\thickmuskip` | 5.0mu plus 5.0mu              |
+|                `\output` |                               |
+|              `\everypar` |                               |
+|             `\everymath` |                               |
+|          `\everydisplay` |                               |
+|             `\everyhbox` |                               |
+|             `\everyvbox` |                               |
+|              `\everyjob` |                               |
+|               `\everycr` |                               |
+|               `\errhelp` |                               |
+|          `\pretolerance` | 100                           |
+|             `\tolerance` | 200                           |
+|           `\linepenalty` | 10                            |
+|         `\hyphenpenalty` | 50                            |
+|       `\exhyphenpenalty` | 50                            |
+|           `\clubpenalty` | 150                           |
+|          `\widowpenalty` | 150                           |
+|   `\displaywidowpenalty` | 50                            |
+|         `\brokenpenalty` | 100                           |
+|          `\binoppenalty` | 700                           |
+|            `\relpenalty` | 500                           |
+|     `\predisplaypenalty` | 10000                         |
+|    `\postdisplaypenalty` | 0                             |
+|      `\interlinepenalty` | 0                             |
+|  `\doublehyphendemerits` | 10000                         |
+|   `\finalhyphendemerits` | 5000                          |
+|           `\adjdemerits` | 10000                         |
+|                   `\mag` | 1000                          |
+|       `\delimiterfactor` | 901                           |
+|             `\looseness` | 0                             |
+|                  `\time` | 1349                          |
+|                   `\day` | 7                             |
+|                 `\month` | 7                             |
+|                  `\year` | 2024                          |
+|        `\showboxbreadth` | 5                             |
+|          `\showboxdepth` | 3                             |
+|              `\hbadness` | 1000                          |
+|              `\vbadness` | 1000                          |
+|               `\pausing` | 0                             |
+|         `\tracingonline` | 0                             |
+|         `\tracingmacros` | 0                             |
+|          `\tracingstats` | 0                             |
+|     `\tracingparagraphs` | 0                             |
+|          `\tracingpages` | 0                             |
+|         `\tracingoutput` | 0                             |
+|      `\tracinglostchars` | 1                             |
+|       `\tracingcommands` | 0                             |
+|       `\tracingrestores` | 0                             |
+|                `\uchyph` | 1                             |
+|         `\outputpenalty` | 0                             |
+|         `\maxdeadcycles` | 25                            |
+|             `\hangafter` | 1                             |
+|       `\floatingpenalty` | 0                             |
+|            `\globaldefs` | 0                             |
+|                   `\fam` | 0                             |
+|            `\escapechar` | 92                            |
+|     `\defaulthyphenchar` | 45                            |
+|       `\defaultskewchar` | -1                            |
+|           `\endlinechar` | 13                            |
+|           `\newlinechar` | -1                            |
+|              `\language` | 0                             |
+|         `\lefthyphenmin` | 2                             |
+|        `\righthyphenmin` | 3                             |
+|        `\holdinginserts` | 0                             |
+|     `\errorcontextlines` | 5                             |
+|             `\parindent` | 0.0pt                         |
+|          `\mathsurround` | 0.0pt                         |
+|         `\lineskiplimit` | 0.0pt                         |
+|                 `\hsize` | 16000.0pt                     |
+|                 `\vsize` | 16000.0pt                     |
+|              `\maxdepth` | 4.0pt                         |
+|         `\splitmaxdepth` | 16383.99998pt                 |
+|           `\boxmaxdepth` | 16383.99998pt                 |
+|                 `\hfuzz` | 0.1pt                         |
+|                 `\vfuzz` | 0.1pt                         |
+|    `\delimitershortfall` | 5.0pt                         |
+|    `\nulldelimiterspace` | 1.2pt                         |
+|           `\scriptspace` | 0.5pt                         |
+|        `\predisplaysize` | 0.0pt                         |
+|          `\displaywidth` | 0.0pt                         |
+|         `\displayindent` | 0.0pt                         |
+|          `\overfullrule` | 5.0pt                         |
+|            `\hangindent` | 0.0pt                         |
+|               `\hoffset` | 0.0pt                         |
+|               `\voffset` | 0.0pt                         |
+|      `\emergencystretch` | 0.0pt                         |
+|                  `\font` |                               |
+|              `\parshape` | 0                             |
+|              `\prevgraf` | 0                             |
+|                 `\toks0` |                               |
+|                `\count0` | 2                             |
+|                `\dimen0` | 0.0pt                         |
+|                 `\skip0` | 0.0pt                         |
+|               `\muskip0` | 0.0mu                         |
+|           `\spacefactor` | 1000                          |
+|            `\deadcycles` | 0                             |
+|       `\insertpenalties` | 0                             |
+|           `\lastpenalty` | 0                             |
+|              `\lastkern` | 0.0pt                         |
+|              `\lastskip` | 3.33333pt                     |
+|           `\inputlineno` | 173                           |
+|               `\badness` | 0                             |
+|              `\pagegoal` | 16000.0pt                     |
+|             `\pagetotal` | 1438.0pt                      |
+|           `\pagestretch` | 121.0pt                       |
+|        `\pagefilstretch` | 122.0pt                       |
+|       `\pagefillstretch` | 0.0pt                         |
+|      `\pagefilllstretch` | 0.0pt                         |
+|            `\pageshrink` | 0.0pt                         |
+|             `\pagedepth` | 0.0pt                         |
+</details>
+
+<details>
+<summary>Methodology</summary>
+
+Grep through tex.web for calls like `primitive("lineskip")`. Then run `\f\lineskip` where `` \def\f#1{| `\string#1` | \the#1 |\vfil} ``. If it doesn't give an error, then add the output to the table. If it says missing number, then add a `0` and try again.
 </details>
