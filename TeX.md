@@ -251,7 +251,7 @@ If you use lots of counters, alias `\count` to an active character and address c
 
 | Register number | Initial value | Incrementer    | More                                                |
 | --------------: | :------------ | :------------- | :-------------------------------------------------- |
-|               0 | 1             |                | Page numbering.                                     |
+|               0 | 1             | `\eject`       | Page numbering.                                     |
 |          1 to 9 | 0             |                | Page number.                                        |
 |              10 | 25            | `\newcount`    | Count allocation.                                   |
 |              11 | 15            | `\newdimen`    | Dimen allocation.                                   |
