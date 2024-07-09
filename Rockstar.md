@@ -1,3 +1,7 @@
+[Rockstar Language Specification](https://github.com/gaborsch/rocky/blob/master/docs/spec.md)
+
+[Rocky Extensions](https://github.com/gaborsch/rocky/blob/master/docs/spec_ext.md)
+
 - Replace ` is` with `'s` (removing the leading whitespace)
 - `n's-` is the shortest way to initialize a variable to one.
   - similarly, a string starting with any of `,+-*/&` can be initialized with `say` to save one byte (`n say*` instead of `n = "*"`)
