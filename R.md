@@ -40,3 +40,29 @@ el("19":1)
 as.character(19)
 paste(19)
 ```
+
+## `outer` function
+[`outer`](https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/outer) is a fairly strong function. It takes the two arrays and applies a vectorized function. It acts like Julia's array manipulation feature:
+```julia
+x=1:3
+println(x*x')
+
+# [1 2 3; 2 4 6; 3 6 9]
+```
+In R:
+```R
+x=1:3
+write(outer(x,x,"*"),1)
+
+# 1 2 3 2 4 6 3 6 9
+```
+You can place any operator or function (with quotes around it) in the third argument for `outer`.
+
+`outer(X,Y,"*")` can also be rewritten as:
+```R
+X%*%t(Y)           # %*% is matrix vector multiplication
+```
+Or even better:
+```
+X%o%Y
+```
