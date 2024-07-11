@@ -91,3 +91,4 @@ Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:3,e=
 - `"if"`: `"if"(x<y,7,9)` instead of `if(x<y)7 else 9`
 - `el` to extract an item from a list with `strsplit`: so `el(strsplit(x,""))` instead of `strsplit(x,"")[[1]]`
 - floor: `x%/%9` instead of `floor(x/9)`
+- `Map`: `Map(function,vector)` instead of `sapply(vector,function)`
