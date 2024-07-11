@@ -73,7 +73,16 @@ Even though `rep()` is already fairly short, we can save a few more bytes by usi
 
 **Repeating `n` zeroes (`n>0`)** - `!1:n` or `0*1:n` instead of `rep(0,n)`
 
+**Repeating `n` ones** - `!!1:n` instead of `rep(1,n)`
 
+**Repeating `x` `n` times** - `x+!1:n` instead of `rep(x,n)`
+
+### Using modular arithmetic to avoid `each` args in `rep`
+
+Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:3,e=3)`, but you can use modular arithmetic to save bytes:
+```R
+-3:5%/%3
+```
 
 ## Random Tips
 - Use `<-` instead of `=` to remove brackets, so `while(x<-...)` instead of `while((x=...))`
