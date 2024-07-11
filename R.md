@@ -69,7 +69,7 @@ X%o%Y
 
 ## `rep()` alternatives
 
-Even though `rep()` is already fairly short, we can save a few more bytes by using `:` and vector recycling. There aren't too many uses of this, but when you encounter one, you will probably need some creativity to come up with some "formula".
+Even though `rep()` is already fairly short, we can save a few more bytes by using `:` and vector recycling.
 
 **Repeating `n` zeroes (`n>0`)** - `!1:n` or `0*1:n` instead of `rep(0,n)`
 
@@ -78,6 +78,8 @@ Even though `rep()` is already fairly short, we can save a few more bytes by usi
 **Repeating `x` `n` times** - `x+!1:n` instead of `rep(x,n)`
 
 ### Using modular arithmetic to avoid `each` args in `rep`
+
+There aren't too many uses of this, but when you encounter one, you will probably need some creativity to come up with some "formula".
 
 Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:3,e=3)`, but you can use modular arithmetic to save bytes:
 ```R
