@@ -1,4 +1,4 @@
-[Check out R Golfing Tips](https://codegolf.stackexchange.com/q/4024/109916)
+[Check out R Golfing Tips on CGSE](https://codegolf.stackexchange.com/q/4024/109916)
 
 ## Builtins
 
@@ -67,9 +67,18 @@ Or even better:
 X%o%Y
 ```
 
+## `rep()` alternatives
+
+Even though `rep()` is already fairly short, we can save a few more bytes by using `:` and vector recycling. There aren't too many uses of this, but when you encounter one, you will probably need some creativity to come up with some "formula".
+
+**Repeating `n` zeroes (`n>0`)** - `!1:n` or `0*1:n` instead of `rep(0,n)`
+
+
+
 ## Random Tips
 - Use `<-` instead of `=` to remove brackets, so `while(x<-...)` instead of `while((x=...))`
 - Length of vector: `sum(v|1)` instead of `length(x)`
 - Last element of vector: `tail(x,1)` instead of `x[length(x)]`
 - `"if"`: `"if"(x<y,7,9)` instead of `if(x<y)7 else 9`
 - `el` to extract an item from a list with `strsplit`: so `el(strsplit(x,""))` instead of `strsplit(x,"")[[1]]`
+- floor: `x%/%9` instead of `floor(x/9)`
