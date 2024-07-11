@@ -69,7 +69,7 @@ X%o%Y
 
 ## Random Tips
 - Use `<-` instead of `=` to remove brackets, so `while(x<-...)` instead of `while((x=...))`
-- Use `sum(v|1)` to get the length of a vector instead of `length(x)`
-- Use `tail(x,1)` instead of `x[length(x)]` to obtain the last element of a vector
-- Use `"if"` in `"if"(x<y,7,9)` instead of `if(x<y)7 else 9`
-- Use `el` to extract an item from a list with `strsplit`, so `el(strsplit(x,""))` instead of `strsplit(x,"")[[1]]`
+- Length of vector: `sum(v|1)` instead of `length(x)`
+- Last element of vector: `tail(x,1)` instead of `x[length(x)]`
+- `"if"`: `"if"(x<y,7,9)` instead of `if(x<y)7 else 9`
+- `el` to extract an item from a list with `strsplit`: so `el(strsplit(x,""))` instead of `strsplit(x,"")[[1]]`
