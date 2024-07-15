@@ -17,7 +17,7 @@ cat(...,"
 ")
 ```
 
-When outputting with `paste0`:
+When outputting with `paste0` to join a vector into a string by nothing:
 ```R
 write(paste0(vector),1)
 cat(vector,"
