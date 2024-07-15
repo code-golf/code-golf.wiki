@@ -1,5 +1,36 @@
 [Check out R Golfing Tips on CGSE](https://codegolf.stackexchange.com/q/4024/109916)
 
+## Basics
+
+### Looping
+The usual `for(x in ...)` is usually used, but array manipulation is often used to golf bytes off. For example:
+```R
+for(x in commandArgs(1))write(x*50,1)
+write(commandArgs(1)*50,1,1)
+```
+
+### Output
+There are two ways to output, `cat` and `write`:
+```R
+write(...,1)
+cat(...,"
+")
+```
+
+When outputting with `paste0`:
+```R
+write(paste0(vector),1)
+cat(vector,"
+",sep="")
+```
+
+If you are outputting three args to `cat`, you can abuse the `sep` function, but note only strings can be used in it and that `x` and `y` cannot be vectors and have to be strings or this won't work:
+```R
+cat(x,"/",y,sep="")
+cat(x,y,sep="/")
+```
+
+
 ## Builtins
 
 R, as a statistical language, has tons of builtins and functions that are very useful when golfing. Here are some of them:
