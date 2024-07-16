@@ -30,6 +30,27 @@ cat(x,"/",y,sep="")
 cat(x,y,sep="/")
 ```
 
+### If statements
+
+The if statements that are commonly used:
+```R
+"if"(cond,x,y)
+c(y,x)[1+(cond)]
+```
+"if" usually beats using vector indexing because you don't need to put `>0`, and using a list requires turning the condition into an integer and adding 1 since R uses base 1-index vectors.
+
+Vector indexing is occasionally used though  in replacement of `rep`. Say we want to print a string if a condition is true:
+```R
+rep(str,cond)
+str[cond]
+```
+Using `[]` will ensure that if the condition is true it will return the entire string and if not nothing. This works with multiple items too:
+```R
+cat(paste0(rep(c("o",str),cond)))
+cat(paste0(c("o",str)[cond]))
+cat(c("o",str)[cond],sep="")
+```
+
 
 ## Builtins
 
