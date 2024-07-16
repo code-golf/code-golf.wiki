@@ -1,4 +1,4 @@
-This is a description of how to use Spigot algorithms to compute mathematical constants. It is based on [Rabinowitz and Wagon's paper "A Spigot Algorithm for the Digits of π"](https://maa.org/sites/default/files/pdf/pubs/amm_supplements/Monthly_Reference_12.pdf), but also adds several innovations and generalizations that might perhaps not be in the literature.
+This is a description of how to use Spigot algorithms to compute mathematical constants. It is based on [Rabinowitz and Wagon's paper "A Spigot Algorithm for the Digits of π"](https://web.archive.org/web/20240315205853/https://maa.org/sites/default/files/pdf/pubs/amm_supplements/Monthly_Reference_12.pdf), but also adds several innovations and generalizations that might perhaps not be in the literature.
 
 This is probably the most efficient way to solve the holes for the mathematical constants described in this article for languages that don't have built-in bignum support, and in particular seems most efficient for Assembly.
 
