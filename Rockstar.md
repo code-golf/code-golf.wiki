@@ -75,3 +75,38 @@ is one byte shorter than
 ```
 cut x into t
 ```
+
+### `it`
+`it` is kinda hard to use. It takes the value of the variable that was most recently assigned to. This can be used in a couple ways, most notably to take the value of `args` at the start of the program (after the hidden boilerplate assigns it).
+
+```
+while args as r
+while it as r
+```
+
+`it` can also be used as a condition in general, even in holes with no input. `it` will just be equivalent to an empty array at the start of the program. 
+
+```
+until it
+...
+_ = cond
+```
+
+Try reusing your existing assignments as the condition, or doing some operation that errors out. This can be combined with using an array as a counter to avoid initialising variables altogether.
+
+```
+while 10-it
+rock i 0
+say i
+```
+
+A final use is checking whether an if statement or while statement executed at all, though this is harder to pull off.
+
+```
+i = 0
+while cond
+k = ...
+
+say it
+```
+
