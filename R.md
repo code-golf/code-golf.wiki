@@ -133,7 +133,7 @@ Even though `rep()` is already fairly short, we can save a few more bytes by usi
 
 There aren't too many uses of this, but when you encounter one, you will probably need some creativity to come up with some "formula".
 
-Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:3,e=3)`, but you can use modular arithmetic to save bytes:
+Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:1,e=3)`, but you can use modular arithmetic to save bytes:
 ```R
 -3:5%/%3
 ```
