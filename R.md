@@ -146,3 +146,15 @@ Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:1,e=
 - `el` to extract an item from a list with `strsplit`: so `el(strsplit(x,""))` instead of `strsplit(x,"")[[1]]`
 - floor: `x%/%9` instead of `floor(x/9)`
 - `Map`: `Map(function,vector)` instead of `sapply(vector,function)`
+
+## Packers
+
+### 3:1
+```R
+eval(parse(t=intToUtf8(outer(utf8ToInt("..."),97:99,`%%`)+32)))
+```
+
+### 2:1
+```R
+eval(parse(t=iconv("...",,"utf16")))
+```
