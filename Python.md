@@ -310,3 +310,11 @@ from a import*
 x()
 b.y()
 ```
+
+# Bytes formatting
+
+The `%` operator works on bytes too - `b'%r'%x` and `b'%d'%x` are really useful.
+
+## Hash
+
+In Python 3, the `hash` function is still deterministic on tuples - so you can get an easy hash like this: `hash((*b'%r'%x,))`.
