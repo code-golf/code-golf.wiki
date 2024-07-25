@@ -25,6 +25,7 @@ i=i*3
 System.print(i)
 }
 ```
+In addition to using these for regular looping, `any` and `all` the return values of `any` and `all` can actually be put to use, as can related collection methods like `where`, `map`, and `reduce`.
 ### Avoid variable declarations
 Creating variables using `var` is expensive, its better to reuse variables when you can. Like in many other langs, if you are looping over a collection, you can reuse that collection's name as a variable inside the loop. Combine this with creating a short alias for `Process` and you will have a free variable on most argument holes. ie:
 ```Wren
@@ -41,6 +42,13 @@ Also, there is a preinitialized variable that may be useful: `Fn`. If you only n
 // Compare
 Fn=1;Fn=2;Fn=3;
 var a=1;a=2;a=3;
+```
+If you need a whole bunch of variables and can't get away with reuse, you may be able to save using function parameters:
+```
+Fn.new{|a,b,c,d,e,f,g,h,i,j|
+a=b*c
+System.print("%(a) %(b) %(c) %(d) %(e) %(f) %(g) %(h) %(i) %(j)")
+}.call(1,2,3,4,5,6,7,8,9,10)
 ```
 ### Short-Circuiting
 Like many other languages, Wren supports conditional short-circuiting.
