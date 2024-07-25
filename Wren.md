@@ -3,7 +3,7 @@
 - `System.printAll` and `System.writeAll` print all elements of a sequence.
 
 ### Looping
-You can loop over a collection use `for`, `any`, or `all`. `any`/`all` are identical in a loop context, just use `any` if your loop body returns false (is more than one line long) or `all` if the body returns true (is one line). The only time `for` is shorter is when body is a single line and the collection needs parenthesis around it to loop over with `all`. Examples:
+You can loop over a collection use `for`, `any`, or `all`. `any`/`all` are identical in a loop context, just use `all` if your loop body returns true or `any` if the body returns false. A loop body with multiple lines will always return false. The only time `for` is shorter is when body is a single line and the collection needs parenthesis around it to loop over with `all`. Examples:
 ```Wren
 for(i in 1..10)System.print(i)
 // Is shorter than
