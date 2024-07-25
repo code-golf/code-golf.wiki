@@ -45,5 +45,7 @@ var a=1;a=2;a=3;
 ### Short-Circuiting
 Like many other languages, Wren supports conditional short-circuiting.
 ```Wren
-for(i in 1..100)if(i%7)System.print(i)
+for(i in 1..100)if(i%7<1)System.print(i)
 // is the same as
+for(i in 1..100)i%7<1&&System.print(i)
+```
