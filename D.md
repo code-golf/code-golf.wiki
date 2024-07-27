@@ -4,16 +4,8 @@
 ```d
 // use
 i.writeln;
-// or
-writeln=i;
 // instead of
 writeln(i);
-
-
-// use
-a.writeln=b;
-// instead of
-writeln(a,b);
 
 
 // use
