@@ -4,8 +4,16 @@
 ```d
 // use
 i.writeln;
+// or
+writeln=i;
 // instead of
 writeln(i);
+
+
+// use
+a.writeln=b;
+// instead of
+writeln(a,b);
 
 
 // use
@@ -27,4 +35,11 @@ i&&i.write;
 ```d
 string s="foo";
 auto s="foo";
+```
+
+# Terminating by error
+
+If your program terminates by error, you can replace `void main` with `int main`. For example, the shortest way to loop over args:
+```d
+import std;int main(string[]a){for(int i;;)a[++i].writeln;}
 ```
