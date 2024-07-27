@@ -6,7 +6,7 @@ Some [tricks that work in Ruby](https://code.golf/wiki/langs/ruby) also work in 
 ```crystal
 (0..9).map{}  # returns an array
 10.times{}  # returns nil
-0.to 9{}   # also returns nil, but very short. always better than above
+0.to 9{}   # also returns nil, but very short. always better than the previous line
 ("0".."9").map{}  # could occasionally be useful
 ```
 
