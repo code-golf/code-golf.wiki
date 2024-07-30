@@ -35,3 +35,10 @@ If your program terminates by error, you can replace `void main` with `int main`
 ```d
 import std;int main(string[]a){for(int i;;)a[++i].writeln;}
 ```
+
+# main parameters
+
+The compiler may have told you,
+> function `D main` parameter list must be empty or accept one parameter of type `string[]`
+
+but actually, the main function can accept a `char[][]` parameter instead. This can allow you to use `split` on an argument instead of `splitter`.
