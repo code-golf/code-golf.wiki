@@ -2,7 +2,7 @@
 - [Civet Cheatsheet](https://civet.dev/cheatsheet)
 - [Civet Playground](https://civet.dev/playground): Shows how your Civet code is compiling into JS.
 
-The tricks from the [JS wiki](./JavaScript) apply to Civet as well.
+The tricks from the [JS wiki](./javascript) apply to Civet as well.
 
 ## Special variables
 
