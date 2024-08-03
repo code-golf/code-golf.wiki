@@ -73,6 +73,14 @@ s=a+b,console.log s*s
 a+b|>console.log .*.  //-1 byte
 ```
 
+## `Buffer`
+
+Since Civet runs on Node.js, you can often use `Buffer` instead of `charCodeAt` and/or `String.fromCharCode`.
+
+## `write`
+
+If you need `write`, you can still use it in Node with `process.stdout.write`.
+
 ## Chars golfing
 
 ### Operators
