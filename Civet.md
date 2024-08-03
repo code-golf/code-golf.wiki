@@ -9,3 +9,6 @@ array#
 string.length
 array.length
 ```
+
+## Unicode operators
+There are Unicode alternatives for many operators: https://civet.dev/reference#unicode-operators.
