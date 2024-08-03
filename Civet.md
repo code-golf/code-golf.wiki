@@ -1,5 +1,6 @@
 - [Civet Reference](https://civet.dev/reference)
 - [Civet Cheatsheet](https://civet.dev/cheatsheet)
+- [Civet Playground](https://civet.dev/playground): Shows how your Civet code is compiling into JS.
 
 The tricks from the [JS wiki](./JavaScript) apply to Civet as well.
 
@@ -25,9 +26,51 @@ array.length
 ```civet
 [99..1].map console.log .," beers on the wall"
 [99..1].map &+" beers on the wall"
+//instead of
+[99..1].map (x)=>console.log x," beers on the wall"
+[99..1].map (x)=>x+" beers on the wall"
+```
 
-[99..1].map console.log &," beers on the wall" //Doesn't work
-[99..1].map .+" beers on the wall" //Doesn't work
+### `@`
+
+`@` is shorthand for `this` and `@X` is shorthand for `this.X`.
+
+## Looping
+
+The traditional `for`-loop
+```civet
+for(i=0;i++<10;)console.log i
+```
+can be shortened in Civet to
+```civet
+for$=0;$++<10;console.log $
+for$ of[1..10]console.log $
+for[i=1..10]console.log i++
+[1..10].map console.log .
+```
+These are not always interchangeable, so which is shortest will depend on the rest of the code. Note that `#` can also be used in place of `$`.
+
+This is a bit cursed, but if you are using `eval`, you can access the loop variable without ever assigning it directly:
+```civet
+for[0..9]eval("console.log(i)")
+```
+
+## Late Assignment
+
+```civet
+a&&(b=3)
+a&&b=3   //-2 bytes
+
+i=1/(i+3)
+i=1/i+=3 //-1 byte
+```
+
+## Pipe operator
+
+Sometimes using `|>` can avoid an intermediate variable to save a byte.
+```civet
+s=a+b,console.log s*s
+a+b|>console.log .*.  //-1 byte
 ```
 
 ## Chars golfing
@@ -36,7 +79,7 @@ array.length
 There are [Unicode alternatives](https://civet.dev/reference#unicode-operators) for many operators. Perhaps `∈\∉` could be useful even in bytes scoring.
 
 ### Packing
-`eval` runs JavaScript code, not Civet code. So, you can use a JS packer. Note that the unpacker can be shortened a few bytes by removing parentheses:
+`eval` runs JavaScript code, not Civet code. So, you can use a JS packer. Note that the unpacker can be shortened a few chars by removing parentheses:
 ```civet
 eval unescape escape`PACKED_CODE`.replace /u../g,''
 ```
