@@ -81,6 +81,13 @@ Since Civet runs on Node.js, you can often use `Buffer` instead of `charCodeAt` 
 
 If you need `write`, you can still use it in Node with `process.stdout.write`.
 
+## Chained comparisons
+
+```
+s<2&&console.log i
+s<2<console.log i   // -1 byte
+```
+
 ## Chars golfing
 
 ### Operators
