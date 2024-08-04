@@ -73,6 +73,35 @@ s=a+b,console.log s*s
 a+b|>console.log .*.  //-1 byte
 ```
 
+## Concat operator
+The `++` operator is a shorter alternative to the `concat` method.
+```civet
+[1,2,3]++[4,5,6] // [1,2,3,4,5,6]
+```
+
+## `instanceof`/`typeof` shorthand
+Comparisons with the result of `instanceof` or `typeof` can be shortened to:
+```civet
+"abc"<?"string"  // true
+"abc"!<?"string" // false
+```
+
+## Logical xor and xnor operators
+```civet
+a^^b // a xor b
+a!^b // a xnor b
+
+a^^=b // a = a xor b
+a!^=b // a = a xnor b
+```
+
+## Modulo operator
+`%%` always returns positive values.
+```civet
+-5%3  // -2 (remainder)
+-5%%3 // 1 (modulo)
+```
+
 ## `Buffer`
 
 Since Civet runs on Node.js, you can often use `Buffer` instead of `charCodeAt` and/or `String.fromCharCode`.
@@ -91,7 +120,7 @@ s<2<console.log i   // -1 byte
 ## Chars golfing
 
 ### Operators
-There are [Unicode alternatives](https://civet.dev/reference#unicode-operators) for many operators. Perhaps `∈\∉` could be useful even in bytes scoring.
+There are [Unicode alternatives](https://civet.dev/reference#unicode-operators) for many operators. Perhaps `∈\∉\∋\∌` could be useful even in bytes scoring.
 
 ### Packing
 `eval` runs JavaScript code, not Civet code. So, you can use a JS packer. Note that the unpacker can be shortened a few chars by removing parentheses:
