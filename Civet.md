@@ -123,7 +123,10 @@ s<2<console.log i   // -1 byte
 There are [Unicode alternatives](https://civet.dev/reference#unicode-operators) for many operators. Perhaps `∈\∉\∋\∌` could be useful even in bytes scoring.
 
 ### Packing
-`eval` runs JavaScript code, not Civet code. So, you can use a JS packer. Note that the unpacker can be shortened a few chars by removing parentheses:
-```civet
-eval unescape escape`PACKED_CODE`.replace /u../g,''
+`eval` runs JavaScript code, not Civet code, so you'll need to edit your code accordingly before packing.
+```
+//To pack,
+(Buffer.from "my source").toString "utf16le"
+//Unpack & run
+eval ""+Buffer "packed","utf16le"
 ```
