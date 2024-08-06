@@ -46,9 +46,12 @@ can be shortened in Civet to
 for$=0;$++<10;console.log $
 for$ of[1..10]console.log $
 for[i=1..10]console.log i++
+for;#^10;console.log #=-~#
 [1..10].map console.log .
 ```
 These are not always interchangeable, so which is shortest will depend on the rest of the code. Note that `#` can also be used in place of `$`.
+
+Also try postfix loop, sometimes it could be shorter.
 
 This is a bit cursed, but if you are using `eval`, you can access the loop variable without ever assigning it directly:
 ```civet
