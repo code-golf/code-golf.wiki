@@ -128,5 +128,5 @@ There are [Unicode alternatives](https://civet.dev/reference#unicode-operators) 
 //To pack,
 (Buffer.from "my source").toString "utf16le"
 //Unpack & run
-eval ""+Buffer "packed","utf16le"
+eval ""+Buffer "packed","ucs2"
 ```
