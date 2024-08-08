@@ -39,7 +39,8 @@ import sys;*map(print,sys.argv)
 *map(print,os.sys.argv)
 ```
 
-Coconut provides a few other modules without import, as well as several modules not part of the standard library.
+## Modules
+Coconut provides a few other modules without import, as well as several modules not part of the standard library. These include useful modules like `more_itertools` or `inflect`, run `help('modules')` to print a list of all available modules.
 
 ## Unicode operators
 Some operators have unicode alternatives that could be useful for chars scoring, full list [here](https://coconut.readthedocs.io/en/latest/DOCS.html#unicode-alternatives)
