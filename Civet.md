@@ -116,6 +116,9 @@ a?=b // a??=b
 a%/b // floor division: Math.floor(a/b)
 
 a∈b // b.contains(a)
+
+a?b   //a?.b   (optional chaining property access)
+a?(b) //a?.(b) (optional chaining function call)
 ```
 
 ## Chained comparisons
