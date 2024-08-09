@@ -24,11 +24,11 @@ array.length
 `&` and `.` can be used as argument placeholders, allowing short syntax for creating functions. They differ in that `.` lifts outside a function call while `&` does not.
 
 ```civet
-[99..1].map console.log .," beers on the wall"
-[99..1].map &+" beers on the wall"
+[99..1].map console.log .,"beers on the wall"
+[99..1].map &+"beers on the wall"
 //instead of
-[99..1].map (x)=>console.log x," beers on the wall"
-[99..1].map (x)=>x+" beers on the wall"
+[99..1].map (x)=>console.log x,"beers on the wall"
+[99..1].map (x)=>x+"beers on the wall"
 ```
 
 ### `@`
@@ -55,7 +55,7 @@ Also try postfix loop, sometimes it could be shorter.
 
 This is a bit cursed, but if you are using `eval`, you can access the loop variable without ever assigning it directly:
 ```civet
-for[0..9]eval("console.log(i)")
+for[0..9]eval "console.log(i)"
 ```
 
 ## Late Assignment
@@ -67,8 +67,18 @@ a&&b=3   //-2 bytes
 i=1/(i+3)
 i=1/i+=3 //-1 byte
 ```
+## Multiple Assignment
 
-## Pipe operator
+```
+c=c*2+1
+c++*=2   //-1 byte
+```
+
+## Operators
+
+Civet introduces a number of new operators that can help shorten your code.
+
+### Pipe operator
 
 Sometimes using `|>` can avoid an intermediate variable to save a byte.
 ```civet
@@ -76,42 +86,37 @@ s=a+b,console.log s*s
 a+b|>console.log .*.  //-1 byte
 ```
 
-## Concat operator
+### Concat operator
 The `++` operator is a shorter alternative to the `concat` method.
 ```civet
 [1,2,3]++[4,5,6] // [1,2,3,4,5,6]
 ```
 
-## `instanceof`/`typeof` shorthand
-Comparisons with the result of `instanceof` or `typeof` can be shortened to:
-```civet
-"abc"<?"string"  // true
-"abc"!<?"string" // false
-```
-
-## Logical xor and xnor operators
-```civet
-a^^b // a xor b
-a!^b // a xnor b
-
-a^^=b // a = a xor b
-a!^=b // a = a xnor b
-```
-
-## Modulo operator
+### Modulo operator
 `%%` always returns positive values.
 ```civet
 -5%3  // -2 (remainder)
 -5%%3 // 1 (modulo)
 ```
 
-## `Buffer`
+### Other operators
 
-Since Civet runs on Node.js, you can often use `Buffer` instead of `charCodeAt` and/or `String.fromCharCode`.
+```civet
+"abc"<?"string"  // typeof "abc" === "string"
+"abc"!<?"string" // typeof "abc" !== "string"
 
-## `write`
+a^^b // a xor b
+a!^b // a xnor b
 
-If you need `write`, you can still use it in Node with `process.stdout.write`.
+a^^=b // a = a xor b
+a!^=b // a = a xnor b
+
+a?=b // a??=b
+
+a%/b // floor division: Math.floor(a/b)
+
+a∈b // b.contains(a)
+```
 
 ## Chained comparisons
 
@@ -120,16 +125,42 @@ s<2&&console.log i
 s<2<console.log i   // -1 byte
 ```
 
+## Node.js features
+
+Civet runs on Node.js, which makes additional functions available compared to pure JavaScript.
+
+### `Buffer`
+
+Consider `Buffer` as a way of accessing code points of an ASCII string or bytes of a Unicode string.
+
+```
+Buffer("Hello, World!").map console.log "Char code = ",.
+```
+
+It also can work in reverse, as an alternative to `String.fromCharCode`.
+```
+console.log ""+Buffer([103,111,108,102])
+```
+
+### `write`
+
+If you need `write`, you can still use it in Node with `process.stdout.write`.
+
 ## Chars golfing
 
 ### Operators
-There are [Unicode alternatives](https://civet.dev/reference#unicode-operators) for many operators. Perhaps `∈\∉\∋\∌` could be useful even in bytes scoring.
+There are [Unicode alternatives](https://civet.dev/reference#unicode-operators) for many operators. `∈\∉\∋\∌` could be useful even in bytes scoring.
 
 ### Packing
 `eval` runs JavaScript code, not Civet code, so you'll need to edit your code accordingly before packing.
 ```
 //To pack,
-(Buffer.from "my source").toString "utf16le"
+(Buffer.from "my source").toString "ucs2"
+
 //Unpack & run
 eval ""+Buffer "packed","ucs2"
+```
+If you have an odd number of characters in your source, then you can prepend `;` to it before packing, and use
+```
+eval 0+Buffer "packed","ucs2"
 ```
