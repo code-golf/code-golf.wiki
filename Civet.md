@@ -85,6 +85,12 @@ Sometimes using `|>` can avoid an intermediate variable to save a byte.
 s=a+b,console.log s*s
 a+b|>console.log .*.  //-1 byte
 ```
+It can also be used to help lift the placeholder variable `.` through multiple function calls.
+```
+args.map console.log f .  //fails
+console.log f $ for$ of args  //use a for-loop
+args.map console.log(.|>f .)  //or pipe into the inner function
+```
 
 ### Concat operator
 The `++` operator is a shorter alternative to the `concat` method.
