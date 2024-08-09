@@ -139,7 +139,7 @@ Buffer("Hello, World!").map console.log "Char code = ",.
 
 It also can work in reverse, as an alternative to `String.fromCharCode`.
 ```
-console.log ""+Buffer([103,111,108,102])
+console.log ""+Buffer [103,111,108,102]
 ```
 
 ### `write`
