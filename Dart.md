@@ -15,6 +15,8 @@ main(){var a,b,c=0;…}
 ```
 
 ## Other tips
+
 - The `~/` operator performs integer division
 - The [spread operator](https://dart.dev/language/collections#spread-operators) (`...`) can insert multiple values into a collection
 - Use [control-flow operators](https://dart.dev/language/collections#control-flow-operators): `[for(int i=1;i<100;i++)if(i%2<1)i] // even numbers below 100`
+- If you need an empty array on a hole without arguments, you can use the argv variable
