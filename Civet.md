@@ -25,10 +25,10 @@ array.length
 
 ```civet
 [99..1].map console.log .,"beers on the wall"
-[99..1].map &+"beers on the wall"
+[99..1].map &+" beers on the wall"
 //instead of
 [99..1].map (x)=>console.log x,"beers on the wall"
-[99..1].map (x)=>x+"beers on the wall"
+[99..1].map (x)=>x+" beers on the wall"
 ```
 
 ### `@`
