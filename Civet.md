@@ -87,9 +87,9 @@ a+b|>console.log .*.  //-1 byte
 ```
 It can also be used to help lift the placeholder variable `.` through multiple function calls.
 ```
-args.map console.log f .  //fails
+args.map console.log f .      //fails
 console.log f $ for$ of args  //use a for-loop
-args.map console.log(.|>f .)  //or pipe into the inner function
+args.map console.log(.|>f)    //or pipe into the inner function
 ```
 
 ### Concat operator
