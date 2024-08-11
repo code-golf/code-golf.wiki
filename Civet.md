@@ -69,7 +69,7 @@ i=1/i+=3 //-1 byte
 ```
 ## Multiple Assignment
 
-```
+```civet
 c=c*2+1
 c++*=2   //-1 byte
 ```
@@ -86,7 +86,7 @@ s=a+b,console.log s*s
 a+b|>console.log .*.  //-1 byte
 ```
 It can also be used to help lift the placeholder variable `.` through multiple function calls.
-```
+```civet
 args.map console.log f .      //fails
 console.log f $ for$ of args  //use a for-loop
 args.map console.log(.|>f)    //or pipe into the inner function
@@ -129,7 +129,7 @@ a?(b) //a?.(b) (optional chaining function call)
 
 ## Chained comparisons
 
-```
+```civet
 s<2&&console.log i
 s<2<console.log i   // -1 byte
 ```
@@ -142,12 +142,12 @@ Civet runs on Node.js, which makes additional functions available compared to pu
 
 Consider `Buffer` as a way of accessing code points of an ASCII string or bytes of a Unicode string.
 
-```
+```civet
 Buffer("Hello, World!").map console.log "Char code = ",.
 ```
 
 It also can work in reverse, as an alternative to `String.fromCharCode`.
-```
+```civet
 console.log ""+Buffer [103,111,108,102]
 ```
 
@@ -162,7 +162,7 @@ There are [Unicode alternatives](https://civet.dev/reference#unicode-operators) 
 
 ### Packing
 `eval` runs JavaScript code, not Civet code, so you'll need to edit your code accordingly before packing.
-```
+```civet
 //To pack,
 (Buffer.from "my source").toString "ucs2"
 
@@ -170,6 +170,6 @@ There are [Unicode alternatives](https://civet.dev/reference#unicode-operators) 
 eval ""+Buffer "packed","ucs2"
 ```
 If you have an odd number of characters in your source, then you can prepend `;` to it before packing, and use
-```
+```civet
 eval 0+Buffer "packed","ucs2"
 ```
