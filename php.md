@@ -14,12 +14,4 @@ for(;$t++<9;)for(;$$t++<$t;)...
 ```
 Here `$$t` is set to 0 every time `$t++` is executed.
 
-An example of using this trick for arrays (by primo):
-```php
-for(;$g?$d=0|($a[$g]=$d*$g--/2+($a[$g]?:2)%$g*1e4)/$g--:238<<printf($e?'%04d':'',$e+$d/$g=1e4)^$e=$d%$g;);
-```
-
-6b is saved by using `$$g` instead of `$a[$g]`
-```php
-for(;$g?$d=0|($$g=$d*$g--/2+($$g?:2)%$g*1e4)/$g--:238<<printf($e?'%04d':'',$e+$d/$g=1e4)^$e=$d%$g;);
-```
+This can also be used to save on accessing arrays: eg: `$$n` instead of `$a[$n]`.
