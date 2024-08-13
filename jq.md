@@ -9,3 +9,4 @@
 - `@sh` instead of `join(" ")` (doesn't work on strings)
 - `add` instead of `join("")` (only works on strings)
 - `[x[]|y]` instead of `x|map(y)`
+- `x[]` "unpacks" `x` to be parsed into a pipeline or outputted - `[1,2,3][]` outputs the elements on separate lines
