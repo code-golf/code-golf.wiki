@@ -8,3 +8,4 @@
 - Use `/` instead of `split`
 - `@sh` instead of `join(" ")` (doesn't work on strings)
 - `add` instead of `join("")` (only works on strings)
+- `[x[]|y]` instead of `x|map(y)`
