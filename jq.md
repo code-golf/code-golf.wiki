@@ -6,4 +6,5 @@
 
 - Use `$ARGS[][]` instead of `$ARGS.positional[]` to save 6 bytes
 - Use `/` instead of `split`
-- `@sh` instead of `join(" ")`
+- `@sh` instead of `join(" ")` (doesn't work on strings)
+- `add` instead of `join("")` (only works on strings)
