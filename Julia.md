@@ -118,3 +118,43 @@ f(1,println)
 ```
 
 So, the initial program defines a recursive function, which we use to iterate from 1 to 9, printing each number with a leading 0. Redefining a comparison operator in this fashion is often the shortest way to iterate in julia. Additionally passing auxiliary functions as symbols can save bytes in many situations.
+
+## `!` and `~`
+
+These are useful operators to re-define as you don't need to specify their argument. For example, say we have the following
+
+```julia
+my_long_string = "this is a long string I want to split in words"
+s(n)=split(n)
+words = s(my_long_string)
+```
+
+this is equivalent to
+
+```julia
+! =split # note the space before =
+words = !my_long_string
+```
+
+or 
+
+```julia
+~=split
+words = ~my_long_string
+```
+
+But it gets better as `~` is both a unary and binary operator. Hence
+
+```julia
+another_long_string = "this_time_I'm_using_undescore_as_a_delimiter"
+~=split
+words = ~(another_long_string,"_") # meh...
+words = another_long_string~"_"    # better
+```
+
+Finally, say you have two functions to rename, `split` and `join`, you can pack the assignment as
+
+```julia
+~=split;! =join # 15b
+!,~=join,split  # save 1b!
+```
