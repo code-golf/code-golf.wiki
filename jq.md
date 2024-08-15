@@ -12,3 +12,14 @@
 
     Often you can do basic operators directly, eg. `[x[]+1]` to add one to every element of `x`
 - `x[]` "unpacks" `x` to be parsed into a pipeline or outputted - `[1,2,3][]` outputs the elements on separate lines
+
+# Short `index` operator
+
+Golfer btnlq found that indexing with an array allows finding the indexes of a item or subarray in an array:
+```
+[0,5,3,2,6,0][[0]]
+> [0, 5]
+[0,5,3,2,6,0][[0,5]]
+> [0]
+```
+Piping this to `| length` allows a relatively efficient count of an item in an array.
