@@ -5,7 +5,6 @@
 * `(loop for...` -> `(loop as...`
 * `(concatenate'string a b)` -> `(format()"~a~a"a b)`
 * Large numbers can be compacted by writing them in base 36 with the prefix `#36r`.
-* Other tips (all of these apply to Common Lisp): [Tips for golfing in Lisp](https://codegolf.stackexchange.com/questions/79719/tips-for-golfing-in-lisp)
 ## Using `quote` as a variable
 Sometimes, it is helpful to use `quote` as a variable, since `'foo` is short for `(quote foo)`. To use `quote` in an expression, use dotted pair notation.
 ```
