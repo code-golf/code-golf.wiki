@@ -158,3 +158,10 @@ Finally, say you have two functions to rename, `split` and `join`, you can pack 
 ~=split;! =join # 15b
 !,~=join,split  # save 1b!
 ```
+
+## various
+
+```julia
+popfirst!(l)
+popat!(l,1)   # -1b
+```
