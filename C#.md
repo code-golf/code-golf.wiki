@@ -125,6 +125,11 @@ Console.Write($"{7*7,10:b8}");
 ```
 More on the different format specifiers: [composite-formatting](https://learn.microsoft.com/en-us/dotnet/standard/base-types/composite-formatting)
 
+The `;` specifier can be used to print different values based on whether a number is positive, negative, or zero:
+```cs
+for(int i=-1;i<=1;i++)Console.Write($"{i:'Positive';'Negative';'Zero'}\n");
+```
+
 ## Instantiating collections and arrays
 Here are some comparisons between different ways to instantiate collections and arrays:
 ```cs
