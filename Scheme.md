@@ -5,3 +5,4 @@
 - Use `(1+ …)` or `(1- …)` instead of `(+ … 1)` or `(- … 1)`
 - Symbols can sometimes be used instead of strings: `(display'Foo)` instead of `(display"Foo")`
 - `(unless(…)…)` is shorter than `(when(not(…))…)`
+- Use `(cdr(command-line))` instead of `(command-line-arguments)`
