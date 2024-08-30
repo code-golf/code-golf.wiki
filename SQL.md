@@ -16,7 +16,7 @@ select x from(select"x")
 
 ## Terminating recursive CTEs (loops)
 
-A recursive CTE will terminate when we generate a row that already exists or when the limit it reached. All of these statements will generate the values 0, 1, 2, 3, 4.
+A recursive CTE will terminate when we generate a row that already exists or when the limit is reached. All of these statements will generate the values 0, 1, 2, 3, 4.
 
 ```sql
 with""as(select 0 x union select-~x from""limit 5)select*from"";
