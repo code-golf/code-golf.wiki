@@ -1717,7 +1717,6 @@ These are known possible solutions that might be better than the current optimal
 |Foo Fizz Buzz Bar|82 ← 83 ← 84 ← 86 ← 87 ← 88 ← 90 ← 92 ← 93 ← 94 ← 96 ← 97 ← 98 ← 99 ← 100 ← 101 ← 102 ← 103 ← 129|
 |Hexdump|107 ← 108 ← 109 ← 110 ← 111 ← 112 ← 113 ← 116 ← 117 ← 119 ← 122 ← 124 ← 127 ← 128 ← 129 ← 134 ← 136 ← 138 ← 143 ← 146 ← 148 ← 149 ← 151 ← 152 ← 154 ← 396|
 |Kolakoski Sequence|30 ← 35 ← 36 ← 37 ← 38 ← 39 ← 72 ← 76 ← 80 ← 84 ← 88 ← 91 ← 93 ← 2013|
-|Pangram Grep|32 ← 33 ← 34 ← 35 ← 36 ← 37 ← 39|
 |Pernicious Numbers|33 ← 34 ← 35 ← 37 ← 39 ← 40 ← 41|
 |Prime Numbers|40 ← 41 ← 43 ← 44 ← 45 ← 47 ← 49 ← 51|
 |Prime Numbers (Long)|43 ← 44 ← 45 ← 47 ← 60 ← 68|
