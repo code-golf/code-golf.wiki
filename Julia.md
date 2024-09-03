@@ -155,13 +155,13 @@ words = another_long_string~"_"    # better
 Finally, say you have two functions to rename, `split` and `join`, you can pack the assignment as
 
 ```julia
-~=split;! =join # 15b
-!,~=join,split  # save 1b!
+~=split;! =join # 15B
+!,~=join,split  # -1B
 ```
 
 ## various
 
 ```julia
 popfirst!(l)
-popat!(l,1)   # -1b
+popat!(l,1)   # -1B
 ```
