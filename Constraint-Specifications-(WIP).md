@@ -135,7 +135,7 @@ Each argument is a string consisting of up to 79 printable ASCII characters [0x2
 ## [Poker](https://code.golf/poker)
 `argc = 37`
 
-Each argument is a hand of 5 poker cards[0x1f0al -> 0x1f0de] ("🂡" -> "🃞").
+Each argument is a hand of 5 poker cards [0x1f0al -> 0x1f0de] ("🂡" -> "🃞").
 
 ## [QR Decoder](https://code.golf/qr-decoder)
 `argc = 1`
