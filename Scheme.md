@@ -29,3 +29,10 @@ There are several ways one can loop over a list, perform some operation, and out
 (printf"~{~a~n~}"(map(lambda(a)(string-upcase a))(cdr(command-line))))
 (printf"~{~a~n~}"(map string-upcase(cdr(command-line))))
 ```
+
+## 2:1 Packer (written in Ruby)
+```ruby
+print '(eval(read(open-input-string(utf8->string(string->utf16"',
+code.encode('utf-8', 'utf-16be'),
+'")))))'
+```
