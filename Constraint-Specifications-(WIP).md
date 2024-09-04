@@ -4,9 +4,9 @@ The goal of this page is to document the constraints of input holes on code.golf
 
 On this page, `[x -> y]` means the inclusive range from `x` to `y`.
 
-**ARGC** - This page documents `argc`, the number of arguments for each hole. Although general constraints to holes rarely if ever change, it is not uncommon for the number of arguments to a hole to sometimes be changed. As a result, solutions which hardcode `argc` may break over time. If you are editing a hole to add additional testcases, consider breaking it into multiple runs with the same `argc` as previous in order to avoid needlessly breaking solutions that hardcode `argc`.
+**ARGC** - This page documents `argc`, the number of arguments for each hole. Although general constraints to holes rarely, if ever change, it is not uncommon for the number of arguments to a hole to sometimes be changed. As a result, solutions which hardcode `argc` may break over time. If you are editing a hole to add additional testcases, consider breaking it into multiple runs with the same `argc` as previous in order to avoid needlessly breaking solutions that hardcode `argc`.
 
-**RUNS** - Some holes are "run" multiple times on different sets of inputs. What this means is that your code will be run independently on each set of inputs, and only be considered "passing" if it succeeds on all runs. Since these runs are completely separate, the number of runs has no direct effect on how your solution works, but it may still be useful to know what each run does. For example, the arguments of the hole "Emojify" are 25 ASCII emoticons. The hole is run 3 times, once with all 25 emoticons, and 2 more times with those inputs split into 2 groups of size 12 & 13.
+**RUNS** - Some holes are "run" multiple times on different sets of inputs. What this means is that your code will be run independently on each set of inputs, and only be considered "passing" if it succeeds on all runs. Since these runs are completely separate, the number of runs has no direct effect on how your solution works, but it may still be useful to know what each run does. For example, the arguments of the hole "Emojify" are 25 ASCII emoticons. The hole is run 3 times: once with all 25 emoticons, and 2 more times with those inputs split into 2 groups of size 12 & 13.
 
 ## [Arabic to Roman](https://code.golf/arabic-to-roman)
 `argc = 2000`
