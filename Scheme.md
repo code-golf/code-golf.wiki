@@ -19,3 +19,13 @@
   (display sum)
   (newline))
 ```
+
+## Looping over a list
+
+There are several ways one can loop over a list, perform some operation, and output the results. Here are a few ways one could print all the arguments to a hole in uppercase:
+```scheme
+(do((a(cdr(command-line))(cdr a)))((null? a))(printf"~a~n"(string-upcase(car a))))
+(for-each(lambda(a)(printf"~a~n"(string-upcase a)))(cdr(command-line)))
+(printf"~{~a~n~}"(map(lambda(a)(string-upcase a))(cdr(command-line))))
+(printf"~{~a~n~}"(map string-upcase(cdr(command-line))))
+```
