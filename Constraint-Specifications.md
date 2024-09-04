@@ -142,6 +142,9 @@ Each argument is a hand of 5 poker cards [0x1f0al..0x1f0de] ("🂡".."🃞").
 
 The argument is a QR code which encodes 17 ASCII characters [0x21..0x7e] ("!".."~").
 
+## [Repeating Decimals](https://code.golf/repeating-decimals)
+(TO-DO)
+
 ## [Reverse Polish Notation](https://code.golf/reverse-polish-notation)
 `argc = 20`
 
