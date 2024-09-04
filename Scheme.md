@@ -27,6 +27,7 @@ There are several ways one can loop over a list, perform some operation, and out
 (do((a(cdr(command-line))(cdr a)))((null? a))(printf"~a~n"(string-upcase(car a))))
 (for-each(lambda(a)(printf"~a~n"(string-upcase a)))(cdr(command-line)))
 (printf"~{~a~n~}"(map(lambda(a)(string-upcase a))(cdr(command-line))))
+(memp(lambda(a)(printf"~a~n"(string-upcase a))#f)(cdr(command-line)))
 (printf"~{~a~n~}"(map string-upcase(cdr(command-line))))
 ```
 
