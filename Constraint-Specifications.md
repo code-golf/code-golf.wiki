@@ -1,4 +1,4 @@
-(WIP - Improvements to wording, formatting, and information accuracy appreciated)
+(WIP - Improvements to wording, formatting, and information appreciated)
 
 The goal of this page is to document the constraints of input holes on code.golf, including some details that may not be listed in the hole descriptions themselves. This page is not intended to list tips on solving holes, as the Hole-specific tips page already exists to do that.
 
