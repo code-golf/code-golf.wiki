@@ -33,6 +33,6 @@ There are several ways one can loop over a list, perform some operation, and out
 ## 2:1 Packer (written in Ruby)
 ```ruby
 print '(eval(read(open-input-string(utf8->string(string->utf16"',
-code.encode('utf-8', 'utf-16be'),
+"(display 10)".encode('utf-8', 'utf-16be'),
 '")))))'
 ```
