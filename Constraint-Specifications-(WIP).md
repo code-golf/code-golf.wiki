@@ -114,7 +114,7 @@ See `Morse Encoder` below, but encoded as Morse code.
 ## [Morse Encoder](https://code.golf/morse-encoder)
 `argc = 1`
 
-A string is created containing 9 space-separated words: "BUD", "FOR", "JIGS", "NYMPH", "QUICK", "VEX", "WALTZ", the 9 digits randomly arranged into a word, and the 26 uppercase letters randomly arranged into a word. This 72-character string is split into 2 parts of length 36, each of which as passed as the sole argument for a run.
+A string is created containing 9 space-separated words: "BUD", "FOR", "JIGS", "NYMPH", "QUICK", "VEX", "WALTZ", the 10 numerical digits randomly arranged into a word, and the 26 uppercase letters randomly arranged into a word. This 72-character string is split into 2 parts of length 36, each of which as passed as the sole argument for a run.
 
 ## [Musical Chords](https://code.golf/musical-chords)
 `argc = 363`
