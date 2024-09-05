@@ -100,7 +100,9 @@ Each argument is a pair of space-separated numbers like `a b`.
 (TO-DO)
 
 ## [Maze](https://code.golf/maze)
-(TO-DO)
+`argc = 1`
+
+There are 5 runs, each with a single 51x51 newline-separated maze (`total length of input = 2651`). The outside border of the maze is always solid walls (`#`). Mazes are designed with only one-char wide paths and walls (ie. 2x2 squares of solid walls or 2x2 blank squares do not occur).
 
 ## [Medal Tally](https://code.golf/medal-tally)
 `argc = 223`
