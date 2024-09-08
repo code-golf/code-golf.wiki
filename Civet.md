@@ -31,6 +31,14 @@ array.length
 [99..1].map (x)=>x+" beers on the wall"
 ```
 
+If you want to access a property of `.`, you can't follow it with `.`, as it fails to parse. Instead, `?` (which compiles to `?.` in JS) or `!` (which compiles to `.` in JS) can be used:
+
+```civet
+args.map console.log ..X   //fails
+args.map console.log .?X   //okay
+args.map console.log .!X   //okay
+```
+
 ### `@`
 
 `@` is shorthand for `this` and `@X` is shorthand for `this.X`.
@@ -125,6 +133,7 @@ a∈b // b.contains(a)
 
 a?b   //a?.b   (optional chaining property access)
 a?(b) //a?.(b) (optional chaining function call)
+a? b  //a?.(b), same as above
 ```
 
 ## Chained comparisons
