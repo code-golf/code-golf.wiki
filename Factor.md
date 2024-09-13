@@ -4,7 +4,7 @@ See [the official handbook](https://docs.factorcode.org/content/article-handbook
 
 ## Imports
 
-Code.golf uses [Factor stable release 0.99](https://re.factorcode.org/2023/08/factor-0-99-now-available.html) ***with the `extras` vocab root removed***. You can see if a vocab is available by looking at its docs page, under the `Files` section. If the file paths begin with `resource:extra/`, then that vocab is not available on code.golf. [For example](https://docs.factorcode.org/content/vocab-sudoku.html).
+Code.golf uses [Factor stable release 0.100](https://re.factorcode.org/2024/09/factor-0-100-now-available.html) ***with the `extras` vocab root removed***. You can see if a vocab is available by looking at its docs page, under the `Files` section. If the file paths begin with `resource:extra/`, then that vocab is not available on code.golf. [For example](https://docs.factorcode.org/content/vocab-sudoku.html).
 
 Code.golf runs in "auto-use" mode, so many vocabularies will be automatically imported when a word in that vocab is used. Some vocabs will not automatically import, in which case they must be explicitly imported using: `USE: some-vocab`, or for multiple vocabs: `USING: vocab1 vocab2 ;`.
 
@@ -29,6 +29,7 @@ To use character point `0` in a string, use the escape code `\0`. Strings in Fac
 - `f` is a [sequence](https://docs.factorcode.org/content/article-sequence-protocol.html).
 - `(command-line)` is sometimes the shortest way to access args.
 - `show` can sometimes be used instead of `print`.
+- New in 0.100, `..=` is shorter than `[a..b]`,`[1..b]`,etc. for constant arguments
 
 ## Useful vocabs
 
