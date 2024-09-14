@@ -8,7 +8,7 @@ The tricks from the [JS wiki](./javascript) apply to Civet as well.
 
 ### `#` 
 
-`#` by itself is an alias to `this.length`. It's useful as 1-byte way to get `undefined`, as well as a loop variable (as explained below).
+`#` by itself is an alias to `this.length`. It's useful as a variable pre-initialized to `undefined`, as well as a loop variable (as explained below).
 
 `#` is more generally a shortcut to `.length`
 ```civet
