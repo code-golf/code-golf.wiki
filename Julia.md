@@ -164,8 +164,8 @@ Finally, say you have two functions to rename, `split` and `join`, you can pack 
 ```julia
 f=popfirst!(l)
 f=popat!(l,1)   # -1B
-f,l…=l          # -5B
+f,l...=l        # -5B
 
 e=pop!(l)
-l…,e=e          # -1B
+l...,e=l   # -1B
 ```
