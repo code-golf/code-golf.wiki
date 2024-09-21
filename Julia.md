@@ -162,6 +162,10 @@ Finally, say you have two functions to rename, `split` and `join`, you can pack 
 ## various
 
 ```julia
-popfirst!(l)
-popat!(l,1)   # -1B
+f=popfirst!(l)
+f=popat!(l,1)   # -1B
+f,l…=l          # -5B
+
+e=pop!(l)
+l…,e=e          # -1B
 ```
