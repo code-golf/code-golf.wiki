@@ -38,3 +38,23 @@ set x 2+3
 puts [expr $x*0]
 puts [expr 0*$x]
 ```
+
+# A `2:1` packer
+
+<details>
+<summary>Spoiler</summary>
+
+### Decompressor
+
+```elixir
+eval [encoding convertto utf-16 ...]
+```
+
+### Compressor
+
+```python
+# python
+print('CODE'.encode().decode('utf-16le'))
+```
+
+</details>
