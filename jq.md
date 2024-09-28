@@ -24,3 +24,7 @@ Indexing with an array allows finding the indexes of an item or subarray in an a
 > [0]
 ```
 Piping this to `| length` allows a relatively efficient count of an item in an array.
+
+# Undocumented builtins
+
+* `_nwise(n)` groups an array into chunks of size n. Example: `[1,2,3,4,5,6,7,8]|[_nwise(3)]` -> `[[1,2,3],[4,5,6],[7,8]]`
