@@ -142,3 +142,10 @@ replace ==@==by==pro==.
 @cedure division.
 display 1
 ```
+
+---
+### Display without a newline
+```cobol
+display"Hello, "with no advancing
+display"World!"
+```
