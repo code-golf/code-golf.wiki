@@ -17,14 +17,21 @@ There are multiple ways to set a variable:
 
 All of the above methods also return the new value of the variable; multiple assignments return the *last* assigned value.
 
-## Using `quote` as a variable
-Sometimes, it is possible and helpful to use `quote` as a variable, since `'foo` is short for `(quote foo)`. To use `quote` in an expression, use dotted pair notation. Lisp parses this notation like a list literal, so the following non-whitespace character must be alphanumeric or an opening parenthesis; it must also be second-to-last in its form, so that it forms a dotted *pair*.
+## Special variables
+
+### `'` & `` ` ``
+Sometimes, it is possible to use `quote` as a variable, since `'foo` is short for `(quote foo)`. To use `quote` in an expression, use dotted pair notation. Lisp parses this notation like a list literal, so it must be followed by exactly one literal, identifier, or form.
 ```
 ; Example:
 (dotimes(i 10)(format t"~d ~a~%"i"potato")) ; this
 (dotimes'10(format t"~d ~a~%".'"potato"))   ; is equivalent to this,
 (dotimes'10(format t"~d ~a~%".'"potato"())) ; but this will fail to compile
 ```
+
+The above also holds for backquote, using `` .` ``.
+
+### `+`, `-`, `*`, & `/`
+The variables `+`, `++`, and `+++` (and their counterparts for `/` and `*`) store certain prior values of forms during the Lisp read-eval-print loop. Since submissions on code.golf are not run via interactive REPL, these values are never updated, but *are* set to specific values at the start of execution. Of particular use are `*`, `/`, and `-`, which are all `nil`.
 
 ## Reference
 * The [Common Lisp Hyper-Spec](http://www.lispworks.com/documentation/HyperSpec/Front/Contents.htm) has a useful alphabetical list of functions.
