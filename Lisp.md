@@ -13,6 +13,7 @@ There are multiple ways to set a variable:
 * `setf` to set places (e.g. a location in an array or hash table)
   * Normal variables and places can also be combined in `setf` statements.
 * `psetf` is like `setf`, but assignments are done in parallel.
+* `incf`/`decf` to add/subtract from a variable.
 
 ## Using `quote` as a variable
 Sometimes, it is possible and helpful to use `quote` as a variable, since `'foo` is short for `(quote foo)`. To use `quote` in an expression, use dotted pair notation. Lisp parses this notation like a list literal, so the following non-whitespace character must be alphanumeric or an opening parenthesis; it must also be second-to-last in its form, so that it forms a dotted *pair*.
