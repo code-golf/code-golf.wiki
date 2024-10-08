@@ -31,7 +31,7 @@ Sometimes, it is possible to use `quote` as a variable, since `'foo` is short fo
 The above also holds for backquote, using `` .` ``.
 
 ### `+`, `-`, `*`, & `/`
-The variables `+`, `++`, and `+++` (and their counterparts for `/` and `*`) store certain prior values of forms during the Lisp read-eval-print loop. Since submissions on code.golf are not run via interactive REPL, these values are never updated, but *are* set to specific values at the start of execution. Of particular use are `*`, `/`, and `-`, which are all `nil`.
+The variables `+`, `++`, and `+++` (and their counterparts for `/` and `*`) store certain prior values of forms during the Lisp read-eval-print loop. Since submissions on code.golf are not run via interactive REPL, these values are never updated, but *are* set to specific values at the start of execution. Of particular use are `*` and `/`, which are both `nil`.
 
 ## Reference
 * The [Common Lisp Hyper-Spec](http://www.lispworks.com/documentation/HyperSpec/Front/Contents.htm) has a useful alphabetical list of functions.
