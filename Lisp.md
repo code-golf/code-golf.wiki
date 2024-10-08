@@ -36,3 +36,5 @@ The variables `+`, `++`, and `+++` (and their counterparts for `/` and `*`) stor
 ## Reference
 * The [Common Lisp Hyper-Spec](http://www.lispworks.com/documentation/HyperSpec/Front/Contents.htm) has a useful alphabetical list of functions.
 * The [Implementation Notes for GNU CLISP](https://clisp.sourceforge.io/impnotes/index.html) have information specific to the version of Lisp used on code.golf.
+* The [Wikipedia page for `format`](https://en.wikipedia.org/wiki/Format_(Common_Lisp)) contains (nearly) every directive available for the `format` function, with many annotated examples and a handy table.
+* Directives and particular syntax details not found in the above can be found in the [Hyper-Spec Section on Formatted Output ](https://www.lispworks.com/documentation/HyperSpec/Body/22_c.htm).
