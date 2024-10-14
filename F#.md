@@ -1,3 +1,5 @@
+- [Tips for golfing in F#](https://codegolf.stackexchange.com/questions/16116/tips-for-golfing-in-f)
+
 # Program layout
 
 For output, use `printf` and `printfn`.
