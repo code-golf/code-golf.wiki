@@ -1721,7 +1721,6 @@ These are known possible solutions that might be better than the current optimal
 |Kolakoski Sequence|30 ← 35 ← 36 ← 37 ← 38 ← 39 ← 72 ← 76 ← 80 ← 84 ← 88 ← 91 ← 93 ← 2013|
 |Pernicious Numbers|33 ← 34 ← 35 ← 37 ← 39 ← 40 ← 41|
 |Prime Numbers|40 ← 41 ← 43 ← 44 ← 45 ← 47 ← 49 ← 51|
-|Prime Numbers (Long)|43 ← 44 ← 45 ← 47 ← 60 ← 68|
 |Quine|28 ← 29 ← 30 ← 31 ← 32 ← 33 ← 34 ← 35 ← 36 ← 38 ← 40 ← 41 ← 42 ← 43 ← 44 ← 45 ← 46 ← 48 ← 50 ← 64 ← 70 ← 73 ← 81 ← 85 ← 90 ← 113 ← 119 ← 121|
 |Rule 110|51 ← 53 ← 54 ← 58 ← 60 ← 62 ← 68 ← 74|
 |United States|77 ← 78 ← 79 ← 80 ← 81 ← 82 ← 90 ← 91 ← 92 ← 93 ← 94 ← 96 ← 135 ← 137 ← 138 ← 150 ← 151 ← 152 ← 154 ← 155 ← 156|
