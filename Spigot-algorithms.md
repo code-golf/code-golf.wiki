@@ -133,7 +133,7 @@ $\phi = \frac{\sqrt{5}}{2} + \frac{1}{2}$ which is easily obtained by changing a
 
 Buffering can also supports cases where the $n_j$ or $a_j$ can be negative.
 
-In this case, we need to calculate $S'$ using $a_j = \pm (d_j - 1)$ choosing the sign so that all terms are positive, and then $`\frac{1}{B} (a_1 - S') \ge 0`$ also needs to hold (except for the first iterations, where we can verify that it holds manually), which is equivalent to $`a_1 \ge S' `$. With the same argument used before, it's usually possible to find $B$ such that all $a_1$ values satisfy this relation.
+In this case, we need to calculate $S'$ using $a_j = \pm (d_j - 1)$ choosing the sign so that all terms are positive, and then $\frac{1}{B} (a_1 - S') \ge 0$ also needs to hold (except for the first iterations, where we can verify that it holds manually), which is equivalent to $a_1 \ge S'$. With the same argument used before, it's usually possible to find $B$ such that all $a_1$ values satisfy this relation.
 
 ## Computing Catalan's constant
 
