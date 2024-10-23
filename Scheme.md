@@ -33,6 +33,7 @@ There are several ways one can loop over a list, perform some operation, and out
 (printf"~{~a~n~}"(map string-upcase(cdr(command-line))))
 (printf"~:@(~{~a~n~}~)"(cdr(command-line)))
 ```
+Note that `andmap` and `memp` above *cannot* be replaced by `map`, as `map` does not necessarily iterate over its arguments in order.
 
 ## Splitting a string
 
