@@ -1,3 +1,4 @@
+- [Tips for golfing in Kotlin](https://codegolf.stackexchange.com/questions/126464/tips-for-golfing-in-kotlin)
 ## Looping
 You can use `map` for looping:
 ```kotlin
