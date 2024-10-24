@@ -12,3 +12,16 @@ If you want to loop a certain amount of times, use `repeat`
 ```kotlin
 repeat(20){println("hi")}
 ```
+
+## String interpolation
+You can use `$` to interpolate values of variables into strings.
+```kotlin
+var s="World"
+print("Hello, $s!") // Prints: Hello, World!
+```
+Use `${}` to interpolate expression values.
+```kotlin
+var x=123
+var y=456
+print("$x + $y - 12 = ${x+y-12}") // Prints: 123 + 456 - 12 = 567
+```
