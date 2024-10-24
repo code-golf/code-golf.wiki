@@ -23,5 +23,5 @@ Use `${}` to interpolate expression values.
 ```kotlin
 var x=123
 var y=456
-print("$x + $y - 12 = ${x+y-12}") // Prints: 123 + 456 - 12 = 567
+print("$x+$y-12=${x+y-12}") // Prints: 123+456-12=567
 ```
