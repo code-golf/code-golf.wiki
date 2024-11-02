@@ -1,5 +1,5 @@
 - [Tips for golfing in Lisp](https://codegolf.stackexchange.com/questions/79719/tips-for-golfing-in-lisp)
-## Simple saves
+## Miscellaneous tips
 * `nil` -> `()`
 * `and` -> `if` (if it has 2 arguments)
 * `(loop for...` -> `(loop as...`
