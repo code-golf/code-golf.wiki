@@ -28,7 +28,15 @@ Sometimes, it is possible to use `quote` as a variable, since `'foo` is short fo
 (dotimes'10(format t"~d ~a~%".'"potato"())) ; but this will fail to compile
 ```
 
-The above also holds for backquote, using `` .` ``.
+The above also holds for backquote, using `` .` ``. Backquote's intended use is also quite powerful for golfing, used for constructing and splatting/unrolling lists:
+```
+(list(+ x 10)1 2 3'(foo bar))
+`(,(+ x 10)1 2 3(foo bar))
+```
+```
+(append a b)
+`(,@a,@b)
+```
 
 ### `+`, `-`, `*`, & `/`
 The variables `+`, `++`, and `+++` (and their counterparts for `/` and `*`) store certain prior values of forms during the Lisp read-eval-print loop. Since submissions on code.golf are not run via interactive REPL, these values are never updated, but *are* set to specific values at the start of execution. Of particular use are `*` and `/`, which are both `nil`.
