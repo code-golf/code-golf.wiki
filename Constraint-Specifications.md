@@ -132,7 +132,7 @@ Each argument is a valid triad consisting of 3 space-separated pitch class names
 ## [Pangram Grep](https://code.golf/pangram-grep)
 `argc = 76`
 
-Each argument is a string consisting of up to 79 printable ASCII characters [0x20..0x7e] (" ".."~").
+Each argument is a string consisting of up to 79 printable ASCII characters [0x20..0x7e] (" ".."~"). All arguments in the first run contain at least one non-letter character, while at least one argument in the second run is composed of only letters.
 
 ## [Poker](https://code.golf/poker)
 `argc = 37`
