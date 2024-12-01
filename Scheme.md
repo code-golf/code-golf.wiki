@@ -1,6 +1,5 @@
 - [Tips for golfing in Racket / Scheme](https://codegolf.stackexchange.com/questions/77129/tips-for-golfing-in-racket-scheme)
 - Some tips from the [Lisp](./lisp) page can be applied to Scheme.
-- `printf` and `format` use [Lisp format directives](https://en.wikipedia.org/wiki/Format_(Common_Lisp)). These are *very* powerful for golfing.
 
 ## Basic tips
 - Use `(1+ …)` or `(1- …)` instead of `(+ … 1)` or `(- … 1)`
@@ -42,6 +41,30 @@ The shortest way to split a string on spaces:
 (read(open-input-string(format"(~a)"x)))
 ```
 This yields a list of numbers and symbols, the latter of which can be converted to strings via `symbol->string`.
+
+## Format strings
+`printf` and `format` use [Lisp format directives](https://en.wikipedia.org/wiki/Format_(Common_Lisp)), which are *very* powerful for golfing.
+
+```scheme
+; Scheme
+(printf "string")
+(format "string")
+(format condition "string")
+
+; Lisp
+(format t "string")
+(format nil "string")
+(format condition "string")
+```
+
+However, there are some minor differences between Lisp and Scheme's implementations:
+- `~[` accepts any type in Scheme, but only integers in Lisp
+- `~@(` capitalizes the first *character* that appears in Scheme (if it can be), but the first *letter* in Lisp
+- `~r` includes the word "and" after the hundreds place in Lisp (which is what the hole requires), but not in Scheme
+- `~@[` and `~:[` check for `#f` in Scheme but `nil` in Lisp; this is notable since Scheme has a distinct `void` type
+- Count arguments like `~v%` must be non-negative in Scheme, while Lisp treats negatives like zero
+- Three-argument `~^` is not supported in Scheme (which seemingly contradicts the spec)
+
 
 ## 2:1 Packer (written in Ruby)
 ```ruby
