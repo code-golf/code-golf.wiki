@@ -73,3 +73,6 @@ print '(eval(read(open-input-string(utf8->string(string->utf16"',
 "(display 10)".encode('utf-8', 'utf-16be'),
 '")))))'
 ```
+
+## Reference
+- The [Chez Scheme Summary of Forms](https://cisco.github.io/ChezScheme/csug10.0/summary.html) is an alphabetical list of functions and syntactic elements.
