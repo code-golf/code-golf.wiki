@@ -68,7 +68,7 @@ The reference card included with ngn/K skips on a few later additions to the lan
 
 This overload of `'` combines multiple vectors using a selection list. The operand is a list of integers in $[0,n)$, the derived function takes $n$ lists of the same length. For each index, *Case* picks a value from the list specified by the selection. This function is taken from K4, see [the KX documentation](https://code.kx.com/q/ref/maps/#case).
 
-```
+```k
   0 2 1 1 0'["ABCDE"; "abcde"; "01234"]
 "A1cdE"
   / with n=2 case can be called infix:
@@ -84,7 +84,7 @@ $$
 T_n = 3T_{n-1}-3T_{n-2}+T_{n-3} \qquad T_0=0, T_1=1, T_2=3.
 $$
 
-```
+```k
   / T_0 to T_10
   {(3*z-y)+x}\[10;0;1;3]
 0 1 3 6 10 15 21 28 36 45 55
