@@ -60,6 +60,53 @@ These come up *a lot*, almost in every other problem. A few ideas can be found o
 * `0/x` gets the last value of `x`. Compared to `*|x`, it can be combined with other adverbs, e.g. `0/'` (last of each), and it returns `0` instead of `0N` for an empty `x`.
 * `n/"..."` is a good starting point for a string hash.
 
+## Undocumented Features
+
+The reference card included with ngn/K skips on a few later additions to the language. 
+
+### Case
+
+This overload of `'` combines multiple vectors using a selection list. The operand is a list of integers in $[0,n)$, the derived function takes $n$ lists of the same length. For each index, *Case* picks a value from the list specified by the selection. This function is taken from K4, see [the KX documentation](https://code.kx.com/q/ref/maps/#case).
+
+```
+  0 2 1 1 0'["ABCDE"; "abcde"; "01234"]
+"A1cdE"
+  / with n=2 case can be called infix:
+  0 1 2 3 4(0 0 1 1 1)'100 101 102 103 104
+0 1 102 103 104
+```
+
+### Recurrence
+
+An extension to `\` and `/` (both *n-do* and *while*). Instead of operating on just the last value, an operand function with $n$ arguments accesses the $n$ previous values. Instead of passing a single seed value, you'll have to pass $n$ seed values. As an example, we use a recurrence relation to compute triangular numbers:
+
+$$
+T_n = 3T_{n-1}-3T_{n-2}+T_{n-3} \qquad T_0=0, T_1=1, T_2=3.
+$$
+
+```
+  / T_0 to T_10
+  {(3*z-y)+x}\[10;0;1;3]
+0 1 3 6 10 15 21 28 36 45 55
+  / first triangular number larger than 1000
+  {(3*z-y)+x}/[~1000<;0;1;3]
+1035
+```
+
+### Internal Functions
+
+`0:` and `1:` are used for input and output, and `2:` for loading shared libraries. But `3:` to `5:` can also be called, even though they are intended to be internal representation of combinations the interpreter automatically optimizes.
+
+ - `3:` gets the last value, equivalent to `*|:`
+ - `4:` finds the index of the minimum (`*<:`)
+ - `5:` finds the index of the maximum (`*<:`)
+
+Using these over the two-primitive combinations saves bytes if you combine them with adverbs, e.g. `4:'x`, `5:/x`, ...
+
+### `.x`
+
+Monadic `.` does something for all types, not everything documented. I'd recommend just trying it for different inputs to see what happens. Relevant for golfing could be `(.x) ~ x` for numbers and simple lists of numbers, and `(.x) ~ (*x).1_x` for nested and mixed type lists.
+
 ## External resources
 * [Matrix chat room](https://matrix.to/#/#ngnk:matrix.org) specifically for ngn/k,
 * The [APL Farm](https://aplwiki.com/wiki/APL_Farm) has a room for K discussion,
