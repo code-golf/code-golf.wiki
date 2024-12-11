@@ -7,6 +7,7 @@
 - `(unless(…)…)` is shorter than `(when(not(…))…)`
 - Use `(cdr(command-line))` instead of `(command-line-arguments)`
 - Use `#\xA` instead of `#\newline`
+- `(length(memq(…)(…)))` can be used to find the index of an item in a list
 
 ## `do` form
 
