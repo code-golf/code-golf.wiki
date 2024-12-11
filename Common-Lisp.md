@@ -79,7 +79,7 @@ Overall, consider `do` anywhere you might consider `loop`, particularly if you d
 
 ### `doseq`
 
-`doseq` is the shortest way to loop over any sequence *without* collecting or returning some value (e.g. running some procedure on each arg in `*args*`). If you do need to return something, though, `doseq` may still be the way to go: `(doseq(x y z))` iterates as `x` over `y` and returns the evaluation of `z`.
+`doseq` is the shortest way to loop over any sequence *without* collecting or returning some value (e.g. running some procedure on each arg in `*args*`). If you do need to return something, though, `doseq` may still be the way to go: `(doseq(x y z))` iterates as `x` over `y` and returns the evaluation of `z`. You can also return early using `return`.
 
 ### `dotimes`
 
