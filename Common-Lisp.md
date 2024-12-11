@@ -2,7 +2,6 @@
 ## Miscellaneous tips
 * `nil` -> `()`
 * `and` -> `if` (if it has 2 arguments)
-* `(loop for...` -> `(loop as...`
 * `(concatenate'string a b)` -> `(format()"~a~a"a b)`
 * Large numbers can be compacted by writing them in base 36 with the prefix `#36r`.
 
@@ -15,7 +14,82 @@ There are multiple ways to set a variable:
 * `psetf` is like `setf`, but assignments are done in parallel.
 * `incf`/`decf` to add/subtract from a variable.
 
-All of the above methods also return the new value of the variable; multiple assignments return the *last* assigned value.
+All of the above methods also return the new value of the variable (except `psetf`); multiple assignments return the *last* assigned value.
+
+## Looping
+
+### `loop`
+
+One of Lisp's most powerful (and arguably least Lisp-y) features is the `loop` macro. The [Hyper-Spec Section](https://www.lispworks.com/documentation/HyperSpec/Body/06_a.htm) describes its capabilities in full, while the [Common Lisp Cookbook](https://lispcookbook.github.io/cl-cookbook/iteration.html) has a more user-oriented review and collection of examples. Here's a selection of the most common use cases.
+
+```
+; Infinite loop
+(loop)
+
+; Loop over a range
+(loop as i from a to b do (...))        ; includes b
+(loop as i from b downto a do (...))    ; includes a
+(loop as i from a below b do (...))     ; excludes b
+(loop as i from b above a do (...))     ; excludes a
+
+; Collect a range into a list
+; This is often (unfortunately) the shortest way to do this
+(loop as i from a to b collect i)
+
+; Reduce values in a loop
+(loop as i from a to b sum (...))
+(loop as i from a to b thereis (...))
+(loop as i from a to b always (...))
+(loop as i from a to b never (...))
+
+; Loop over a sequence
+(loop as e in my-list do (...))
+(loop as c across my-string do (...))
+
+; Return early
+(loop as i from a to b if (cond) return (val))
+```
+With all this and more, `loop` is by far the most powerful and flexible looping facility Lisp has to offer. In general, though, `loop` is only shortest when you have a "complicated" looping procedure which returns something.
+
+### `do`
+
+The `do` macro is the more Lisp-y cousin to `loop`. It is capable of the same complex looping and collection/reduction operations, but varies from its relative in how terse each operation is. All `do` loops have the following form:
+
+```
+(do (
+    ; Update forms
+    (var-1 init-1 (update-1)     ; var-1 is set to init-1, then updated each iteration by evaluating update-1
+    (var-2 init-2 (update-2)     ; the update form is a rebinding of the var, rather than an in-place update
+    ...                          ; updates occur in parallel; use do* if you want sequential updates
+  )(
+    ; End forms
+    (end-condition)              ; end-condition is checked after the update forms are run, including after initialization
+    (return-form-1)              ; all return forms are run within the scope of the do loop
+    (return-form-2)
+    ...                          ; only the last form's value is actually returned
+  )
+  ; Body forms
+  (body-form-1)
+  (body-form-2)
+  ...
+)
+```
+
+Overall, consider `do` anywhere you might consider `loop`, particularly if you don't need to collect any values; `do` is also likely the best option for loop variables which depend on each other.
+
+### `doseq`
+
+`doseq` is the shortest way to loop over any sequence *without* collecting or returning some value (e.g. running some procedure on each arg in `*args*`). If you do need to return something, though, `doseq` may still be the way to go: `(doseq(x y z))` iterates as `x` over `y` and returns the evaluation of `z`.
+
+### `dotimes`
+
+If you find yourself looping from `0` to `n-1`, use `dotimes`. It is far and away shorter than `loop` or `do` for the same task, and can return a value using the third parameter like `doseq`. If you need to start from `1` or another small value, `dotimes` may yet save the day, either by incorporating an offset into your code, or starting from `0` anyway and using a short conditional.
+
+Note that `dotimes` simply calls `incf` on its loop variable on each iteration, rather than setting the variable to the "next" value. That is, the following is an infinite loop:
+```
+; 0 0 0 0 0 0 ...
+(dotimes(x 10)(format t "~a " x)(decf x))
+```
 
 ## Special variables
 
