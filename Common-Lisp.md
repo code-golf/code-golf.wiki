@@ -58,8 +58,8 @@ The `do` macro is the more Lisp-y cousin to `loop`. It is capable of the same co
 ```
 (do (
     ; Update forms
-    (var-1 init-1 (update-1)     ; var-1 is set to init-1, then updated each iteration by evaluating update-1
-    (var-2 init-2 (update-2)     ; the update form is a rebinding of the var, rather than an in-place update
+    (var-1 init-1 (update-1))    ; var-1 is set to init-1, then updated each iteration by evaluating update-1
+    (var-2 init-2 (update-2))    ; the (optional) update form is a rebinding of the var, rather than an in-place update
     ...                          ; updates occur in parallel; use do* if you want sequential updates
   )(
     ; End forms
