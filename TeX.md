@@ -1,6 +1,6 @@
 Your best resource for TeX is the TeXBook, particularly chapter 20 ("Definitions (also called Macros)") and Appendix D ("Dirty Tricks"). Appendix B provides a list of almost all macros defined at startup.
 
-[The reference for plain TeX at tug.org](https://tug.org/utilities/plain/cseq.html#top-ai) is also a good resource.
+[The reference for plain TeX at tug.org](https://tug.org/utilities/plain/cseq.html#top-ai) and [TeX for the Impatient](https://tug.ctan.org/info/impatient/book.pdf) are also good resources.
 
 [TeX-autogolfer](https://github.com/jared-hughes/tex-autogolfer) is a tool to help in golfing TeX. It's a combo of a simple minifier (remove whitespace, etc.) and a meta-macro system; for example you can write `\usegolf{rebind\advance}`, and it creates (effectively) `\let\A\advance` and replaces all of your uses of `\advance` with `\A`. 
 
@@ -10,9 +10,11 @@ Your best resource for TeX is the TeXBook, particularly chapter 20 ("Definitions
 
 The TeX language on the site is very similar to Knuth's plain TeX, with a few small modifications:
 
-- output is through text rather than DVI or PDF, using [dvi-to-text](https://github.com/jared-hughes/dvi-to-text).
-- none of the default fonts support characters with code greater than 127, so we use font called `\octet` with a full code page
-- hole arguments are pre-filled by a `\argv#1` macro, with arg count given by `\argc`
+- Output is through text rather than DVI or PDF, using [dvi-to-text](https://github.com/jared-hughes/dvi-to-text).
+- None of the default fonts support characters with code greater than 127, so we use font called `\octet` with a full code page.
+- Hole arguments are pre-filled by a `\argv#1` macro, with arg count given by `\argc`.
+
+Note that all special characters in hole arguments are tweaked to have the category code of 12 ("other").
 
 ### Spaces
 
@@ -22,7 +24,6 @@ Space characters can be annoying to manage. Important spacing rules:
 - If you want a literal space, you sometimes have to do an escaped space `\ ` or a non-breaking space `~` (which works only if `~` has not been re-defined)
 - Control sequences remove the space after them, so `\f 123` is the same as `\f123`. This rule exists so `\f abc` does not have an unwanted space
 - While parsing a number literal, TeX keeps reading more tokens until it reaches a non-digit or an expandable control sequence. So `\newcount\x\x=5\f` will expand `\f` before assigning 5 to `\x` because it needs to make sure that `\f` does not start with a digit. Add a space if you want to assign 5 to `\x` before expanding `\f`: `\newcount\x\x=5 \f`
-  - This is a source of pain. One way to stay safe is to reverse comparisons so that number literals are quickly terminated, e.g. `\ifnum9>\x` instead of `\ifnum\x<9`.
 
 ### Math operations
 
@@ -242,6 +243,19 @@ If you use lots of counters, alias `\count` to an active character and address c
 \the~~0  % index in \count0
 ```
 
+As noted above, the *&lt;number&gt;* argument common to `\count` and other commands only gets parsed after the first token that can't form a number and extra spaces may be required. You can often eliminate them by using hexadecimal numbers (`"41`) or character code (`` `A ``), or swapping arguments whenever possible:
+
+```tex
+\count42 100 \foo     % Both spaces are required.
+\count42"64 \foo
+\count42`d\foo        % No more space is required in general.
+                      % However note that if `\foo` were `\the\count42`,
+                      % This still requires one space due to the lookahead.
+
+\ifnum\x<9 \the\x\fi  % A space is required.
+\ifnum9>\x\the\x\fi   % No space is required.
+```
+
 ## Reference tables
 
 ### Count registers
@@ -271,7 +285,7 @@ If you use lots of counters, alias `\count` to an active character and address c
 |       25 to 252 | 0             |                | Intended useful registers.                          |
 |             253 | 1000          |                | Is `\count\topins` (insert)                         |
 |             254 | 1000          |                | Is `\count\footins` (insert)                        |
-|             255 | 92            |                | Idk why 92. Used as scratch? `\count@`                 |
+|             255 | 92            |                | Is `\count@` (scratch), set via `\newif` among others |
 </details>
 
 <details>
@@ -388,10 +402,10 @@ Note the `ex` and `em` dimensions are font-specific, but code.golf only uses the
 |                   `\mag` | 1000                          |
 |       `\delimiterfactor` | 901                           |
 |             `\looseness` | 0                             |
-|                  `\time` | 1349                          |
-|                   `\day` | 7                             |
-|                 `\month` | 7                             |
-|                  `\year` | 2024                          |
+|                  `\time` | varying (0..1439)             |
+|                   `\day` | varying (1..31)               |
+|                 `\month` | varying (1..12)               |
+|                  `\year` | varying (e.g. 2024)           |
 |        `\showboxbreadth` | 5                             |
 |          `\showboxdepth` | 3                             |
 |              `\hbadness` | 1000                          |
