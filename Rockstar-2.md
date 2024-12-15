@@ -15,3 +15,18 @@ Discarding the newline saves an additional byte for initializations done at the 
 ```
 x=0y=1
 ```
+
+### Comparisons
+
+Rockstar 2 has `<`, `>`, `<=` and `>=` operators. If you can't avoid it, use `'s` for `==`. If you *really* can't avoid it, you have to use `isnt` for `!=`, since `'snt` doesn't work.
+
+### Printing `\`
+
+If you just try to `say` a string with backslashes, it will most likely not work, since it actually prints the result of [.NET's `Regex.Unescape(String)`](https://learn.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex.unescape) on the string (this might be unintentional?); this means that every `\` has to be escaped within the string. The most trivial way to achieve this would be something like the following:
+
+```
+cut str with "\"
+join str with "\\"
+```
+
+However, you may want to explore whether there are more clever ways to achieve this, as splitting and then joining is pretty hefty.
