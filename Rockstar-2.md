@@ -3,18 +3,17 @@
 - Rockstar 2 introduced `print`, but you can still use `say` to save two bytes.
 - Both `print` or `say` append a newline to the output. Rockstar 2 introduced `write`, which is functionally equivalent, but doesn't append a newline to the output by default.
 
-### Initialization
+### Assignment
 
-Unlike Rockstar 1, you can remove all whitespace when initializing variables.
+Unlike Rockstar 1, you can do `x=y` instead of `x = y`.
 
-```
-x=0
-y=1
-```
-Discarding the newline saves an additional byte for initializations done at the start of your program.
-```
-x=0y=1
-```
+#### Augmented assignment
+
+In Rockstar 2, `var'sXval` is the equivalent of other languages' `varX=val`, where `X` is in `+-*/`. Usually this doesn't save a byte, but it can still be useful, since you can't group expressions with `()` and it can save over using an auxiliary variable.
+
+### Omitting newlines
+
+You can omit the `\n` or `;` between two statements outside blocks (i.e. at the top level), and you can remove all trailing `\n` from your program.
 
 ### Pronouns
 
@@ -26,7 +25,11 @@ This is undocumented, but `i`'s initial value is `arguments`. It's shorter to as
 
 ### Comparisons
 
-Rockstar 2 has undocumented `<`, `>`, `<=` and `>=` operators. If you can't avoid it, use `=` or `'s` for `==`. If you *really* can't avoid it, you have to use `isnt` for `!=`, since `'snt` doesn't work.
+Rockstar 2 has undocumented `<`, `>`, `<=` and `>=` operators, as well as `= ` (`=` + space, `==` in other languages). If you *really* can't avoid it, you have to use `isnt` for `!=`, since `'snt` doesn't work.
+
+### Built-ins
+
+There's not a lot of built-ins, but acquaint yourself *really well* with the few there are. These include operators, mutations, `at`, `rock`/`push` (push value to beginning), `pop` (pop last element) and `roll` (pop first element). Consider *all* types of arguments to these as well. Some very nifty tricks arise from their clever usage.
 
 ### Printing `\`
 
