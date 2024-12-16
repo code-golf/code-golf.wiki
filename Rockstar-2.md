@@ -45,3 +45,18 @@ However, you may want to explore whether there are more clever ways to achieve t
 ### One-line blocks
 
 If a block only has one statement (even a compound one), then place it next to the compound statement, not below it (i.e. use a space instead of a newline); this will allow you to omit the newline to end the block. For `if ... else` statements, it's the `else`-block that matters, hence you can take advantage of this even if the `if`-block is a normal block.
+
+### Integer vs float
+
+Since Rockstar doesn't have integer division built in, it can be useful to check whether a number is an int. This can be done by checking if its string representation contains a `.`, using `number/"."`.
+
+### Precedence of `,`
+
+The `,` operator can sometimes be used to override precedence and create statements that otherwise wouldn't be possible without intermediate variables. For example, consider
+```rock x "Bar"
+say "Foo"+x at 0+"Baz"
+```
+vs
+```rock x "Bar"
+say "Foo"+x at 0,"Baz"
+```
