@@ -25,7 +25,7 @@ This is undocumented, but `i`'s initial value is `arguments`. It's shorter to as
 
 ### Comparisons
 
-Rockstar 2 has undocumented `<`, `>`, `<=` and `>=` operators, as well as `= ` (`=` + space, `==` in other languages). If you *really* can't avoid it, you have to use `isnt` for `!=`, since `'snt` doesn't work.
+Rockstar 2 has undocumented `<`, `>`, `<=` and `>=` operators, as well as `= ` (`=` + space, `==` in other languages) and `!= ` (also with a space).
 
 ### Printing `\`
 
@@ -41,6 +41,8 @@ However, you may want to explore whether there are more clever ways to achieve t
 ### One-line blocks
 
 If a block only has one statement (even a compound one), then place it next to the compound statement, not below it (i.e. use a space instead of a newline); this will allow you to omit the newline to end the block. For `if ... else` statements, it's the `else`-block that matters, hence you can take advantage of this even if the `if`-block is a normal block.
+
+This also works for nested blocks, for example `for val in arr if val say val`, omitting two newlines at the end.
 
 ### Precedence of `,`
 
@@ -61,11 +63,22 @@ x=50.y=7.z=x/y.turn down z.say z.
 x=50.y=7.for z in 1+x/y.0.say z.
 ```
 
+### Rounding
+
+Apart from using the built-in `turn up`, you can round a positive number up by multiplying it with a string and then dividing it by the same string:
+```
+x=3.1
+x=x*"."/"."
+say x
+```
+For negative numbers, this will turn the number positive and round it up.
+
 ### Built-ins
 
 There's not a lot of built-ins, but acquaint yourself *really well* with the few there are. These include operators, mutations, `at`, `rock`/`push` (push value at end), `pop` (pop last element) and `roll` (pop first element). Consider *all* types of arguments to these as well. Some very nifty tricks arise from their clever usage. Some of them are listed here.
 
 * To get the length of a string, split it into an array with `cut`, and let the array evaluate to its length.
+  * Alternatively, you can get the length of a string using `str*"."/"."` (using a character guaranteed not to be in the string for `"."`)
   * If the string is guaranteed not to have length 1, `cast` can also be used to get the codepoints of its characters instead, should they prove helpful.
 * Since Rockstar doesn't have a (concise) integer division built in, it can be useful to check whether a number is an int. This can be done by checking if its string representation contains a `.`, using `number/"."`.
 * If your program's arguments can be considered as tuples joined with a delimiter, after you `cut` each argument, use `pop`, `roll` and `at` on the resulting array to read them into variables. You can try to make the remaining array be useful in some form (or even get an empty array) by combining these carefully.
