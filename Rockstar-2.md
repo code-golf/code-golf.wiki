@@ -26,7 +26,7 @@ This is undocumented, but `i`'s initial value is `arguments`. It's shorter to as
 
 ### Comparisons
 
-Rockstar 2 has undocumented `<`, `>`, `<=` and `>=` operators. If you can't avoid it, use `'s` for `==`. If you *really* can't avoid it, you have to use `isnt` for `!=`, since `'snt` doesn't work.
+Rockstar 2 has undocumented `<`, `>`, `<=` and `>=` operators. If you can't avoid it, use `=` or `'s` for `==`. If you *really* can't avoid it, you have to use `isnt` for `!=`, since `'snt` doesn't work.
 
 ### Printing `\`
 
