@@ -9,9 +9,11 @@
 - Use `#\xA` instead of `#\newline`
 - `(length(memq(…)(…)))` can be used to find the index of an item in a list
 
-## `do` form
+## Looping
 
-`do` is an iteration construct:
+### Looping over a range
+
+The most generic and powerful iteration construct in Scheme is `do`:
 ```scheme
 ;; Add all numbers between 1 and 10:
 (do ((i   1 (1+ i))
@@ -21,8 +23,11 @@
   (display sum)
   (newline))
 ```
+See the [Common Lisp](./common-lisp) page or the [Chez Scheme User Guide](https://scheme.com/tspl4/control.html#./control:s25) for more details and use cases.
 
-## Looping over a list
+If looping from 0 to n-1, you might consider `(iota n)` or `(enumerate ls)` (equivalent to `(iota (length ls))`) in conjunction with the list iteration strategies below.
+
+### Looping over a list
 
 There are several ways one can loop over a list, perform some operation, and output the results. Here are a few ways one could print all the arguments to a hole in uppercase:
 ```scheme
@@ -59,12 +64,12 @@ This yields a list of numbers and symbols, the latter of which can be converted 
 (format condition "string")
 ```
 
-However, there are some minor differences between Lisp and Scheme's implementations:
-- `~[` accepts any type in Scheme, but only integers in Lisp
-- `~@(` capitalizes the first *character* that appears in Scheme (if it can be), but the first *letter* in Lisp
-- `~r` includes the word "and" after the hundreds place in Lisp (which is what the hole requires), but not in Scheme
-- `~@[` and `~:[` check for `#f` in Scheme but `nil` in Lisp; this is notable since Scheme has a distinct `void` type
-- Count arguments like `~v%` must be non-negative in Scheme, while Lisp treats negatives like zero
+However, there are some minor differences between Common Lisp and Scheme's implementations:
+- `~[` accepts any type in Scheme, but only integers in Common Lisp
+- `~@(` capitalizes the first *character* that appears in Scheme (if it can be), but the first *letter* in Common Lisp
+- `~r` includes the word "and" after the hundreds place in Common Lisp (which is what the hole requires), but not in Scheme
+- `~@[` and `~:[` check for `#f` in Scheme but `nil` in Common Lisp; this is notable since Scheme has a distinct `void` type
+- Count arguments like `~v%` must be non-negative in Scheme, while Common Lisp treats negatives like zero
 - Three-argument `~^` is not supported in Scheme (which seemingly contradicts the spec)
 
 
