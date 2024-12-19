@@ -91,6 +91,20 @@ Note that `dotimes` simply calls `incf` on its loop variable on each iteration, 
 (dotimes(x 10)(format t "~a " x)(decf x))
 ```
 
+## Macros
+Use numbered sharpsign macros to compress lengthy, repeated forms. These macros expand to their values at _compile_ time, and can also aid in reducing whitespace in some situations.
+```
+(let(
+  (a (parse-integer x))
+  (b (parse-integer y))
+))
+
+(let(
+  (a (#0=parse-integer x))
+  (b (#0# y))
+))
+```
+
 ## Special variables
 
 ### `'` & `` ` ``
