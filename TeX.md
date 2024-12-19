@@ -14,7 +14,7 @@ The TeX language on the site is very similar to Knuth's plain TeX, with a few sm
 - None of the default fonts support characters with code greater than 127, so we use font called `\octet` with a full code page.
 - Hole arguments are pre-filled by a `\argv#1` macro, with arg count given by `\argc`.
 
-Note that all special characters in hole arguments are tweaked to have the category code of 12 ("other").
+Note that all whitespaces and special characters in hole arguments are tweaked to have the category code of 12 ("other").
 
 ### Spaces
 
@@ -140,6 +140,32 @@ The following code prints "Equal!" if two input token lists are equal.
 
 \streq ABC,;ABC,; % outputs "Equal!"
 ```
+
+#### Space-delimited inputs
+
+Since all whitespaces from `\argv` have the category code of 12, the usual macro can't be used to parse inputs:
+
+```tex
+\def\parse#1 #2\relax{...}
+\parse123 456\relax        % Works
+
+{\catcode32=12\gdef\expandedarg{123 456}}  % Simulate an argument with a space
+\parse\expandedarg\relax   % Fails
+```
+
+You may want `\catcode32=12` for that particular character, but that will probably break everything else. A classic trick is to use another character with the same category code by default, and then replace it with `\lowercase` or `\uppercase`:
+
+```tex
+\lccode`?=32
+\lowercase{\def\parse#1?#2\relax{...}}
+\parse\expandedarg\relax
+```
+
+Note that `\lowercase` and `\uppercase` will apply to every token in the definition that is not a control sequence, so you have to try both and/or tweak `\lccode` or `\uccode` to avoid an unwanted substitution.
+
+### Debugging
+
+You may find `\tracingmacros=1`, `\message`, `\meaning`, `\show` and `\showthe` indispensable for debugging complex macros.
 
 ## Golfing
 
