@@ -153,7 +153,7 @@ Since all whitespaces from `\argv` have the category code of 12, the usual macro
 \parse\expandedarg\relax   % Fails
 ```
 
-You may want `\catcode32=12` for that particular character, but that will probably break everything else. A classic trick is to use another character with the same category code by default, and then replace it with `\lowercase` or `\uppercase`:
+You may want `\catcode32=12` for that particular character, but that can break many things. If you can't avoid using a space in your definition, a classic trick is to use another character with the same category code by default, and then replace it with `\lowercase` or `\uppercase`:
 
 ```tex
 \lccode`?=32
