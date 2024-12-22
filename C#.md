@@ -26,7 +26,7 @@ var s="";
 ```
 
 ## The different `for` loop sections
-The initialiazier section can be used to execute multiple statements (not necessarily variable assignments), but does not allow for multiple variable declaration statements.
+The initializer section can be used to execute multiple statements (not necessarily variable assignments), but does not allow for multiple variable declaration statements.
 ```cs
 int n=1;
 for(Console.Write(n),n=23,Console.WriteLine(n);false;);
