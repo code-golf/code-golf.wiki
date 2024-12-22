@@ -70,6 +70,7 @@ However, there are some minor differences between Common Lisp and Scheme's imple
 - `~r` includes the word "and" after the hundreds place in Common Lisp (which is what the hole requires), but not in Scheme
 - `~@[` and `~:[` check for `#f` in Scheme but `nil` in Common Lisp; this is notable since Scheme has a distinct `void` type
 - Count arguments like `~v%` must be non-negative in Scheme, while Common Lisp treats negatives like zero
+- `~^` terminates the *current* iteration step of `~{` in Scheme, while in Common Lisp the *entire* iteration is ended
 - Three-argument `~^` is not supported in Scheme (which seemingly contradicts the spec)
 
 
