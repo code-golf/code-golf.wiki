@@ -136,6 +136,13 @@ def lucky_tickets(digits, base):
 </details>
 
 <details>
+<summary>N Queens</summary>
+
+* There are no solutions to the N queens problem for boards of size 2 or 3. You may be able to simplify your solution by removing the constraint that the board size be at least 4.
+
+</details>
+
+<details>
 <summary>Niven Numbers</summary>
 
 * There is a shorter formula for two-digit numbers, that also happens to work for 100.
