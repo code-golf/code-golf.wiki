@@ -16,6 +16,30 @@ There are multiple ways to set a variable:
 
 All of the above methods also return the new value of the variable (except `psetf`); multiple assignments return the *last* assigned value.
 
+## Printing
+
+### `format`
+
+The `format` function is an extremely terse and powerful tool for golfing, able to perform lengthy logic and iteration over its arguments. The [Wikipedia page for `format`](https://en.wikipedia.org/wiki/Format_(Common_Lisp)) contains (nearly) every available directive, with many annotated examples and a handy table; a complete syntax guide is available in the [Hyper-Spec Section on Formatted Output](https://www.lispworks.com/documentation/HyperSpec/Body/22_c.htm).
+
+It is difficult to teach all of what `format` has to offer (golfing or otherwise), but here are some highlights:
+- Use `~{~}` to print a list of values.
+- Use `~[~]` as a conditional for booleans and small nonnegative integers.
+- Use `~t` and `~&/~%` to print multiple spaces and newlines, respectively.
+- Use `~*` to skip/goto specific arguments.
+- `~<~>` can left align, right align, or center its contents.
+- `~^` can cut off formatting early following a variety of conditions.
+- `~f` and `~g` can round floats to a given precision.
+- `~r` can print many non-decimal representations of integers.
+- *All* directive parameters can be passed to `format` instead of hardcoded using a `v`.
+- Furthermore, a directive parameter can be set to the number of remaining arguments via `#`.
+
+### `print` and `princ`
+
+Quite disappointingly, Common Lisp does not have a function to print a value with a *trailing* newline, hence the necessity of `format t"~a~%"` in most holes. However, if you need no additional formatting, you may be able to combine `print` and `princ` to achieve the same effect: `print` prints its argument with a *leading* newline, while `princ` adds no whitespace or newlines at all.
+
+Thus, a distinguished first value of e.g. a sequence hole could invite `print` and `princ` to the forefront. Furthermore, `print` and `princ` return their arguments, allowing them to appear in the middle of a calculation or other form. Be wary with non-integers, though: lists will be printed as literals, and strings are wrapped in double quotes by `print`.
+
 ## Looping
 
 ### `loop`
@@ -132,5 +156,3 @@ The variables `+`, `++`, and `+++` (and their counterparts for `/` and `*`) stor
 ## Reference
 * The [Common Lisp Hyper-Spec](http://www.lispworks.com/documentation/HyperSpec/Front/Contents.htm) has a useful alphabetical list of functions.
 * The [Implementation Notes for GNU CLISP](https://clisp.sourceforge.io/impnotes/index.html) have information specific to the version of Lisp used on code.golf.
-* The [Wikipedia page for `format`](https://en.wikipedia.org/wiki/Format_(Common_Lisp)) contains (nearly) every directive available for the `format` function, with many annotated examples and a handy table.
-* Directives and particular syntax details not found in the above can be found in the [Hyper-Spec Section on Formatted Output ](https://www.lispworks.com/documentation/HyperSpec/Body/22_c.htm).
