@@ -2,6 +2,7 @@
 ## Miscellaneous tips
 * `nil` -> `()`
 * `and` -> `if` (if it has 2 arguments)
+* `(if(not a)b)` -> `(or a b)` (if the return is not needed)
 * `(concatenate'string a b)` -> `(format()"~a~a"a b)`
 * Large numbers can be compacted by writing them in base 36 with the prefix `#36r`.
 
