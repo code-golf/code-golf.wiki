@@ -1,14 +1,24 @@
 - [Tips for golfing in Clojure](https://codegolf.stackexchange.com/questions/2848/tips-for-golfing-in-clojure)
 
 ## Basic Tips
-- Use `prn` instead of `println` for numbers and quotes
-- Many JDK classes and methods are available. See Babashka's [classes.clj](https://github.com/babashka/babashka/blob/master/src/babashka/impl/classes.clj) for an exact list.
+
 - `N` and `M` suffixes on numeric literals create `BigInt` and `BigDecimal` values, respectively. Clojure `BigInt` is distinct from Java `BigInteger`, but you can convert with the `biginteger` fn.
-- Often you can use a quote instead of a string, e.g. `"Fizz"` => `'Fizz`. Also it will work with `prn`
-- A Lisp formatter implementation is available as `clojure.pprint/cl-format`. It can be useful in some situations, despite the long name.
+
+- The return value of `def` can be `deref`ed, e.g. `@(def x 1)`.
+
+- `recur` also works in `fn`s, including `#( )`.
+
 - Babashka provides these namespace aliases:
   - `clojure.set` as `set`
   - `clojure.string` as `str`
+- Many JDK classes and methods are available. See Babashka's [classes.clj](https://github.com/babashka/babashka/blob/master/src/babashka/impl/classes.clj) for an exact list.
+
+### I/O
+
+- Use `prn` instead of `println` for numbers and symbols.
+- `doto` can be useful for printing complicated intermediate expressions.
+- Often you can use a quoted symbol instead of a string, e.g. `"Fizz"` => `'Fizz`.
+- A Lisp formatter implementation is available as `clojure.pprint/cl-format`. It can be useful in some situations, despite the long name.
 
 ## Reference
 - [ClojureDocs](https://clojuredocs.org/core-library) for a list of all core forms.
@@ -20,7 +30,7 @@
 (doseq[a *command-line-args*](println a))
 ```
 
-Usually `mapv` is best, but `doseq` is better when you have other nested short fns.
+Usually `mapv` is best, but `doseq` is better when you have other nested short fns. There is also `run!` if you really want a `nil` return value.
 
 # Indexing
 There're a few different ways to get a value from a sequence:
@@ -55,7 +65,7 @@ There're a few different ways to get a value from a sequence:
 `(~a~@b)
 ```
 
-All sequences work inside syntax-quoting, including strings, sets, maps, and `nil`.
+All sequences can be spliced inside syntax-quoting, including strings, sets, maps, and `nil`.
 
 Vector and set literals can also be used:
 
