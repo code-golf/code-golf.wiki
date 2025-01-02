@@ -89,8 +89,8 @@ Now, sometimes you will be using a regex matching, and say you wanted to get the
 
 ```
 $_-replace"regex",{[int][char]"$_"}
-$_-replace"regex",{[char]"$_"}
-$_-replace"regex",{"$_"[0]}
+$_-replace"regex",{+[char]"$_"}
+$_-replace"regex",{+"$_"[0]}
 ```
 
 ---
