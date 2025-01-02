@@ -85,6 +85,14 @@ $a|% t*y|%{+"$_"}
 
 You can remove the `+` sometimes due to automatic casting.
 
+Now, sometimes you will be using a regex matching, and say you wanted to get the acsii value of a character that was matched:
+
+```
+$_-replace"regex",{[int][char]"$_"}
+$_-replace"regex",{[char]"$_"}
+$_-replace"regex",{"$_"[0]}
+```
+
 ---
 
 In some cases, using `sls` combined with a `m` wildcard can be shorter than using `-match`
