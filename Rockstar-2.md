@@ -29,14 +29,7 @@ Rockstar 2 has undocumented `<`, `>`, `<=` and `>=` operators, as well as `= ` (
 
 ### Printing `\`
 
-If you just try to `say` or `write` a string with backslashes, it will most likely not work, since it actually prints the result of [.NET's `Regex.Unescape(String)`](https://learn.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex.unescape) on the string ([here](https://github.com/RockstarLang/rockstar/blob/ab74340ab47c3c473a31a618aef1400e0b572458/Starship/Rockstar.Engine/RockstarEnvironment.cs#L135), might be unintentional?); this means that every `\` has to be escaped within the string. The most trivial way to achieve this would be something like the following:
-
-```
-cut str with "\"
-join str with "\\"
-```
-
-However, you may want to explore whether there are more clever ways to achieve this, as splitting and then joining is pretty hefty (here it's 29 bytes of overhead).
+**`\` now acts like any other character.** [There used to be an issue](https://github.com/RockstarLang/rockstar/issues/373).
 
 ### One-line blocks
 
