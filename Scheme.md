@@ -4,6 +4,7 @@
 - Symbols can sometimes be used instead of strings: `(display'Foo)` instead of `(display"Foo")`
 - Use `(cdr(command-line))` instead of `(command-line-arguments)`
 - `(length(memq(…)(…)))` can be used to find the index of an item in a list
+- The `#e` prefix converts float literals to exact integers/rationals.
 
 Many tips from the [Common Lisp](./common-lisp) page also apply to Scheme. Some general differences worth remembering when attempting to port from one to the other:
 - Scheme is a Lisp-1 (variables and functions are in the same scope), while Common Lisp is a Lisp-2 (variables and functions are separated)
