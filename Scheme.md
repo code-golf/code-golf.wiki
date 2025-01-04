@@ -1,12 +1,15 @@
 - [Tips for golfing in Racket / Scheme](https://codegolf.stackexchange.com/questions/77129/tips-for-golfing-in-racket-scheme)
-- Some tips from the [Common Lisp](./common-lisp) page can be applied to Scheme.
 
 ## Basic tips
-- Use `(1+ …)` or `(1- …)` instead of `(+ … 1)` or `(- … 1)`
 - Symbols can sometimes be used instead of strings: `(display'Foo)` instead of `(display"Foo")`
-- `(unless(…)…)` is shorter than `(when(not(…))…)`
 - Use `(cdr(command-line))` instead of `(command-line-arguments)`
 - `(length(memq(…)(…)))` can be used to find the index of an item in a list
+
+Many tips from the [Common Lisp](./common-lisp) page also apply to Scheme. Some general differences worth remembering when attempting to port from one to the other:
+- Scheme is a Lisp-1 (variables and functions are in the same scope), while Common Lisp is a Lisp-2 (variables and functions are separated)
+- Scheme is very picky about sequence typing, while most Common Lisp functions that accept lists can accept any sequence type
+- Scheme and Common Lisp use *nearly* the same format strings (see the dedicated section below)
+- Scheme's parser is generally looser than Common Lisp with regards to whitespace and syntax transformations
 
 ## Looping
 
