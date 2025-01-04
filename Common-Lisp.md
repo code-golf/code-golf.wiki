@@ -1,8 +1,10 @@
 - [Tips for golfing in Lisp](https://codegolf.stackexchange.com/questions/79719/tips-for-golfing-in-lisp)
-## Miscellaneous tips
+## Basic tips
 * `nil` -> `()`
 * `and` -> `if` (if it has 2 arguments)
 * `(if(not a)b)` -> `(or a b)` (if the return is not needed)
+* `(when(not a))` -> `(unless a)`
+* `(+ a 1)` -> `(1+ a)` and `(- a 1)` -> `(1- a)`
 * `(concatenate'string a b)` -> `(format()"~a~a"a b)`
 * Large numbers can be compacted by writing them in base 36 with the prefix `#36r`.
 
@@ -14,6 +16,7 @@ There are multiple ways to set a variable:
   * Normal variables and places can also be combined in `setf` statements.
 * `psetf` is like `setf`, but assignments are done in parallel.
 * `incf`/`decf` to add/subtract from a variable.
+* `push`/`pop` to push/pop from the front of a list.
 
 All of the above methods also return the new value of the variable (except `psetf`); multiple assignments return the *last* assigned value.
 
