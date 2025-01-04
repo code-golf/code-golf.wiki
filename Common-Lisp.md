@@ -130,18 +130,21 @@ Use numbered sharpsign macros to compress lengthy, repeated forms. These macros 
 ))
 ```
 
-## Special variables
+## Special variables & syntaxes
 
 ### `'` & `` ` ``
-Sometimes, it is possible to use `quote` as a variable, since `'foo` is short for `(quote foo)`. To use `quote` in an expression, use dotted pair notation. Lisp parses this notation like a list literal, so it must be followed by exactly one literal, identifier, or form.
+Common Lisp has certain syntactic characters which expand to a form at compile time. The most common is `'`: `'foo` is shorthand for `(quote foo)`, where  the `quote` function is what actually produces symbols. Since Common Lisp is a Lisp-2, having distinct scopes for functions and user variables, `quote` can be used as a variable.
+
+This would be useless in golf if not for dotted pair notation, where `.'` is replaced with `quote`. This notation is parsed like a list literal, so it must be followed by exactly one literal, identifier, or form.
 ```
 ; Example:
-(dotimes(i 10)(format t"~d ~a~%"i"potato")) ; this
-(dotimes'10(format t"~d ~a~%".'"potato"))   ; is equivalent to this,
-(dotimes'10(format t"~d ~a~%".'"potato"())) ; but this will fail to compile
+(dotimes(i 10)(format t"~d ~a~%"i"potato"))         ; this
+(dotimes(quote 10)(format t"~d ~a~%"quote"potato")) ; is equivalent to this,
+(dotimes'10(format t"~d ~a~%".'"potato"))           ; is equivalent to this,
+(dotimes'10(format t"~d ~a~%".'"potato"()))         ; but this will fail to compile
 ```
 
-The above also holds for backquote, using `` .` ``. Backquote's intended use is also quite powerful for golfing, used for constructing and splatting/unrolling lists:
+The above also holds for `backquote`, using `` .` ``. Backquote's [intended use](https://www.lispworks.com/documentation/HyperSpec/Body/02_df.htm) is also quite powerful for golfing, used for constructing and splatting/unrolling lists:
 ```
 (list(+ x 10)1 2 3'(foo bar))
 `(,(+ x 10)1 2 3(foo bar))
