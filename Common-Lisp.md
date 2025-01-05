@@ -5,6 +5,7 @@
 * `(if(not a)b)` -> `(or a b)` (if the return is not needed)
 * `(when(not a))` -> `(unless a)`
 * `(+ a 1)` -> `(1+ a)` and `(- a 1)` -> `(1- a)`
+* `char-code` -> `char-int` and `code-char` -> `int-char`
 * `(concatenate'string a b)` -> `(format()"~a~a"a b)`
 * Large numbers can be compacted by writing them in base 36 with the prefix `#36r`.
 
