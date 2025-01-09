@@ -31,7 +31,6 @@ Stateful iteration:
 ```rust
 fn main(){let mut k=1;for i in 0..10{print!("{k}␊");k*=3}}
 fn main(){(0..10).fold(1,|k,_|{print!("{k}␊");k*3});}
-fn main(){f(1)}fn f(k:i16){print!("{k}␊");f(k*3)}          // uses i16 overflow to terminate!
 ```
 
 # Random tips
