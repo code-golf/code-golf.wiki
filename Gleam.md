@@ -12,7 +12,7 @@ list.fold(list.range(1,100),start,fn(acc,x){...;new_x})
 ```
 
 ### `fn`
-A recursive function would work well in many scenarios because you can just avoid the `list` import altogether
+A recursive function would work well in many scenarios because you can just avoid the `list` import altogether, this is usually the best way to loop
 ```
 pub fn main(){f(100,100)}
 fn f(a,b){io.println(...)condition&&f(a*2,b/2)}
