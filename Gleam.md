@@ -24,5 +24,9 @@ Parsing string to integer:
 result.map(int.parse(str),fn(x){...})
 ```
 
+## ACSII value
+To get the ACSII value of a character
+```
+
 ## Misc tips
 - `list.map` instead of `list.each`
