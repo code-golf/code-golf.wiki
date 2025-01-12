@@ -1,3 +1,6 @@
+## Imports
+If you're using a module enough times, it can save to use `import ... as ...` instead for a single-char alias.
+
 ## Looping
 ### `range`+`map`
 Sometimes can be too long
@@ -24,8 +27,8 @@ Parsing string to integer:
 result.map(int.parse(str),fn(x){...})
 ```
 
-## ACSII value
-To get the ACSII value of a character
+## ASCII value
+To get the ASCII value of a character
 ```
 let assert[a,..]=string.to_utf_codepoints("h")string.utf_codepoint_to_int(a)
 ```
