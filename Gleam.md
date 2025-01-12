@@ -20,6 +20,7 @@ A recursive function would work well in many scenarios because you can just avoi
 pub fn main(){f(100,100)}
 fn f(a,b){io.println(...)condition&&f(a*2,b/2)}
 ```
+You can also use `||` instead of `&&` if `!condition` ends up shorter than `condition`.
 
 ## Parsing
 Parsing string to integer:
