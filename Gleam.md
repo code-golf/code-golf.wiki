@@ -31,4 +31,5 @@ let assert[a,..]=string.to_utf_codepoints("h")string.utf_codepoint_to_int(a)
 ```
 
 ## Misc tips
-- `list.map` instead of `list.each`
+- `list.each` -> `list.map`
+- `case a{b->0 _->1}` -> `case a{b->0a->1}`
