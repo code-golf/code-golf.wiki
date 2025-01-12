@@ -27,6 +27,8 @@ result.map(int.parse(str),fn(x){...})
 ## ACSII value
 To get the ACSII value of a character
 ```
+let assert[a,..]=string.to_utf_codepoints("h")string.utf_codepoint_to_int(a)
+```
 
 ## Misc tips
 - `list.map` instead of `list.each`
