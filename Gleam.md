@@ -1,4 +1,14 @@
 ## Imports
+An easy 1b save
+```
+import gleam/list
+import gleam/io
+pub fn main(){...}
+
+import gleam/list
+pub fn main(){...}import gleam/io
+```
+
 If you're using a module enough times, it can save to use `import ... as ...` instead for a single-char alias.
 
 ## Looping
