@@ -12,10 +12,10 @@ list.fold(list.range(1,100),start,fn(acc,x){...;new_x})
 ```
 
 ### `fn`
-A recursive function would work well in many scenarios because you can just avoid the `list` import altogether. Note that you could use tricks to break out of this recursion to get rid of `case`
+A recursive function would work well in many scenarios because you can just avoid the `list` import altogether
 ```
 pub fn main(){f(100,100)}
-fn f(a,b){io.println(...)case _condition_{True->f(a*2,b/2)_->0}}
+fn f(a,b){io.println(...)condition&&f(a*2,b/2)}
 ```
 
 ## Parsing
