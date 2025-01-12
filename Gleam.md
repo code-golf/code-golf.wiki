@@ -11,6 +11,13 @@ pub fn main(){...}import gleam/io
 
 If you're using a module enough times, it can save to use `import ... as ...` instead for a single-char alias.
 
+If you have a function that you use a lot, then you can declare it
+```
+let r=int.to_string
+r(5)
+```
+
+
 ## Looping
 ### `range`+`map`
 Sometimes can be too long
