@@ -1,4 +1,4 @@
-The [Gleam Tour](https://tour.gleam.run/) is helpful.
+The [Gleam Tour](https://tour.gleam.run/everything/) is helpful.
 
 ## Imports
 An easy 1b save
