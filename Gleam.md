@@ -1,3 +1,5 @@
+The [Gleam Tour](https://tour.gleam.run/) is helpful.
+
 ## Imports
 An easy 1b save
 ```
