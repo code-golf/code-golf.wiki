@@ -39,6 +39,15 @@ fn f(a,b){io.println(...)condition&&f(a*2,b/2)}
 ```
 You can also use `||` instead of `&&` if `!condition` ends up shorter than `condition`.
 
+
+## `case`
+Generally it is better to avoid `case`, but if you have to, and you know the possible values of your condition:
+```
+case a%20!=2{True->a _->0}
+case a%20{2->0 _->a}
+```
+
+
 ## Parsing
 Parsing string to integer:
 ```
