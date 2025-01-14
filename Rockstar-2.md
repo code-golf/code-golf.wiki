@@ -11,10 +11,6 @@ Unlike Rockstar 1, you can do `x=y` instead of `x = y`.
 
 In Rockstar 2, `var'sXval` (short for `var is X val`) is the equivalent of other languages' `var X= val`, where `X` is in `+-*/`. While this often doesn't save a byte, it can still be useful, since you can't group expressions with `()` and, in general, it can save over using an auxiliary variable.
 
-### Omitting newlines
-
-You can omit the newline or punctuation (in `;.!?`) between two statements outside blocks (i.e. at the top level), and all newlines and punctuation at the end of your program.
-
 ### Pronouns
 
 Rockstar 2 supports `i` as a pronoun, even though it's documented obscurely.
@@ -32,7 +28,7 @@ Rockstar 2 has undocumented `<`, `>`, `<=` and `>=` operators, as well as `= ` (
 **`\` now acts like any other character.** [There used to be an issue](https://github.com/RockstarLang/rockstar/issues/373).
 
 ### Whitespace
-Usually, statements are separated by a newline, and blocks are ended by 2 newlines, for example:
+Usually, statements are separated by a newline (or punctuation within `;.!?`), and blocks are ended by 2 newlines, for example:
 ```
 x=1
 for n in 5
@@ -77,6 +73,8 @@ say n+x
 
 say "done"
 ```
+If the code ends after a block, you don't have to close it, no matter how nested the block is.
+
 An odd quirk of `if-else`: Say you want to port this pseudocode to RS2:
 ```
 n=10
