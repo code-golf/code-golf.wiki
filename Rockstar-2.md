@@ -31,11 +31,83 @@ Rockstar 2 has undocumented `<`, `>`, `<=` and `>=` operators, as well as `= ` (
 
 **`\` now acts like any other character.** [There used to be an issue](https://github.com/RockstarLang/rockstar/issues/373).
 
-### One-line blocks
+### Whitespace
+Usually, statements are separated by a newline, and blocks are ended by 2 newlines, for example:
+```
+x=1
+for n in 5
+m=n*3
+say m
 
-If a block only has one statement (even a compound one), then place it next to the compound statement, not below it (i.e. use a space instead of a newline); this will allow you to omit the newline to end the block. For `if` statements with an `else` clause, it's the `else` block that matters, hence you can take advantage of this even if the `if` block is a normal block.
+say x
+```
+Top-level statements do not need newlines between them, and if one ends in `[0-9"]`, it can be attached to the one after it with no whitespace at all:
+```
+x=1y="hello"z=3for n in 5
+m=n*3
+say n
+```
+Blocks with a single statement inside them can be collapsed into a single line, and doing so removes the need for multiple newlines after them:
+```
+for n in 5 say n
+for x in 5 for y in 5 if x>y say x*y
+say "done"
+```
+A single-line block, if at the top level, does not need a trailing whitespace at all:
+```
+for n in 5 say n+1say "done"
+```
+Nested blocks require multiple newlines to close them, for example:
+```
+for n in 5
+if n>2
+for y in 5
+x=n<y
+say n+x
 
-This also works for nested blocks, for example `for val in arr if val say val`, omitting two newlines at the end.
+
+
+say "done"
+```
+But you can collapse the block headers onto a single line, so that only 2 newlines are needed to close the block:
+```
+for n in 5 if n>2 for y in 5
+x=n<y
+say n+x
+
+say "done"
+```
+An odd quirk of `if-else`: Say you want to port this pseudocode to RS2:
+```
+n=10
+if n<10 {
+ x=n*2
+ if x>10 { print x }
+} else {
+ y=n*3
+ print y
+}
+```
+You might try to port it like this, but it would fail because the `else` would pair to the inner `if`:
+```
+n=10
+if n<10
+x=n*2
+if x>10 say x
+else
+y=n*3
+say y
+```
+You can fix this by just adding a space before the `else`. No idea why:
+```
+n=10
+if n<10
+x=n*2
+if x>10 say x
+ else
+y=n*3
+say y
+```
 
 ### Precedence of `,`
 
