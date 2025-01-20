@@ -54,6 +54,7 @@ case a%20{2->0 _->a}
 Parsing string to integer:
 ```
 result.map(int.parse(str),fn(x){...})
+result.unwrap(int.parse(str),0)
 ```
 
 ## ASCII value
