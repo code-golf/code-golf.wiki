@@ -34,7 +34,7 @@ It is difficult to teach all of what `format` has to offer (golfing or otherwise
 - Use `~*` to skip/goto specific arguments.
 - `~<~>` can left align, right align, or center its contents.
 - `~^` can cut off formatting early following a variety of conditions.
-- `~f` and `~g` can round floats to a given precision.
+- `~f`, `~g`, and `~$` can round floats to a given precision.
 - `~r` can print many non-decimal representations of integers.
 - *All* directive parameters can be passed to `format` instead of hardcoded using a `v`.
 - Furthermore, a directive parameter can be set to the number of remaining arguments via `#`.
