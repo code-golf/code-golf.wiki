@@ -97,3 +97,5 @@ let assert[a]=string.to_utf_codepoints("h")string.utf_codepoint_to_int(a)
 - `string.to_graphemes(str)` -> `string.split(str,"")`
 - `list.each` -> `list.map`
 - `string.drop_start` -> `string.drop_left`
+- `string.pad_start` -> `string.pad_left`
+- `string.trim_start` -> `string.trim_left`
