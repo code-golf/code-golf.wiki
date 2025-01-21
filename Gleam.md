@@ -70,12 +70,12 @@ cond&&Nil!=io.println(str)
 ## Unwrapping `Result`s
 Result types can be useful for production code, but they're near useless for code golf, since they almost always end up as successes. `gleam_stdlib` provides `unwrap` in `gleam/result`, which returns the content of the `Result` if it's `Ok(...)`, and a default value if it's `Error(...)`. For instance, `unwrap(int.parse(str),0)` parses `str` to an `Int`, and returns `0` if `str` doesn't have a valid integer.
 
-However, to use it, you unfortunately have to include `import gleam/result` in your code. Luckily, there is a shorter alternative, to just do the job manually (if you don't somehow need another function from `gleam/result`):
+However, to use it, you unfortunately have to include `import gleam/result` in your code. Luckily, there is a shorter alternative, to just do the job manually, if you don't somehow need another function from `gleam/result` (you might have to change the `0` to a value of the correct type):
 ```
 result.unwrap(r,0)import gleam/result
 case r{Ok(x)->x _->0}
 ```
-If you'd have to use `unwrap` multiple times, making a new function is still cheaper (you might have to change the `0` to a value of the correct type):
+If you'd have to use `unwrap` multiple times, making a new function is still cheaper:
 ```
 u(q,0)u(r,0)import gleam/result.{unwrap as u}
 u(q)u(r)fn u(x){case x{Ok(x)->x _->0}}
