@@ -8,6 +8,7 @@
 * `char-code` -> `char-int` and `code-char` -> `int-char`
 * `(concatenate'string a b)` -> `(format()"~a~a"a b)`
 * Large numbers can be compacted by writing them in base 36 with the prefix `#36r`.
+* Newlines can be written as literals, saving one character over "~%" in `format`
 
 ## Setting variables
 There are multiple ways to set a variable:
@@ -41,9 +42,13 @@ It is difficult to teach all of what `format` has to offer (golfing or otherwise
 
 ### `print` and `princ`
 
-Quite disappointingly, Common Lisp does not have a function to print a value with a *trailing* newline, hence the necessity of `format t"~a~%"` in most holes. However, if you need no additional formatting, you may be able to combine `print` and `princ` to achieve the same effect: `print` prints its argument with a *leading* newline, while `princ` adds no whitespace or newlines at all.
+Quite disappointingly, Common Lisp does not have a function to print a value with a *trailing* newline, hence the necessity of `format t"~a~%"` in most holes.
 
-Thus, a distinguished first value of e.g. a sequence hole could invite `print` and `princ` to the forefront. Furthermore, `print` and `princ` return their arguments, allowing them to appear in the middle of a calculation or other form. Be wary with non-integers, though: lists will be printed as literals, and strings are wrapped in double quotes by `print`.
+However, if you need no additional formatting, you may be able to combine `print` and `princ` to achieve the same effect: `print` prints its argument with a *leading* newline, while `princ` adds no whitespace or newlines at all. Thus, a distinguished first value of e.g. a sequence hole could invite `print` and `princ` to the forefront.
+
+Furthermore, `print` and `princ` return their arguments, allowing them to appear in the middle of a calculation or other form. If you need to reuse the printed value without a distinguished first element, using `princ` and `terpri` might be worth it.
+
+Be wary with non-integers, though: lists will be printed as literals, and strings are wrapped in double quotes by `print`.
 
 ## Looping
 
