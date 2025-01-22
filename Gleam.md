@@ -29,6 +29,13 @@ You can both use an unqualified import and alias the module name (the alias take
 l.drop l.max map map import gleam/list.{map}as l
 ```
 
+## Argv trick
+You can use `use` to save 1b looping through argv
+```
+list.map(argv.load().arguments,fn(x){...})
+use g<-list.map(argv.load().arguments)...
+```
+
 ## Looping
 ### `range`+`map`
 Sometimes can be too long
