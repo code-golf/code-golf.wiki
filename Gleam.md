@@ -16,8 +16,8 @@ If you are using one or more functions from a module enough times, use an unqual
 l.map l.map import gleam/list as l
 map map import gleam/list.{map}
 
-l.map l.map l.min l.min import gleam/list as l
-map map min min import gleam/list.{map,min}
+l.map l.map l.max l.max import gleam/list as l
+map map max max import gleam/list.{map,max}
 ```
 `as` can also be used within the `{}`:
 ```
@@ -26,7 +26,7 @@ d d import gleam/list.{drop as d,map}
 ```
 You can both use an unqualified import and alias the module name (the alias takes 4 bytes instead of 5 in this case):
 ```
-l.drop l.min map map import gleam/list.{map}as l
+l.drop l.max map map import gleam/list.{map}as l
 ```
 
 ## Looping
