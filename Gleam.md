@@ -33,7 +33,7 @@ l.drop l.max map map import gleam/list.{map}as l
 You can use `use` to save 1b looping through argv
 ```
 list.map(argv.load().arguments,fn(x){...})
-use g<-list.map(argv.load().arguments)...
+use x<-list.map(argv.load().arguments)...
 ```
 
 ## Looping
