@@ -26,3 +26,4 @@ Please aim to contribute tips which are generally applicable, with sufficient de
 
 * Regular expressions can be extremely powerful tools for string manipulation if your language supports them natively
 * Arbitrary precision integers, a.k.a. "bigints", can be used like a list of digits in some base, which may prove shorter for certain computations
+* Condensing two loops into 1 can be useful, especially in languages with C-like loops (e.g. java, php). You can look to [primo's php](//codegolf.stackexchange.com/questions/2913/tips-for-golfing-in-php/158096#158096) post on this for more information.
