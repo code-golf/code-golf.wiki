@@ -12,3 +12,9 @@ If you'd like to contribute to or tidy up a page, head over to the [GitHub wiki]
 Please aim to contribute tips which are generally applicable, with sufficient detail and explanation for a new golfer to see how it might be used. You are under no obligation to divulge your more precious secrets, but if many golfers have found a trick, it may be worth adding here.
 
 ## General Tips
+
+* Many languages can avoid verbose `if` statements. Alternatives include
+  * Short-circuiting operators, such as `&&` and `||` in C-family languages. `if(x>10)x++` -> `x>10&&x++`
+  * Ternary operator `?:` in C-family languages. `if(x>10)y=1;else y=2;` -> `y=x>10?1:2`
+  * Array lookups: `if x > 10: 1 else 2` -> `[2,1][x>1]`
+* Re-use variables (no matter how inappropriate it may seem!) to reduce code spent on initialization
