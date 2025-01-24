@@ -21,6 +21,8 @@ Please aim to contribute tips which are generally applicable, with sufficient de
   * Array lookups: `if x > 10: 1 else 2` -> `[2,1][x>10]`
 * Re-use variables (no matter how inappropriate it may seem!) to reduce code spent on initialization
 * Likewise, use short names for your variables and functions, including aliasing built-in functions you use often
+* In multiple languages, `~-x` and `-~x` can be used as alternatives to `x-1` and `x+1`. This saves no bytes on its own, but can save a pair of parentheses when used in a larger expression.
+
 
 ## Strategies
 
