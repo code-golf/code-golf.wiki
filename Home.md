@@ -16,5 +16,5 @@ Please aim to contribute tips which are generally applicable, with sufficient de
 * Many languages can avoid verbose `if` statements. Alternatives include
   * Short-circuiting operators, such as `&&` and `||` in C-family languages. `if(x>10)x++` -> `x>10&&x++`
   * Ternary operator `?:` in C-family languages. `if(x>10)y=1;else y=2;` -> `y=x>10?1:2`
-  * Array lookups: `if x > 10: 1 else 2` -> `[2,1][x>1]`
+  * Array lookups: `if x > 10: 1 else 2` -> `[2,1][x>10]`
 * Re-use variables (no matter how inappropriate it may seem!) to reduce code spent on initialization
