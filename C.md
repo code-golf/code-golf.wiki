@@ -283,3 +283,40 @@ Function declarations can also be combined with variable declarations.
 double pow(),x,y,z;
 long atol(),i,j;
 ```
+
+# Useful return values of standard library functions
+
+The `printf` function returns the amount of characters written. This value can be controlled quite freely, and it may have surprisingly many use cases.
+```c
+a%=printf("%30d",a); // The return value is 30.
+printf("%d",a),a%=30;
+```
+Instead of:
+```c
+for(int i=0;i<100;printf("%d\n",++i));
+```
+
+Use:
+```c
+for(int i=0;printf("%d\n",++i)<4;);
+```
+Note that the output `"100\n"` is 4 characters.
+
+The `puts` function returns a nonnegative value on success, but on the code.golf platform the value appears to always be zero.
+
+Instead of:
+```c
+i=0;x||puts("Apple");
+```
+
+Use:
+```c
+i=x||puts("Apple");
+```
+
+The `putchar` function returns the ascii value of the printed character. This can be utilized for example, when your program control depends on the output newlines.
+
+```c
+putchar(!x?y++,10:x);
+y+=10/putchar(x?:10);
+```
