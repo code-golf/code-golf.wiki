@@ -4,7 +4,7 @@
 
 Some more golfing tips can be found at https://codegolf.stackexchange.com/questions/47035/tips-for-golfing-in-fish
 
-You may be using the visual interpreter at https://suppen.no/fishlanguage/ to debug. If so, note that there are a few key differences, including, but not limited to `!` not skipping auto-filled spaces on the code.golf interpreter.
+You may be using the visual interpreter at https://suppen.no/fishlanguage/ to debug. If so, note that there are a few key differences, including, but not limited to, `!` not skipping auto-filled spaces on the code.golf interpreter.
 
 ## Instructions
 You can find a list of instructions at https://esolangs.org/wiki/Fish, though it is pretty intuitive once you start getting into it. As a quick reference though (y will refer to the top of the stack, x as second):
