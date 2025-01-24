@@ -21,3 +21,8 @@ Please aim to contribute tips which are generally applicable, with sufficient de
   * Array lookups: `if x > 10: 1 else 2` -> `[2,1][x>10]`
 * Re-use variables (no matter how inappropriate it may seem!) to reduce code spent on initialization
 * Likewise, use short names for your variables and functions, including aliasing built-in functions you use often
+
+## Strategies
+
+* Regular expressions can be extremely powerful tools for string manipulation if your language supports them natively
+* Arbitrary precision integers, a.k.a. "bigints", can be used like a list of digits in some base, which may prove shorter for certain computations
