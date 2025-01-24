@@ -87,6 +87,10 @@ The interpreter will error if you try and create a stack with an invalid number 
 
 The most common way of doing this is to output the value of EOF (-1).
 
+## Stack leaking
+
+Sometimes, when using `l`, you want to reset the stack. For this, you can use `0[` or `1[`, as `l` only measures the top stack.
+
 # General tips
 
 * Reduce whitespace. This should be your number one priority, besides simplifying logic to remove instructions themselves. Remove those nasty spaces and keep it on as few lines as you can.
