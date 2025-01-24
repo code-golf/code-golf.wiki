@@ -95,7 +95,7 @@ The most common way of doing this is to output the value of EOF (-1).
 * You can sometimes use `}{` in place of the register `&` if you want to store multiple values. You might even be able to just `r`everse the stack at the end of the loop to start again
 * Reuse instructions. You can often change around the pointer paths to intersect with other parts of the program, or even with the data itself.
 * `[]` may seem rather useless in general programming, but they do have their advantages. `]` will clear a stack if there's nothing on the stack-stack, you can manipulate sections of the stack e.g. `5[r]` to reverse the top 5 values, and each stack stack has its own register value. Additionally, when using `l`, you sometimes want to reset the stack. For this, you can use `0[` or `1[`, as `l` only measures the top stack.
-* Invert conditions to turn `?!` to to just `?`
+* Invert conditions to turn `?!` to to just `?` (hint: `-` can be used as the opposite of `=`)
 * The interpreter code.golf uses is written by @primo-ppcg (thanks!), and uses rationals as the number representation. This means that constant holes aren't insanely annoying, phew. You will still need to output it properly though, either by
    * Multiplying the number by 10^1000 and flooring it (`:1%-`). You can make this value at the same time as you're generating the number, usually by iterating some X000 times and multiplying a value by 10 every X loops.
    * Alternatively, countdown from 1000 after generating the number, printing each digit by multiplying by ten, outputting (with `'0'+o` or `:1%-n`), then moduloing by one.
