@@ -13,20 +13,22 @@ Please aim to contribute tips which are generally applicable, with sufficient de
 
 ## General Tips
 
-* Remove comments, as they won't be removed for you
+* Remove comments, as they won't be removed for you.
 * Remove as much whitespace as possible; your language's parser may surprise you in what in can handle!
 * Many languages can avoid verbose `if` statements. Alternatives include
   * Short-circuiting operators, such as `&&` and `||` in C-family languages. `if(x>10)x++` -> `x>10&&x++`
   * Ternary operator `?:` in C-family languages. `if(x>10)y=1;else y=2;` -> `y=x>10?1:2`
   * Array lookups: `if x > 10: 1 else 2` -> `[2,1][x>10]`
-* Re-use variables (no matter how inappropriate it may seem!) to reduce code spent on initialization
-* Likewise, use short names for your variables and functions, including aliasing built-in functions you use often
+* Re-use variables (no matter how inappropriate it may seem!) to reduce code spent on initialization.
+* Likewise, use short names for your variables and functions, including aliasing built-in functions you use often.
 * In multiple languages, `~-x` and `-~x` can be used as alternatives to `x-1` and `x+1`. This saves no bytes on its own, but can save a pair of parentheses when used in a larger expression.
 * Try replacing logical operators `&&` and/or `||` with bitwise operators `&` and/or `|`, respectively. There are many cases where it can save a byte for each replacement.
+* Study your language's operator precedence so that you can remove as many parentheses as possible.
 
 
 ## Strategies
 
-* Regular expressions can be extremely powerful tools for string manipulation if your language supports them natively
-* Arbitrary precision integers, a.k.a. "bigints", can be used like a list of digits in some base, which may prove shorter for certain computations
+* Regular expressions can be extremely powerful tools for string manipulation if your language supports them natively.
+* Arbitrary precision integers, a.k.a. "bigints", can be used like a list of digits in some base, which may prove shorter for certain computations.
+* Strings can also be used as a list of digits. Sometimes string operations (including regular expressions) are shorter than the equivalent list-of-numbers operations.
 * Condensing two loops into 1 can be very useful, especially in languages with C-like loops (e.g. java, php). You can look to [primo's php](//codegolf.stackexchange.com/questions/2913/tips-for-golfing-in-php/158096#158096) post on this for more information. This trick usually requires some creativity to make sure certain parts of your code only run when you want it to, which can be difficult when trying to only use 1 loop to save bytes.
