@@ -35,3 +35,17 @@ If you haven't already, test your understanding of these and other tips by solvi
 * Strings can also be used as a list of digits. Sometimes string operations (including regular expressions) are shorter than the equivalent list-of-numbers operations.
 * Condensing two loops into one can be very useful, especially in languages with C-like loops (e.g. Java, PHP). You can look to [primo's PHP post](//codegolf.stackexchange.com/questions/2913/tips-for-golfing-in-php/158096#158096) on this for more information. This trick usually requires some creativity to make sure certain parts of your code only run when you want it to, which can be difficult when trying to only use one loop to save bytes.
 * For looking up data, consider using an array (or string, if possible) indexed by a hash function. For example, if the problem requires the number `x` to map to a certain word, one could use something like `["golf","is","fun"][x*4%5%3]`. Finding the best hash function may require some combination of creativity and "brute force" (i.e., testing lots of stuff and see what works).
+
+## Good introductory holes
+
+Although the difficulty can vary a lot by language, these are some holes that are often a good starting place to build your skills. Don't be frustrated if you can't reach 1st place, though; even simple holes can have devious tricks that require experience to find.
+* [Tutorial](//code.golf/tutorial), as mentioned earlier
+* [Fibonacci](//code.golf/fibonacci), [Niven Numbers](//code.golf/niven-numbers), and [Leap Years](//code.golf/leap-years) are easier numerical sequences
+* [Fizz Buzz](//code.golf/fizz-buzz) has some simple math and string operations
+* The [most tied golds](//code.golf/rankings/misc/most-tied-golds) page contains holes with easier solutions, or solutions that are spoiled elsewhere on the internet. (Note that code.golf asks you don't share or spoil your solutions--this is a competitive golfing site.)
+
+## Maximizing your score
+
+There are many ways to enjoy the problems on code.golf. Some people like to "fill in the grid"--that is, solve every hole in every language--even if not all solutions are competitive. Others prefer to solve fewer holes but make every effort to find the best solution. And some people like to maximize their [leaderboard](//code.golf/rankings/holes/all/all/bytes) score. 
+
+The scoring system is described [here](//code.golf/about). The fastest way to accumulate points is to solve as many holes as possible, even if your solutions aren't that great. Once you've solved every hole in at least one language, further points require optimizing your solutions. The only way to get the full 1000 points for a hole is to find the shortest solution across all languages.
