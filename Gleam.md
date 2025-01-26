@@ -96,12 +96,12 @@ u(q,0)u(r,"")fn u(x,y){case x{Ok(x)->x _->y}}
 ## ASCII value
 To get the ASCII value of a character
 ```
-let assert[a]=string.to_utf_codepoints("h")string.utf_codepoint_to_int(a)
+let assert<<a>>=<<"h">>
 ```
 
 ## Misc tips
 - `case a{b->0 _->1}` -> `case a{b->0a->1}`
-- `string.to_graphemes(str)` -> `string.split(str,"")`
+- `string.to_graphemes(s)` -> `string.split(s,"")`
 - `list.each` -> `list.map`
 - `string.drop_start` -> `string.drop_left`
 - `string.pad_start` -> `string.pad_left`
