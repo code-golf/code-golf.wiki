@@ -26,8 +26,6 @@ Please aim to contribute tips which are generally applicable, with sufficient de
 * Try replacing logical operators `&&` and/or `||` with bitwise operators `&` and/or `|`, respectively. There are many cases where it can save a byte for each replacement.
 * Study your language's operator precedence so that you can remove as many parentheses as possible.
 
-If you haven't already, test your understanding of these and other tips by solving [the Tutorial hole](//code.golf/tutorial).
-
 ## Strategies
 
 * Regular expressions can be extremely powerful tools for string manipulation if your language supports them natively.
@@ -39,10 +37,10 @@ If you haven't already, test your understanding of these and other tips by solvi
 ## Good introductory holes
 
 Although the difficulty can vary a lot by language, these are some holes that are often a good starting place to build your skills. Don't be frustrated if you can't reach 1st place, though; even simple holes can have devious tricks that require experience to find.
-* [Tutorial](//code.golf/tutorial), as mentioned earlier
-* [Fibonacci](//code.golf/fibonacci), [Niven Numbers](//code.golf/niven-numbers), and [Leap Years](//code.golf/leap-years) are easier numerical sequences
-* [Fizz Buzz](//code.golf/fizz-buzz) has some simple math and string operations
-* The [most tied golds](//code.golf/rankings/misc/most-tied-golds) page contains holes with easier solutions, or solutions that are spoiled elsewhere on the internet. (Note that code.golf asks you don't share or spoil your solutions--this is a competitive golfing site.)
+* The [Tutorial](//code.golf/tutorial) provides practice with printing, looping, and accessing arguments.
+* [Fibonacci](//code.golf/fibonacci), [Niven Numbers](//code.golf/niven-numbers), and [Leap Years](//code.golf/leap-years) are easier numerical sequences.
+* [Fizz Buzz](//code.golf/fizz-buzz) has some simple math and string operations.
+* The [most tied golds](//code.golf/rankings/misc/most-tied-golds) page contains holes with easier solutions, or solutions that are spoiled elsewhere on the internet. (Note that code.golf asks you don't share or spoil your solutions--this is a competitive golfing site).
 
 ## Maximizing your score
 
