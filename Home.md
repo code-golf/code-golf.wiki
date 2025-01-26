@@ -26,6 +26,7 @@ Please aim to contribute tips which are generally applicable, with sufficient de
 * Try replacing logical operators `&&` and/or `||` with bitwise operators `&` and/or `|`, respectively. There are many cases where it can save a byte for each replacement.
 * Study your language's operator precedence so that you can remove as many parentheses as possible.
 
+If you haven't already, test your understanding of these and other tips by solving [the Tutorial hole](//code.golf/tutorial).
 
 ## Strategies
 
