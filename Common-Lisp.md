@@ -68,7 +68,6 @@ One of Lisp's most powerful (and arguably least Lisp-y) features is the `loop` m
 (loop as i from b above a do (...))     ; excludes a
 
 ; Collect a range into a list
-; This is often (unfortunately) the shortest way to do this
 (loop as i from a to b collect i)
 
 ; Reduce values in a loop
