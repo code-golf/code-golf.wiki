@@ -31,4 +31,4 @@ Unlike many other programming languages like Python and C, `0` is not a falsy va
 - Try to replace `if` with `and`/`or` ternaries.
 - Use `...` for holes with only a single argument, or within `load` functions to access arguments.
 - Literal array indexing is often a shorter alternative to `if` statements and ternaries, e.g. `b=({1,2})[a]`. Keep in mind, however, that Lua arrays are 1-indexed.
-- The `^` (power) operator *always* returns a float value, which causes `print` to output a decimal point. If you intend to print the output without the decimal, you will either have to floor it or use `io.write` instead. Note that the floor division operator `//` will not convert floats into integers.
+- The `^` (power) operator *always* returns a float value, which causes `print` to output a decimal point. If you intend to print the output without the decimal, you will either have to floor it or use `io.write` instead. Note that the floor division operator `//` will not convert floats into integers, but bitwise operations often will.
