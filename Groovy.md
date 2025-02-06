@@ -7,7 +7,7 @@ x as Integer
 x as int
 ```
 
-## Looping through args/strings
+## Looping through list/string
 ```
 for(a in args)
 args.each{it}
