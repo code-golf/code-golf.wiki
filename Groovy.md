@@ -15,3 +15,4 @@ args.each{it}
 
 ## Misc
 - Short-circuiting is allowed: `i%2||println(i)`
+- Regex matching: `x.matches("...")` -> `x=~"..."`
