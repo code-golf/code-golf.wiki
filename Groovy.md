@@ -7,5 +7,11 @@ x as Integer
 x as int
 ```
 
+## Looping through args
+```
+for(a in args)
+args.each{it}
+```
+
 ## Misc
 - Short-circuiting is allowed: `i%2||println(i)`
