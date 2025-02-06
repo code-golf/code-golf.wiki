@@ -14,5 +14,6 @@ args.each{it}
 ```
 
 ## Misc
+- Eval - `evaluate()` (*Warning:* slow)
 - Short-circuiting is allowed: `i%2||println(i)`
 - Regex matching: `x.matches("...")` -> `x=~"..."`
