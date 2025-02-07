@@ -1,3 +1,4 @@
+- [Tips For Golfing In Groovy](https://codegolf.stackexchange.com/questions/2882/tips-for-golfing-in-groovy)
 ## Parsing
 
 Converting strings to integers
