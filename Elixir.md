@@ -1,3 +1,4 @@
+- [Tips for golfing in Elixir](https://codegolf.stackexchange.com/questions/65811/tips-for-golfing-in-elixir)
 # A `2:1` packer
 
 For chars scoring, it can reduce code by a factor of two.
