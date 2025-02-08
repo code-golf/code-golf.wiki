@@ -1630,6 +1630,15 @@ Note that the program start address is actually present on the stack as part of 
 | |
 | 7 | `mov $-imm32, %r?x` | negative 32-bit values, sign-extended to 64-bit | |
 
+#### LSL/LAR/VERR/VERW behavior
+| Input | LAR | LSL | VERR | VERW |
+| --- | --- | --- | --- | --- |
+| 0x20-0x23 | 0xcffb00 | 0xffffffff | ZF=1 | ZF=0 |
+| 0x28-0x2b | 0xcff300 | 0xffffffff | ZF=1 | ZF=1 |
+| 0x30-0x33 | 0xaffb00 | 0xffffffff | ZF=1 | ZF=0
+| 0x78-0x7b | 0x40f500 | 0x0-0xf | ZF=1 | ZF=0 |
+| others | 0 | 0 | ZF=0 | ZF=0 |
+
 #### cpuid values (on code.golf machine)
 
 Functions not listed return all zeroes.
