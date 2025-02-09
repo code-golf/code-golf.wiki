@@ -1,3 +1,4 @@
+- [Tips for golfing in Tcl](https://codegolf.stackexchange.com/questions/11552/tips-for-golfing-in-tcl)
 # Use `incr` to avoid initialisation
 
 Incrementing an undefined variable will act like the variable was a zero. So an initial `set x 1` can be replaced with `incr x`, or an initial `set x 0` can be removed entirely. Same with similar functions like `append` and `lappend`.
