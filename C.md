@@ -202,7 +202,18 @@ a==3?puts("foo!"):puts("bar!");
 ```
 Use:
 ```c
-puts(a==3?"bar!":"foo!");
+puts(a==3?"foo!":"bar!");
+```
+
+## Equality vs. subtraction
+Instead of:
+```c
+puts(a==3?"foo!":"bar!");
+```
+Use either one of:
+```c
+puts(a-3?"bar!":"foo!");
+puts(a^3?"bar!":"foo!");
 ```
 
 # Commas vs. curly braces
