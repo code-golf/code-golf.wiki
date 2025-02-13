@@ -1,6 +1,7 @@
 - [Tips for golfing in Racket / Scheme](https://codegolf.stackexchange.com/questions/77129/tips-for-golfing-in-racket-scheme)
 
 ## Basic tips
+- `{` and `}` are special names that break up tokens without needing whitespace: `(let(({1)(}2))(+{})` instead of `(let((a 1)(b 2))(+ a b)`
 - Symbols can sometimes be used instead of strings: `(display'Foo)` instead of `(display"Foo")`
 - Use `(cdr(command-line))` instead of `(command-line-arguments)`
 - `(length(memq(…)(…)))` can be used to find the index of an item in a list
