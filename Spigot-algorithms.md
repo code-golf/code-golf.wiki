@@ -156,6 +156,27 @@ In this case, we need to calculate $S'$ using $a_j = \pm (d_j - 1)$ choosing the
 
 Hence $a_j = 1$, $n_j = -j^3(3j+2)$, $d_j = (2j+1)^3(3j-1)$ expresses $G$. You'll need to apply buffering as described above.
 
+## Computing Apéry's constant
+
+```math
+\begin{aligned}
+&\zeta(3) = \frac{5}{2} \sum_{k=1}^\infty (-1)^{k-1} \frac{k!^2}{(2k)! k^3} \\
+&\zeta(3) = \frac{5}{2} \sum_{k=0}^\infty (-1)^{k} \frac{(k+1)!^2}{(2k+2)! (k+1)^3} \\
+&=\frac{5}{2} \lim\limits_{P\to\infty} \sum\limits_{k=0}^{P} (-1)^{0} \frac{1!^2}{2! 1^3} \prod\limits_{j=1}^k 
+\frac{(-1)^{j}}{(-1)^{j-1}} \frac{(j+1)!^2}{j!^2} \frac{(2j)!}{(2j+2)!} \frac{j^3}{(j+1)^3} \\
+&=\frac{5}{2} \lim\limits_{P\to\infty} \sum\limits_{k=0}^{P} \frac{1}{2} \prod\limits_{j=1}^k 
+\frac{-(j+1)^2 j^3}{(2j+2)(2j+1)(j+1)^3} \\
+&=\frac{5}{2} \lim\limits_{P\to\infty} \sum\limits_{k=0}^{P} \frac{1}{2} \prod\limits_{j=1}^k 
+\frac{-j^3}{(2j+2)(2j+1)(j+1)} \\
+&=\frac{5}{2} \lim\limits_{P\to\infty} \sum\limits_{k=0}^{P} \frac{1}{2} \prod\limits_{j=1}^k 
+\frac{-j^3}{2(2j+1)(j+1)^2} \\
+&= \frac{1}{100} \lim\limits_{P\to\infty} \sum\limits_{k=0}^{P} 125 \prod\limits_{j=1}^k 
+\frac{-j^3}{2(2j+1)(j+1)^2}
+\end{aligned}
+```
+
+Hence $a_j = 125$, $n_j = -j^3$, $d_j = 2(2j+1)(j+1)^2$ expresses $\zeta(3)$. You'll need to apply buffering as described above.
+
 # Multiple spigots and mixed-radix arithmetic
 
 ## Computing $\gamma$
