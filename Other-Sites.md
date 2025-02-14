@@ -17,3 +17,7 @@ Here you can compete in short Clash of Code challenges with others [here](https:
 ## [Jugly](https://jugly.io/)
 
 This is a JavaScript specific code golfing site. New problems are added occasionally. Problems go on indefinitely with hidden solutions.
+
+## Week.Golf
+
+This site which hosted weekly golfing contests is no longer active, but an archive of solutions can be [found on GitHub](https://steffan153.github.io/wg-sol/).
