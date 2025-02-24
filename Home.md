@@ -22,6 +22,7 @@ Please aim to contribute tips which are generally applicable, with sufficient de
   * Array lookups: `if x > 10: 1 else 2` -> `[2,1][x>10]`
 * Re-use variables (no matter how inappropriate it may seem!) to reduce code spent on initialization.
 * Likewise, use short names for your variables and functions, including aliasing built-in functions you use often.
+* Furthermore, your language may have "special variables" that can be exploited due to being preinitialized or having unique syntactic rules.
 * In multiple languages, `~-x` and `-~x` can be used as alternatives to `x-1` and `x+1`. This saves no bytes on its own, but can save a pair of parentheses when used in a larger expression.
 * Try replacing logical operators `&&` and/or `||` with bitwise operators `&` and/or `|`, respectively. There are many cases where it can save a byte for each replacement.
 * Study your language's operator precedence so that you can remove as many parentheses as possible.
@@ -45,6 +46,6 @@ Although the difficulty can vary a lot by language, these are some holes that ar
 
 ## Maximizing your score
 
-There are many ways to enjoy the problems on code.golf. Some people like to ["fill in the grid"](//code.golf/rankings/misc/solutions)--that is, solve every hole in every language--even if not all solutions are competitive. Others prefer to solve fewer holes but make every effort to find the [best solution](//code.golf/rankings/medals/all/all/all). And some people like to maximize their [leaderboard score](//code.golf/rankings/holes/all/all/bytes). 
+There are many ways to enjoy the problems on code.golf. Some people like to ["fill in the grid"](//code.golf/rankings/misc/solutions)--that is, solve every hole in every language--even if not all solutions are competitive. Others prefer to solve fewer holes but make every effort to find the [best solution](//code.golf/rankings/medals/all/all/all), perhaps focusing on one or just a few languages. And some people like to maximize their overall [leaderboard score](//code.golf/rankings/holes/all/all/bytes). 
 
-The scoring system is described [here](//code.golf/about). The fastest way to accumulate points is to solve as many holes as possible, even if your solutions aren't that great. Once you've solved every hole in at least one language, further points require optimizing your solutions. The only way to get the full 1000 points for a hole is to find the shortest solution across all languages.
+The scoring system is described [here](//code.golf/about). The fastest way to accumulate points is to solve as many holes as possible, even if your solutions aren't that great. Once you've solved every hole in at least one language, further points require optimizing your solutions. The only way to get the full 1000 points for a hole is to find the shortest solution across all languages; check out the [language ranking list](//code.golf/rankings/langs/all/bytes) to see which languages tend to come out on top in this regard.
