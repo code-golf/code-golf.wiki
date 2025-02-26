@@ -83,7 +83,14 @@ Note that `+=` and `-=` are not allowed with registers, as they are implicitly s
 
 Useful for code.golf: `pu!=args` puts all arguments on a new line and leaves a blank line at the end, which does not break the diff.
 
+## Regex
+
+Vim regex requires a lot of escaping, so just add a `\v` to the start of your regex to activate 'very magic' parsing mode, where the regex will now act like most other languages.
+
 # Links
+
+Quickref for norm mode - https://vim-jp.org/vimdoc-en/quickref.html#quickref
+Builtin list for command mode - https://vimhelp.org/builtin.txt.html#
 
 Udioica on golfing macros:
 - https://www.reddit.com/r/a:t5_2uiv7/comments/wmtep/abusing_macros_part_1_normal/
