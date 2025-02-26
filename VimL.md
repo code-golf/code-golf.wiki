@@ -90,6 +90,7 @@ Vim regex requires a lot of escaping, so just add a `\v` to the start of your re
 # Links
 
 Quickref for norm mode - https://vim-jp.org/vimdoc-en/quickref.html#quickref
+
 Builtin list for command mode - https://vimhelp.org/builtin.txt.html#
 
 Udioica on golfing macros:
