@@ -8,6 +8,7 @@
 - The `#e` prefix converts float literals to exact integers/rationals.
 
 Many tips from the [Common Lisp](./common-lisp) page also apply to Scheme. Some general differences worth remembering when attempting to port from one to the other:
+- Scheme raises an error on invalid `car`/`cdr` calls or other element accesses, while Common Lisp returns `nil`.
 - Scheme is a Lisp-1 (variables and functions are in the same scope), while Common Lisp is a Lisp-2 (variables and functions are separated)
 - Scheme does not casefold symbols, while Common Lisp pretends everything is uppercase
 - Scheme is very picky about sequence typing, while most Common Lisp functions that accept lists can accept any sequence type
