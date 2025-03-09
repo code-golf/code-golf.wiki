@@ -44,7 +44,7 @@ Fn=1;Fn=2;Fn=3;
 var a=1;a=2;a=3;
 ```
 If you need a whole bunch of variables and can't get away with reuse, you may be able to save using function parameters:
-```
+```Wren
 Fn.new{|a,b,c,d,e,f,g,h,i,j|
 a=b*c
 System.print("%(a) %(b) %(c) %(d) %(e) %(f) %(g) %(h) %(i) %(j)")
