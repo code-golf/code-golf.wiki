@@ -78,6 +78,8 @@ However, there are some minor differences between Common Lisp and Scheme's imple
 - Count arguments like `~v%` must be non-negative in Scheme, while Common Lisp treats negatives like zero
 - `~^` terminates the *current* iteration step of `~{` in Scheme, while in Common Lisp the *entire* iteration is ended
 - Three-argument `~^` is not supported in Scheme (which seemingly contradicts the spec)
+- Justification with `~<~>` always inserts spaces starting on the left in Common Lisp, but "balances" the left and right ends in Scheme
+- As stated in the CSUG, Lisp [pretty printer](https://www.lispworks.com/documentation/HyperSpec/Body/22_b.htm) operations are not supported by Scheme
 
 
 ## 2:1 Packer (written in Ruby)
