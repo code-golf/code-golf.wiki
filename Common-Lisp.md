@@ -10,6 +10,7 @@
 * `(concatenate'string a b)` -> `(format()"~a~a"a b)`
 * Large numbers can be compacted by writing them in base 36 with the prefix `#36r`.
 * Newlines can be written as literals, saving one character over "~%" in `format`
+* `compile` can be used to quicken a slow or repeated function
 
 ## Setting variables
 There are multiple ways to set a variable:
