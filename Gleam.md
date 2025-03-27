@@ -2,9 +2,16 @@ The [Gleam Tour](https://tour.gleam.run/everything/) is helpful.
 
 ## `@external`
 
-`@external` can now be used to import any erlang function, which means you can save on printing in every hole:
+`@external` can be used to import any erlang function. 
+
+Several useful functions, including `format`, can be found in [the `io` module](https://www.erlang.org/doc/apps/stdlib/io.html#functions) to help you on printing in almost every hole. 
+
+`io:format` is a printf-style function that takes a format string (check out the documentation for syntax) and a list of args to interpolate. Some format specifiers are broken due to mismatched data types between Gleam and Erlang, but `~p` is useful. 
 ```
 @external(erlang,"io","format")fn f(a:a,b:b)->z
+```
+```
+format("~p bottles of beer",[99])
 ```
 
 ## `import` golfs
