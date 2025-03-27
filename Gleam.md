@@ -14,6 +14,8 @@ Several useful functions, including `format`, can be found in [the `io` module](
 format("~p bottles of beer",[99])
 ```
 
+Erlang's documentation can be quite daunting. The paginated search can help. Some functions are available that aren't technically part of Erlang's "stdlib". 
+
 ## `import` golfs
 The order of top-level statements doesn't matter. Hence, if a top-level statement ends in `}`, it shouldn't be the last one (unless all do), otherwise you waste a byte:
 ```
