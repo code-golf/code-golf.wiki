@@ -2,11 +2,13 @@ The [Gleam Tour](https://tour.gleam.run/everything/) is helpful.
 
 ## `@external`
 
-`@external` can be used to import any erlang function. 
+`@external` can be used to import any erlang function. You must specify their type signatures, but notice in the example below that you can make that signature fully generic :) 
+
+(You do need to specify the correct _number_ of args. If a function has two different forms, like `io:format/1` and `io:format/2`, that's two different functions--you can't import them both at once.)
 
 Several useful functions, including `format`, can be found in [the `io` module](https://www.erlang.org/doc/apps/stdlib/io.html#functions) to help you on printing in almost every hole. 
 
-`io:format` is a printf-style function that takes a format string (check out the documentation for syntax) and a list of args to interpolate. Some format specifiers are broken due to mismatched data types between Gleam and Erlang, but `~p` is useful. 
+`io:format/2` is a printf-style function that takes a format string (check out the documentation for syntax) and a list of args to interpolate. Some format specifiers are broken due to mismatched data types between Gleam and Erlang, but `~p` is useful. 
 ```
 @external(erlang,"io","format")fn f(a:a,b:b)->z
 ```
