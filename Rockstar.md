@@ -1,112 +1,144 @@
-[Rockstar Language Specification](https://github.com/gaborsch/rocky/blob/master/docs/spec.md)
+### Assignment
 
-[Rocky Extensions](https://github.com/gaborsch/rocky/blob/master/docs/spec_ext.md)
+Use the `x=y` statement to assign variable `x` to value `y` (only shown in examples in the [docs](https://codewithrockstar.com/docs/)).
 
-- Replace ` is` with `'s` (removing the leading whitespace)
-- `n's-` is the shortest way to initialize a variable to one.
-  - similarly, a string starting with any of `,+-*/&` can be initialized with `say` to save one byte (`n say*` instead of `n = "*"`)
-- Some operators like `+` take multiple arguments, so you can abuse it like `s+" "i` instead of `s+" "+i`
-- `turn up`/`turn down` to round
-  - To get x remainder y: `t = x/y`, `turn down t`, `x-t*y` is the remainder
-  - Where possible, using `turn up` to get the remainder saves 2 bytes: `t =-x/y`, `turn up t`, `x+t*y` is the remainder
-  - Or to just check for divisibility, you can use `turn up` instead
-- In `rock x with y`, the with is unneeded, `rock x y` works
-- `cut` can split by an int, like `cut "a0b0c"with 0into x`
-- [Steal stuff from Java](https://github.com/gaborsch/rocky/blob/master/docs/native_java.md): `off java,math play BigDecimal`
-- `means` to alias: e.g. you use `taking` a lot to call a function, use `t means taking` and then use `t`
+#### Augmented assignment
+
+`var'sXval` (short for `var is X val`) is the equivalent of other languages' `var X= val`, where `X` is in `+-*/`. While this often doesn't save a byte, it can still be useful, since you can't group expressions with `()` and, in general, it can save over using an auxiliary variable.
+
+### Pronouns
+
+`i` is a pronoun (and **can't be a variable name**!), even though it's [documented obscurely](https://codewithrockstar.com/docs/11-changes-from-v1.html#new-pronouns-you-i-me).
+
+#### Handling ARGV
+
+This is undocumented, but `i`'s initial value is `arguments`. It's shorter to assign another variable to `i` if need be than use `arguments` directly.
+
+### Comparisons
+
+Rockstar has undocumented `<`, `>`, `<=` and `>=` operators, as well as `= ` (`=` + space, `==` in other languages) and `!= ` (also with a space).
+
+### Whitespace
+Usually, statements are separated by a newline (or punctuation within `;.!?`), and blocks are ended by 2 newlines, for example:
+```
+x=1
+for n in 5
+m=n*3
+say m
+
+say x
+```
+Top-level statements do not need newlines between them, and if one ends in `[0-9"]`, it can be attached to the one after it with no whitespace at all:
+```
+x=1y="hello"z=3for n in 5
+m=n*3
+say n
+```
+Blocks with a single statement inside them can be collapsed into a single line, and doing so removes the need for multiple newlines after them:
+```
+for n in 5 say n
+for x in 5 for y in 5 if x>y say x*y
+say "done"
+```
+A single-line block, if at the top level, does not need a trailing whitespace at all:
+```
+for n in 5 say n+1say "done"
+```
+Nested blocks require multiple newlines to close them, for example:
+```
+for n in 5
+if n>2
+for y in 5
+x=n<y
+say n+x
+
+
+
+say "done"
+```
+But you can collapse the block headers onto a single line, so that only 2 newlines are needed to close the block:
+```
+for n in 5 if n>2 for y in 5
+x=n<y
+say n+x
+
+say "done"
+```
+If the code ends after a block, you don't have to close it, no matter how nested the block is.
+
+An odd quirk of `if-else`: Say you want to port this pseudocode to Rockstar:
+```
+n=10
+if n<10 {
+ x=n*2
+ if x>10 { print x }
+} else {
+ y=n*3
+ print y
+}
+```
+You might try to port it like this, but it would fail because the `else` would pair to the inner `if`:
+```
+n=10
+if n<10
+x=n*2
+if x>10 say x
+else
+y=n*3
+say y
+```
+You can fix this by just adding a space before the `else`. No idea why:
+```
+n=10
+if n<10
+x=n*2
+if x>10 say x
+ else
+y=n*3
+say y
+```
+
+### Precedence of `,`
+
+The `,` separator (to form expression lists) can sometimes be used to override precedence and create statements that otherwise wouldn't be possible without intermediate variables. For example, consider
+```rock x "Bar"
+say "Foo"+x at 0+"Baz"
+```
+vs
+```rock x "Bar"
+say "Foo"+x at 0,"Baz"
+```
+The first example tries to query `x` for key `"0Baz"`, since `+` has higher precedence than `at`. The second one doesn't, because `at` doesn't accept expression lists, hence its operand is just `0`, with the `,` belonging to the outside expression.
+
+### Integer Division
+
+You may be able to save a byte on floor division by using a loop (at the cost of probably a lot of speed).
+```
+x=50.y=7.z=x/y.turn down z.say z.
+x=50.y=7.for z in 1+x/y 0.say z.
+```
 
 ### Rounding
 
-- `x+8e15-8e15` to round to the nearest integer
-  - `x+8e15-8e15is x` to check if `x` is an integer
-  - `x/y+8e15-8e15is x/y` to check if `x` is divisible by `y` (see another way in the next section)
-
-### String operators
-
-- `s/1` or `s-0` to cast the string `s` to a number
-  - `s--n` to cast `s` and add `n`
-- `s*n` rounds `n` down before multiplying, i.e. `"a"*2.7` is equal to `"aa"`
-  - `x/y*"a"` is truthy if `x` ≥ `y`
-  - `x/y*"a"y's x*"a"` to check if `x` is divisible by `y` (might be slow)
-- `x+"."is x` is another way to check if `x` is an integer, but is signficantly slower than using rounding
-- `0is "0e"+x` to check if `x` is an integer (might be useful if `x` is a string or if you don't want to repeat `x` twice)
-- `x+"0"is x` to check if `x` is a non-integer number (or 0)
-  - `x+"0"-x` is truthy if `x` is an integer number (except for 0)
-- `""*""` (or `s*s` if `s` is a string) can be used to get the value `mysterious`.
-
-### Array operators
-
+Apart from using the built-in `turn up`, you can round a positive number up by multiplying it with a string and then dividing it by the same string:
 ```
-push x 2,3,4,5
-t = x+6 (t = 2,3,4,5,6)
-t = 1+x (t = 1,2,3,4,5)
-t = x+x (t = 2,3,4,5,2,3,4,5)
-t = x-2 (removes 2nd element: t = 2,3,5)
-```
-Any other arithmetic operation converts the array to its length:
-```
-t = 0-x (t = -4)
-```
-`void` returns an empty array, you can use it to generate an array on the fly:  
-```
-while void+2+3+5+7+11as x
+x=3.1
+x=x*"."/"."
 say x
 ```
+For negative numbers, this will turn the number positive and round it up.
 
-### For each
+### Built-ins
 
-```
-while v
-say pop v
-```
-is one byte shorter than
-```
-while v as x
-say x
-```
+There's not a lot of built-ins, but acquaint yourself *really well* with the few there are. These include operators, mutations, `at`, `rock`/`push` (push value at end), `pop` (pop last element, mis-documented) and `roll` (pop first element). Consider *all* types of arguments to these as well. Some very nifty tricks arise from their clever usage. Some of them are listed here.
 
-### Into
+* To get the length of a string, split it into an array with `cut`, and let the array evaluate to its length.
+  * Alternatively, you can get the length of a string using `str*"."/"."` (using a single character guaranteed not to be in the string for `"."`)
+  * If the string is guaranteed not to have length 1, `cast` can also be used to get the codepoints of its characters instead, should they prove helpful.
+* Since Rockstar doesn't have a (concise) integer division built in, it can be useful to check whether a number is an int. This can be done by checking if its string representation contains a `.`, using `number/"."`.
+* If your program's arguments can be considered as tuples joined with a delimiter, after you `cut` each argument, use `pop`, `roll` and `at` on the resulting array to read them into variables. You can try to make the remaining array be useful in some form (or even get an empty array) by combining these carefully.
+* If you have to pick an arbitrary delimiter, and you don't have a variable assigned to a good string, try to use a 1-digit number, as you won't need to wrap it in `""` within `join` and `cut` statements. In some cases, a 2-digit number, `ok` or `no` could also be better than a string literal.
 
-```
-t = x
-cut t
-```
-is one byte shorter than
-```
-cut x into t
-```
+### Printing `\`
 
-### `it`
-`it` is kinda hard to use. It takes the value of the variable that was most recently assigned to. This can be used in a couple ways, most notably to take the value of `args` at the start of the program (after the hidden boilerplate assigns it).
-
-```
-while args as r
-while it as r
-```
-
-`it` can also be used as a condition in general, even in holes with no input. `it` will just be equivalent to an empty array at the start of the program. 
-
-```
-until it
-...
-_ = cond
-```
-
-Try reusing your existing assignments as the condition, or doing some operation that errors out. This can be combined with using an array as a counter to avoid initialising variables altogether.
-
-```
-while 10-it
-rock i 0
-say i
-```
-
-A final use is checking whether an if statement or while statement executed at all, though this is harder to pull off.
-
-```
-i = 0
-while cond
-k = ...
-
-say it
-```
-
+**`\` now acts like any other character.** [There used to be an issue](https://github.com/RockstarLang/rockstar/issues/373).
