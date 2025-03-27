@@ -1,5 +1,12 @@
 The [Gleam Tour](https://tour.gleam.run/everything/) is helpful.
 
+## `@external`
+
+`@external` can now be used to import any erlang function, which means you can save on printing in every hole:
+```
+@external(erlang,"module_name","function_name")fn f(arg1: arg1_type, arg2: arg2_type) -> return_type
+```
+
 ## `import` golfs
 The order of top-level statements doesn't matter. Hence, if a top-level statement ends in `}`, it shouldn't be the last one (unless all do), otherwise you waste a byte:
 ```
