@@ -53,7 +53,7 @@ The shortest way to split a string on spaces:
 ```scheme
 (read(open-input-string(format"(~a)"x)))
 ```
-This yields a list of numbers and symbols, the latter of which can be converted to strings via `symbol->string`.
+This yields a list of numbers and symbols, the latter of which can be converted to strings via `symbol->string`. If you process the split items in-order, you may instead make use of repeated `read` calls (without `format`). If you need to split on something besides spaces, try using `memq`.
 
 ## Format strings
 `printf` and `format` use [Lisp format directives](https://en.wikipedia.org/wiki/Format_(Common_Lisp)), which are *very* powerful for golfing.
