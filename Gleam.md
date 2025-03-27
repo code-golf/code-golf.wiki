@@ -4,7 +4,7 @@ The [Gleam Tour](https://tour.gleam.run/everything/) is helpful.
 
 `@external` can now be used to import any erlang function, which means you can save on printing in every hole:
 ```
-@external(erlang,"module_name","function_name")fn f(arg1: arg1_type, arg2: arg2_type) -> return_type
+@external(erlang,"io","format")fn f(a:a,b:b)->z
 ```
 
 ## `import` golfs
