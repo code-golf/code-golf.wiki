@@ -12,7 +12,7 @@
 
     Often you can do basic operators directly, eg. `[x[]+1]` to add one to every element of `x`
 - `x[]` "unpacks" `x` to be parsed into a pipeline or outputted - `[1,2,3][]` outputs the elements on separate lines
-- `%` [converts](https://github.com/jqlang/jq/blob/137018d2ae6561a47fe8f118245acd467d7bd88a/src/builtin.c#L380) both operands to 64-bit integers. Fo example, you can use `x%1e9` instead of `x|floor` if `0 ≤ x < 1e9`.
+- `%` [converts](https://github.com/jqlang/jq/blob/137018d2ae6561a47fe8f118245acd467d7bd88a/src/builtin.c#L380) both operands to 64-bit integers. For example, you can use `x%1e9` instead of `x|floor` if `0 ≤ x < 1e9`.
 
 # Short `indices` operator
 
