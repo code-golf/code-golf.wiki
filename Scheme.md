@@ -14,6 +14,7 @@ Many tips from the [Common Lisp](./common-lisp) page also apply to Scheme. Some 
 - Scheme is very picky about sequence typing, while most Common Lisp functions that accept lists can accept any sequence type
 - Scheme and Common Lisp use *nearly* the same format strings (see the dedicated section below)
 - Scheme's parser is generally looser than Common Lisp with regards to whitespace and syntax transformations
+- Scheme allows sharpsign macros to be defined at *any* invocation, while Common Lisp requires them to be defined at their first appearance
 
 ## Looping
 
