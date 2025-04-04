@@ -58,3 +58,4 @@ fn main(){(0..10).fold(1,|k,_|{print!("{k}␊");k*3});}
 * `x as i32 as usize` etc can eat a lot of bytes, so try to use one numeric type for everything?
 * If you need to iterate 10, 100, or a 1000 times but don't care about the iterator variable, `for _ in-1..99` is shorter than `for _ in 0..100{}`
 * `use print as p;` or `use println as p;` is useful if you're using enough `print!`/`println!` statements
+* Macros can be invoked with curly braces `{}` instead of parentheses `()`, and sometimes this lets you omit the semicolon afterwards and save a byte: `print!{"{a}"}a+=1` is valid code.
