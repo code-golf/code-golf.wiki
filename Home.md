@@ -26,11 +26,12 @@ Please aim to contribute tips which are generally applicable, with sufficient de
 * In multiple languages, `~-x` and `-~x` can be used as alternatives to `x-1` and `x+1`. This saves no bytes on its own, but can save a pair of parentheses when used in a larger expression.
 * Try replacing logical operators `&&` and/or `||` with bitwise operators `&` and/or `|`, respectively. There are many cases where it can save a byte for each replacement.
 * Study your language's operator precedence so that you can remove as many parentheses as possible.
+* In some languages, terminating your program by crashing is a valid strategy. Sometimes this is more efficient than exiting normally. However, this won't work if the language writes an error message to stdout.
 
 ## Strategies
 
 * Regular expressions can be extremely powerful tools for string manipulation if your language supports them natively.
-* Arbitrary precision integers, a.k.a. "bigints", can be used like a list of digits in some base, which may prove shorter for certain computations.
+* Arbitrary precision integers, a.k.a. "BigInts", can be used like a list of digits in some base, which may prove shorter for certain computations. Mathematically speaking, a sequence $a_i$ can be held in a BigInt as $\sum_i a_i b^i$. Then, some [generating function](https://en.wikipedia.org/wiki/Generating_function#Ordinary_generating_functions) operations are easily available: addition of two sequences becomes `x+y`, convolution becomes `x*y`, shift becomes `x*b`, etc.
 * Strings can also be used as a list of digits. Sometimes string operations (including regular expressions) are shorter than the equivalent list-of-numbers operations.
 * Condensing two loops into one can be very useful, especially in languages with C-like loops (e.g. Java, PHP). You can look to [primo's PHP post](//codegolf.stackexchange.com/questions/2913/tips-for-golfing-in-php/158096#158096) on this for more information. This trick usually requires some creativity to make sure certain parts of your code only run when you want it to, which can be difficult when trying to only use one loop to save bytes.
 * For looking up data, consider using an array (or string, if possible) indexed by a hash function. For example, if the problem requires the number `x` to map to a certain word, one could use something like `["golf","is","fun"][x*4%5%3]`. Finding the best hash function may require some combination of creativity and "brute force" (i.e., testing lots of stuff and see what works).
