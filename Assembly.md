@@ -1671,7 +1671,7 @@ Functions not listed return all zeroes.
 
 ## Hole-specific tips
 
-See [[Spigot algorithms]] for several mathematical constant holes.
+See [Spigot algorithms](https://code.golf/wiki/spigot-algorithms) for several mathematical constant holes.
 
 ## Special functionality
 
