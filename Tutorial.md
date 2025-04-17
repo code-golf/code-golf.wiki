@@ -2177,7 +2177,7 @@ import sys
 
 Chars 🥇: _124b/58c_
 
-Check out the "Packers" section of the [Python wiki page](https://code.golf/wiki/langs/python) to see how this was generate from the bytes gold.
+Check out the "Packers" section of the [Python wiki page](https://code.golf/wiki/langs/python) to see how this was generated from the bytes gold.
 
 ```Python
 exec(bytes("浩潰瑲猠獹⨊慭⡰牰湩ⱴ≛效汬Ɐ圠牯摬∡⨬慲杮⡥〱崩猫獹愮杲孶㨱⥝‬","u16")[2:])
