@@ -1506,6 +1506,15 @@ ForEach ($arg in $args) {
 
 <details><summary>Python</summary>
 
+<details><summary>65b/65c [Bytes 🥇]</summary>
+
+```Python
+import sys
+*map(print,["Hello, World!",*range(10)]+sys.argv[1:]),
+```
+
+</details>
+
 <details><summary>152b/152c [Sample Code]</summary>
 
 ```Python
