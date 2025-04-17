@@ -623,6 +623,21 @@ Bytes/chars 🥇: _58b/58c_
 ~a~}"*args*)
 ```
 
+Sample code: _176b/176c_
+
+```Common Lisp
+; Printing
+(write-line "Hello, World!")
+; Looping
+(loop for i from 0 to 9
+    do (format t "~d~%" i)
+)
+; Accessing arguments
+(loop for arg in *args*
+    do (write-line arg)
+)
+```
+
 </details>
 
 <details><summary>Crystal</summary>
