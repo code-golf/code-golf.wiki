@@ -1586,6 +1586,16 @@ main(Args) =>
 
 <details><summary>PowerShell</summary>
 
+Bytes/chars 🥇: _26b/26c_
+
+Implicit output makes this one pretty simple. Note that implicit output is disabled on the [Quine hole](https://code.golf/quine) specifically, to keep it more interesting.
+
+```PowerShell
+'Hello, World!'
+0..9
+$args
+```
+
 Sample code: _162b/162c_
 
 ```PowerShell
