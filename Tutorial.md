@@ -1847,7 +1847,23 @@ end
 
 </details>
 
-<details><summary>Rockstar</summary>
+<details><summary>Rockstar 💎</summary>
+
+Bytes/chars 🥇: _55b/55c_
+
+```Rockstar
+say "Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9"for b in i say i
+```
 
 Sample code: _129b/129c_
 
@@ -1937,6 +1953,14 @@ fn main() {
 </details>
 
 <details><summary>Scala</summary>
+
+Placeholder: _71b/71c_ (Feel free to replace)
+
+```Scala
+println("Hello, World!")
+for(i<-0 to 9)println(i)
+args.foreach(println)
+```
 
 Sample code: _127b/127c_
 
