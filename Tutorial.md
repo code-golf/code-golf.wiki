@@ -1683,6 +1683,23 @@ ForEach ($arg in $args) {
 
 <details><summary>Prolog</summary>
 
+Placeholder: _85b/85c_ (Feel free to replace)
+
+```Prolog
+:-write("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+"),prolog_flag(argv,A),maplist(writeln,A).
+```
+
 Sample code: _179b/179c_
 
 ```Prolog
@@ -1738,6 +1755,23 @@ for arg in sys.argv[1:]:
 
 <details><summary>Qore</summary>
 
+Placeholder: _86b/86c_ (Feel free to replace)
+
+```Qore
+print("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+");foreach string a in(ARGV)printf("%s\n",a);
+```
+
 Sample code: _171b/171c_
 
 ```Qore
@@ -1756,6 +1790,13 @@ foreach string arg in (ARGV)
 </details>
 
 <details><summary>R</summary>
+
+Bytes/chars 🥈: _47b/47c_ (Feel free to replace)
+
+```R
+cat("Hello, World!",0:9,commandArgs(1),sep="
+")
+```
 
 Sample code: _158b/158c_
 
@@ -1790,6 +1831,13 @@ The `x` can be any undefined variable name. It causes an error, which prevents t
 
 <details><summary>Raku</summary>
 
+Placeholder: _39b/39c_ (Feel free to replace)
+
+```
+say join '
+','Hello, World!',^10,@*ARGS
+```
+
 Sample code: _96b/96c_
 
 ```Raku
@@ -1806,6 +1854,12 @@ say 'Hello, World!';
 </details>
 
 <details><summary>Rebol</summary>
+
+Bytes/chars 🥈: _78b/78c_ (Feel free to replace)
+
+```Rebol
+print"Hello, World!"for i 0 9 1[print i]foreach a system/options/args[print a]
+```
 
 Sample code: _144b/144c_
 
@@ -1827,6 +1881,18 @@ foreach arg system/options/args [
 </details>
 
 <details><summary>Rexx</summary>
+
+Bytes/chars 🥉: _71b/71c_ (Feel free to replace)
+
+```Rexx
+say"Hello, World!"
+do i=0 to 9
+say i
+end
+do i=1 to arg()
+say arg(i)
+end
+```
 
 Sample code: _132b/132c_
 
