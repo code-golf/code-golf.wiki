@@ -40,7 +40,7 @@ Please aim to contribute tips which are generally applicable, with sufficient de
 ## Good introductory holes
 
 Although the difficulty can vary a lot by language, these are some holes that are often a good starting place to build your skills. Don't be frustrated if you can't reach 1st place, though; even simple holes can have devious tricks that require experience to find.
-* The [Tutorial](//code.golf/tutorial) provides practice with printing, looping, and accessing arguments.
+* The [Tutorial](//code.golf/tutorial) provides practice with printing, looping, and accessing arguments. You can check your work against (some of) the top solutions [here](//code.golf/wiki/tutorial).
 * [Fibonacci](//code.golf/fibonacci), [Niven Numbers](//code.golf/niven-numbers), and [Leap Years](//code.golf/leap-years) are easier numerical sequences.
 * [Fizz Buzz](//code.golf/fizz-buzz) has some simple math and string operations.
 * The [most tied golds](//code.golf/rankings/misc/most-tied-golds) page contains holes with easier solutions, or solutions that are spoiled elsewhere on the internet. (Note that code.golf asks you don't share or spoil your solutions--this is a competitive golfing site).
