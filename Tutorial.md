@@ -1152,6 +1152,21 @@ Alternate 59b/59c which skips the first argument in a cleverer way, but ends up 
 (|(map print["Hello, World!";(range 10)$1;$&]);(dyn :args))
 ```
 
+Sample code: _146b/146c_
+
+```Janet
+# Printing
+(print "Hello, World!")
+
+# Looping
+(for i 0 10
+  (print i))
+
+# Accessing arguments
+(each arg (tuple/slice (dyn :args) 1)
+  (print arg))
+```
+
 </details>
 
 <details><summary>Java</summary>
