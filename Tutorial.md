@@ -2600,15 +2600,15 @@ foreach (arg in vargv)
 
 </details>
 
-<details><summary>🏅 Stax</summary>
+<details><summary>🥇 Stax</summary>
 
-Bytes 🏅: _17b/17c_
+Bytes 🥇: _17b/17c_
 
 ```Stax
 ArrE`jaH1"jS3!`Lm
 ```
 
-Chars 🏅: _37b/15c_
+Chars 🥇: _37b/15c_
 
 Written in [PackedStax](https://github.com/tomtheisen/stax/blob/master/docs/packed.md), which can be easily generated using the [online interpreter](https://staxlang.xyz).
 
