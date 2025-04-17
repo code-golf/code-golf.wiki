@@ -431,6 +431,11 @@ int main(int argc, char* argv[]) {
 
 <details><summary>Civet</summary>
 
+Bytes 🥇: _63b_
+```
+(["Hello, World!"]++[0..9]++process.argv[>1]).map console.log .
+```
+
 Sample code: _158b/158c_
 
 ```Civet
