@@ -357,17 +357,14 @@ Next
 
 </details>
 
-<details><summary>Befunge</summary>
+<details><summary>🥇 Befunge</summary>
 
-Bytes/chars 🥈: _65/65c_ (Feel free to replace)
+Bytes/chars 🥇: _40/40c_
 
 ```Befunge
-<v0,a,kc"Hello, World!"
->v
-|>:.a,1+:9`!
-$
-v<     ,a<
->#@~:0`!#^_,
+a_v,kd"Hello, World!"
+kv>.a,1+::9`
+>#@~,
 ```
 
 Sample code: _178b/178c_
