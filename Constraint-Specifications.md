@@ -21,6 +21,11 @@ Each argument is a Unicode arrow pointing in 1 of 8 directions, or in no directi
 - 1 run consisting of [1..3] of each of the 30 arrows, resulting in an argc anywhere in [30..90].
 - 4 runs where each contains only arrows pointing towards one of the 4 quadrants of the xy-plane. For example, a run with only these arrows `←⇐⇦↙↲⇙↓⇓⇩` for the negative-negative quadrant. 2 of these runs will have 3 of each arrow (argc = 27), the other 2 will have 4 of each arrow (argc = 36).
 
+## [Billiards](https://code.golf/billiards)
+`argc = 64`
+
+Each argument is 2 space separated integers, `w` and `h`. There are 164 possible unique arguments, consisting of all combinations of `w` in [1..8] and `h` in [1..20], plus `5 25`, `10 5`, `10 15`, and `10 25`.
+
 ## [brainfuck](https://code.golf/brainfuck)
 `argc = 12`
 
@@ -29,6 +34,12 @@ Each argument is a program in the brainfuck programming language which outputs a
 - Does not contain the brainfuck "read input" command (`,`)
 - Uses at most 27 memory cells left of the initial pointer location
 - Has length in [46..205]
+- Outputs a line of text containing only the following characters: 
+```
+ #3456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz
+```
+
+## [Card Number Validation](https://code.golf/card-number-validation)
 
 ## [CSS Colors](https://code.golf/css-colors)
 `argc = 148`
