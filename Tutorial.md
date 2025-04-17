@@ -2600,12 +2600,20 @@ foreach (arg in vargv)
 
 </details>
 
-<details><summary>Stax</summary>
+<details><summary>🏅 Stax</summary>
 
-Placeholder: _26b/26c_ (Feel free to replace)
+Bytes 🏅: _17b/17c_
 
 ```Stax
-"Hello, World!"P0P9R{P}FLm
+ArrE`jaH1"jS3!`Lm
+```
+
+Chars 🏅: _37b/15c_
+
+Written in [PackedStax](https://github.com/tomtheisen/stax/blob/master/docs/packed.md), which can be easily generated using the [online interpreter](https://staxlang.xyz).
+
+```Stax
+Ç¿∟↔ä♦Tδα₧▄↨♪▓ä
 ```
 
 Sample code: _76b/76c_
