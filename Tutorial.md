@@ -550,11 +550,11 @@ foreach (String arg in args)
 
 <details><summary>C++</summary>
 
-Placeholder: _115b/115c_ (Feel free to replace)
+Placeholder: _100b/100c_ (Feel free to replace)
 
 ```C++
-#include <ios>
-int main(int a,char**b){puts("Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9");for(a=0;;)puts(b[++a]);}
+#include<ios>
+int main(int c,char**v){c=47;for(puts("Hello, World!");;)puts(c++>56?*++v:(char*)&c);}
 ```
 
 Sample code: _410b/410c_
