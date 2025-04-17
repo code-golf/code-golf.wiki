@@ -82,7 +82,7 @@ Each argument is one of the following strings representing a chess game. Four of
 The fifth possibility is a string of the form
 - "a/b/c/d/e/f/g/h w - - 0 50"
 
-where a..h are form a permutation of ["2k1N3", "7r", "8", "2B5", "3rb3", "4n3", "1R6", "4K3"].
+where a..h form a permutation of ["2k1N3", "7r", "8", "2B5", "3rb3", "4n3", "1R6", "4K3"].
 
 ## [Fractions](https://code.golf/fractions)
 `argc = 128`
@@ -90,10 +90,51 @@ where a..h are form a permutation of ["2k1N3", "7r", "8", "2B5", "3rb3", "4n3", 
 Each argument is a fraction in form `num/denom`, where `num` is in [0..250] and `denom` is in [1..250].
 
 ## [Game of Life](https://code.golf/game-of-life)
-(TO-DO)
+`argc = 1`
+
+The input is a 32 x 32 grid of `.`s and `#`, of the following form, where a `?` represents a random choice of either character: (Note that the outer perimeter consists only of `.`'s.
+
+```
+................................
+..##.#####..###......#.##??????.
+.#......#.###..#.###..#.#??????.
+.....#..######.#..##.##.#??????.
+.#......#.###..#.###..#.#??????.
+.####.##......#.##..#..#.??????.
+.#......#.###..#.###..#.#??????.
+.....#..######.#..##.##.#??????.
+....##...###.#.##.#####..??????.
+.##...#.#..##.##.#.#....#?????#.
+..######.#...##.#...##.#.?????#.
+.####.##......#.##..#..#.?????#.
+.##.#.#....#..####.##....??????.
+.#.#...##.#.#....##...###??????.
+..######.#...##.#...##.#.??????.
+.####.##......#.##..#..#.??????.
+.#.##..#..#.....###.#.##.??????.
+..##.#####..###......#.##??????.
+.#......#.###..#.###..#.#??????.
+.##..#..#.#.#.##...######??????.
+..###..#.###.#...##.#...#??????.
+..#.#....##..#.#.####..##??????.
+..###..#.###...#..####.##??????.
+.#.#.####..#######.#..##.??????.
+..###..#.###.#...##.#...#??????.
+..#.#....##..#.#.####..##??????.
+....#.#..#...#.#####...#.??????.
+..##...########..#..#.#.#??????.
+.#...##.#...#.###..#.###.??????.
+.??????????????????????????????.
+.??????????????????????###?????.
+................................
+```
 
 ## [Hexdump](https://code.golf/hexdump)
-(TO-DO)
+`argc = 7`
+
+The arguments are a random shuffling of the [7 fixed test cases](https://github.com/code-golf/code-golf/blob/master/hole/fixed-tests/hexdump.txt).
+
+
 
 ## [Intersection](https://code.golf/intersection)
 `argc in [107..276]`
@@ -115,7 +156,9 @@ Each argument is 10 numerical digits and 3 dashes, arranged in any of the follow
 - 0-0000000-0-
 
 ## [Jacobi Symbol](https://code.golf/jacobi-symbol)
-(TODO)
+`argc = 98`
+
+Each argument consists of 2 space-separated integers, `a` and `n`. `a` is in [0..(1<<53)] and `b` is in [1..(1<<53)] 
 
 ## [Levenshtein Distance](https://code.golf/levenshtein-distance)
 `argc = 20`
