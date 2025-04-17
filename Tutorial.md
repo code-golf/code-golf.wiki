@@ -1994,6 +1994,14 @@ Sample code: _207b/207c_
 
 <details><summary>sed</summary>
 
+Placeholder: _45b/45c_
+
+(Feel free to replace)
+
+```sed
+1iHello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9
+```
+
 Sample code: _330b/330c_
 
 ```sed
@@ -2044,6 +2052,16 @@ SELECT'Hello, World!
 
 <details><summary>Squirrel</summary>
 
+Placeholder: _96b/96c_
+
+(Feel free to replace)
+
+```Squirrel
+print("Hello, World!\n")
+for(local i=0;i<10;)printf("%d\n",i++)
+foreach(a in vargv)print(a+"\n")
+```
+
 Sample code: _173b/173c_
 
 ```Squirrel
@@ -2063,6 +2081,14 @@ foreach (arg in vargv)
 
 <details><summary>Stax</summary>
 
+Placeholder: _26b/26c_
+
+(Feel free to replace)
+
+```Stax
+"Hello, World!"P0P9R{P}FLm
+```
+
 Sample code: _76b/76c_
 
 ```Stax
@@ -2079,6 +2105,14 @@ Lm
 </details>
 
 <details><summary>Swift</summary>
+
+Bytes/chars 🥈: _88b/88c_
+
+```Swift
+print("Hello, World!")
+(0...9).map{print($0)}
+CommandLine.arguments[1...].map{print($0)}
+```
 
 Sample code: _160b/160c_
 
@@ -2127,6 +2161,35 @@ foreach arg $argv {
 </details>
 
 <details><summary>TeX</summary>
+
+Bytes/chars 🥈: _98b/98c_
+
+```TeX
+Hello, World!
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+\newcount~\def\M{\ifnum~<100
+
+\argv~\advance~1\M\fi}\M
+```
 
 Sample code: _218b/218c_
 
