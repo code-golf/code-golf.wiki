@@ -1550,19 +1550,13 @@ for (arg in commandArgs(TRUE)) {
 
 <details><summary>Racket</summary>
 
-Sample code: _167b/167c_
+Bytes/chars 🥇: _72b/72c_
 
 ```Racket
-; Printing
-(displayln "Hello, World!")
-
-; Looping
-(for-each println (range 10))
-
-; Accessing arguments
-(for ([arg (current-command-line-arguments)])
-  (displayln arg))
+(command-line #:args a(map displayln`("Hello, World!",@(range 10),@a))x)
 ```
+
+The `x` can be any undefined variable name. It causes an error, which prevents the implicit output of the `map` result.
 
 </details>
 
