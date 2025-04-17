@@ -2784,27 +2784,15 @@ for arg in os.args[1..] {
 
 </details>
 
-<details><summary>VimL</summary>
+<details><summary>🥇 VimL</summary>
 
-Placeholder: _61b/61c_ (Feel free to replace)
+Bytes/chars 🥇: _37b/37c_ (Feel free to replace)
 
 ```VimL
 i
 Hello, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9
 .
-for@0in args
-pu
-endfo
+pu=range(10)+args
 w
 ```
 
