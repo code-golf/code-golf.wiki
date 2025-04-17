@@ -872,23 +872,12 @@ void main(string[] argv) {
 
 </details>
 
-<details><summary>Dart</summary>
+<details><summary>🥇 Dart</summary>
 
-Placeholder: _72b/72c_ (Feel free to replace)
+Bytes/chars 🥇: _65b/65c_
 
 ```Dart
-main(v,i){print("""Hello, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-"""+v.join("\n"));}
+main(a,b){for(b=-2;;)print(++b<0?"Hello, World!":9<b?a[b-10]:b);}
 ```
 
 Sample code: _211b/211c_
