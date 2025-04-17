@@ -628,10 +628,12 @@ Sample code: _176b/176c_
 ```Common Lisp
 ; Printing
 (write-line "Hello, World!")
+
 ; Looping
 (loop for i from 0 to 9
     do (format t "~d~%" i)
 )
+
 ; Accessing arguments
 (loop for arg in *args*
     do (write-line arg)
@@ -1841,6 +1843,19 @@ Bytes/chars 🥇: _63b/63c_
 ```Scheme
 (printf"Hello, World!~@{~{
 ~a~}~}"(iota 10)(cdr(command-line)))
+```
+
+Sample code: _207b/207c_
+
+```Scheme
+; Printing
+(printf "~a~n" "Hello, World!")
+
+; Looping
+(for-each (lambda (i) (display i) (newline)) (iota 10))
+
+; Accessing arguments
+(for-each (lambda (arg) (display arg) (newline)) (command-line-arguments))
 ```
 
 </details>
