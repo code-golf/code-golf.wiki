@@ -67,10 +67,10 @@ Sample code: _77b/65c_
 
 <details><summary>ALGOL 68</summary>
 
-Placeholder: _112b/112c_ (Feel free to replace)
+Placeholder: _106b/106c_ (Feel free to replace)
 
 ```ALGOL 68
-printf($"Hello, World!"l$);FORiFROM0TO9DOprintf(($g(0)l$,i))OD;FORiFROM2TOa68gargcDOprintf(($gl$,a68gargv(i)))OD
+printf($"Hello, World!"l$);FORiFROM0TO9DOprintf(($g(0)l$,i))OD;FORiFROM2TO99DOprintf(($gl$,a68gargv(i)))OD
 ```
 
 Sample code: _193b/193c_
