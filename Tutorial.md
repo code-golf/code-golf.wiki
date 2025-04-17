@@ -1442,7 +1442,7 @@ Sample code: _179b/179c_
 
 <details><summary>Python</summary>
 
-Bytes 🥇 _65b/65c_
+Bytes 🥇: _65b/65c_
 
 ```Python
 import sys
