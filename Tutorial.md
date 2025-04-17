@@ -2502,7 +2502,7 @@ Sample code: _207b/207c_
 
 <details><summary>(*) sed</summary>
 
-Bytes/chars (\*): _44b/44c_ (Feel free to replace)
+Bytes/chars (\*): _44b/44c_
 
 ```sed
 1s/^/Hello, World!0123456789/
