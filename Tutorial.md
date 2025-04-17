@@ -2239,13 +2239,12 @@ foreach string arg in (ARGV)
 
 </details>
 
-<details><summary>R</summary>
+<details><summary>🥇 R</summary>
 
-Bytes/chars 🥈: _47b/47c_ (Feel free to replace)
+Bytes/chars 🥇: _46b/46c_
 
 ```R
-cat("Hello, World!",0:9,commandArgs(1),sep="
-")
+write(c("Hello, World!",0:9,commandArgs(T)),1)
 ```
 
 Sample code: _158b/158c_
