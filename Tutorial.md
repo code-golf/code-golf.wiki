@@ -2253,6 +2253,14 @@ for (a in Process.arguments) System.print(a)
 
 <details><summary>Zig</summary>
 
+Bytes/chars 🥉: _181b/181c_
+
+(Feel free to replace)
+
+```
+const s=@import("std");pub fn main()void{for(s.os.argv[1..],1..)|a,b|_=&s.io.getStdOut().writer().print("{s}{s}\n",.{"Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n"[0..1/b*34],a});}
+```
+
 Sample code: _343b/343c_
 
 ```Zig
