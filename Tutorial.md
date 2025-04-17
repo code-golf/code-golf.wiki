@@ -1589,6 +1589,14 @@ echo each 2}.ARGV
 
 <details><summary>Janet</summary>
 
+Bytes/chars 🥇: _58b/58c_
+
+Compare to the more straightforward 59b/59c solution below. Instead of dropping the first argument, we can replace it with 9. That allows us to use `(range 9)` instead of `(range 10)`, saving one byte.
+
+```Janet
+(map print["Hello, World!";(range 9);(put(dyn :args)0 9)])
+```
+
 Bytes/chars 🥈: _59b/59c_
 
 ```Janet
