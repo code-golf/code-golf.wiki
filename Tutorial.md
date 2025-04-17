@@ -2679,35 +2679,13 @@ foreach arg $argv {
 
 </details>
 
-<details><summary>TeX</summary>
+<details><summary>🥇 TeX</summary>
 
-Bytes/chars 🥈: _98b/98c_
+Bytes/chars 🥇: _80b/80c_
 
 ```TeX
-Hello, World!
-
-0
-
-1
-
-2
-
-3
-
-4
-
-5
-
-6
-
-7
-
-8
-
-9
-\newcount~\def\M{\ifnum~<100
-
-\argv~\advance~1\M\fi}\M
+\let\eject
+Hello, World!0123456789\count0 0\def~{\argv{\count0}~ }~
 ```
 
 Sample code: _218b/218c_
