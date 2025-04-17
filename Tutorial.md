@@ -714,10 +714,10 @@ end-program.
 
 <details><summary>Coconut</summary>
 
-Placeholder: _56b/56c_ (Feel free to replace)
+Placeholder: _54b/54c_
 
 ```Coconut
-*map(print,['Hello, World!',*range 10,]+os.sys.argv[1:])
+*print`map`['Hello, World!',*range 10]+os.sys.argv[1:]
 ```
 
 Sample code: _158b/158c_
