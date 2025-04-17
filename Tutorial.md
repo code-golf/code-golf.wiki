@@ -2732,7 +2732,7 @@ Hello, World!
 
 </details>
 
-<details><summary>Uiua</summary>
+<details><summary>Uiua 💎</summary>
 
 Bytes/chars 🥇: _39b/31c_
 
