@@ -2526,13 +2526,16 @@ Sample code: _207b/207c_
 
 </details>
 
-<details><summary>sed</summary>
+<details><summary>(\*) sed</summary>
 
-Placeholder: _45b/45c_ (Feel free to replace)
+Bytes/chars (\*): _44b/44c_ (Feel free to replace)
 
 ```sed
-1iHello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9
+1s/^/Hello, World!0123456789/
+s/[!0-9]/&\n/g
 ```
+
+(\*): This is the shortest solution with 100% pass rate so far, but it's not 🥇.
 
 Sample code: _330b/330c_
 
