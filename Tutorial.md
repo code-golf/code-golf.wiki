@@ -431,12 +431,12 @@ with 65536 cells; and cells are 8 bit with wrapping;
 
 <details><summary>C</summary>
 
-Placeholder: _78b/78c_
+Placeholder: _77b/77c_
 
 (Feel free to replace)
 
 ```C
-main(c,v)char**v;{for(puts("Hello, World!
+main(c,v)long*v;{for(puts("Hello, World!
 0
 1
 2
