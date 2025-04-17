@@ -659,6 +659,15 @@ Sample code: _176b/176c_
 
 <details><summary>Crystal</summary>
 
+Bytes/chars 🥇: 43b/43c
+
+Although Crystal is similar to Ruby in many ways, one significant difference is the behavior of `puts`, which unlike in Ruby, does not automatically flatten its arguments and separate them by newlines.
+
+```Crystal
+puts ["Hello, World!",*0..9,*ARGV].join "
+"
+```
+
 Sample code: _135b/135c_
 
 ```Crystal
