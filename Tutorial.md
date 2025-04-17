@@ -522,7 +522,7 @@ int main(int argc, char* argv[]) {
 
 </details>
 
-<details><summary>Civet 💎B</summary>
+<details><summary>Civet 💎 (Bytes only)</summary>
 
 Bytes 🥇: _63b_
 ```
