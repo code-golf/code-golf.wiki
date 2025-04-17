@@ -419,20 +419,10 @@ with 65536 cells; and cells are 8 bit with wrapping;
 
 <details><summary>C</summary>
 
-Placeholder: _74b/74c_ (Feel free to replace)
+Placeholder: _72b/72c_ (Feel free to replace)
 
 ```C
-main(c,v)long*v;{for(*v="Hello, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9";;)puts(*v++);}
+i=47;main(c,v)long*v;{for(puts("Hello, World!");;)puts(i++>56?*++v:&i);}
 ```
 
 Sample code: _276b/276c_
