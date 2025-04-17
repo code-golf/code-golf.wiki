@@ -296,16 +296,12 @@ BEGIN {
 
 </details>
 
-<details><summary>Bash</summary>
+<details><summary>🥇 Bash</summary>
 
-Placeholder: _65b/65c_ (Feel free to replace)
+Bytes/chars 🥇: _35b/35c_
 
 ```Bash
-echo Hello, World!
-eval i={0..9}';echo $i;'
-for a;do
-echo $a
-done
+history -p Hello,\ World! {0..9} $@
 ```
 
 Sample code: _133b/133c_
