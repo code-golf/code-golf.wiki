@@ -713,10 +713,10 @@ end-program.
 
 <details><summary>Coconut</summary>
 
-Bytes/chars 🥉: _54b/54c_
+Bytes/chars 🏅: _53b/53c_
 
 ```Coconut
-*print`map`['Hello, World!',*range 10]+os.sys.argv[1:]
+*print`map`['Hello, World!';range 10]+os.sys.argv[1:]
 ```
 
 Sample code: _158b/158c_
