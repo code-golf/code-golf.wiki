@@ -2631,14 +2631,12 @@ Lm
 
 </details>
 
-<details><summary>Swift</summary>
+<details><summary>🥇 Swift</summary>
 
-Bytes/chars 🥈: _88b/88c_
+Bytes/chars 🥇: _88b/88c_
 
 ```Swift
-print("Hello, World!")
-(0...9).map{print($0)}
-CommandLine.arguments[1...].map{print($0)}
+(["Hello, World!"]+(0...9).map{"\($0)"}+CommandLine.arguments[1...]).map{print($0)}
 ```
 
 Sample code: _160b/160c_
