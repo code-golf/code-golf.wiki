@@ -469,19 +469,10 @@ eaN*
 
 <details><summary>Clojure</summary>
 
-Sample code: _151b/151c_
+Bytes/chars 🥇: _65b/65c_
 
 ```Clojure
-; Printing
-(println "Hello, World!")
-
-; Looping
-(dotimes [i 10]
-  (println i))
-
-; Accessing arguments
-(doseq [arg *command-line-args*]
-  (println arg))
+(mapv println`("Hello, World!"~@(range 10)~@*command-line-args*))
 ```
 
 </details>
@@ -563,21 +554,21 @@ for arg in process.argv[2..]
 
 <details><summary>Common Lisp</summary>
 
-Sample code: _176b/176c_
+Bytes/chars 🥇: _58b/58c_
 
 ```Common Lisp
-; Printing
-(write-line "Hello, World!")
-
-; Looping
-(loop for i from 0 to 9
-    do (format t "~d~%" i)
-)
-
-; Accessing arguments
-(loop for arg in *args*
-    do (write-line arg)
-)
+(format t"Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9~{
+~a~}"*args*)
 ```
 
 </details>
@@ -1111,19 +1102,16 @@ echo each 2}.ARGV
 
 <details><summary>Janet</summary>
 
-Sample code: _146b/146c_
+Bytes/chars 🥇: _59b/59c_
 
 ```Janet
-# Printing
-(print "Hello, World!")
+(map print["Hello, World!";(range 10);(drop 1(dyn :args))])
+```
 
-# Looping
-(for i 0 10
-  (print i))
+Alternate 59b/59c which skips the first argument in a cleverer way, but ends up being the same length:
 
-# Accessing arguments
-(each arg (tuple/slice (dyn :args) 1)
-  (print arg))
+```Janet
+(|(map print["Hello, World!";(range 10)$1;$&]);(dyn :args))
 ```
 
 </details>
@@ -1722,17 +1710,11 @@ args.foreach(println)
 
 <details><summary>Scheme</summary>
 
-Sample code: _207b/207c_
+Bytes/chars 🥇: _63b/63c_
 
 ```Scheme
-; Printing
-(printf "~a~n" "Hello, World!")
-
-; Looping
-(for-each (lambda (i) (display i) (newline)) (iota 10))
-
-; Accessing arguments
-(for-each (lambda (arg) (display arg) (newline)) (command-line-arguments))
+(printf"Hello, World!~@{~{
+~a~}~}"(iota 10)(cdr(command-line)))
 ```
 
 </details>
