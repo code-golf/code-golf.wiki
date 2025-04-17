@@ -97,6 +97,13 @@ OD
 
 <details><summary>APL</summary>
 
+Bytes/Chars 🥇: _59b/42c_
+
+```APL
+2401⌶1
+⎕←¨'Hello, World!'0,(⍳9),1↓⍎8⊃⎕NL-3
+```
+
 Sample code: _141b/109c_
 
 ```APL
