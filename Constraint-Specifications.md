@@ -40,6 +40,9 @@ Each argument is a program in the brainfuck programming language which outputs a
 ```
 
 ## [Card Number Validation](https://code.golf/card-number-validation)
+`argc = 106`
+
+Each argument contains 16 numerical digits in the format `0000 0000 0000 0000`.
 
 ## [CSS Colors](https://code.golf/css-colors)
 `argc = 148`
@@ -47,10 +50,20 @@ Each argument is a program in the brainfuck programming language which outputs a
 Each argument is the name of a color. The arguments form a full permutation of the 148 possible CSS color names.
 
 ## [Day of Week](https://code.golf/day-of-week)
-(TO-DO)
+`argc = 687`
+
+Each argument represents a date between 1583-01-01 and 9999-12-31 in `YYYY-MM-DD` format. Specifically, each year in [1583..2082] and in [9901..9999] is represented, plus each year in that range which begins a century. Every weekday is guaranteed to be represented at least once.
 
 ## [DFA Simulator](https://code.golf/dfa-simulator)
-(TO-DO)
+`argc = 121`
+
+Each argument represents a DFA as a table with alphabet characters as columns and states as rows, followed by an input to the DFA surrounded by quotes.
+
+Each DFA has between [1..8] states. Exactly one state will be marked as the start state by a preceding `>`. 0 or more states will be marked as accept states by a leading `F`, and there is guaranteed to be an argument with no accept states.
+
+Each DFA has [1..26] alphabet characters.
+
+Each input string has [0..51] characters.
 
 ## [Emojify](https://code.golf/emojify)
 `argc in [12, 13, 25]`
