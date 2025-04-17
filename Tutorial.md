@@ -263,12 +263,12 @@ syscall
 
 </details>
 
-<details><summary>AWK</summary>
+<details><summary>🥇 AWK</summary>
 
-Placeholder: _51b/51c_ (Feel free to replace)
+Bytes/chars 🥇: _43b/43c_
 
 ```AWK
-BEGIN{for(print"Hello, World!";i<10;)print i++}{}$0
+{for(;i<11;)print i++?i-2:"Hello, World!"}1
 ```
 
 Sample code: _439b/439c_
