@@ -4,9 +4,7 @@ Languages where the current best-known solution is visible on the wiki are marke
 
 <details><summary>><></summary>
 
-Placeholder: _53b/53c_
-
-(Feel free to replace)
+Placeholder: _53b/53c_ (Feel free to replace)
 
 ```><>
 </a'!dlroW ,olleH'
@@ -70,9 +68,7 @@ Sample code: _77b/65c_
 
 <details><summary>ALGOL 68</summary>
 
-Placeholder: _112b/112c_
-
-(Feel free to replace)
+Placeholder: _112b/112c_ (Feel free to replace)
 
 ```ALGOL 68
 printf($"Hello, World!"l$);FORiFROM0TO9DOprintf(($g(0)l$,i))OD;FORiFROM2TOa68gargcDOprintf(($gl$,a68gargv(i)))OD
@@ -124,9 +120,7 @@ Sample code: _141b/109c_
 
 <details><summary>Arturo</summary>
 
-Placeholder: _61b/61c_
-
-(Feel free to replace)
+Placeholder: _61b/61c_ (Feel free to replace)
 
 ```Arturo
 print"Hello, World!"
@@ -225,9 +219,7 @@ syscall
 
 <details><summary>AWK</summary>
 
-Placeholder: _51b/51c_
-
-(Feel free to replace)
+Placeholder: _51b/51c_ (Feel free to replace)
 
 ```AWK
 BEGIN{for(print"Hello, World!";i<10;)print i++}{}$0
@@ -260,9 +252,7 @@ BEGIN {
 
 <details><summary>Bash</summary>
 
-Placeholder: _65b/65c_
-
-(Feel free to replace)
+Placeholder: _65b/65c_ (Feel free to replace)
 
 ```Bash
 echo Hello, World!
@@ -293,9 +283,7 @@ done
 
 <details><summary>BASIC</summary>
 
-Placeholder: _80b/80c_
-
-(Feel free to replace)
+Placeholder: _80b/80c_ (Feel free to replace)
 
 ```BASIC
 #lang"qb
@@ -431,9 +419,7 @@ with 65536 cells; and cells are 8 bit with wrapping;
 
 <details><summary>C</summary>
 
-Placeholder: _74b/74c_
-
-(Feel free to replace)
+Placeholder: _74b/74c_ (Feel free to replace)
 
 ```C
 main(c,v)long*v;{for(*v="Hello, World!
@@ -1994,9 +1980,7 @@ Sample code: _207b/207c_
 
 <details><summary>sed</summary>
 
-Placeholder: _45b/45c_
-
-(Feel free to replace)
+Placeholder: _45b/45c_ (Feel free to replace)
 
 ```sed
 1iHello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9
@@ -2052,9 +2036,7 @@ SELECT'Hello, World!
 
 <details><summary>Squirrel</summary>
 
-Placeholder: _96b/96c_
-
-(Feel free to replace)
+Placeholder: _96b/96c_ (Feel free to replace)
 
 ```Squirrel
 print("Hello, World!\n")
@@ -2081,9 +2063,7 @@ foreach (arg in vargv)
 
 <details><summary>Stax</summary>
 
-Placeholder: _26b/26c_
-
-(Feel free to replace)
+Placeholder: _26b/26c_ (Feel free to replace)
 
 ```Stax
 "Hello, World!"P0P9R{P}FLm
@@ -2216,7 +2196,7 @@ Hello, World!
 
 <details><summary>Uiua</summary>
 
-Bytes/chars 🥈: _40b/32c_
+Bytes/chars 🥈: _40b/32c_ (Feel free to replace)
 
 ```Uiua
 &p"Hello, World!"
@@ -2240,7 +2220,7 @@ Sample code: _88b/80c_
 
 <details><summary>V</summary>
 
-Bytes/chars 🥈: _76b/76c_
+Bytes/chars 🥈: _76b/76c_ (Feel free to replace)
 
 ```
 import os
@@ -2282,9 +2262,7 @@ for arg in os.args[1..] {
 
 <details><summary>VimL</summary>
 
-Placeholder: _61b/61c_
-
-(Feel free to replace)
+Placeholder: _61b/61c_ (Feel free to replace)
 
 ```VimL
 i
@@ -2332,9 +2310,7 @@ w
 
 <details><summary>Vyxal</summary>
 
-Placeholder: _27b/27c_
-
-(Feel free to replace)
+Placeholder: _27b/27c_ (Feel free to replace)
 
 ```Vyxal
 "Hello, World!",0,9(n,}#?(,
@@ -2383,9 +2359,7 @@ for (a in Process.arguments) System.print(a)
 
 <details><summary>Zig</summary>
 
-Bytes/chars 🥉: _181b/181c_
-
-(Feel free to replace)
+Bytes/chars 🥉: _181b/181c_ (Feel free to replace)
 
 ```
 const s=@import("std");pub fn main()void{for(s.os.argv[1..],1..)|a,b|_=&s.io.getStdOut().writer().print("{s}{s}\n",.{"Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n"[0..1/b*34],a});}
