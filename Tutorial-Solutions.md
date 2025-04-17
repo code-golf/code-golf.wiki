@@ -2,7 +2,7 @@ Its preferred that golfers don't publicly post full solutions to most holes on t
 
 <details><summary>05AB1E</summary>
 
-<details><summary>77 bytes (sample solution)</summary>
+<details><summary>77b/65c [Sample Code]</summary>
 
 ```05AB1E
 "Printing"
@@ -20,7 +20,7 @@ Its preferred that golfers don't publicly post full solutions to most holes on t
 
 <details><summary>><></summary>
 
-<details><summary>286 bytes (sample solution)</summary>
+<details><summary>286b/286c [Sample Code]</summary>
 
 ```><>
 \ printing
@@ -46,7 +46,7 @@ x is a no-op.
 
 <details><summary>ALGOL 68</summary>
 
-<details><summary>193 bytes (sample solution)</summary>
+<details><summary>193b/193c [Sample Code]</summary>
 
 ```ALGOL 68
 # Printing #
@@ -68,7 +68,7 @@ OD
 
 <details><summary>APL</summary>
 
-<details><summary>141 bytes (sample solution)</summary>
+<details><summary>141b/109c [Sample Code]</summary>
 
 ```APL
 ⍝ Printing
@@ -87,7 +87,7 @@ OD
 
 <details><summary>Arturo</summary>
 
-<details><summary>123 bytes (sample solution)</summary>
+<details><summary>123b/123c [Sample Code]</summary>
 
 ```Arturo
 ; Printing
@@ -108,7 +108,7 @@ loop arg [a] [
 
 <details><summary>Assembly</summary>
 
-<details><summary>815 bytes (sample solution)</summary>
+<details><summary>123b [Sample Code]</summary>
 
 ```Assembly
 SYS_WRITE = 1
@@ -180,7 +180,7 @@ syscall
 
 <details><summary>AWK</summary>
 
-<details><summary>439 bytes (sample solution)</summary>
+<details><summary>439b/439c [Sample Code]</summary>
 
 ```AWK
 BEGIN {
@@ -208,7 +208,7 @@ BEGIN {
 
 <details><summary>Bash</summary>
 
-<details><summary>133 bytes (sample solution)</summary>
+<details><summary>133b/133c [Sample Code]</summary>
 
 ```Bash
 # Printing
@@ -230,7 +230,7 @@ done
 
 <details><summary>BASIC</summary>
 
-<details><summary>176 bytes (sample solution)</summary>
+<details><summary>176b/176c [Sample Code]</summary>
 
 ```BASIC
 ' Printing
@@ -252,7 +252,7 @@ Next
 
 <details><summary>Befunge</summary>
 
-<details><summary>178 bytes (sample solution)</summary>
+<details><summary>178b/178c [Sample Code]</summary>
 
 ```Befunge
 v Printing
@@ -274,7 +274,7 @@ v Accessing arguments
 
 <details><summary>Berry</summary>
 
-<details><summary>135 bytes (sample solution)</summary>
+<details><summary>135b/135c [Sample Code]</summary>
 
 ```Berry
 # Printing
@@ -296,7 +296,7 @@ end
 
 <details><summary>BQN</summary>
 
-<details><summary>100 bytes (sample solution)</summary>
+<details><summary>100b/88c [Sample Code]</summary>
 
 ```BQN
 # Printing
@@ -314,7 +314,7 @@ end
 
 <details><summary>brainfuck</summary>
 
-<details><summary>431 bytes (sample solution)</summary>
+<details><summary>431b/431c [Sample Code]</summary>
 
 ```brainfuck
 >>Printing
@@ -343,7 +343,7 @@ with 65536 cells; and cells are 8 bit with wrapping;
 
 <details><summary>C</summary>
 
-<details><summary>276 bytes (sample solution)</summary>
+<details><summary>276b/276c [Sample Code]</summary>
 
 ```C
 #include <stdio.h>
@@ -369,7 +369,7 @@ int main(int argc, char* argv[]) {
 
 <details><summary>C#</summary>
 
-<details><summary>372 bytes (sample solution)</summary>
+<details><summary>372b/372c [Sample Code]</summary>
 
 ```C#
 // Printing
@@ -392,7 +392,7 @@ foreach (String arg in args)
 
 <details><summary>C++</summary>
 
-<details><summary>410 bytes (sample solution)</summary>
+<details><summary>410b/410c [Sample Code]</summary>
 
 ```C++
 #include <iostream>
@@ -421,7 +421,7 @@ int main(int argc, char* argv[]) {
 
 <details><summary>Civet</summary>
 
-<details><summary>158 bytes (sample solution)</summary>
+<details><summary>158b/158c [Sample Code]</summary>
 
 ```Civet
 // Printing
@@ -441,7 +441,7 @@ for arg of process.argv[2..]
 
 <details><summary>CJam</summary>
 
-<details><summary>82 bytes (sample solution)</summary>
+<details><summary>82b/82c [Sample Code]</summary>
 
 ```CJam
 e# Printing
@@ -459,7 +459,7 @@ eaN*
 
 <details><summary>Clojure</summary>
 
-<details><summary>151 bytes (sample solution)</summary>
+<details><summary>151b/151c [Sample Code]</summary>
 
 ```Clojure
 ; Printing
@@ -479,7 +479,7 @@ eaN*
 
 <details><summary>COBOL</summary>
 
-<details><summary>386 bytes (sample solution)</summary>
+<details><summary>386b/386c [Sample Code]</summary>
 
 ```COBOL
 program-id.example.
@@ -515,7 +515,7 @@ end-program.
 
 <details><summary>Coconut</summary>
 
-<details><summary>158 bytes (sample solution)</summary>
+<details><summary>158b/158c [Sample Code]</summary>
 
 ```Coconut
 import sys
@@ -537,7 +537,7 @@ for arg in sys.argv[1:]:
 
 <details><summary>CoffeeScript</summary>
 
-<details><summary>155 bytes (sample solution)</summary>
+<details><summary>155b/155c [Sample Code]</summary>
 
 ```CoffeeScript
 # Printing
@@ -557,7 +557,7 @@ for arg in process.argv[2..]
 
 <details><summary>Common Lisp</summary>
 
-<details><summary>176 bytes (sample solution)</summary>
+<details><summary>176b/176c [Sample Code]</summary>
 
 ```Common Lisp
 ; Printing
@@ -579,7 +579,7 @@ for arg in process.argv[2..]
 
 <details><summary>Crystal</summary>
 
-<details><summary>135 bytes (sample solution)</summary>
+<details><summary>135b/135c [Sample Code]</summary>
 
 ```Crystal
 # Printing
@@ -601,7 +601,7 @@ end
 
 <details><summary>D</summary>
 
-<details><summary>252 bytes (sample solution)</summary>
+<details><summary>252b/252c [Sample Code]</summary>
 
 ```D
 import std.stdio;
@@ -627,7 +627,7 @@ void main(string[] argv) {
 
 <details><summary>Dart</summary>
 
-<details><summary>211 bytes (sample solution)</summary>
+<details><summary>211b/211c [Sample Code]</summary>
 
 ```Dart
 void main(List<String> argv) {
@@ -651,7 +651,7 @@ void main(List<String> argv) {
 
 <details><summary>Egel</summary>
 
-<details><summary>242 bytes (sample solution)</summary>
+<details><summary>242b/242c [Sample Code]</summary>
 
 ```Egel
 import "prelude.eg"
@@ -676,7 +676,7 @@ def main =
 
 <details><summary>Elixir</summary>
 
-<details><summary>137 bytes (sample solution)</summary>
+<details><summary>137b/137c [Sample Code]</summary>
 
 ```Elixir
 # Printing
@@ -694,7 +694,7 @@ for arg <- System.argv, do: IO.puts arg
 
 <details><summary>Erlang</summary>
 
-<details><summary>234 bytes (sample solution)</summary>
+<details><summary>234b/234c [Sample Code]</summary>
 
 ```Erlang
 main(Args) ->
@@ -713,7 +713,7 @@ main(Args) ->
 
 <details><summary>F#</summary>
 
-<details><summary>217 bytes (sample solution)</summary>
+<details><summary>217b/217c [Sample Code]</summary>
 
 ```F#
 [<EntryPoint>]
@@ -737,7 +737,7 @@ let main args =
 
 <details><summary>Factor</summary>
 
-<details><summary>124 bytes (sample solution)</summary>
+<details><summary>124b/124c [Sample Code]</summary>
 
 ```Factor
 ! Printing
@@ -755,7 +755,7 @@ command-line get-global [ print ] each
 
 <details><summary>Fennel</summary>
 
-<details><summary>135 bytes (sample solution)</summary>
+<details><summary>135b/135c [Sample Code]</summary>
 
 ```Fennel
 ;; Printing
@@ -775,7 +775,7 @@ command-line get-global [ print ] each
 
 <details><summary>Forth</summary>
 
-<details><summary>217 bytes (sample solution)</summary>
+<details><summary>217b/217c [Sample Code]</summary>
 
 ```Forth
 \ Printing
@@ -799,7 +799,7 @@ bye
 
 <details><summary>Fortran</summary>
 
-<details><summary>277 bytes (sample solution)</summary>
+<details><summary>277b/277c [Sample Code]</summary>
 
 ```Fortran
 character(len=32) :: s
@@ -828,7 +828,7 @@ end
 
 <details><summary>Gleam</summary>
 
-<details><summary>307 bytes (sample solution)</summary>
+<details><summary>307b/307c [Sample Code]</summary>
 
 ```Gleam
 import argv
@@ -855,7 +855,7 @@ pub fn main() {
 
 <details><summary>Go</summary>
 
-<details><summary>275 bytes (sample solution)</summary>
+<details><summary>275b/275c [Sample Code]</summary>
 
 ```Go
 package main
@@ -886,7 +886,7 @@ func main() {
 
 <details><summary>GolfScript</summary>
 
-<details><summary>121 bytes (sample solution)</summary>
+<details><summary>121b/121c [Sample Code]</summary>
 
 ```GolfScript
 # Printing
@@ -904,7 +904,7 @@ n*
 
 <details><summary>Groovy</summary>
 
-<details><summary>135 bytes (sample solution)</summary>
+<details><summary>135b/135c [Sample Code]</summary>
 
 ```Groovy
 // Printing
@@ -924,7 +924,7 @@ for (arg in args)
 
 <details><summary>Harbour</summary>
 
-<details><summary>164 bytes (sample solution)</summary>
+<details><summary>164b/164c [Sample Code]</summary>
 
 ```Harbour
 LOCAL i
@@ -948,7 +948,7 @@ NEXT
 
 <details><summary>Hare</summary>
 
-<details><summary>267 bytes (sample solution)</summary>
+<details><summary>267b/267c [Sample Code]</summary>
 
 ```Hare
 use fmt;
@@ -973,7 +973,7 @@ export fn main() void = {
 
 <details><summary>Haskell</summary>
 
-<details><summary>187 bytes (sample solution)</summary>
+<details><summary>187b/187c [Sample Code]</summary>
 
 ```Haskell
 import System.Environment
@@ -995,7 +995,7 @@ main = do
 
 <details><summary>Haxe</summary>
 
-<details><summary>282 bytes (sample solution)</summary>
+<details><summary>282b/282c [Sample Code]</summary>
 
 ```Haxe
 class Main {
@@ -1019,7 +1019,7 @@ class Main {
 
 <details><summary>Hexagony</summary>
 
-<details><summary>650 bytes (sample solution)</summary>
+<details><summary>650b/650c [Sample Code]</summary>
 
 ```Hexagony
           \ P r i n t i n g .
@@ -1048,7 +1048,7 @@ class Main {
 
 <details><summary>Hush</summary>
 
-<details><summary>182 bytes (sample solution)</summary>
+<details><summary>182b/182c [Sample Code]</summary>
 
 ```Hush
 # Printing
@@ -1070,7 +1070,7 @@ end
 
 <details><summary>Hy</summary>
 
-<details><summary>161 bytes (sample solution)</summary>
+<details><summary>161b/161c [Sample Code]</summary>
 
 ```Hy
 ; Printing
@@ -1090,7 +1090,7 @@ end
 
 <details><summary>iogii</summary>
 
-<details><summary>98 bytes (sample solution)</summary>
+<details><summary>98b/98c [Sample Code]</summary>
 
 ```iogii
 # Process input in raw mode
@@ -1112,7 +1112,7 @@ $
 
 <details><summary>J</summary>
 
-<details><summary>97 bytes (sample solution)</summary>
+<details><summary>97b/97c [Sample Code]</summary>
 
 ```J
 NB.Printing
@@ -1130,7 +1130,7 @@ echo each 2}.ARGV
 
 <details><summary>Janet</summary>
 
-<details><summary>146 bytes (sample solution)</summary>
+<details><summary>146b/146c [Sample Code]</summary>
 
 ```Janet
 # Printing
@@ -1150,7 +1150,7 @@ echo each 2}.ARGV
 
 <details><summary>Java</summary>
 
-<details><summary>323 bytes (sample solution)</summary>
+<details><summary>323b/323c [Sample Code]</summary>
 
 ```Java
 class Main {
@@ -1174,7 +1174,7 @@ class Main {
 
 <details><summary>JavaScript</summary>
 
-<details><summary>157 bytes (sample solution)</summary>
+<details><summary>157b/157c [Sample Code]</summary>
 
 ```JavaScript
 // Printing
@@ -1194,7 +1194,7 @@ for (let arg of arguments)
 
 <details><summary>jq</summary>
 
-<details><summary>91 bytes (sample solution)</summary>
+<details><summary>91b/91c [Sample Code]</summary>
 
 ```jq
 # Printing
@@ -1212,7 +1212,7 @@ $ARGS.positional[]
 
 <details><summary>Julia</summary>
 
-<details><summary>135 bytes (sample solution)</summary>
+<details><summary>135b/135c [Sample Code]</summary>
 
 ```Julia
 # Printing
@@ -1234,7 +1234,7 @@ end
 
 <details><summary>K</summary>
 
-<details><summary>73 bytes (sample solution)</summary>
+<details><summary>73b/73c [Sample Code]</summary>
 
 ```K
 /Printing
@@ -1252,7 +1252,7 @@ end
 
 <details><summary>Kotlin</summary>
 
-<details><summary>138 bytes (sample solution)</summary>
+<details><summary>138b/138c [Sample Code]</summary>
 
 ```Kotlin
 // Printing
@@ -1272,7 +1272,7 @@ for (arg in args)
 
 <details><summary>Lua</summary>
 
-<details><summary>144 bytes (sample solution)</summary>
+<details><summary>144b/144c [Sample Code]</summary>
 
 ```Lua
 -- Printing
@@ -1294,7 +1294,7 @@ end
 
 <details><summary>Nim</summary>
 
-<details><summary>149 bytes (sample solution)</summary>
+<details><summary>149b/149c [Sample Code]</summary>
 
 ```Nim
 import os
@@ -1316,7 +1316,7 @@ for arg in commandLineParams():
 
 <details><summary>OCaml</summary>
 
-<details><summary>207 bytes (sample solution)</summary>
+<details><summary>207b/207c [Sample Code]</summary>
 
 ```OCaml
 (* Printing *)
@@ -1339,7 +1339,7 @@ Sys.argv
 
 <details><summary>Odin</summary>
 
-<details><summary>272 bytes (sample solution)</summary>
+<details><summary>272b/272c [Sample Code]</summary>
 
 ```Odin
 package main
@@ -1368,7 +1368,7 @@ main :: proc() {
 
 <details><summary>Pascal</summary>
 
-<details><summary>222 bytes (sample solution)</summary>
+<details><summary>222b/222c [Sample Code]</summary>
 
 ```Pascal
 var
@@ -1392,7 +1392,7 @@ end.
 
 <details><summary>Perl</summary>
 
-<details><summary>153 bytes (sample solution)</summary>
+<details><summary>153b/153c [Sample Code]</summary>
 
 ```Perl
 # Printing
@@ -1412,7 +1412,7 @@ say for @ARGV;
 
 <details><summary>PHP</summary>
 
-<details><summary>168 bytes (sample solution)</summary>
+<details><summary>168b/168c [Sample Code]</summary>
 
 ```PHP
 # Printing
@@ -1432,7 +1432,7 @@ for ($i = 1; $i < $argc; $i++)
 
 <details><summary>Picat</summary>
 
-<details><summary>329 bytes (sample solution)</summary>
+<details><summary>329b/329c [Sample Code]</summary>
 
 ```Picat
 main =>
@@ -1464,7 +1464,7 @@ main(Args) =>
 
 <details><summary>PowerShell</summary>
 
-<details><summary>162 bytes (sample solution)</summary>
+<details><summary>162b/162c [Sample Code]</summary>
 
 ```PowerShell
 # Printing
@@ -1486,7 +1486,7 @@ ForEach ($arg in $args) {
 
 <details><summary>Prolog</summary>
 
-<details><summary>179 bytes (sample solution)</summary>
+<details><summary>179b/179c [Sample Code]</summary>
 
 ```Prolog
 % Printing
@@ -1506,7 +1506,7 @@ ForEach ($arg in $args) {
 
 <details><summary>Python</summary>
 
-<details><summary>152 bytes (sample solution)</summary>
+<details><summary>152b/152c [Sample Code]</summary>
 
 ```Python
 import sys
@@ -1528,7 +1528,7 @@ for arg in sys.argv[1:]:
 
 <details><summary>Qore</summary>
 
-<details><summary>171 bytes (sample solution)</summary>
+<details><summary>171b/171c [Sample Code]</summary>
 
 ```Qore
 # Printing
@@ -1548,7 +1548,7 @@ foreach string arg in (ARGV)
 
 <details><summary>R</summary>
 
-<details><summary>158 bytes (sample solution)</summary>
+<details><summary>158b/158c [Sample Code]</summary>
 
 ```R
 # Printing
@@ -1570,7 +1570,7 @@ for (arg in commandArgs(TRUE)) {
 
 <details><summary>Racket</summary>
 
-<details><summary>167 bytes (sample solution)</summary>
+<details><summary>167b/167c [Sample Code]</summary>
 
 ```Racket
 ; Printing
@@ -1589,7 +1589,7 @@ for (arg in commandArgs(TRUE)) {
 
 <details><summary>Raku</summary>
 
-<details><summary>96 bytes (sample solution)</summary>
+<details><summary>96b/96c [Sample Code]</summary>
 
 ```Raku
 # Printing
@@ -1607,7 +1607,7 @@ say 'Hello, World!';
 
 <details><summary>Rebol</summary>
 
-<details><summary>144 bytes (sample solution)</summary>
+<details><summary>144b/144c [Sample Code]</summary>
 
 ```Rebol
 ; Printing
@@ -1629,7 +1629,7 @@ foreach arg system/options/args [
 
 <details><summary>Rexx</summary>
 
-<details><summary>132 bytes (sample solution)</summary>
+<details><summary>132b/132c [Sample Code]</summary>
 
 ```Rexx
 -- Printing
@@ -1651,7 +1651,7 @@ end
 
 <details><summary>Rockstar</summary>
 
-<details><summary>129 bytes (sample solution)</summary>
+<details><summary>129b/129c [Sample Code]</summary>
 
 ```Rockstar
 (Printing)
@@ -1673,7 +1673,7 @@ end
 
 <details><summary>Ruby</summary>
 
-<details><summary>135 bytes (sample solution)</summary>
+<details><summary>135b/135c [Sample Code]</summary>
 
 ```Ruby
 # Printing
@@ -1695,7 +1695,7 @@ end
 
 <details><summary>Rust</summary>
 
-<details><summary>231 bytes (sample solution)</summary>
+<details><summary>231b/231c [Sample Code]</summary>
 
 ```Rust
 fn main() {
@@ -1719,7 +1719,7 @@ fn main() {
 
 <details><summary>Scala</summary>
 
-<details><summary>127 bytes (sample solution)</summary>
+<details><summary>127b/127c [Sample Code]</summary>
 
 ```Scala
 // Printing
@@ -1738,7 +1738,7 @@ args.foreach(println)
 
 <details><summary>Scheme</summary>
 
-<details><summary>207 bytes (sample solution)</summary>
+<details><summary>207b/207c [Sample Code]</summary>
 
 ```Scheme
 ; Printing
@@ -1756,7 +1756,7 @@ args.foreach(println)
 
 <details><summary>sed</summary>
 
-<details><summary>330 bytes (sample solution)</summary>
+<details><summary>330b/330c [Sample Code]</summary>
 
 ```sed
 # Printing
@@ -1787,7 +1787,7 @@ G
 
 <details><summary>SQL</summary>
 
-<details><summary>329 bytes (sample solution)</summary>
+<details><summary>329b/329c [Sample Code]</summary>
 
 ```SQL
 -- Printing
@@ -1814,7 +1814,7 @@ SELECT arg FROM argv;
 
 <details><summary>Squirrel</summary>
 
-<details><summary>173 bytes (sample solution)</summary>
+<details><summary>173b/173c [Sample Code]</summary>
 
 ```Squirrel
 // Printing
@@ -1834,7 +1834,7 @@ foreach (arg in vargv)
 
 <details><summary>Stax</summary>
 
-<details><summary>76 bytes (sample solution)</summary>
+<details><summary>76b/76c [Sample Code]</summary>
 
 ```Stax
 `Printing`d
@@ -1852,7 +1852,7 @@ Lm
 
 <details><summary>Swift</summary>
 
-<details><summary>160 bytes (sample solution)</summary>
+<details><summary>160b/160c [Sample Code]</summary>
 
 ```Swift
 // Printing
@@ -1874,7 +1874,7 @@ for arg in CommandLine.arguments[1...] {
 
 <details><summary>Tcl</summary>
 
-<details><summary>150 bytes (sample solution)</summary>
+<details><summary>150b/150c [Sample Code]</summary>
 
 ```Tcl
 # Printing
@@ -1896,7 +1896,7 @@ foreach arg $argv {
 
 <details><summary>TeX</summary>
 
-<details><summary>218 bytes (sample solution)</summary>
+<details><summary>218b/218c [Sample Code]</summary>
 
 ```TeX
 % Printing
@@ -1922,7 +1922,7 @@ Hello, World!
 
 <details><summary>Uiua</summary>
 
-<details><summary>88 bytes (sample solution)</summary>
+<details><summary>88b/80c [Sample Code]</summary>
 
 ```Uiua
 # Printing
@@ -1940,7 +1940,7 @@ Hello, World!
 
 <details><summary>V</summary>
 
-<details><summary>162 bytes (sample solution)</summary>
+<details><summary>162b/162c [Sample Code]</summary>
 
 ```V
 import os
@@ -1964,7 +1964,7 @@ for arg in os.args[1..] {
 
 <details><summary>VimL</summary>
 
-<details><summary>175 bytes (sample solution)</summary>
+<details><summary>175b/175c [Sample Code]</summary>
 
 ```VimL
 " Printing
@@ -1991,7 +1991,7 @@ w
 
 <details><summary>Vyxal</summary>
 
-<details><summary>80 bytes (sample solution)</summary>
+<details><summary>80b/79c [Sample Code]</summary>
 
 ```Vyxal
 ## Printing
@@ -2009,7 +2009,7 @@ w
 
 <details><summary>Wren</summary>
 
-<details><summary>179 bytes (sample solution)</summary>
+<details><summary>179b/179c [Sample Code]</summary>
 
 ```Wren
 import "os" for Process
@@ -2029,7 +2029,7 @@ for (a in Process.arguments) System.print(a)
 
 <details><summary>Zig</summary>
 
-<details><summary>343 bytes (sample solution)</summary>
+<details><summary>343b/343c [Sample Code]</summary>
 
 ```Zig
 const std = @import("std");
