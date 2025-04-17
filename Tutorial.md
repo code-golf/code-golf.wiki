@@ -122,6 +122,16 @@ Sample code: _141b/109c_
 
 <details><summary>Arturo</summary>
 
+Placeholder: _61b/61c_
+
+(Feel free to replace)
+
+```Arturo
+print"Hello, World!"
+loop 0..9'i->print i
+loop arg'a->print a
+```
+
 Sample code: _123b/123c_
 
 ```Arturo
@@ -213,6 +223,14 @@ syscall
 
 <details><summary>AWK</summary>
 
+Placeholder: _51b/51c_
+
+(Feel free to replace)
+
+```AWK
+BEGIN{for(print"Hello, World!";i<10;)print i++}{}$0
+```
+
 Sample code: _439b/439c_
 
 ```AWK
@@ -240,6 +258,18 @@ BEGIN {
 
 <details><summary>Bash</summary>
 
+Placeholder: _65b/65c_
+
+(Feel free to replace)
+
+```Bash
+echo Hello, World!
+eval i={0..9}';echo $i;'
+for a;do
+echo $a
+done
+```
+
 Sample code: _133b/133c_
 
 ```Bash
@@ -260,6 +290,21 @@ done
 </details>
 
 <details><summary>BASIC</summary>
+
+Placeholder: _80b/80c_
+
+(Feel free to replace)
+
+```BASIC
+#lang"qb
+?"Hello, World!
+for i=0to 9
+?""& i
+next
+for i=1to 100
+?command$(i)
+next
+```
 
 Sample code: _176b/176c_
 
@@ -383,6 +428,24 @@ with 65536 cells; and cells are 8 bit with wrapping;
 </details>
 
 <details><summary>C</summary>
+
+Placeholder: _78b/78c_
+
+(Feel free to replace)
+
+```C
+main(c,v)char**v;{for(puts("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9");;)puts(*++v);}
+```
 
 Sample code: _276b/276c_
 
