@@ -1489,7 +1489,7 @@ import sys
 *map(print,["Hello, World!",*range(10)]+sys.argv[1:]),
 ```
 
-Chars 🥇: 124b/58c
+Chars 🥇: _124b/58c_
 
 Check out the "Packers" section of the [Python wiki page](https://code.golf/wiki/langs/python) to see how this was generate from the bytes gold.
 
