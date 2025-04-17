@@ -10,6 +10,13 @@ I tried to catalogue only the "open secrets" that tend to come up on Discord.
 * The reason Lisp is so short is it has English formatting for numbers built-in (like `Twelve`).
 * You'll have to compress the text to win in many languages.
 
+<details>
+<summary>Test</summary>
+
+Testing
+
+</details>
+
 </details>
 
 <details><summary>brainfuck</summary>
