@@ -609,6 +609,12 @@ for arg of process.argv[2..]
 
 <details><summary>CJam</summary>
 
+Bytes/chars 🥈: _32b/32c_ (Feel free to replace)
+
+```CJam
+"Hello, World!"T{1_$+}9*]N*NeaN*
+```
+
 Sample code: _82b/82c_
 
 ```CJam
@@ -707,6 +713,12 @@ end-program.
 
 <details><summary>Coconut</summary>
 
+Placeholder: _56b/56c_ (Feel free to replace)
+
+```Coconut
+*map(print,['Hello, World!',*range 10,]+os.sys.argv[1:])
+```
+
 Sample code: _158b/158c_
 
 ```Coconut
@@ -727,6 +739,16 @@ for arg in sys.argv[1:]:
 </details>
 
 <details><summary>CoffeeScript</summary>
+
+Placeholder: _100b/100c_ (Feel free to replace)
+
+```CoffeeScript
+console.log 'Hello, World!'
+for i in [0..9]
+ console.log i
+for a in process.argv[2..]
+ console.log a
+```
 
 Sample code: _155b/155c_
 
@@ -815,6 +837,24 @@ end
 
 <details><summary>D</summary>
 
+Placeholder: _98b/98c_ (Feel free to replace)
+
+```D
+import std;void main(string[]v){writef("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+%s",v[1..$].join("
+"));}
+```
+
 Sample code: _252b/252c_
 
 ```D
@@ -840,6 +880,23 @@ void main(string[] argv) {
 
 <details><summary>Dart</summary>
 
+Placeholder: _72b/72c_ (Feel free to replace)
+
+```Dart
+main(v,i){print("""Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+"""+v.join("\n"));}
+```
+
 Sample code: _211b/211c_
 
 ```Dart
@@ -862,6 +919,13 @@ void main(List<String> argv) {
 </details>
 
 <details><summary>Egel</summary>
+
+Bytes/chars 🥉: _137b/137c_ (Feel free to replace)
+
+```Egel
+import "prelude.eg"using System,List
+def main=print"Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n";map[A->print A"\n"](drop 2 args);print
+```
 
 Sample code: _242b/242c_
 
@@ -887,6 +951,14 @@ def main =
 
 <details><summary>Elixir</summary>
 
+Placeholder: _81b/81c_ (Feel free to replace)
+
+```Elixir
+IO.puts"Hello, World!"
+for i<-0..9,do: IO.puts i
+for a<-System.argv,do: IO.puts a
+```
+
 Sample code: _137b/137c_
 
 ```Elixir
@@ -903,6 +975,23 @@ for arg <- System.argv, do: IO.puts arg
 </details>
 
 <details><summary>Erlang</summary>
+
+Placeholder: _107b/107c_ (Feel free to replace)
+
+```Erlang
+main(A)->io:format("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+"),lists:foreach(fun(B)->io:format("~s~n",[B])end,A).
+```
 
 Sample code: _234b/234c_
 
@@ -921,6 +1010,24 @@ main(Args) ->
 </details>
 
 <details><summary>F#</summary>
+
+Placeholder: _99b/99c_ (Feel free to replace)
+
+```F#
+[<EntryPoint>]let main a=
+ printfn"Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9";for b in a do printfn"%s"b
+ 0
+```
 
 Sample code: _217b/217c_
 
@@ -945,6 +1052,14 @@ let main args =
 
 <details><summary>Factor</summary>
 
+Bytes/chars 🥉: _68b/68c_ (Feel free to replace)
+
+```Factor
+"Hello, World!" print
+0 ..= 9 stack.
+command-line get [ print ] each
+```
+
 Sample code: _124b/124c_
 
 ```Factor
@@ -961,6 +1076,12 @@ command-line get-global [ print ] each
 </details>
 
 <details><summary>Fennel</summary>
+
+Bytes/chars 🥉: _80b/80c_ (Feel free to replace)
+
+```Fennel
+(print"Hello, World!")(for [i 0 9] (print i))(each [i a (ipairs arg)] (print a))
+```
 
 Sample code: _135b/135c_
 
@@ -980,6 +1101,17 @@ Sample code: _135b/135c_
 </details>
 
 <details><summary>Forth</summary>
+
+Placeholder: _106b/106c_ (Feel free to replace)
+
+```Forth
+.( Hello, World!) CR
+: a
+10 0 do i 0 .r cr loop 
+begin next-arg 2dup d0<> while type CR repeat 2drop ;
+a
+z
+```
 
 Sample code: _217b/217c_
 
@@ -1003,6 +1135,19 @@ bye
 </details>
 
 <details><summary>Fortran</summary>
+
+Placeholder: _115b/115c_ (Feel free to replace)
+
+```Fortran
+character*32s
+print "(a)","Hello, World!"
+do1 i=0,9
+1 print"(i0)",i
+do2 i=1,100
+call getarg(i,s)
+2 print"(a)",s
+end
+```
 
 Sample code: _277b/277c_
 
@@ -1032,6 +1177,23 @@ end
 
 <details><summary>Gleam</summary>
 
+Bytes/chars 🥉: _145b/145c_ (Feel free to replace)
+
+```Gleam
+import gleam/io.{println as p}import gleam/list
+pub fn main(){p("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9")list.map(argv.load().arguments,p)}import argv
+```
+
 Sample code: _307b/307c_
 
 ```Gleam
@@ -1057,6 +1219,27 @@ pub fn main() {
 </details>
 
 <details><summary>Go</summary>
+
+Placeholder: _126b/126c_ (Feel free to replace)
+
+```Go
+package main
+import(.`fmt`
+.`os`)
+func main(){Print(`Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+`)
+for _,a:=range Args[1:]{Println(a)}}
+```
 
 Sample code: _275b/275c_
 
@@ -1112,6 +1295,14 @@ n*
 
 <details><summary>Groovy</summary>
 
+Placeholder: _70b/70c_ (Feel free to replace)
+
+```Groovy
+println"Hello, World!"
+for(i in 0..9)println i
+for(a in args)println a
+```
+
 Sample code: _135b/135c_
 
 ```Groovy
@@ -1130,6 +1321,19 @@ for (arg in args)
 </details>
 
 <details><summary>Harbour</summary>
+
+Bytes/chars 🥈: _94b/94c_ (Feel free to replace)
+
+```Harbour
+LOCAL i
+??"Hello, World!"
+FOR i:=0TO 9
+?hb_ntos(i)
+NEXT
+FOR i:=1TO PCount()
+?hb_PValue(i)
+NEXT
+```
 
 Sample code: _164b/164c_
 
@@ -1153,6 +1357,12 @@ NEXT
 </details>
 
 <details><summary>Hare</summary>
+
+Placeholder: _151b/151c_ (Feel free to replace)
+
+```Hare
+use fmt;use os;export fn main()void={fmt::println("Hello, World!")!;for(let i=0;i<10;i+=1)fmt::println(i)!;for(let a..os::args[1..])fmt::println(a)!;};
+```
 
 Sample code: _267b/267c_
 
@@ -1178,6 +1388,13 @@ export fn main() void = {
 
 <details><summary>Haskell</summary>
 
+Placeholder: _110b/110c_ (Feel free to replace)
+
+```Haskell
+import System.Environment
+main=do putStrLn"Hello, World!";mapM print[0..9];a<-drop 1<$>getArgs;mapM putStrLn a
+```
+
 Sample code: _187b/187c_
 
 ```Haskell
@@ -1198,6 +1415,12 @@ main = do
 </details>
 
 <details><summary>Haxe</summary>
+
+Placeholder: _139b/139c_ (Feel free to replace)
+
+```Haxe
+class Main{static public function main(){Sys.println("Hello, World!");for (i in 0...10)Sys.println(i);for(a in Sys.args())Sys.println(a);}}
+```
 
 Sample code: _282b/282c_
 
@@ -1258,6 +1481,15 @@ Sample code: _650b/650c_
 
 <details><summary>Hush</summary>
 
+Bytes/chars 🥈: _118b/118c_ (Feel free to replace)
+
+```Hush
+std.print("Hello, World!")for i in std.range(0,10,1)do
+std.print(i)end
+for a in std.iter(std.args())do
+std.print(a)end
+```
+
 Sample code: _182b/182c_
 
 ```Hush
@@ -1279,6 +1511,12 @@ end
 
 <details><summary>Hy</summary>
 
+Placeholder: _95b/95c_ (Feel free to replace)
+
+```Hy
+(print "Hello, World!")(for[i(range 10)](print i))(for[a(get sys.argv(slice 1 None))](print a))
+```
+
 Sample code: _161b/161c_
 
 ```Hy
@@ -1296,7 +1534,14 @@ Sample code: _161b/161c_
 
 </details>
 
-<details><summary>iogii</summary>
+<details><summary>iogii 💎</summary>
+
+Bytes/chars 🥇: _20b/20c_ (Feel free to replace)
+
+```iogii
+"Hello, World!
+"10T$
+```
 
 Sample code: _98b/98c_
 
@@ -1318,6 +1563,14 @@ $
 </details>
 
 <details><summary>J</summary>
+
+Placeholder: _46b/46c_ (Feel free to replace)
+
+```J
+echo'Hello, World!'
+echo i.10 1
+echo&.>2}.ARGV
+```
 
 Sample code: _97b/97c_
 
@@ -1365,7 +1618,13 @@ Sample code: _146b/146c_
 
 </details>
 
-<details><summary>Java</summary>
+<details><summary>Java 💎</summary>
+
+Bytes/chars 🥇: _113b/113c_ (Feel free to replace)
+
+```Java
+interface ${static void main(String[]a){for(int i=-2;;)System.out.println(++i<0?"Hello, World!":i>9?a[i-10]:i);}}
+```
 
 Sample code: _323b/323c_
 
