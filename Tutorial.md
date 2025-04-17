@@ -1273,9 +1273,9 @@ echo each 2}.ARGV
 
 </details>
 
-<details><summary>Janet 💎</summary>
+<details><summary>Janet</summary>
 
-Bytes/chars 🥇: _59b/59c_
+Bytes/chars 🥈: _59b/59c_
 
 ```Janet
 (map print["Hello, World!";(range 10);(drop 1(dyn :args))])
