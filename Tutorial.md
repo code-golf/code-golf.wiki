@@ -462,6 +462,8 @@ Bytes/chars 🥇: _115b/115c_
 +[-->-[>>+>-----<<]<--<---]>-.>>>+.>>..+++[.+>]-<[-]-<<<-.+++.------.<<-.>>>++>.[--->+>+<<]>[>.<-<<+.>>],[>.<[.,],]
 ```
 
+The bulk of this code is for printing "Hello, World!" with convenient leftovers on the tape, making use of (a variation on) [this optimal snippet](https://codegolf.stackexchange.com/questions/55422/hello-world/163590#163590).
+
 Sample code: _431b/431c_
 
 ```brainfuck
