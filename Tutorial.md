@@ -1273,9 +1273,9 @@ echo each 2}.ARGV
 
 </details>
 
-<details><summary>Janet</summary>
+<details><summary>Janet 💎</summary>
 
-Bytes/chars 🥈: _59b/59c_
+Bytes/chars 🥇: _59b/59c_
 
 ```Janet
 (map print["Hello, World!";(range 10);(drop 1(dyn :args))])
@@ -1473,7 +1473,14 @@ for (arg in args)
 
 </details>
 
-<details><summary>Lua</summary>
+<details><summary>Lua 💎</summary>
+
+Bytes/Chars 🥇: _67b/67c_
+
+```Lua
+print'Hello, World!'for i=-9,#arg do
+print(i>0 and arg[i]or 9+i)end
+```
 
 Sample code: _144b/144c_
 
