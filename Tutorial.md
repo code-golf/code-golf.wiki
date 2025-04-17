@@ -1273,9 +1273,9 @@ echo each 2}.ARGV
 
 </details>
 
-<details><summary>Janet 💎</summary>
+<details><summary>Janet</summary>
 
-Bytes/chars 🥇: _59b/59c_
+Bytes/chars 🥈: _59b/59c_
 
 ```Janet
 (map print["Hello, World!";(range 10);(drop 1(dyn :args))])
@@ -2153,6 +2153,13 @@ Hello, World!
 
 <details><summary>Uiua</summary>
 
+Bytes/chars 🥈: _40b/32c_
+
+```Uiua
+&p"Hello, World!"
+∵&p⊂⇡10↘1&args
+```
+
 Sample code: _88b/80c_
 
 ```Uiua
@@ -2169,6 +2176,25 @@ Sample code: _88b/80c_
 </details>
 
 <details><summary>V</summary>
+
+Bytes/chars 🥈: _76b/76c_
+
+```
+import os
+print('Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+'+os.args[1..].join('
+'))
+```
 
 Sample code: _162b/162c_
 
@@ -2192,6 +2218,30 @@ for arg in os.args[1..] {
 </details>
 
 <details><summary>VimL</summary>
+
+Placeholder: _61b/61c_
+
+(Feel free to replace)
+
+```VimL
+i
+Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+.
+for@0in args
+pu
+endfo
+w
+```
 
 Sample code: _175b/175c_
 
@@ -2218,6 +2268,14 @@ w
 </details>
 
 <details><summary>Vyxal</summary>
+
+Placeholder: _27b/27c_
+
+(Feel free to replace)
+
+```Vyxal
+"Hello, World!",0,9(n,}#?(,
+```
 
 Sample code: _80b/79c_
 
