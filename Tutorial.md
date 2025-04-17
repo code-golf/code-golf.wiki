@@ -833,12 +833,12 @@ end
 
 </details>
 
-<details><summary>D</summary>
+<details><summary>🥇 D</summary>
 
-Placeholder: _98b/98c_ (Feel free to replace)
+Bytes/chars 🥇: _89b/89c_
 
 ```D
-import std;void main(string[]v){writef("Hello, World!
+import std;void main(string[]a){a[0]="Hello, World!
 0
 1
 2
@@ -848,9 +848,7 @@ import std;void main(string[]v){writef("Hello, World!
 6
 7
 8
-9
-%s",v[1..$].join("
-"));}
+9";a.each!writeln;}
 ```
 
 Sample code: _252b/252c_
