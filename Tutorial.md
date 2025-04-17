@@ -936,6 +936,13 @@ func main() {
 
 <details><summary>GolfScript</summary>
 
+Bytes/chars 🥇: _23b/23c_
+
+```
+"Hello, World!
+"10,@+n*
+```
+
 Sample code: _121b/121c_
 
 ```GolfScript
