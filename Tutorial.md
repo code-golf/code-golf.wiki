@@ -714,7 +714,7 @@ end-program.
 
 <details><summary>Coconut</summary>
 
-Placeholder: _54b/54c_
+Bytes/chars 🥉: _54b/54c_
 
 ```Coconut
 *print`map`['Hello, World!',*range 10]+os.sys.argv[1:]
