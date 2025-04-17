@@ -1404,6 +1404,13 @@ $ARGS.positional[]
 
 <details><summary>Julia</summary>
 
+Bytes/chars 🥈 _43b/43c_ (Feel free to replace)
+
+```Julia
+print(join(["Hello, World!";0:9;ARGS],"
+"))
+```
+
 Sample code: _135b/135c_
 
 ```Julia
@@ -1425,6 +1432,13 @@ end
 
 <details><summary>K</summary>
 
+Bytes/chars 🥉: _30b/30c_ (Feel free to replace)
+
+```K
+`0:"Hello, World!"
+`0:($!10),x
+```
+
 Sample code: _73b/73c_
 
 ```K
@@ -1441,6 +1455,23 @@ Sample code: _73b/73c_
 </details>
 
 <details><summary>Kotlin</summary>
+
+Placeholder: _71b/71c_ (Feel free to replace)
+
+```Kotlin
+print("""Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+"""+args.joinToString("\n"))
+```
 
 Sample code: _138b/138c_
 
@@ -1489,6 +1520,14 @@ end
 
 <details><summary>Nim</summary>
 
+Bytes/chars 🥉: _79b/79c_ (Feel free to replace)
+
+```Nim
+import os
+echo"Hello, World!"
+for i in 0..999:echo if i>9:paramstr i-9 else: $i
+```
+
 Sample code: _149b/149c_
 
 ```Nim
@@ -1509,6 +1548,23 @@ for arg in commandLineParams():
 </details>
 
 <details><summary>OCaml</summary>
+
+Placeholder: _106b/106c_ (Feel free to replace)
+
+```OCaml
+print_string"Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+";Sys.argv|>Array.to_list|>List.tl|>List.iter print_endline
+```
 
 Sample code: _207b/207c_
 
@@ -1531,6 +1587,16 @@ Sys.argv
 </details>
 
 <details><summary>Odin</summary>
+
+Placeholder: _160b/160c_ (Feel free to replace)
+
+```Odin
+package main
+import"core:fmt"
+import"core:os"
+main::proc(){fmt.println("Hello, World!")
+for i in 0..<10{fmt.println(i)}for arg in os.args[1:]{fmt.println(arg)}}
+```
 
 Sample code: _272b/272c_
 
@@ -1560,6 +1626,13 @@ main :: proc() {
 
 <details><summary>Pascal</summary>
 
+Bytes/chars 🥈: _108b/108c_ (Feel free to replace)
+
+```Pascal
+var i: word;begin
+write('Hello, World!'^j);for i:=0to 9do writeLn(i);for i:=1to argc do writeLn(argv[i])end.
+```
+
 Sample code: _222b/222c_
 
 ```Pascal
@@ -1581,7 +1654,13 @@ end.
 
 </details>
 
-<details><summary>Perl</summary>
+<details><summary>Perl 💎</summary>
+
+Bytes/chars 🥇: _33b/33c_
+
+```Perl
+say for'Hello, World!',0..9,@ARGV
+```
 
 Sample code: _153b/153c_
 
@@ -1602,6 +1681,24 @@ say for @ARGV;
 
 <details><summary>PHP</summary>
 
+Placeholder: _71/71c_ (Feel free to replace)
+
+```PHP
+echo"Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+";for(;$s=next($argv);)echo"$s
+"
+```
+
 Sample code: _168b/168c_
 
 ```PHP
@@ -1620,6 +1717,23 @@ for ($i = 1; $i < $argc; $i++)
 </details>
 
 <details><summary>Picat</summary>
+
+Placeholder: _83b/83c_ (Feel free to replace)
+
+```Picat
+main(B)=>print("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+"),foreach (A in B)println(A)end.
+```
 
 Sample code: _329b/329c_
 
