@@ -1962,7 +1962,7 @@ main :: proc() {
 
 </details>
 
-<details><summary>Pascal</summary>
+<details><summary>🥇 Pascal</summary>
 
 Bytes/chars 🥇: _107b/107c_
 
