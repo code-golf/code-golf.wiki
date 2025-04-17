@@ -1745,26 +1745,20 @@ G
 
 <details><summary>SQL</summary>
 
-Sample code: _329b/329c_
+Bytes/chars 🥇: _58b/58c_
 
 ```SQL
--- Printing
-SELECT 'Hello, World!';
-
--- Looping
-WITH loop(i) AS (
-    SELECT 0
-    UNION ALL
-    SELECT i + 1 FROM loop
-    WHERE i < 9
-)
-SELECT i FROM loop;
-
--- Accessing arguments
-SELECT arg FROM argv;
-
--- Only the first column of the first result set will be printed,
--- NULL values will be skipped, and the dialect is SQLite.
+SELECT'Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9';SELECT*FROM argv
 ```
 
 </details>
