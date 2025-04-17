@@ -2,7 +2,7 @@ Its preferred that golfers don't publicly post full solutions to most holes on t
 
 <details><summary>05AB1E</summary>
 
-<details><summary>77b/65c [Sample Code]</summary>
+Sample code: _77b/65c_
 
 ```05AB1E
 "Printing"
@@ -14,13 +14,12 @@ Its preferred that golfers don't publicly post full solutions to most holes on t
 "Accessing arguments"
 |»,}
 ```
-</details>
 
 </details>
 
 <details><summary>><></summary>
 
-<details><summary>286b/286c [Sample Code]</summary>
+Sample code: _286b/286c_
 
 ```><>
 \ printing
@@ -40,13 +39,12 @@ Arguments are available via STDIN,
 each argument is NULL terminated.
 x is a no-op.
 ```
-</details>
 
 </details>
 
 <details><summary>ALGOL 68</summary>
 
-<details><summary>193b/193c [Sample Code]</summary>
+Sample code: _193b/193c_
 
 ```ALGOL 68
 # Printing #
@@ -62,13 +60,12 @@ FOR i FROM 2 TO a68g argc DO
     printf(($gl$, a68g argv(i)))
 OD
 ```
-</details>
 
 </details>
 
 <details><summary>APL</summary>
 
-<details><summary>141b/109c [Sample Code]</summary>
+Sample code: _141b/109c_
 
 ```APL
 ⍝ Printing
@@ -81,13 +78,12 @@ OD
 ⍝ Accessing arguments
 ⎕←¨1↓2⎕NQ#'GetCommandLineArgs'
 ```
-</details>
 
 </details>
 
 <details><summary>Arturo</summary>
 
-<details><summary>123b/123c [Sample Code]</summary>
+Sample code: _123b/123c_
 
 ```Arturo
 ; Printing
@@ -102,13 +98,12 @@ loop arg [a] [
     print a
 ]
 ```
-</details>
 
 </details>
 
 <details><summary>Assembly</summary>
 
-<details><summary>123b [Sample Code]</summary>
+Sample code: _123b_
 
 ```Assembly
 SYS_WRITE = 1
@@ -174,13 +169,12 @@ mov $SYS_EXIT, %eax
 mov $0, %edi
 syscall
 ```
-</details>
 
 </details>
 
 <details><summary>AWK</summary>
 
-<details><summary>439b/439c [Sample Code]</summary>
+Sample code: _439b/439c_
 
 ```AWK
 BEGIN {
@@ -202,13 +196,12 @@ BEGIN {
     print($0)
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Bash</summary>
 
-<details><summary>133b/133c [Sample Code]</summary>
+Sample code: _133b/133c_
 
 ```Bash
 # Printing
@@ -224,13 +217,12 @@ for arg; do
     echo $arg;
 done
 ```
-</details>
 
 </details>
 
 <details><summary>BASIC</summary>
 
-<details><summary>176b/176c [Sample Code]</summary>
+Sample code: _176b/176c_
 
 ```BASIC
 ' Printing
@@ -246,13 +238,12 @@ For i As Integer = 1 To __FB_ARGC__ - 1
     Print Command(i)
 Next
 ```
-</details>
 
 </details>
 
 <details><summary>Befunge</summary>
 
-<details><summary>178b/178c [Sample Code]</summary>
+Sample code: _178b/178c_
 
 ```Befunge
 v Printing
@@ -268,13 +259,12 @@ v Accessing arguments
 > #@~ :0`!#v_ ,
 ^        ,a<
 ```
-</details>
 
 </details>
 
 <details><summary>Berry</summary>
 
-<details><summary>135b/135c [Sample Code]</summary>
+Sample code: _135b/135c_
 
 ```Berry
 # Printing
@@ -290,13 +280,12 @@ for a : _argv[1..]
     print(a)
 end
 ```
-</details>
 
 </details>
 
 <details><summary>BQN</summary>
 
-<details><summary>100b/88c [Sample Code]</summary>
+Sample code: _100b/88c_
 
 ```BQN
 # Printing
@@ -308,13 +297,12 @@ end
 # Accessing arguments
 •Out ¨•args
 ```
-</details>
 
 </details>
 
 <details><summary>brainfuck</summary>
 
-<details><summary>431b/431c [Sample Code]</summary>
+Sample code: _431b/431c_
 
 ```brainfuck
 >>Printing
@@ -337,13 +325,12 @@ Arguments are available via STDIN; each argument is NULL terminated;
 Taking input after EOF leaves the cell unchanged; the tape is circular
 with 65536 cells; and cells are 8 bit with wrapping;
 ```
-</details>
 
 </details>
 
 <details><summary>C</summary>
 
-<details><summary>276b/276c [Sample Code]</summary>
+Sample code: _276b/276c_
 
 ```C
 #include <stdio.h>
@@ -363,13 +350,12 @@ int main(int argc, char* argv[]) {
     return 0;
 }
 ```
-</details>
 
 </details>
 
 <details><summary>C#</summary>
 
-<details><summary>372b/372c [Sample Code]</summary>
+Sample code: _372b/372c_
 
 ```C#
 // Printing
@@ -386,13 +372,12 @@ foreach (String arg in args)
 // Implicit using directives for console applications are enabled.
 // See: https://docs.microsoft.com/en-us/dotnet/core/tutorials/top-level-templates#implicit-using-directives
 ```
-</details>
 
 </details>
 
 <details><summary>C++</summary>
 
-<details><summary>410b/410c [Sample Code]</summary>
+Sample code: _410b/410c_
 
 ```C++
 #include <iostream>
@@ -415,13 +400,12 @@ int main(int argc, char* argv[]) {
 // Code is compiled with clang with -std=c++23
 // See: https://clang.llvm.org/cxx_status.html
 ```
-</details>
 
 </details>
 
 <details><summary>Civet</summary>
 
-<details><summary>158b/158c [Sample Code]</summary>
+Sample code: _158b/158c_
 
 ```Civet
 // Printing
@@ -435,13 +419,12 @@ for i of [0..9]
 for arg of process.argv[2..]
     console.log arg
 ```
-</details>
 
 </details>
 
 <details><summary>CJam</summary>
 
-<details><summary>82b/82c [Sample Code]</summary>
+Sample code: _82b/82c_
 
 ```CJam
 e# Printing
@@ -453,13 +436,12 @@ T{1_$+}9*]N*N
 e# Accessing arguments
 eaN*
 ```
-</details>
 
 </details>
 
 <details><summary>Clojure</summary>
 
-<details><summary>151b/151c [Sample Code]</summary>
+Sample code: _151b/151c_
 
 ```Clojure
 ; Printing
@@ -473,13 +455,12 @@ eaN*
 (doseq [arg *command-line-args*]
   (println arg))
 ```
-</details>
 
 </details>
 
 <details><summary>COBOL</summary>
 
-<details><summary>386b/386c [Sample Code]</summary>
+Sample code: _386b/386c_
 
 ```COBOL
 program-id.example.
@@ -509,13 +490,12 @@ end-perform.
 end-program.
 
 ```
-</details>
 
 </details>
 
 <details><summary>Coconut</summary>
 
-<details><summary>158b/158c [Sample Code]</summary>
+Sample code: _158b/158c_
 
 ```Coconut
 import sys
@@ -531,13 +511,12 @@ for i in range(10):
 for arg in sys.argv[1:]:
     arg |> print
 ```
-</details>
 
 </details>
 
 <details><summary>CoffeeScript</summary>
 
-<details><summary>155b/155c [Sample Code]</summary>
+Sample code: _155b/155c_
 
 ```CoffeeScript
 # Printing
@@ -551,13 +530,12 @@ for i in [0..9]
 for arg in process.argv[2..]
     console.log arg
 ```
-</details>
 
 </details>
 
 <details><summary>Common Lisp</summary>
 
-<details><summary>176b/176c [Sample Code]</summary>
+Sample code: _176b/176c_
 
 ```Common Lisp
 ; Printing
@@ -573,13 +551,12 @@ for arg in process.argv[2..]
     do (write-line arg)
 )
 ```
-</details>
 
 </details>
 
 <details><summary>Crystal</summary>
 
-<details><summary>135b/135c [Sample Code]</summary>
+Sample code: _135b/135c_
 
 ```Crystal
 # Printing
@@ -595,13 +572,12 @@ ARGV.each do |arg|
     puts arg
 end
 ```
-</details>
 
 </details>
 
 <details><summary>D</summary>
 
-<details><summary>252b/252c [Sample Code]</summary>
+Sample code: _252b/252c_
 
 ```D
 import std.stdio;
@@ -621,13 +597,12 @@ void main(string[] argv) {
     }
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Dart</summary>
 
-<details><summary>211b/211c [Sample Code]</summary>
+Sample code: _211b/211c_
 
 ```Dart
 void main(List<String> argv) {
@@ -645,13 +620,12 @@ void main(List<String> argv) {
   }
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Egel</summary>
 
-<details><summary>242b/242c [Sample Code]</summary>
+Sample code: _242b/242c_
 
 ```Egel
 import "prelude.eg"
@@ -670,13 +644,12 @@ def main =
 
     print
 ```
-</details>
 
 </details>
 
 <details><summary>Elixir</summary>
 
-<details><summary>137b/137c [Sample Code]</summary>
+Sample code: _137b/137c_
 
 ```Elixir
 # Printing
@@ -688,13 +661,12 @@ for i <- 0..9, do: IO.puts i
 # Accessing arguments
 for arg <- System.argv, do: IO.puts arg
 ```
-</details>
 
 </details>
 
 <details><summary>Erlang</summary>
 
-<details><summary>234b/234c [Sample Code]</summary>
+Sample code: _234b/234c_
 
 ```Erlang
 main(Args) ->
@@ -707,13 +679,12 @@ main(Args) ->
   % Accessing arguments
   lists:foreach(fun(Arg) -> io:format("~ts~n", [Arg]) end, Args).
 ```
-</details>
 
 </details>
 
 <details><summary>F#</summary>
 
-<details><summary>217b/217c [Sample Code]</summary>
+Sample code: _217b/217c_
 
 ```F#
 [<EntryPoint>]
@@ -731,13 +702,12 @@ let main args =
 
     0
 ```
-</details>
 
 </details>
 
 <details><summary>Factor</summary>
 
-<details><summary>124b/124c [Sample Code]</summary>
+Sample code: _124b/124c_
 
 ```Factor
 ! Printing
@@ -749,13 +719,12 @@ let main args =
 ! Accessing arguments
 command-line get-global [ print ] each
 ```
-</details>
 
 </details>
 
 <details><summary>Fennel</summary>
 
-<details><summary>135b/135c [Sample Code]</summary>
+Sample code: _135b/135c_
 
 ```Fennel
 ;; Printing
@@ -769,13 +738,12 @@ command-line get-global [ print ] each
 (each [i a (ipairs arg)]
   (print a))
 ```
-</details>
 
 </details>
 
 <details><summary>Forth</summary>
 
-<details><summary>217b/217c [Sample Code]</summary>
+Sample code: _217b/217c_
 
 ```Forth
 \ Printing
@@ -793,13 +761,12 @@ accessing-arguments
 
 bye
 ```
-</details>
 
 </details>
 
 <details><summary>Fortran</summary>
 
-<details><summary>277b/277c [Sample Code]</summary>
+Sample code: _277b/277c_
 
 ```Fortran
 character(len=32) :: s
@@ -822,13 +789,12 @@ end do
 
 end
 ```
-</details>
 
 </details>
 
 <details><summary>Gleam</summary>
 
-<details><summary>307b/307c [Sample Code]</summary>
+Sample code: _307b/307c_
 
 ```Gleam
 import argv
@@ -849,13 +815,12 @@ pub fn main() {
   |> list.each(fn(arg) { io.println(arg) })
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Go</summary>
 
-<details><summary>275b/275c [Sample Code]</summary>
+Sample code: _275b/275c_
 
 ```Go
 package main
@@ -880,13 +845,12 @@ func main() {
     }
 }
 ```
-</details>
 
 </details>
 
 <details><summary>GolfScript</summary>
 
-<details><summary>121b/121c [Sample Code]</summary>
+Sample code: _121b/121c_
 
 ```GolfScript
 # Printing
@@ -898,13 +862,12 @@ func main() {
 # The stack is initialized with one element, an array of arguments:
 n*
 ```
-</details>
 
 </details>
 
 <details><summary>Groovy</summary>
 
-<details><summary>135b/135c [Sample Code]</summary>
+Sample code: _135b/135c_
 
 ```Groovy
 // Printing
@@ -918,13 +881,12 @@ for (i in 0..9)
 for (arg in args)
     println arg
 ```
-</details>
 
 </details>
 
 <details><summary>Harbour</summary>
 
-<details><summary>164b/164c [Sample Code]</summary>
+Sample code: _164b/164c_
 
 ```Harbour
 LOCAL i
@@ -942,13 +904,12 @@ FOR i := 1 TO PCount()
     ? hb_PValue( i )
 NEXT
 ```
-</details>
 
 </details>
 
 <details><summary>Hare</summary>
 
-<details><summary>267b/267c [Sample Code]</summary>
+Sample code: _267b/267c_
 
 ```Hare
 use fmt;
@@ -967,13 +928,12 @@ export fn main() void = {
         fmt::println(arg)!;
 };
 ```
-</details>
 
 </details>
 
 <details><summary>Haskell</summary>
 
-<details><summary>187b/187c [Sample Code]</summary>
+Sample code: _187b/187c_
 
 ```Haskell
 import System.Environment
@@ -989,13 +949,12 @@ main = do
   args <- drop 1 <$> getArgs
   mapM putStrLn args
 ```
-</details>
 
 </details>
 
 <details><summary>Haxe</summary>
 
-<details><summary>282b/282c [Sample Code]</summary>
+Sample code: _282b/282c_
 
 ```Haxe
 class Main {
@@ -1013,13 +972,12 @@ class Main {
     }
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Hexagony</summary>
 
-<details><summary>650b/650c [Sample Code]</summary>
+Sample code: _650b/650c_
 
 ```Hexagony
           \ P r i n t i n g .
@@ -1042,13 +1000,12 @@ class Main {
          . a r e . N U L L . .
           t e r m i n a t e d
 ```
-</details>
 
 </details>
 
 <details><summary>Hush</summary>
 
-<details><summary>182b/182c [Sample Code]</summary>
+Sample code: _182b/182c_
 
 ```Hush
 # Printing
@@ -1064,13 +1021,12 @@ for arg in std.iter(std.args()) do
     std.print(arg)
 end
 ```
-</details>
 
 </details>
 
 <details><summary>Hy</summary>
 
-<details><summary>161b/161c [Sample Code]</summary>
+Sample code: _161b/161c_
 
 ```Hy
 ; Printing
@@ -1084,13 +1040,12 @@ end
 (for [arg (get sys.argv (slice 1 None))]
     (print arg))
 ```
-</details>
 
 </details>
 
 <details><summary>iogii</summary>
 
-<details><summary>98b/98c [Sample Code]</summary>
+Sample code: _98b/98c_
 
 ```iogii
 # Process input in raw mode
@@ -1106,13 +1061,12 @@ end
 # Accessing arguments
 $
 ```
-</details>
 
 </details>
 
 <details><summary>J</summary>
 
-<details><summary>97b/97c [Sample Code]</summary>
+Sample code: _97b/97c_
 
 ```J
 NB.Printing
@@ -1124,13 +1078,12 @@ echo i.10 1
 NB.Accessing arguments
 echo each 2}.ARGV
 ```
-</details>
 
 </details>
 
 <details><summary>Janet</summary>
 
-<details><summary>146b/146c [Sample Code]</summary>
+Sample code: _146b/146c_
 
 ```Janet
 # Printing
@@ -1144,13 +1097,12 @@ echo each 2}.ARGV
 (each arg (tuple/slice (dyn :args) 1)
   (print arg))
 ```
-</details>
 
 </details>
 
 <details><summary>Java</summary>
 
-<details><summary>323b/323c [Sample Code]</summary>
+Sample code: _323b/323c_
 
 ```Java
 class Main {
@@ -1168,13 +1120,12 @@ class Main {
     }
 }
 ```
-</details>
 
 </details>
 
 <details><summary>JavaScript</summary>
 
-<details><summary>157b/157c [Sample Code]</summary>
+Sample code: _157b/157c_
 
 ```JavaScript
 // Printing
@@ -1188,13 +1139,12 @@ for (let i = 0; i < 10; i++)
 for (let arg of arguments)
     print(arg);
 ```
-</details>
 
 </details>
 
 <details><summary>jq</summary>
 
-<details><summary>91b/91c [Sample Code]</summary>
+Sample code: _91b/91c_
 
 ```jq
 # Printing
@@ -1206,13 +1156,12 @@ range(10),
 # Accessing arguments
 $ARGS.positional[]
 ```
-</details>
 
 </details>
 
 <details><summary>Julia</summary>
 
-<details><summary>135b/135c [Sample Code]</summary>
+Sample code: _135b/135c_
 
 ```Julia
 # Printing
@@ -1228,13 +1177,12 @@ for arg in ARGS
     println(arg)
 end
 ```
-</details>
 
 </details>
 
 <details><summary>K</summary>
 
-<details><summary>73b/73c [Sample Code]</summary>
+Sample code: _73b/73c_
 
 ```K
 /Printing
@@ -1246,13 +1194,12 @@ end
 /Accessing arguments
 `0:x
 ```
-</details>
 
 </details>
 
 <details><summary>Kotlin</summary>
 
-<details><summary>138b/138c [Sample Code]</summary>
+Sample code: _138b/138c_
 
 ```Kotlin
 // Printing
@@ -1266,13 +1213,12 @@ for (i in 0..9)
 for (arg in args)
     println(arg)
 ```
-</details>
 
 </details>
 
 <details><summary>Lua</summary>
 
-<details><summary>144b/144c [Sample Code]</summary>
+Sample code: _144b/144c_
 
 ```Lua
 -- Printing
@@ -1288,13 +1234,12 @@ for i = 1, #arg do
     print(arg[i])
 end
 ```
-</details>
 
 </details>
 
 <details><summary>Nim</summary>
 
-<details><summary>149b/149c [Sample Code]</summary>
+Sample code: _149b/149c_
 
 ```Nim
 import os
@@ -1310,13 +1255,12 @@ for i in 0 .. 9:
 for arg in commandLineParams():
     echo arg
 ```
-</details>
 
 </details>
 
 <details><summary>OCaml</summary>
 
-<details><summary>207b/207c [Sample Code]</summary>
+Sample code: _207b/207c_
 
 ```OCaml
 (* Printing *)
@@ -1333,13 +1277,12 @@ Sys.argv
   |> List.tl
   |> List.iter print_endline;
 ```
-</details>
 
 </details>
 
 <details><summary>Odin</summary>
 
-<details><summary>272b/272c [Sample Code]</summary>
+Sample code: _272b/272c_
 
 ```Odin
 package main
@@ -1362,13 +1305,12 @@ main :: proc() {
     }
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Pascal</summary>
 
-<details><summary>222b/222c [Sample Code]</summary>
+Sample code: _222b/222c_
 
 ```Pascal
 var
@@ -1386,13 +1328,12 @@ begin
         writeLn(argv[i]);
 end.
 ```
-</details>
 
 </details>
 
 <details><summary>Perl</summary>
 
-<details><summary>153b/153c [Sample Code]</summary>
+Sample code: _153b/153c_
 
 ```Perl
 # Printing
@@ -1406,13 +1347,12 @@ say for @ARGV;
 
 # Code is run under -E, all current features are enabled.
 ```
-</details>
 
 </details>
 
 <details><summary>PHP</summary>
 
-<details><summary>168b/168c [Sample Code]</summary>
+Sample code: _168b/168c_
 
 ```PHP
 # Printing
@@ -1426,13 +1366,12 @@ for ($i = 0; $i < 10; $i++)
 for ($i = 1; $i < $argc; $i++)
     echo "$argv[$i]\n";
 ```
-</details>
 
 </details>
 
 <details><summary>Picat</summary>
 
-<details><summary>329b/329c [Sample Code]</summary>
+Sample code: _329b/329c_
 
 ```Picat
 main =>
@@ -1458,13 +1397,12 @@ main(Args) =>
         println(Arg)
     end.
 ```
-</details>
 
 </details>
 
 <details><summary>PowerShell</summary>
 
-<details><summary>162b/162c [Sample Code]</summary>
+Sample code: _162b/162c_
 
 ```PowerShell
 # Printing
@@ -1480,13 +1418,12 @@ ForEach ($arg in $args) {
     Write-Host $arg
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Prolog</summary>
 
-<details><summary>179b/179c [Sample Code]</summary>
+Sample code: _179b/179c_
 
 ```Prolog
 % Printing
@@ -1500,22 +1437,19 @@ ForEach ($arg in $args) {
 :- prolog_flag(argv, Args),
    maplist(writeln, Args).
 ```
-</details>
 
 </details>
 
 <details><summary>Python</summary>
 
-<details><summary>65b/65c [Bytes 🥇]</summary>
+Bytes 🥇 _65b/65c_
 
 ```Python
 import sys
 *map(print,["Hello, World!",*range(10)]+sys.argv[1:]),
 ```
 
-</details>
-
-<details><summary>152b/152c [Sample Code]</summary>
+Sample code: _152b/152c_
 
 ```Python
 import sys
@@ -1531,13 +1465,12 @@ for i in range(10):
 for arg in sys.argv[1:]:
     print(arg)
 ```
-</details>
 
 </details>
 
 <details><summary>Qore</summary>
 
-<details><summary>171b/171c [Sample Code]</summary>
+Sample code: _171b/171c_
 
 ```Qore
 # Printing
@@ -1551,13 +1484,12 @@ foreach int i in (0..9)
 foreach string arg in (ARGV)
     printf("%s\n", arg);
 ```
-</details>
 
 </details>
 
 <details><summary>R</summary>
 
-<details><summary>158b/158c [Sample Code]</summary>
+Sample code: _158b/158c_
 
 ```R
 # Printing
@@ -1573,13 +1505,12 @@ for (arg in commandArgs(TRUE)) {
     write(arg, 1)
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Racket</summary>
 
-<details><summary>167b/167c [Sample Code]</summary>
+Sample code: _167b/167c_
 
 ```Racket
 ; Printing
@@ -1592,13 +1523,12 @@ for (arg in commandArgs(TRUE)) {
 (for ([arg (current-command-line-arguments)])
   (displayln arg))
 ```
-</details>
 
 </details>
 
 <details><summary>Raku</summary>
 
-<details><summary>96b/96c [Sample Code]</summary>
+Sample code: _96b/96c_
 
 ```Raku
 # Printing
@@ -1610,13 +1540,12 @@ say 'Hello, World!';
 # Accessing arguments
 .say for @*ARGS;
 ```
-</details>
 
 </details>
 
 <details><summary>Rebol</summary>
 
-<details><summary>144b/144c [Sample Code]</summary>
+Sample code: _144b/144c_
 
 ```Rebol
 ; Printing
@@ -1632,13 +1561,12 @@ foreach arg system/options/args [
     print arg
 ]
 ```
-</details>
 
 </details>
 
 <details><summary>Rexx</summary>
 
-<details><summary>132b/132c [Sample Code]</summary>
+Sample code: _132b/132c_
 
 ```Rexx
 -- Printing
@@ -1654,13 +1582,12 @@ do i = 1 to arg()
     say arg(i)
 end
 ```
-</details>
 
 </details>
 
 <details><summary>Rockstar</summary>
 
-<details><summary>129b/129c [Sample Code]</summary>
+Sample code: _129b/129c_
 
 ```Rockstar
 (Printing)
@@ -1676,13 +1603,12 @@ for arg in arguments
   print arg
 end
 ```
-</details>
 
 </details>
 
 <details><summary>Ruby</summary>
 
-<details><summary>135b/135c [Sample Code]</summary>
+Sample code: _135b/135c_
 
 ```Ruby
 # Printing
@@ -1698,13 +1624,12 @@ ARGV.each do |arg|
     puts arg
 end
 ```
-</details>
 
 </details>
 
 <details><summary>Rust</summary>
 
-<details><summary>231b/231c [Sample Code]</summary>
+Sample code: _231b/231c_
 
 ```Rust
 fn main() {
@@ -1722,13 +1647,12 @@ fn main() {
     }
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Scala</summary>
 
-<details><summary>127b/127c [Sample Code]</summary>
+Sample code: _127b/127c_
 
 ```Scala
 // Printing
@@ -1741,13 +1665,12 @@ for (i <- 0 to 9)
 // Accessing arguments
 args.foreach(println)
 ```
-</details>
 
 </details>
 
 <details><summary>Scheme</summary>
 
-<details><summary>207b/207c [Sample Code]</summary>
+Sample code: _207b/207c_
 
 ```Scheme
 ; Printing
@@ -1759,13 +1682,12 @@ args.foreach(println)
 ; Accessing arguments
 (for-each (lambda (arg) (display arg) (newline)) (command-line-arguments))
 ```
-</details>
 
 </details>
 
 <details><summary>sed</summary>
 
-<details><summary>330b/330c [Sample Code]</summary>
+Sample code: _330b/330c_
 
 ```sed
 # Printing
@@ -1790,13 +1712,12 @@ G
 # The code is run with -E and -z options.
 # Output replaces null bytes with newlines.
 ```
-</details>
 
 </details>
 
 <details><summary>SQL</summary>
 
-<details><summary>329b/329c [Sample Code]</summary>
+Sample code: _329b/329c_
 
 ```SQL
 -- Printing
@@ -1817,13 +1738,12 @@ SELECT arg FROM argv;
 -- Only the first column of the first result set will be printed,
 -- NULL values will be skipped, and the dialect is SQLite.
 ```
-</details>
 
 </details>
 
 <details><summary>Squirrel</summary>
 
-<details><summary>173b/173c [Sample Code]</summary>
+Sample code: _173b/173c_
 
 ```Squirrel
 // Printing
@@ -1837,13 +1757,12 @@ for (local i = 0; i < 10; i++)
 foreach (arg in vargv)
     print(arg + "\n");
 ```
-</details>
 
 </details>
 
 <details><summary>Stax</summary>
 
-<details><summary>76b/76c [Sample Code]</summary>
+Sample code: _76b/76c_
 
 ```Stax
 `Printing`d
@@ -1855,13 +1774,12 @@ foreach (arg in vargv)
 `Accessing arguments`d
 Lm
 ```
-</details>
 
 </details>
 
 <details><summary>Swift</summary>
 
-<details><summary>160b/160c [Sample Code]</summary>
+Sample code: _160b/160c_
 
 ```Swift
 // Printing
@@ -1877,13 +1795,12 @@ for arg in CommandLine.arguments[1...] {
     print(arg)
 }
 ```
-</details>
 
 </details>
 
 <details><summary>Tcl</summary>
 
-<details><summary>150b/150c [Sample Code]</summary>
+Sample code: _150b/150c_
 
 ```Tcl
 # Printing
@@ -1899,13 +1816,12 @@ foreach arg $argv {
     puts $arg
 }
 ```
-</details>
 
 </details>
 
 <details><summary>TeX</summary>
 
-<details><summary>218b/218c [Sample Code]</summary>
+Sample code: _218b/218c_
 
 ```TeX
 % Printing
@@ -1925,13 +1841,12 @@ Hello, World!
     \advance\j by1
 \repeat
 ```
-</details>
 
 </details>
 
 <details><summary>Uiua</summary>
 
-<details><summary>88b/80c [Sample Code]</summary>
+Sample code: _88b/80c_
 
 ```Uiua
 # Printing
@@ -1943,13 +1858,12 @@ Hello, World!
 # Accessing arguments
 ∵&p↘1&args
 ```
-</details>
 
 </details>
 
 <details><summary>V</summary>
 
-<details><summary>162b/162c [Sample Code]</summary>
+Sample code: _162b/162c_
 
 ```V
 import os
@@ -1967,13 +1881,12 @@ for arg in os.args[1..] {
     println(arg)
 }
 ```
-</details>
 
 </details>
 
 <details><summary>VimL</summary>
 
-<details><summary>175b/175c [Sample Code]</summary>
+Sample code: _175b/175c_
 
 ```VimL
 " Printing
@@ -1994,13 +1907,12 @@ endfo
 " Make sure to save the file when you're done!
 w
 ```
-</details>
 
 </details>
 
 <details><summary>Vyxal</summary>
 
-<details><summary>80b/79c [Sample Code]</summary>
+Sample code: _80b/79c_
 
 ```Vyxal
 ## Printing
@@ -2012,13 +1924,12 @@ w
 ## Accessing arguments
 #? (,}
 ```
-</details>
 
 </details>
 
 <details><summary>Wren</summary>
 
-<details><summary>179b/179c [Sample Code]</summary>
+Sample code: _179b/179c_
 
 ```Wren
 import "os" for Process
@@ -2032,13 +1943,12 @@ for (i in 0..9) System.print(i)
 // Accessing arguments
 for (a in Process.arguments) System.print(a)
 ```
-</details>
 
 </details>
 
 <details><summary>Zig</summary>
 
-<details><summary>343b/343c [Sample Code]</summary>
+Sample code: _343b/343c_
 
 ```Zig
 const std = @import("std");
@@ -2058,7 +1968,6 @@ pub fn main() !void {
         try stdout.print("{s}\n", .{arg});
 }
 ```
-</details>
 
 </details>
 
