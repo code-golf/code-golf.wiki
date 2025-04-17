@@ -1,4 +1,4 @@
-Its preferred that golfers don't publicly post full solutions to most holes on this site, but the [Tutorial](https://code.golf/tutorial) hole is an exception. This page aims to share golf knowledge by hosting concise or interesting Tutorial solutions, with explanations where they would be helpful. 
+It's preferred that golfers don't publicly post full solutions to most holes on this site, but the [Tutorial](https://code.golf/tutorial) hole is an exception. This page aims to share golf knowledge by hosting concise or interesting Tutorial solutions, with explanations where they would be helpful. 
 
 <details><summary>05AB1E</summary>
 
