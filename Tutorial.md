@@ -391,12 +391,10 @@ v Accessing arguments
 
 <details><summary>Berry</summary>
 
-Placeholder: _72b/72c_ (Feel free to replace)
+Bytes/chars 🥈: _57b/57c_ (Feel free to replace)
 
 ```Berry
-print("Hello, World!")for i:0..9
-print(i)end
-for a:_argv[1..]print(a)end
+print'Hello, World!'for a:(0..)print(a>9?_argv[a-9]:a)end
 ```
 
 Sample code: _135b/135c_
