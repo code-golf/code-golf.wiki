@@ -491,6 +491,20 @@ Bytes/chars 🥇: _65b/65c_
 (mapv println`("Hello, World!"~@(range 10)~@*command-line-args*))
 ```
 
+Sample code: _151b/151c_
+
+```Clojure
+; Printing
+(println "Hello, World!")
+
+; Looping
+(dotimes [i 10]
+  (println i))
+
+; Accessing arguments
+(doseq [arg *command-line-args*]
+  (println arg))
+
 </details>
 
 <details><summary>COBOL</summary>
