@@ -39,12 +39,10 @@ x is a no-op.
 
 <details><summary>05AB1E</summary>
 
-Bytes 🥈: _29b/17c_
-
-(Feel free to replace)
+Bytes/Chars 🥇: _28b/14c_
 
 ```05AB1E
-”Ÿ™,‚ï!”,9ƒN,}|»,
+9Ý|«”Ÿ™,‚ï!”š»
 ```
 
 Sample code: _77b/65c_
@@ -478,28 +476,6 @@ Bytes/chars 🥇: _65b/65c_
 </details>
 
 <details><summary>COBOL</summary>
-
-Bytes/chars 🥇: _191b/191c_
-
-This program loops infinitely until it encounters an empty argument. Notice that we have to manually clear `a` on each loop iteration, since `accept a from argument-value` will simply leave `a` unmodified once it reaches the end of the argument list.
-
-```
-program-id.x.data division.local-storage section.
-1 a pic X(99).
-procedure division.display"Hello,, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9".u.set a to""accept a from argument-value
-display a
-if a>""go u.
-```
 
 Sample code: _386b/386c_
 
