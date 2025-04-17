@@ -1141,7 +1141,10 @@ class Main {
 
 <details><summary>JavaScript</summary>
 
+
 Bytes/chars 🥇: _61b/61c_
+
+There are (at least) three 61b solutions by hardcoding the numbers 0-9.
 
 ```JavaScript
 print(`Hello, World!
@@ -1159,6 +1162,30 @@ print(`Hello, World!
 `)
 ```
 
+Alternatively, the spread syntax can be used to create the digits 0-9:
+```JavaScript
+print(["Hello, World!",..."0123456789",...arguments].join`
+`)
+```
+
+This variation abuses the mechanics of tagged templates:
+```Javascript
+print`Hello${[,..."0123456789",...arguments].join`
+`} World!`
+```
+
+Without hardcoding: _64b/64c_
+
+```Javascript
+for(i=~(p=print)`Hello, World!`;i++<9;)p(i);p(arguments.join` `)
+```
+There are two tricks worth noting: First, this solution assigns the `print` function to a variable, which saves bytes when there are more than 2 `print`s. Second, it uses the return value of `print` to initialize the loop counter, saving a byte.
+
+Without hardcoding, single expression: _65b/65c_
+
+```Javascript
+print(["Hello, World!",...Array(10).keys(),...arguments].join` `)
+```
 Sample code: _157b/157c_
 
 ```JavaScript
