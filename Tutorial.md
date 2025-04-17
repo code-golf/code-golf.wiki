@@ -1,23 +1,18 @@
 It's preferred that golfers don't publicly post full solutions to most holes on this site, but the [Tutorial](https://code.golf/tutorial) hole is an exception. This page aims to share golf knowledge by hosting concise or interesting Tutorial solutions, with explanations where they would be helpful. 
 
-<details><summary>05AB1E</summary>
-
-Sample code: _77b/65c_
-
-```05AB1E
-"Printing"
-”Ÿ™,‚ï!”,
-
-"Looping"
-9ƒN,}
-
-"Accessing arguments"
-|»,}
-```
-
-</details>
-
 <details><summary>><></summary>
+
+Placeholder: _53b/53c_
+
+(Feel free to replace)
+
+```><>
+</a'!dlroW ,olleH'
+l/?='"'la+')',2
+i/?(0:
+ r
+o>:1(a*+
+```
 
 Sample code: _286b/286c_
 
@@ -42,7 +37,40 @@ x is a no-op.
 
 </details>
 
+<details><summary>05AB1E</summary>
+
+Bytes 🥈: _29b/17c_
+
+(Feel free to replace)
+
+```05AB1E
+”Ÿ™,‚ï!”,9ƒN,}|»,
+```
+
+Sample code: _77b/65c_
+
+```05AB1E
+"Printing"
+”Ÿ™,‚ï!”,
+
+"Looping"
+9ƒN,}
+
+"Accessing arguments"
+|»,}
+```
+
+</details>
+
 <details><summary>ALGOL 68</summary>
+
+Placeholder: _112b/112c_
+
+(Feel free to replace)
+
+```ALGOL 68
+printf($"Hello, World!"l$);FORiFROM0TO9DOprintf(($g(0)l$,i))OD;FORiFROM2TOa68gargcDOprintf(($gl$,a68gargv(i)))OD
+```
 
 Sample code: _193b/193c_
 
@@ -1125,6 +1153,24 @@ class Main {
 
 <details><summary>JavaScript</summary>
 
+Bytes/chars 🥇: _61b/61c_
+
+```JavaScript
+print(`Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+`+arguments.join`
+`)
+```
+
 Sample code: _157b/157c_
 
 ```JavaScript
@@ -1143,6 +1189,12 @@ for (let arg of arguments)
 </details>
 
 <details><summary>jq</summary>
+
+Bytes/chars 🥇: _35b/35c_
+
+```jq
+"Hello, World!",range(10),$ARGS[][]
+```
 
 Sample code: _91b/91c_
 
