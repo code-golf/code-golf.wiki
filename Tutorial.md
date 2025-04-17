@@ -1679,6 +1679,12 @@ end
 
 <details><summary>Ruby</summary>
 
+Bytes/chars 🥇: _28b/28c_
+
+```Ruby
+puts'Hello, World!',*0..9,$*
+```
+
 Sample code: _135b/135c_
 
 ```Ruby
