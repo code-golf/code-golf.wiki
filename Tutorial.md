@@ -1587,7 +1587,7 @@ echo each 2}.ARGV
 
 </details>
 
-<details><summary>Janet</summary>
+<details><summary>🥇 Janet</summary>
 
 Bytes/chars 🥇: _58b/58c_
 
