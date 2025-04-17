@@ -2734,11 +2734,10 @@ Hello, World!
 
 <details><summary>Uiua</summary>
 
-Bytes/chars 🥈: _40b/32c_ (Feel free to replace)
+Bytes/chars 🥇: _39b/31c_
 
 ```Uiua
-&p"Hello, World!"
-∵&p⊂⇡10↘1&args
+∵&p⊂⇡10↘1&args&p"Hello, World!"
 ```
 
 Sample code: _88b/80c_
