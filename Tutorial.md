@@ -1785,9 +1785,15 @@ Sample code: _73b/73c_
 
 </details>
 
-<details><summary>Kotlin</summary>
+<details><summary>Kotlin 💎</summary>
 
-Placeholder: _71b/71c_ (Feel free to replace)
+Bytes/chars 🥇: _50b/50c_
+
+```Kotlin
+((0..9)+args).fold("Hello, World!"){s,x->s+"\n$x"}
+```
+
+Sample code: _71b/71c_
 
 ```Kotlin
 print("""Hello, World!
