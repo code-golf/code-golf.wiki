@@ -1565,12 +1565,10 @@ $
 
 <details><summary>J</summary>
 
-Placeholder: _46b/46c_ (Feel free to replace)
+Bytes/chars 🥈: _38b/38c_
 
 ```J
-echo'Hello, World!'
-echo i.10 1
-echo&.>2}.ARGV
+echo&>'Hello, World!';(i.10 1);2}.ARGV
 ```
 
 Sample code: _97b/97c_
@@ -1764,13 +1762,12 @@ end
 
 </details>
 
-<details><summary>K</summary>
+<details><summary>K 💎</summary>
 
-Bytes/chars 🥉: _30b/30c_ (Feel free to replace)
+Bytes/chars 🥇: _28b/28c_ (Feel free to replace)
 
 ```K
-`0:"Hello, World!"
-`0:($!10),x
+`0:($`"Hello, World!",!10),x
 ```
 
 Sample code: _73b/73c_
