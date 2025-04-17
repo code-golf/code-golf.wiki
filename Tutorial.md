@@ -1565,10 +1565,10 @@ $
 
 <details><summary>J</summary>
 
-Bytes/chars 🥈: _38b/38c_
+Bytes/chars 🥈: _37b/37c_
 
 ```J
-echo&>'Hello, World!';(i.10 1);2}.ARGV
+echo&>0 1}&ARGV'Hello, World!';i.10 1
 ```
 
 Sample code: _97b/97c_
