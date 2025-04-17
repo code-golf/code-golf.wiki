@@ -1096,6 +1096,14 @@ class Main {
 
 <details><summary>Hexagony</summary>
 
+Bytes/chars 🥇: _63b/63c_
+
+(Explanation to be written at some point)
+
+```
+1*H;1Po;o..Q2&(}:</,"'x&)'/>=_;{!)'-<.'>e;dl;l;=.\0;WP0$;|_\r=;
+```
+
 Sample code: _650b/650c_
 
 ```Hexagony
