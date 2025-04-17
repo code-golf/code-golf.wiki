@@ -1509,13 +1509,14 @@ end
 
 </details>
 
-<details><summary>Hy</summary>
+<details><summary>Hy 💎</summary>
 
-Placeholder: _95b/95c_ (Feel free to replace)
+Bytes/chars 🏅: _61b/61c_
 
 ```Hy
-(print "Hello, World!")(for[i(range 10)](print i))(for[a(get sys.argv(slice 1 None))](print a))
+(py "*map(print,['Hello, World!',*range(10)]+sys.argv[1:]),")
 ```
+Simply the Python 🏅 executed from a string. This pattern is very often optimal in Hy, so perhaps it ought to be removed to keep the language interesting...
 
 Sample code: _161b/161c_
 
