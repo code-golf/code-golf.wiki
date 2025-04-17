@@ -147,11 +147,11 @@ loop arg [a] [
 
 <details><summary>Assembly</summary>
 
-Placeholder: _105b_ (Feel free to replace)
+Placeholder: _93b_ (Feel free to replace)
 
 ```Assembly
 .data
-b: .string "Hello, World!\n"
+b: .string "Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n"
 l = . - b
 .text
 inc %eax
@@ -160,20 +160,6 @@ mov $b, %esi
 mov $l, %edx
 syscall
 
-.data
-digit: .byte   '0', '\n'
-
-.text
-mov $10, %bl
-n:
-mov $1, %eax
-mov $1, %edi
-mov $digit, %esi
-mov $2, %edx
-syscall
-incb (%rsi)
-dec %bl
-jnz n
 pop %rbx
 pop %rax
 a:
