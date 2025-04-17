@@ -2526,7 +2526,7 @@ Sample code: _207b/207c_
 
 </details>
 
-<details><summary>(\*) sed</summary>
+<details><summary>(*) sed</summary>
 
 Bytes/chars (\*): _44b/44c_ (Feel free to replace)
 
