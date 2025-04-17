@@ -1821,6 +1821,24 @@ end
 
 <details><summary>Rust</summary>
 
+Bytes/chars 🥇: _104b/104c_
+
+```Rust
+fn main(){print!{"Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+"}for a in std::env::args().skip(1){print!("{a}
+")}}
+```
+
 Sample code: _231b/231c_
 
 ```Rust
