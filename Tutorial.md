@@ -324,6 +324,21 @@ end
 
 <details><summary>BQN</summary>
 
+
+Bytes 🥇: _52b/40c_
+
+```BQN
+•Out"Hello, World!"
+•Show¨↕10
+•Out¨•args
+```
+
+Chars 🥇: _55b/38c_
+
+```BQN
+•Out¨"Hello, World!"<⊸∾•args∾˜•Fmt¨↕10
+```
+
 Sample code: _100b/88c_
 
 ```BQN
