@@ -711,9 +711,9 @@ end-program.
 
 </details>
 
-<details><summary>Coconut</summary>
+<details><summary>🥇 Coconut</summary>
 
-Bytes/chars 🏅: _53b/53c_
+Bytes/chars 🥇: _53b/53c_
 
 ```Coconut
 *print`map`['Hello, World!';range 10]+os.sys.argv[1:]
