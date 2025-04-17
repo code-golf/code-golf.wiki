@@ -1964,10 +1964,10 @@ main :: proc() {
 
 <details><summary>Pascal</summary>
 
-Bytes/chars 🥈: _108b/108c_ (Feel free to replace)
+Bytes/chars 🥇: _107b/107c_
 
 ```Pascal
-var i: word;begin
+var i:word;begin
 write('Hello, World!'^j);for i:=0to 9do writeLn(i);for i:=1to argc do writeLn(argv[i])end.
 ```
 
