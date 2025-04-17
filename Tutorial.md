@@ -2470,14 +2470,12 @@ fn main() {
 
 </details>
 
-<details><summary>Scala</summary>
+<details><summary>🥇 Scala</summary>
 
-Placeholder: _71b/71c_ (Feel free to replace)
+Bytes/chars 🥇: _43b/43c_
 
 ```Scala
-println("Hello, World!")
-for(i<-0 to 9)println(i)
-args.foreach(println)
+"Hello, World!"+:(0.to(9)++args)map println
 ```
 
 Sample code: _127b/127c_
