@@ -2415,9 +2415,9 @@ end
 
 </details>
 
-<details><summary>🥇 Rust</summary>
+<details><summary>Rust</summary>
 
-Bytes/chars 🥇: _103b/103c_
+Bytes/chars 🥈: _103b/103c_
 
 ```Rust
 fn main(){print!{"Hello, World!
