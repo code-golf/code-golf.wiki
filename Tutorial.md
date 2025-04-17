@@ -2134,7 +2134,7 @@ ForEach ($arg in $args) {
 
 <details><summary>Prolog</summary>
 
-Bytes/chars 🥈: _75b/75c_
+Bytes/chars: _75b/75c_
 
 ```Prolog
 :-cmdline(A),maplist(writeln,['Hello, World!
