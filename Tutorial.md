@@ -2,16 +2,15 @@ It's preferred that golfers don't publicly post full solutions to most holes on 
 
 Languages where the current best-known solution is visible on the wiki are marked with 💎.
 
-<details><summary>><></summary>
+<details><summary>><> 💎</summary>
 
-Placeholder: _53b/53c_ (Feel free to replace)
+Bytes/Chars 🥇: _42b/42c_
 
 ```><>
-</a'!dlroW ,olleH'
-l/?='"'la+')',2
-i/?(0:
- r
-o>:1(a*+
+/:?!aoi!
+/aoln0la=?
+/ol?!
+/"!dlroW ,olleH"
 ```
 
 Sample code: _286b/286c_
