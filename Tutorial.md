@@ -1177,11 +1177,12 @@ end
 
 <details><summary>Gleam</summary>
 
-Bytes/chars 🥉: _145b/145c_ (Feel free to replace)
+Bytes/chars: _142b/142c_ (Feel free to replace)
 
 ```Gleam
-import gleam/io.{println as p}import gleam/list
-pub fn main(){p("Hello, World!
+import gleam/io
+import gleam/list
+pub fn main(){list.map(["Hello, World!
 0
 1
 2
@@ -1191,7 +1192,7 @@ pub fn main(){p("Hello, World!
 6
 7
 8
-9")list.map(argv.load().arguments,p)}import argv
+9",..argv.load().arguments],io.println)}import argv
 ```
 
 Sample code: _307b/307c_
