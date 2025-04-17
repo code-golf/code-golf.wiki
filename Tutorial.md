@@ -1218,13 +1218,13 @@ pub fn main() {
 
 <details><summary>Go</summary>
 
-Placeholder: _126b/126c_ (Feel free to replace)
+Placeholder: _122b/122c_ (Feel free to replace)
 
 ```Go
 package main
 import(.`fmt`
 .`os`)
-func main(){Print(`Hello, World!
+func main(){Args[0]=`Hello, World!
 0
 1
 2
@@ -1234,9 +1234,8 @@ func main(){Print(`Hello, World!
 6
 7
 8
-9
-`)
-for _,a:=range Args[1:]{Println(a)}}
+9`
+for _,a:=range Args{Println(a)}}
 ```
 
 Sample code: _275b/275c_
