@@ -45,6 +45,12 @@ Bytes/Chars 🥇: _28b/14c_
 9Ý|«”Ÿ™,‚ï!”š»
 ```
 
+Alternate: _28b/14c_
+
+```05AB1E
+”Ÿ™,‚ï!”9Ý»|»»
+```
+
 Sample code: _77b/65c_
 
 ```05AB1E
