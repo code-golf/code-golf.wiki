@@ -2438,7 +2438,7 @@ end
 
 <details><summary>🥇 Rust</summary>
 
-Bytes/chars 🥇: _104b/104c_
+Bytes/chars 🥇: _103b/103c_
 
 ```Rust
 fn main(){print!{"Hello, World!
@@ -2451,9 +2451,8 @@ fn main(){print!{"Hello, World!
 6
 7
 8
-9
-"}for a in std::env::args().skip(1){print!("{a}
-")}}
+9"}for a in std::env::args().skip(1){print!("
+{a}")}}
 ```
 
 Sample code: _231b/231c_
