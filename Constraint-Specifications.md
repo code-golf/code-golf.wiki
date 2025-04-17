@@ -158,7 +158,7 @@ Each argument is 10 numerical digits and 3 dashes, arranged in any of the follow
 ## [Jacobi Symbol](https://code.golf/jacobi-symbol)
 `argc = 98`
 
-Each argument consists of 2 space-separated integers, `a` and `n`. `a` is in [0..(1<<53)] and `b` is in [1..(1<<53)] 
+Each argument consists of 2 space-separated integers, `a` and `n`. `a` is in [0..(1<<53)] and `b` is an odd number in [1..(1<<53)] 
 
 ## [Levenshtein Distance](https://code.golf/levenshtein-distance)
 `argc = 20`
@@ -201,6 +201,9 @@ A string is created containing 9 space-separated words: "BUD", "FOR", "JIGS", "N
 
 Each argument is a valid triad consisting of 3 space-separated pitch class names. Of the 372 possible triads, 9 are chosen at random to be dropped, and the remaining 363 are passed as arguments.
 
+## [N Queens](https://code.golf/n-queens)
+(TO-DO)
+
 ## [Ordinal Numbers](https://code.golf/ordinal-numbers)
 (TO-DO)
 
@@ -216,6 +219,9 @@ Each argument is a string consisting of up to 79 printable ASCII characters [0x2
 `argc = 37`
 
 Each argument is a hand of 5 poker cards [0x1f0al..0x1f0de] ("🂡".."🃞").
+
+## [Proximity Grid](https://code.golf/proximity-grid)
+(TODO)
 
 ## [QR Decoder](https://code.golf/qr-decoder)
 `argc = 1`
@@ -238,10 +244,13 @@ Each argument is [1..253] characters long. Each argument is a space-separated li
 
 Each argument is a unique repeated 2-permutation of the allowed plays. The first run consists of all 25 such permutations, the 2nd and 3rd runs consist of those permutations split into 2 runs of 12 and 13.
 
-## [Roman to Arabic](https://code.golf/rankings/holes/roman-to-arabic/all/bytes)
+## [Roman to Arabic](https://code.golf/roman-to-arabic)
 `argc = 2000`
 
 Each argument is an uppercase Roman representation of an integer in [1..3999]. Each number in this range appears once, split into 2 runs of 2000 arguments each.
+
+## [ROT13](https://code.golf/rot13)
+(TO-DO)
 
 ## [Seven Segment](https://code.golf/rankings/holes/seven-segment/all/bytes)
 `argc = 1`
@@ -251,7 +260,7 @@ The argument contains 2 of each numerical digit.
 ## [SI Units](https://code.golf/rankings/holes/si-units/all/bytes)
 (TO-DO)
 
-## [Spelling Numbers](https://code.golf/rankings/holes/spelling-numbers/all/bytes)
+## [Spelling Numbers](https://code.golf/spelling-numbers)
 `argc = 1001`
 
 Each argument is a number in [0..1000]. The arguments form a full permutation of these numbers.
@@ -264,12 +273,12 @@ Each argument consists of 2 space separated integers `i` and `w`, followed by th
 `i` is in [6..11].
 `w` is in [14..49].
 
-## [Sudoku](https://code.golf/rankings/holes/sudoku/all/bytes)
+## [Sudoku](https://code.golf/rankings/sudoku)
 `argc = 9`
 
 Each argument is a row of an unsolved Sudoku board, with "_" representing unsolved cells. There are at most 50 unsolved cells.
 
-## [Sudoku v2](https://code.golf/rankings/holes/sudoku-v2/all/bytes)
+## [Sudoku (Fill-in)](https://code.golf/sudoku-fill-in)
 `argc = 1`
 
 The input is a Unicode formatted Sudoku board with " " in unsolved cells. There are at most 50 unsolved cells.
@@ -278,6 +287,9 @@ The input is a Unicode formatted Sudoku board with " " in unsolved cells. There 
 `argc = 40`
 
 Each argument represents ten space-separated frames of bowling, and is right-padded with spaces if necessary to be 30 characters long.
+
+## [Tic-tac-toe](https://code.golf/tic-tac-toe)
+(TODO)
 
 ## [Time Distance](https://code.golf/rankings/holes/time-distance/all/bytes)
 `argc = 321`
