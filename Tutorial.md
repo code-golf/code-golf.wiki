@@ -661,7 +661,7 @@ Bytes/chars 🥇: _191b/191c_
 
 This program loops infinitely until it encounters an empty argument. Notice that we have to manually clear `a` on each loop iteration, since `accept a from argument-value` will simply leave `a` unmodified once it reaches the end of the argument list.
 
-```
+```COBOL
 program-id.x.data division.local-storage section.
 1 a pic X(99).
 procedure division.display"Hello,, World!
