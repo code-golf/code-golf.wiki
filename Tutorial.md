@@ -2032,6 +2032,13 @@ Sample code: _80b/79c_
 
 <details><summary>Wren</summary>
 
+Bytes/chars 🥇: _87b/87c_
+
+```Wren
+import"os"for Process as p
+for(a in["Hello, World!"]+(0..9)+p.arguments)System.print(a)
+```
+
 Sample code: _179b/179c_
 
 ```Wren
