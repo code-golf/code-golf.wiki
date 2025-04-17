@@ -1,4 +1,6 @@
-It's preferred that golfers don't publicly post full solutions to most holes on this site, but the [Tutorial](https://code.golf/tutorial) hole is an exception. This page aims to share golf knowledge by hosting concise or interesting Tutorial solutions, with explanations where they would be helpful. 
+It's preferred that golfers don't publicly post full solutions to most holes on this site, but the [Tutorial](https://code.golf/tutorial) hole is an exception. This page aims to share golf knowledge by hosting concise or interesting Tutorial solutions, with explanations where they would be helpful.
+
+Languages where the current best-known solution is visible on the wiki are marked with 💎.
 
 <details><summary>><></summary>
 
@@ -37,7 +39,7 @@ x is a no-op.
 
 </details>
 
-<details><summary>05AB1E</summary>
+<details><summary>05AB1E 💎</summary>
 
 Bytes/Chars 🥇: _28b/14c_
 
@@ -95,7 +97,7 @@ OD
 
 </details>
 
-<details><summary>APL</summary>
+<details><summary>APL 💎</summary>
 
 Bytes/Chars 🥇: _59b/42c_
 
@@ -367,7 +369,7 @@ end
 
 </details>
 
-<details><summary>BQN</summary>
+<details><summary>BQN 💎</summary>
 
 
 Bytes 🥇: _52b/40c_
@@ -520,7 +522,7 @@ int main(int argc, char* argv[]) {
 
 </details>
 
-<details><summary>Civet</summary>
+<details><summary>Civet 💎B</summary>
 
 Bytes 🥇: _63b_
 ```
@@ -561,7 +563,7 @@ eaN*
 
 </details>
 
-<details><summary>Clojure</summary>
+<details><summary>Clojure 💎</summary>
 
 Bytes/chars 🥇: _65b/65c_
 
@@ -585,7 +587,7 @@ Sample code: _151b/151c_
 
 </details>
 
-<details><summary>COBOL</summary>
+<details><summary>COBOL 💎</summary>
 
 Bytes/chars 🥇: _191b/191c_
 
@@ -682,7 +684,7 @@ for arg in process.argv[2..]
 
 </details>
 
-<details><summary>Common Lisp</summary>
+<details><summary>Common Lisp 💎</summary>
 
 Bytes/chars 🥇: _58b/58c_
 
@@ -720,7 +722,7 @@ Sample code: _176b/176c_
 
 </details>
 
-<details><summary>Crystal</summary>
+<details><summary>Crystal 💎</summary>
 
 Bytes/chars 🥇: 43b/43c
 
@@ -1023,7 +1025,7 @@ func main() {
 
 </details>
 
-<details><summary>GolfScript</summary>
+<details><summary>GolfScript 💎</summary>
 
 Bytes/chars 🥇: _23b/23c_
 
@@ -1157,7 +1159,7 @@ class Main {
 
 </details>
 
-<details><summary>Hexagony</summary>
+<details><summary>Hexagony 💎</summary>
 
 Bytes/chars 🥇: _63b/63c_
 
@@ -1271,7 +1273,7 @@ echo each 2}.ARGV
 
 </details>
 
-<details><summary>Janet</summary>
+<details><summary>Janet 💎</summary>
 
 Bytes/chars 🥇: _59b/59c_
 
@@ -1325,7 +1327,7 @@ class Main {
 
 </details>
 
-<details><summary>JavaScript</summary>
+<details><summary>JavaScript 💎</summary>
 
 
 Bytes/chars 🥇: _61b/61c_
@@ -1391,7 +1393,7 @@ for (let arg of arguments)
 
 </details>
 
-<details><summary>jq</summary>
+<details><summary>jq 💎</summary>
 
 Bytes/chars 🥇: _35b/35c_
 
@@ -1655,7 +1657,7 @@ main(Args) =>
 
 </details>
 
-<details><summary>PowerShell</summary>
+<details><summary>PowerShell 💎</summary>
 
 Bytes/chars 🥇: _26b/26c_
 
@@ -1705,7 +1707,7 @@ Sample code: _179b/179c_
 
 </details>
 
-<details><summary>Python</summary>
+<details><summary>Python 💎</summary>
 
 Bytes 🥇: _65b/65c_
 
@@ -1781,7 +1783,7 @@ for (arg in commandArgs(TRUE)) {
 
 </details>
 
-<details><summary>Racket</summary>
+<details><summary>Racket 💎</summary>
 
 Bytes/chars 🥇: _72b/72c_
 
@@ -1873,7 +1875,7 @@ end
 
 </details>
 
-<details><summary>Ruby</summary>
+<details><summary>Ruby 💎</summary>
 
 Bytes/chars 🥇: _28b/28c_
 
@@ -1900,7 +1902,7 @@ end
 
 </details>
 
-<details><summary>Rust</summary>
+<details><summary>Rust 💎</summary>
 
 Bytes/chars 🥇: _104b/104c_
 
@@ -1959,7 +1961,7 @@ args.foreach(println)
 
 </details>
 
-<details><summary>Scheme</summary>
+<details><summary>Scheme 💎</summary>
 
 Bytes/chars 🥇: _63b/63c_
 
@@ -2013,7 +2015,7 @@ G
 
 </details>
 
-<details><summary>SQL</summary>
+<details><summary>SQL 💎</summary>
 
 Bytes/chars 🥇: _58b/58c_
 
@@ -2090,7 +2092,7 @@ for arg in CommandLine.arguments[1...] {
 
 </details>
 
-<details><summary>Tcl</summary>
+<details><summary>Tcl 💎</summary>
 
 Bytes/chars 🥇: _47b/47c_
 
@@ -2225,7 +2227,7 @@ Sample code: _80b/79c_
 
 </details>
 
-<details><summary>Wren</summary>
+<details><summary>Wren 💎</summary>
 
 Bytes/chars 🥇: _87b/87c_
 
