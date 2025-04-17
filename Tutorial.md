@@ -1050,12 +1050,11 @@ let main args =
 
 <details><summary>Factor</summary>
 
-Bytes/chars 🥉: _68b/68c_ (Feel free to replace)
+Bytes/chars 🥈: _66b/66c_ (Feel free to replace)
 
 ```Factor
-"Hello, World!" print
-0 ..= 9 stack.
-command-line get [ print ] each
+[I Hello, World!
+I] 0 ..= 9 stack. command-line get [ print ] each
 ```
 
 Sample code: _124b/124c_
