@@ -148,6 +148,53 @@ loop arg [a] [
 
 <details><summary>Assembly</summary>
 
+Placeholder: _105b_ (Feel free to replace)
+
+```Assembly
+.data
+b: .string "Hello, World!\n"
+l = . - b
+.text
+inc %eax
+inc %edi
+mov $b, %esi
+mov $l, %edx
+syscall
+
+.data
+digit: .byte   '0', '\n'
+
+.text
+mov $10, %bl
+n:
+mov $1, %eax
+mov $1, %edi
+mov $digit, %esi
+mov $2, %edx
+syscall
+incb (%rsi)
+dec %bl
+jnz n
+pop %rbx
+pop %rax
+a:
+dec %rbx
+jz e
+pop %rsi
+mov %rsi, %rdi
+mov $-1, %ecx
+xor %al, %al
+repnz scasb
+not %ecx
+movb $'\n', -1(%rsi, %rcx)
+mov %ecx, %edx
+mov $1, %eax
+mov $1, %edi
+syscall
+jmp a
+e:
+```
+
 Sample code: _123b_
 
 ```Assembly
@@ -317,6 +364,17 @@ Next
 
 <details><summary>Befunge</summary>
 
+Bytes/chars 🥈: _65/65c_ (Feel free to replace)
+
+```Befunge
+<v0,a,kc"Hello, World!"
+>v
+|>:.a,1+:9`!
+$
+v<     ,a<
+>#@~:0`!#^_,
+```
+
 Sample code: _178b/178c_
 
 ```Befunge
@@ -337,6 +395,14 @@ v Accessing arguments
 </details>
 
 <details><summary>Berry</summary>
+
+Placeholder: _72b/72c_ (Feel free to replace)
+
+```Berry
+print("Hello, World!")for i:0..9
+print(i)end
+for a:_argv[1..]print(a)end
+```
 
 Sample code: _135b/135c_
 
@@ -390,6 +456,12 @@ Sample code: _100b/88c_
 </details>
 
 <details><summary>brainfuck</summary>
+
+Placeholder: _161b/161c_ (Feel free to replace)
+
+```brainfuck
++[-->-[>>+>-----<<]<--<---]>-.>>>+.>>..+++[.>]<<<<.+++.------.<<-.>>>>+.[<->-]<-.>>>++++++++[>++++++<-]++++++++++[>.+>++++++++++.[-]<<-],[[.[-],]++++++++++.[-],]
+```
 
 Sample code: _431b/431c_
 
@@ -448,7 +520,13 @@ int main(int argc, char* argv[]) {
 
 </details>
 
-<details><summary>C#</summary>
+<details><summary>C# 💎</summary>
+
+Bytes/chars 🥇: _73b/73c_
+
+```C#
+for(int i=-2;;)Console.WriteLine(++i<0?"Hello, World!":i>9?args[i-10]:i);
+```
 
 Sample code: _372b/372c_
 
@@ -471,6 +549,13 @@ foreach (String arg in args)
 </details>
 
 <details><summary>C++</summary>
+
+Placeholder: _115b/115c_ (Feel free to replace)
+
+```C++
+#include <ios>
+int main(int a,char**b){puts("Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9");for(a=0;;)puts(b[++a]);}
+```
 
 Sample code: _410b/410c_
 
