@@ -1737,13 +1737,12 @@ $ARGS.positional[]
 
 </details>
 
-<details><summary>Julia</summary>
+<details><summary>Julia 💎</summary>
 
-Bytes/chars 🥈 _43b/43c_ (Feel free to replace)
+Bytes/chars 🥇 _36b/36c_
 
 ```Julia
-print(join(["Hello, World!";0:9;ARGS],"
-"))
+println.(["Hello, World!";0:9;ARGS])
 ```
 
 Sample code: _135b/135c_
