@@ -2134,10 +2134,10 @@ ForEach ($arg in $args) {
 
 <details><summary>Prolog</summary>
 
-Placeholder: _85b/85c_ (Feel free to replace)
+Bytes/chars 🥈: _75b/75c_
 
 ```Prolog
-:-write("Hello, World!
+:-cmdline(A),maplist(writeln,['Hello, World!
 0
 1
 2
@@ -2146,9 +2146,7 @@ Placeholder: _85b/85c_ (Feel free to replace)
 5
 6
 7
-8
-9
-"),prolog_flag(argv,A),maplist(writeln,A).
+8',9|A]).
 ```
 
 Sample code: _179b/179c_
