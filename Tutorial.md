@@ -1969,6 +1969,12 @@ for arg in CommandLine.arguments[1...] {
 
 <details><summary>Tcl</summary>
 
+Bytes/chars 🥇: _47b/47c_
+
+```Tcl
+puts Hello,\ World!\n[join [lseq 10]\ $argv \n]
+```
+
 Sample code: _150b/150c_
 
 ```Tcl
