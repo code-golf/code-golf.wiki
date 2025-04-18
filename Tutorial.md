@@ -469,7 +469,20 @@ with 65536 cells; and cells are 8 bit with wrapping;
 
 <details><summary>C</summary>
 
-Placeholder: _72b/72c_ (Feel free to replace)
+Bytes/Chars: _70b/70c_
+
+```C
+c=47;main(n,v)int**v;{main(puts(n?"Hello, World!":++c<58?&c:*++v),v);}
+```
+
+
+Alternate: _71b/71c_
+
+```C
+main(n,x)char**x;{for(++**x;x+=++**x>57;)n=puts(n?"Hello, World!":*x);}
+```
+
+Alternate: _72b/72c_
 
 ```C
 i=47;main(c,v)long*v;{for(puts("Hello, World!");;)puts(i++>56?*++v:&i);}
