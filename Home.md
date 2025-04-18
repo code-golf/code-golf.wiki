@@ -17,9 +17,9 @@ Please aim to contribute tips which are generally applicable, with sufficient de
 * Remove as much whitespace as possible; your language's parser may surprise you in what it can handle!
 * Remove trailing semicolons where possible, as they can be omitted in many languages.
 * Many languages can avoid verbose `if` statements. Alternatives include
-  * Short-circuiting operators, such as `&&` and `||` in C-family languages. `if(x>10)x++` -> `x>10&&x++`
-  * Ternary operator `?:` in C-family languages. `if(x>10)y=1;else y=2;` -> `y=x>10?1:2`
-  * Array lookups: `if x > 10: 1 else 2` -> `[2,1][x>10]`
+  * Short-circuiting operators, such as `&&` and `||` in C-family languages. `if(x>10)x++` → `x>10&&x++`
+  * Ternary operator `?:` in C-family languages. `if(x>10)y=1;else y=2;` → `y=x>10?1:2`
+  * Array lookups: `if x > 10: 1 else 2` → `[2,1][x>10]`
 * Re-use variables (no matter how inappropriate it may seem!) to reduce code spent on initialization.
 * Likewise, use short names for your variables and functions, including aliasing built-in functions you use often.
 * Furthermore, your language may have "special variables" that can be exploited due to being preinitialized or having unique syntactic rules.
