@@ -2251,11 +2251,10 @@ The `x` can be any undefined variable name. It causes an error, which prevents t
 
 <details><summary>Raku</summary>
 
-Placeholder: _39b/39c_ (Feel free to replace)
+Bytes/chars: _34b/33c_
 
 ```
-say join '
-','Hello, World!',^10,@*ARGS
+("Hello, World!",^10,@*ARGS)».say
 ```
 
 Sample code: _96b/96c_
