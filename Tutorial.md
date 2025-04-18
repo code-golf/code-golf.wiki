@@ -2770,7 +2770,7 @@ for arg in os.args[1..] {
 
 <details><summary>🥇 VimL</summary>
 
-Bytes/chars 🥇: _37b/37c_ (Feel free to replace)
+Bytes/chars 🥇: _37b/37c__
 
 ```VimL
 i
@@ -2778,6 +2778,13 @@ Hello, World!
 .
 pu=range(10)+args
 w
+```
+
+Alt: _37b/37c_
+
+```Viml
+norm"=rang<C-A>10)+args<CR>POHello, World!
+x
 ```
 
 Sample code: _175b/175c_
