@@ -1524,15 +1524,11 @@ Bytes/chars 🥇: _20b/20c_ (Feel free to replace)
 "10T$
 ```
 
-Sample code: _98b/98c_
+Sample code: _68b/68c_
 
 ```iogii
-# Process input in raw mode
-,
-
 # Printing
-"Hello, World!
-"
+"Hello, World!\n"
 
 # Looping
 10T
