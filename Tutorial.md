@@ -482,6 +482,9 @@ Alternate: _71b/71c_
 main(n,x)char**x;{for(++**x;x+=++**x>57;)n=puts(n?"Hello, World!":*x);}
 ```
 
+This solution utilizes two facts; None of the provided arguments start with a character that would have a small ascii value under 58. Secondly, the first C argument in every hole is set as string `"-"` consisting of just a minus sign (ascii 45). It works, as this solution manages to increment the first character three times before printing.
+
+
 Alternate: _72b/72c_
 
 ```C
