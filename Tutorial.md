@@ -2770,7 +2770,7 @@ for arg in os.args[1..] {
 
 <details><summary>🥇 VimL</summary>
 
-Bytes/chars 🥇: _37b/37c__
+Bytes/chars 🥇: _37b/37c_
 
 ```VimL
 i
