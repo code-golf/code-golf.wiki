@@ -27,6 +27,7 @@ Please aim to contribute tips which are generally applicable, with sufficient de
 * Try replacing logical operators `&&` and/or `||` with bitwise operators `&` and/or `|`, respectively. There are many cases where it can save a byte for each replacement.
 * Study your language's operator precedence so that you can remove as many parentheses as possible.
 * In some languages, terminating your program by crashing is a valid strategy. Sometimes this is more efficient than exiting normally. However, this won't work if the language writes an error message to stdout.
+* In some languages, the line break character `\n` in strings can be replaced with a real line break, potentially saving a byte.
 
 ## Strategies
 
