@@ -933,12 +933,10 @@ def main =
 
 <details><summary>Elixir</summary>
 
-Placeholder: _81b/81c_ (Feel free to replace)
+Placeholder: _69b/69c_ (Feel free to replace)
 
 ```Elixir
-IO.puts"Hello, World!"
-for i<-0..9,do: IO.puts i
-for a<-System.argv,do: IO.puts a
+Enum.map ["Hello, World!",0,1,2,3,4,5,6,7,8,9|System.argv],&IO.puts&1
 ```
 
 Sample code: _137b/137c_
