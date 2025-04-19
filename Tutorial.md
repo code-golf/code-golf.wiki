@@ -372,9 +372,9 @@ v Accessing arguments
 
 </details>
 
-<details><summary>Berry</summary>
+<details><summary>🥇 Berry</summary>
 
-Bytes/chars 🥇: _56b/56c_ (Feel free to replace)
+Bytes/chars 🥇: _56b/56c_
 
 ```Berry
 for n:~0..;print(~n?n>9?_argv[n-9]:n:'Hello, World!')end
