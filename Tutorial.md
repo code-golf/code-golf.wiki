@@ -2311,7 +2311,7 @@ foreach arg system/options/args [
 
 <details><summary>(*) Rexx</summary>
 
-Bytes/chars (\*): _69b/69c_ (Feel free to replace)
+Bytes/chars (\*): _69b/69c_
 
 ```Rexx
 say"Hello, World!"
