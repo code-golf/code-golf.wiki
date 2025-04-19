@@ -601,12 +601,13 @@ for arg of process.argv[2..]
 
 </details>
 
-<details><summary>CJam</summary>
+<details><summary>🥇 CJam</summary>
 
-Bytes/chars 🥈: _32b/32c_ (Feel free to replace)
+Bytes/chars 🥇: _23b/23c_
 
 ```CJam
-"Hello, World!"T{1_$+}9*]N*NeaN*
+"Hello, World!
+"A,ea+N*
 ```
 
 Sample code: _82b/82c_
