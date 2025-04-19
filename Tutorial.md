@@ -733,16 +733,12 @@ for arg in sys.argv[1:]:
 
 </details>
 
-<details><summary>CoffeeScript</summary>
+<details><summary>🥇 CoffeeScript</summary>
 
-Placeholder: _100b/100c_ (Feel free to replace)
+Bytes/chars 🥇: _69b/69c_
 
 ```CoffeeScript
-console.log 'Hello, World!'
-for i in [0..9]
- console.log i
-for a in process.argv[2..]
- console.log a
+console.log ["Hello, World!",...[0..9],...process.argv[2..]].join"\n"
 ```
 
 Sample code: _155b/155c_
