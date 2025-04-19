@@ -6,6 +6,7 @@ This is a community-curated collection of tips, tricks, suggestions, and referen
 - Tips for certain puzzling or challenging holes can be found on the [hole-specific tips](//code.golf/wiki/hole-specific-tips) page.
 - The constant holes (*e*, π, √2, etc.) utilize [spigot algorithms](//code.golf/wiki/spigot-algorithms) in many languages.
 - Each language has its own page for commonly known tricks and strategies, linked in the sidebar.
+- Most holes have external links at the bottom of the description that can provide more insight into a possible approach.
 
 If you'd like to contribute to or tidy up a page, head over to the [GitHub wiki](//github.com/code-golf/code-golf/wiki) to make edits. The links in the upper right of each page will also take you there.
 
