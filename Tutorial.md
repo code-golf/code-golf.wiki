@@ -1115,9 +1115,9 @@ Placeholder: _112b/112c_ (Feel free to replace)
 
 ```Fortran
 character*32s
-print "(a)","Hello, World!"
+print"(a)","Hello, World!"
 print"(i0)",[(i,i=0,9)]
-do2 i=1,99
+do2 i=1,100
 call getarg(i,s)
 2 print"(a)",s
 end
