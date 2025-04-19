@@ -2553,14 +2553,12 @@ SELECT'Hello, World!
 
 </details>
 
-<details><summary>Squirrel</summary>
+<details><summary>🥇 Squirrel</summary>
 
-Placeholder: _96b/96c_ (Feel free to replace)
+Bytes/chars 🥇: _65b/65c_
 
 ```Squirrel
-print("Hello, World!\n")
-for(local i=0;i<10;)printf("%d\n",i++)
-foreach(a in vargv)print(a+"\n")
+for(x<--2;;)print((++x<0?"Hello, World!":9<x?vargv[x-10]:x)+"\n")
 ```
 
 Sample code: _173b/173c_
