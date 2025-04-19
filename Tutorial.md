@@ -2309,19 +2309,21 @@ foreach arg system/options/args [
 
 </details>
 
-<details><summary>Rexx</summary>
+<details><summary>(*) Rexx</summary>
 
-Bytes/chars 🥉: _71b/71c_ (Feel free to replace)
+Bytes/chars (\*): _69b/69c_ (Feel free to replace)
 
 ```Rexx
 say"Hello, World!"
 do i=0 to 9
 say i
 end
-do i=1 to arg()
+do i=1 to 100
 say arg(i)
 end
 ```
+
+(\*) The 🥇 is probably this with `100` replaced by `99`, which causes a tiny chance of failure.
 
 Sample code: _132b/132c_
 
