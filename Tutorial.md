@@ -376,13 +376,13 @@ v Accessing arguments
 
 Bytes/chars 🥇: _56b/56c_
 
-```Berry
+```Lua
 for n:~0..;print(~n?n>9?_argv[n-9]:n:'Hello, World!')end
 ```
 
 Sample code: _135b/135c_
 
-```Berry
+```Lua
 # Printing
 print('Hello, World!')
 
