@@ -374,10 +374,10 @@ v Accessing arguments
 
 <details><summary>Berry</summary>
 
-Bytes/chars 🥈: _57b/57c_ (Feel free to replace)
+Bytes/chars 🥇: _56b/56c_ (Feel free to replace)
 
 ```Berry
-print'Hello, World!'for a:(0..)print(a>9?_argv[a-9]:a)end
+for n:~0..;print(~n?n>9?_argv[n-9]:n:'Hello, World!')end
 ```
 
 Sample code: _135b/135c_
