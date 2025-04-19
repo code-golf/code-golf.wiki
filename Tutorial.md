@@ -2187,23 +2187,13 @@ for arg in sys.argv[1:]:
 
 </details>
 
-<details><summary>Qore</summary>
+<details><summary>🥇 Qore</summary>
 
-Placeholder: _86b/86c_ (Feel free to replace)
+Bytes/chars 🥇: _45b/45c_
 
 ```Qore
-print("Hello, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-");foreach string a in(ARGV)printf("%s\n",a);
+print(join("
+","Hello, World!"+(0..9)+ARGV));
 ```
 
 Sample code: _171b/171c_
