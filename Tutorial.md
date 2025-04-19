@@ -1818,6 +1818,12 @@ print'Hello, World!'for i=-9,#arg do
 print(i>0 and arg[i]or 9+i)end
 ```
 
+Bytes/Chars 🥇: _67b/67c_
+
+```Lua
+print(table.concat({"Hello, World!",0,1,2,3,4,5,6,7,8,9,...},"\n"))
+```
+
 Sample code: _144b/144c_
 
 ```Lua
