@@ -2807,12 +2807,12 @@ w
 
 </details>
 
-<details><summary>Vyxal</summary>
+<details><summary>🥇 Vyxal</summary>
 
-Placeholder: _27b/27c_ (Feel free to replace)
+Bytes/chars 🥇: _12b/10c_
 
 ```Vyxal
-"Hello, World!",0,9(n,}#?(,
+kH9ʁJ#?J¨,
 ```
 
 Sample code: _80b/79c_
