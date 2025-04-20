@@ -111,4 +111,5 @@ Monadic `.` does something for all types, not everything documented. I'd recomme
 * [Matrix chat room](https://matrix.to/#/#ngnk:matrix.org) specifically for ngn/k,
 * The [APL Farm](https://aplwiki.com/wiki/APL_Farm) has a room for K discussion,
 * [The K tree](https://chat.stackexchange.com/rooms/info/90748/the-k-tree), a StackExchange chatroom about K. (inactive)
-* [Tips for golfing in K](https://codegolf.stackexchange.com/questions/50657/tips-for-golfing-in-k)
+* [Tips for golfing in K](https://codegolf.stackexchange.com/questions/50657/tips-for-golfing-in-k),
+* [A gist](https://gist.github.com/ovs-code/47616ad6ccce9dced8c738ab8300d2bc) implementing the arithmetic operations required to solve the constant holes.
