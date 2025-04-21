@@ -145,5 +145,5 @@ display 1
 
 ---
 ### Other Features
-- Display without a newline - `display"Hello, "no advancing display"World!"`
+- Display without a newline - `display"Hello, "no advancing.display"World!"`
 - Split string - `unstring str delimited by"/"into a,b`
