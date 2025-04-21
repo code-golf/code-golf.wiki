@@ -115,8 +115,20 @@ use
 =[B,A][int condition]
 ```
 
+# Logical `and`
+Logical `and` involving easily-negated bools, like
+```nim
+a==5 and b
+a>5 and b
+```
+can be replaced with `<` and `>`:
+```nim
+a!=5<b
+a<=5<b
+```
+
 # Heavy replacing
-For replacement heave solutions, use
+For replacement heavy solutions, use
 ```nim
 import re
 let r=replace
