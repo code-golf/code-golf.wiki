@@ -144,8 +144,6 @@ display 1
 ```
 
 ---
-### Display without a newline
-```cobol
-display"Hello, "with no advancing
-display"World!"
-```
+### Other Features
+- Display without a newline - `display"Hello, "no advancing display"World!"`
+- Split string - `unstring str delimited by"/"into a,b`
