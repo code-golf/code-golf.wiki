@@ -343,9 +343,9 @@ Next
 
 </details>
 
-<details><summary>🥇 Befunge</summary>
+<details><summary>Befunge</summary>
 
-Bytes/chars 🥇: _40/40c_
+Bytes/chars 🥈: _40/40c_
 
 ```Befunge
 a_v,kd"Hello, World!"
