@@ -652,14 +652,13 @@ Sample code: _151b/151c_
 
 <details><summary>🥇 COBOL</summary>
 
-Bytes/chars 🥇: _190b/190c_
+Bytes/chars 🥇: _187b/187c_
 
 This program loops infinitely until it encounters an empty argument. Notice that we have to manually clear `a` on each loop iteration, since `accept a from argument-value` will simply leave `a` unmodified once it reaches the end of the argument list.
 
 ```COBOL
 program-id.x.data division.local-storage section.
-1 a pic X(99).
-procedure division.display"Hello,, World!
+1 a pic X(99) value"Hello,, World!
 0
 1
 2
@@ -669,9 +668,9 @@ procedure division.display"Hello,, World!
 6
 7
 8
-9".u.set a to""accept a from argument-value
-display a
-if a>""go u
+9".procedure division.b.display a
+set a to""accept a from argument-value
+if a>""go b
 ```
 
 Sample code: _386b/386c_
