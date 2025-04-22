@@ -1871,10 +1871,10 @@ for arg in commandLineParams():
 
 <details><summary>OCaml</summary>
 
-Placeholder: _106b/106c_ (Feel free to replace)
+Bytes/chars 🥉: _85b/85c_ (Feel free to replace)
 
 ```OCaml
-print_string"Hello, World!
+let rec(@)i s=print_endline s;i+1@Sys.argv.(i);;1@"Hello, World!
 0
 1
 2
@@ -1884,8 +1884,7 @@ print_string"Hello, World!
 6
 7
 8
-9
-";Sys.argv|>Array.to_list|>List.tl|>List.iter print_endline
+9"
 ```
 
 Sample code: _207b/207c_
