@@ -1831,7 +1831,7 @@ end
 
 <details><summary>Nim</summary>
 
-Bytes/chars 🥉: _79b/79c_ (Feel free to replace)
+Bytes/chars: _79b/79c_ (Feel free to replace)
 
 ```Nim
 import os
