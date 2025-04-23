@@ -950,23 +950,13 @@ for arg <- System.argv, do: IO.puts arg
 
 </details>
 
-<details><summary>Erlang</summary>
+<details><summary>🥇 Erlang</summary>
 
-Placeholder: _107b/107c_ (Feel free to replace)
+Bytes/chars 🥇: _68b/68c_
 
 ```Erlang
-main(A)->io:format("Hello, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-"),lists:foreach(fun(B)->io:format("~s~n",[B])end,A).
+main(A)->io:format("Hello, World"++lists:join($
+,"!0123456789"++A)).
 ```
 
 Sample code: _234b/234c_
