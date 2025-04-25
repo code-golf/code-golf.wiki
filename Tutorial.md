@@ -544,11 +544,11 @@ foreach (String arg in args)
 
 <details><summary>C++</summary>
 
-Placeholder: _99b/99c_ (Feel free to replace)
+Placeholder: _97b/97c_ (Feel free to replace)
 
 ```C++
 #import<ios>
-int main(int c,char**v){c=47;for(puts("Hello, World!");;)puts(c++>56?*++v:(char*)&c);}
+int main(int c,char**v){for(*v+=3,**v=46;v+=++**v>57;)c=puts(c?"Hello, World!":*v);}
 ```
 
 Sample code: _410b/410c_
