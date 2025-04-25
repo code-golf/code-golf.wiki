@@ -1858,9 +1858,9 @@ for arg in commandLineParams():
 
 </details>
 
-<details><summary>🥇 OCaml</summary>
+<details><summary>OCaml</summary>
 
-Bytes/chars 🥇: _80b/80c_
+Bytes/chars: _80b/80c_
 
 ```OCaml
 Sys.(argv.(0)<-"Hello, World!
