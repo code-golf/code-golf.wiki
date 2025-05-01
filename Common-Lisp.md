@@ -4,6 +4,7 @@
 * `and` -> `if` (if it has 2 arguments)
 * `(if(not a)b)` -> `(or a b)` (if the return is not needed)
 * `(when(not a))` -> `(unless a)`
+* `(when x y ...)` -> `(and x y ...)` (if no form evaluates to `nil`)
 * `(+ a 1)` -> `(1+ a)` and `(- a 1)` -> `(1- a)`
 * `(floor x 2)` -> `(ash x -1)`
 * `char-code` -> `char-int` and `code-char` -> `int-char`
@@ -35,12 +36,13 @@ It is difficult to teach all of what `format` has to offer (golfing or otherwise
 - Use `~[~]` as a conditional for booleans and small nonnegative integers.
 - Use `~t` and `~&/~%` to print multiple spaces and newlines, respectively.
 - Use `~*` to skip/goto specific arguments.
-- `~<~>` can left align, right align, or center its contents.
+- `~<~>` can left align, right align, center, or justify its contents.
 - `~^` can cut off formatting early following a variety of conditions.
 - `~f`, `~g`, and `~$` can round floats to a given precision.
 - `~r` can print many non-decimal representations of integers.
 - *All* directive parameters can be passed to `format` instead of hardcoded using a `v`.
 - Furthermore, a directive parameter can be set to the number of remaining arguments via `#`.
+- Output which is entirely determined before an error will be printed.
 
 ### `print` and `princ`
 
@@ -83,6 +85,10 @@ One of Lisp's most powerful (and arguably least Lisp-y) features is the `loop` m
 
 ; Return early
 (loop as i from a to b if (cond) return (val))
+
+; Destructure a sequence
+(loop as (a b c) in my-triples do (...))
+(loop as (car . cdr) on my-list do (...))
 ```
 With all this and more, `loop` is by far the most powerful and flexible looping facility Lisp has to offer. In general, though, `loop` is only shortest when you have a "complicated" looping procedure which returns something.
 
@@ -143,15 +149,16 @@ Use numbered sharpsign macros to compress lengthy, repeated forms. These macros 
 ## Special variables & syntaxes
 
 ### `'` & `` ` ``
-Common Lisp has certain syntactic characters which expand to a form at compile time. The most common is `'`: `'foo` is shorthand for `(quote foo)`, where  the `quote` function is what actually produces symbols. Since Common Lisp is a Lisp-2, having distinct scopes for functions and user variables, `quote` can be used as a variable.
+Common Lisp has certain syntactic characters which expand to a form at compile time. The most common is `'`: `'foo` is shorthand for `(quote foo)`, where the `quote` function is what actually produces symbols. Since Common Lisp is a Lisp-2, having distinct scopes for functions and user variables, `quote` can be used as a variable.
 
-This would be useless in golf if not for dotted pair notation, where `.'` is replaced with `quote`. This notation is parsed like a list literal, so it must be followed by exactly one literal, identifier, or form.
+This would be useless in golf if not for dotted pair notation, which is normally used to write conses, but has the general effect of "unwrapping" a call. Note that it's only valid between the penultimate and final form of a list, so `quote` must itself appear as the penultimate form.
 ```
 ; Example:
-(dotimes(i 10)(format t"~d ~a~%"i"potato"))         ; this
-(dotimes(quote 10)(format t"~d ~a~%"quote"potato")) ; is equivalent to this,
-(dotimes'10(format t"~d ~a~%".'"potato"))           ; is equivalent to this,
-(dotimes'10(format t"~d ~a~%".'"potato"()))         ; but this will fail to compile
+(dotimes(i 10)(format t"~d ~a~%"i"potato"))             ; this
+(dotimes(quote 10)(format t"~d ~a~%"quote"potato"))     ; is equivalent to this,
+(dotimes(quote 10)(format t"~d ~a~%".(quote"potato")))  ; is equivalent to this,
+(dotimes'10(format t"~d ~a~%".'"potato"))               ; is equivalent to this,
+(dotimes'10(format t"~d ~a~%".'"potato"()))             ; but this will fail to compile
 ```
 
 The above also holds for `backquote`, using `` .` ``. Backquote's [intended use](https://www.lispworks.com/documentation/HyperSpec/Body/02_df.htm) is also quite powerful for golfing, used for constructing and splatting/unrolling lists:
