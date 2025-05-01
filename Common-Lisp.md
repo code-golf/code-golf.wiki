@@ -4,7 +4,7 @@
 * `and` -> `if` (if it has 2 arguments)
 * `(if(not a)b)` -> `(or a b)` (if the return is not needed)
 * `(when(not a))` -> `(unless a)`
-* `(when x y ...)` -> `(and x y ...)` (if no form evaluates to `nil`)
+* `(when cond ...)` -> `(and cond ...)` (if no form evaluates to `nil`)
 * `(+ a 1)` -> `(1+ a)` and `(- a 1)` -> `(1- a)`
 * `(floor x 2)` -> `(ash x -1)`
 * `char-code` -> `char-int` and `code-char` -> `int-char`
