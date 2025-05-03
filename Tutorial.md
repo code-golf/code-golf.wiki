@@ -1475,12 +1475,12 @@ end
 
 <details><summary>🥇 Hy</summary>
 
-Bytes/chars 🏅: _61b/61c_
+Bytes/chars 🥇: _61b/61c_
 
 ```Hy
 (py "*map(print,['Hello, World!',*range(10)]+sys.argv[1:]),")
 ```
-Simply the Python 🏅 executed from a string. This pattern is very often optimal in Hy, so perhaps it ought to be removed to keep the language interesting...
+Simply the Python 🥇 executed from a string. This pattern is very often optimal in Hy, so perhaps it ought to be removed to keep the language interesting...
 
 Sample code: _161b/161c_
 
