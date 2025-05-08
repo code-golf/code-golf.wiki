@@ -1991,22 +1991,11 @@ say for @ARGV;
 
 <details><summary>PHP</summary>
 
-Placeholder: _71/71c_ (Feel free to replace)
+Placeholder: _56/56c_ (Feel free to replace)
 
 ```PHP
-echo"Hello, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-";for(;$s=next($argv);)echo"$s
-"
+?>Hello, World!<?for(;;)echo'
+',$i>9?~~$argv[++$j]:+$i++
 ```
 
 Sample code: _168b/168c_
