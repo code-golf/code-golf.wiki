@@ -1989,7 +1989,7 @@ say for @ARGV;
 
 </details>
 
-<details><summary>PHP</summary>
+<details><summary>🥇 PHP</summary>
 
 Placeholder: _56/56c_ (Feel free to replace)
 
