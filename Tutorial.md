@@ -1350,13 +1350,13 @@ export fn main() void = {
 
 </details>
 
-<details><summary>Haskell</summary>
+<details><summary>🥇 Haskell</summary>
 
-Placeholder: _110b/110c_ (Feel free to replace)
+Bytes/chars 🥇: _94b/94c_
 
 ```Haskell
 import System.Environment
-main=do putStrLn"Hello, World!";mapM print[0..9];a<-drop 1<$>getArgs;mapM putStrLn a
+main=do _:a<-getArgs;mapM putStrLn$"Hello, World!":map show[0..9]++a
 ```
 
 Sample code: _187b/187c_
