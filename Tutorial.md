@@ -650,9 +650,9 @@ Sample code: _151b/151c_
 
 </details>
 
-<details><summary>🥇 COBOL</summary>
+<details><summary>COBOL</summary>
 
-Bytes/chars 🥇: _186b/186c_
+Bytes/chars: _186b/186c_
 
 This program loops infinitely until it encounters an empty argument. Notice that we have to manually clear `a` on each loop iteration, since `accept a from argument-value` will simply leave `a` unmodified once it reaches the end of the argument list.
 
