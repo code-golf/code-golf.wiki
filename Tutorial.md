@@ -1067,14 +1067,15 @@ Sample code: _135b/135c_
 
 <details><summary>Forth</summary>
 
-Placeholder: _106b/106c_ (Feel free to replace)
+Placeholder: _75b/75c_ (Feel free to replace)
 
 ```Forth
-.( Hello, World!) CR
-: a
-10 0 do i 0 .r cr loop 
-begin next-arg 2dup d0<> while type CR repeat 2drop ;
-a
+: m
+." Hello, World!"cr
+10. do i . cr loop
+99 1 do i arg type cr loop
+;
+m
 z
 ```
 
