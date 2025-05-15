@@ -282,6 +282,71 @@ As noted above, the *&lt;number&gt;* argument common to `\count` and other comma
 \ifnum9>\x\the\x\fi   % No space is required.
 ```
 
+## Data structures
+
+### Map from string to string
+
+The basic way to create entries in a map is to use `\csname ... \endcsname` to define dynamic macro names
+
+```tex
+\def\set#1#2{\expandafter\xdef\csname#1\endcsname{#2}}
+\def\get#1{\csname#1\endcsname}
+% Set entries
+\set{1}{1}
+\set{2}{4}
+\set{3}{9}
+% Retrieve entries
+1: \get{1} \par  % 1: 1
+2: \get{2} \par  % 2: 4
+3: \get{3} \par  % 3: 9
+```
+
+An alternative definition is
+```tex
+\let\E\expandafter
+\def\set#1#2{\E\E\E\xdef\get{#1}{#2}}
+\def\get#1{\csname#1\endcsname}
+```
+Note the triple expandafter to avoid repeating the `\csname...\endcsname`.
+
+### Map from number to number
+
+In the special case of the key being a counter number, it's often reasonable to only ever use a single counter to do lookups.
+
+```tex
+\newcount\x\newcount\y
+\let\E\expandafter
+\def\set{\E\E\E\xdef\get{\the\y}}
+\def\get{\csname\the\x\endcsname}
+% Set entries
+\x1\y1 \set
+\x2\y4 \set
+\x3\y9 \set
+% Retrieve entries
+\x1 1: \get \par % 1: 1
+\x2 2: \get \par % 2: 4
+\x3 3: \get \par % 3: 9
+```
+
+### Small array
+
+For small arrays, you can use the counters themselves to form an array.
+TeX intends counters 25 to 252 to be used freely (reference the [Count registers](#count-registers) table).
+It's safest to only use those counters since other parts of TeX may change the rest of the counters, such as to increment the page number.
+
+```tex
+\newcount\x\newcount\y
+\let~\count
+% Set entries
+\x1\y1 ~\x\y
+\x2\y4 ~\x\y
+\x3\y9 ~\x\y
+% Retrieve entries
+\x1 1: \the~\x \par % 1: 1
+\x2 2: \the~\x \par % 2: 4
+\x3 3: \the~\x \par % 3: 9
+```
+
 ## Reference tables
 
 ### Count registers
