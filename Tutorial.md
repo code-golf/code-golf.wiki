@@ -2667,7 +2667,7 @@ Hello, World!
 Bytes/chars 🥇: _39b/31c_
 
 ```Uiua
-∵&p⊂⇡10↘1&args&p"Hello, World!"
+≡&p⊂⇡10↘1&args&p"Hello, World!"
 ```
 
 Sample code: _88b/80c_
