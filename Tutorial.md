@@ -1065,18 +1065,12 @@ Sample code: _135b/135c_
 
 </details>
 
-<details><summary>Forth</summary>
+<details><summary>🥇 Forth</summary>
 
-Placeholder: _75b/75c_ (Feel free to replace)
+Bytes/chars 🥇: _70b/70c_
 
 ```Forth
-: m
-." Hello, World!"cr
-10. do i . cr loop
-99 1 do i arg type cr loop
-;
-m
-z
+: x ." Hello, World!"10. do cr i . loop 'e 1 do cr i arg type loop ; x
 ```
 
 Sample code: _217b/217c_
