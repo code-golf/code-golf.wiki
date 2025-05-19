@@ -2677,10 +2677,10 @@ Sample code: _88b/80c_
 &p"Hello, World!"
 
 # Looping
-∵&p⇡10
+≡&p⇡10
 
 # Accessing arguments
-∵&p↘1&args
+≡&p↘1&args
 ```
 
 </details>
