@@ -2288,7 +2288,7 @@ say arg(i)
 end
 ```
 
-(\*) The 🥇 is probably this with `100` replaced by `99`, which causes a tiny chance of failure.
+(\*) The 🥇 is this with `100` replaced by `99`, which causes a tiny chance of failure.
 
 Sample code: _132b/132c_
 
