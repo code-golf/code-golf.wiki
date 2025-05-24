@@ -2687,10 +2687,9 @@ Sample code: _88b/80c_
 
 <details><summary>V</summary>
 
-Bytes/chars 🥈: _76b/76c_ (Feel free to replace)
+Bytes/chars 🥈: _70b/70c_ (Feel free to replace)
 
 ```
-import os
 print('Hello, World!
 0
 1
@@ -2702,7 +2701,7 @@ print('Hello, World!
 7
 8
 9
-'+os.args[1..].join('
+'+arguments()[1..].join('
 '))
 ```
 
