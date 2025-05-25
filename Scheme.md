@@ -73,6 +73,7 @@ This yields a list of numbers and symbols, the latter of which can be converted 
 
 However, there are some minor differences between Common Lisp and Scheme's implementations:
 - `~[` accepts any type in Scheme, but only integers in Common Lisp
+- Alignment parameters such as `~va` accept any numeric type in Common Lisp, but only integers in Scheme
 - `~@(` capitalizes the first *character* that appears in Scheme (if it can be), but the first *letter* in Common Lisp
 - `~r` includes the word "and" after the hundreds place in Common Lisp (which is what the hole requires), but not in Scheme
 - `~@[` and `~:[` check for `#f` in Scheme but `nil` in Common Lisp; this is notable since Scheme has a distinct `void` type
