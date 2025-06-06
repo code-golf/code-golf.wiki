@@ -1315,12 +1315,24 @@ NEXT
 
 </details>
 
-<details><summary>Hare</summary>
+<details><summary>🥇 Hare</summary>
 
-Placeholder: _151b/151c_ (Feel free to replace)
+Bytes/chars 🥇: _103b/103c_
 
 ```Hare
-use fmt;use os;export fn main()void={fmt::println("Hello, World!")!;for(let i=0;i<10;i+=1)fmt::println(i)!;for(let a..os::args[1..])fmt::println(a)!;};
+class Main{static function main()Sys.print("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+"+Sys.args().join("
+"));}
 ```
 
 Sample code: _267b/267c_
