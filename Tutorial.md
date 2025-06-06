@@ -1385,12 +1385,24 @@ main = do
 
 </details>
 
-<details><summary>Haxe</summary>
+<details><summary>🥇 Haxe</summary>
 
-Placeholder: _139b/139c_ (Feel free to replace)
+Bytes/chars 🥇: _103b/103c_
 
 ```Haxe
-class Main{static public function main(){Sys.println("Hello, World!");for (i in 0...10)Sys.println(i);for(a in Sys.args())Sys.println(a);}}
+class Main{static function main()Sys.print("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+"+Sys.args().join("
+"));}
 ```
 
 Sample code: _282b/282c_
