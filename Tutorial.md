@@ -2323,20 +2323,12 @@ end
 
 <details><summary>🥇 Rockstar</summary>
 
-Bytes/chars 🥇: _55b/55c_
+Bytes/chars 🥇: _53b/53c_
 
 ```Rockstar
-say "Hello, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9"for b in i say i
+join i with "
+"say "Hello, World"+"!0123456789"*"
+"+i
 ```
 
 Sample code: _129b/129c_
