@@ -7,13 +7,13 @@ Some `USAGE`s in COBOL carry implicit data types:
 
 Additionally, floating point types do not display with leading zeros:
 
-```COBOL
+```cobol
 program-id.X.
 data division.
 local-storage section.
 1 i index value 1.
 1 j float value 2.
-1 k double value 99.
+1 k double value 99
 procedure division.
 display i
 display j
@@ -114,6 +114,25 @@ set i to+1add+1to n
 ```
 
 ---
+### Accept from command-line
+
+Typically, you would use `accept s from argument-value` to read the arguments in turn. However, you can also read all arguments at once, space separated, using `accept s from command-line`. For problems with only a single argument, this is an easy two byte reduction.
+
+Or if the arguments have a known fixed length, this can also be used to read them all at once into an array. For example, if you need to read 20 arguments that all have length 10:
+
+```cobol
+program-id.X.
+data division.
+local-storage section.
+1 s. 2 a pic x(11) occurs 20
+procedure division.
+accept s from command-line
+display a(1)
+```
+
+The array elements will need to be made one character longer (11 in this case) to accommodate for the trailing space.
+
+---
 ### Replace
 
 The replace preprocessor directive performs one or more global string substitutions on your source code before executing it.
@@ -146,5 +165,5 @@ display 1
 ---
 ### Other Features
 - Display without a newline - `display"Hello, "no advancing.display"World!"`
-- Split string - `unstring str delimited by"/"into a,b`
-- Space - a space is the same as an empty string when printing - `display " "x` -> `display ""x`
+- Split string - `unstring str delimited by"/"into a b`
+- Empty string literal - an empty string literal will be interpreted as a single space - `display x" "y` -> `display x""y`
