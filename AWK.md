@@ -7,3 +7,4 @@
 - Set the `IGNORECASE` variable to enable case insensitive string comparisons
 - Use the [predefined variables](https://www.gnu.org/software/gawk/manual/html_node/Built_002din-Variables.html)
 - Bitwise operators are available as functions: `and()`, `or()`, …
+- Load the ordchr extension with `@load"ordchr"` to access the `ord()` and `chr()` functions
