@@ -1375,10 +1375,10 @@ main = do
 
 <details><summary>🥇 Haxe</summary>
 
-Bytes/chars 🥇: _103b/103c_
+Bytes/chars 🥇: _84b/84c_
 
 ```Haxe
-class Main{static function main()Sys.print("Hello, World!
+function main()Sys.print("Hello, World!
 0
 1
 2
@@ -1390,7 +1390,7 @@ class Main{static function main()Sys.print("Hello, World!
 8
 9
 "+Sys.args().join("
-"));}
+"));
 ```
 
 Sample code: _282b/282c_
