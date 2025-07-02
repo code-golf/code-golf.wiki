@@ -2730,6 +2730,27 @@ for arg in os.args[1..] {
 
 </details>
 
+<details><summary>🥇 Vala</summary>
+
+Bytes/chars 🥇: _101b/101c_
+
+```Vala
+void main(string[]A){print("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9");foreach(var a in A[1:])print("
+"+a);}
+```
+
+</details>
+
 <details><summary>🥇 VimL</summary>
 
 Bytes/chars 🥇: _37b/37c_
