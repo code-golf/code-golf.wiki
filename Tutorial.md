@@ -1375,10 +1375,10 @@ main = do
 
 <details><summary>🥇 Haxe</summary>
 
-Bytes/chars 🥇: _84b/84c_
+Bytes/chars 🥇: _82b/82c_
 
 ```Haxe
-function main()Sys.print("Hello, World!
+var main=()->Sys.print("Hello, World!
 0
 1
 2
@@ -1392,6 +1392,8 @@ function main()Sys.print("Hello, World!
 "+Sys.args().join("
 "));
 ```
+
+Uses [module-level fields](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0007-module-level-funcs.md), which are undocumented.
 
 Sample code: _282b/282c_
 
