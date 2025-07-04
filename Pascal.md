@@ -269,7 +269,7 @@ uses sysutils;
 var f:text;c:wchar;
 begin
 assign(f,^0);rewrite(f);
-for c in utf8decode('PACKED_CODE_UTF16')do write(f,chr(ord(c)and$FF)+chr(ord(c)>>8));
+for c in utf8decode('PACKED_CODE_UTF16')do write(f,chr(lo(ord(c)))+chr(ord(c)>>8));
 close(f);
 executeprocess('/usr/bin/fpc','p -v1');
 executeprocess(^0,'')
