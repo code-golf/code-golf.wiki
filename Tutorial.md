@@ -145,40 +145,53 @@ loop arg [a] [
 
 </details>
 
-<details><summary>Assembly</summary>
+<details><summary>🥇 Assembly</summary>
 
-Placeholder: _93b_ (Feel free to replace)
+Bytes: 🥇 _55b_
 
 ```Assembly
-.data
-b: .string "Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n"
-l = . - b
-.text
-inc %eax
-inc %edi
-mov $b, %esi
-mov $l, %edx
-syscall
+.intel_syntax
 
-pop %rbx
-pop %rax
-a:
-dec %rbx
-jz e
-pop %rsi
-mov %rsi, %rdi
-mov $-1, %ecx
-xor %al, %al
-repnz scasb
-not %ecx
-movb $'\n', -1(%rsi, %rcx)
-mov %ecx, %edx
-mov $1, %eax
-mov $1, %edi
-syscall
-jmp a
-e:
+; The message is stored in .text (at 0x400000) so we can initialize using "bts esi, 22", saving a byte over "push 0x401000" or similar
+section .text
+msg: db "Hello, World!\n0"
+
+section main, "wax"
+global _start
+_start:
+    pop rdi
+    pop rdi ; Set 'rsp' to point to 'argv[1]'
+    bts esi, 22
+loop:
+    cmp byte [rsi], dl ; 'dl' <= 0x01, so if null-byte, replace it with newline
+    jge skip
+    mov byte [rsi], '\n'
+skip:
+    mov al, 1 ; 'rax' is always empty aside from its lowest byte, so we can save bytes here
+    mov edi, eax
+    mov dl, 1
+    syscall
+    lodsb ; Used as one-byte "inc rsi", we disregard resulting contents of 'al'
+    jge loop ; Flags are preserved from previous 'cmp', so jump to loop if not null
+    std
+    lodsb
+    mov byte [rsi], bl ; Setting/clearing direction flag and decrementing 'rsi' using 'lodsb' takes four bytes
+                       ; (same as "sub rsi, 2"), but we save an offset byte here
+    lodsb
+    cld
+    cmp byte [rsi], '9' ; If we've just printed a number (e.g. "0\n"), increment it and print again
+    inc byte [rsi]
+    jb loop
+    pop rsi
+    jmp loop
 ```
+
+This solution utilizes a few main optimizations described below, as well as micro-optimizations described in comments, and in great detail [here](https://code.golf/wiki/langs/assembly).
+
+As mentioned on the wiki, exiting via segfault directly saves at least six bytes compared to calling exit(), and saves even more as we can disregard 'argc' and loop unconditionally.
+Printing character-by-character directly saves about six bytes compared to calculating string length, and allows for more simple looping logic.
+Storing a single '0' in 'msg' rather than all the digits saves eighteen bytes, and the additional incrementing logic costs thirteen.
+
 
 Sample code: _123b_
 
