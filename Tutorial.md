@@ -147,7 +147,7 @@ loop arg [a] [
 
 <details><summary>🥇 Assembly</summary>
 
-Bytes: 🥇 _55b_
+Bytes 🥇: _55b_
 
 ```Assembly
 .intel_syntax
@@ -189,8 +189,11 @@ skip:
 This solution utilizes a few main optimizations described below, as well as micro-optimizations described in comments, and in great detail [here](https://code.golf/wiki/langs/assembly).
 
 As mentioned on the wiki, exiting via segfault directly saves at least six bytes compared to calling exit(), and saves even more as we can disregard 'argc' and loop unconditionally.
+
 Printing character-by-character directly saves about six bytes compared to calculating string length, and allows for more simple looping logic.
+
 Storing a single '0' in 'msg' rather than all the digits saves eighteen bytes, and the additional incrementing logic costs thirteen.
+
 
 
 Sample code: _123b_
