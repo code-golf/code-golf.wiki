@@ -1854,14 +1854,14 @@ end
 
 </details>
 
-<details><summary>Nim</summary>
+<details><summary>🥇 Nim</summary>
 
-Bytes/chars: _79b/79c_ (Feel free to replace)
+Bytes/Chars 🥇: _76b/76c_
 
 ```Nim
 import os
 echo"Hello, World!"
-for i in 0..999:echo if i>9:paramstr i-9 else: $i
+for i in..99:echo if i>9:paramstr i-9 else: $i
 ```
 
 Sample code: _149b/149c_
