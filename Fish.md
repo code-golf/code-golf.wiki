@@ -6,6 +6,54 @@ Some more golfing tips can be found at https://codegolf.stackexchange.com/questi
 
 You may be using the visual interpreter at https://suppen.no/fishlanguage/ to debug. If so, note that there are a few key differences, including, but not limited to, `!` not skipping auto-filled spaces on the code.golf interpreter.
 
+## `3:1` packer
+
+This is a 3:1 character packer plus 67 bytes of overhead. It is based on the 3:1 Python packer also viewable on the wiki. Once the unpacker has placed the uncompressed source into the codebox, it will send the pointer to the `last` line of the source, moving right. The source will be appended to the unpacker source, starting at line 5, so the targets of any `pg.` operators may need to be shifted up accordingly.  Code that uses vertical wrapping also may need to be adjusted to avoid running into the unpacker, or you could just scoot the unpacker off of the relevant column. If you're really clever, maybe you could even shorten your code by taking advantage of the packer being preloaded onto the codebox.
+ 
+<details>
+<summary>Packer</summary>
+
+```fish
+code = r''' v+1oan:<
+0>:a(  ?^; '''
+offset = 97
+
+if not all(31 < ch < offset + 31 or ch == 10 for ch in map(ord, code)):
+ print("Unencodable character in source")
+ exit()
+
+if len(code)%3 !=0:
+ print("source length must be divisible by 3")
+ exit()
+
+code = chr(31).join(code.split("\n"))[::-1]
+
+def crt(a, n):
+	s, p = 0, 1
+	for x in n:
+		p *= x
+	for x, y in zip(a, n):
+		q = p // y
+		s += q * x * pow(q, -1, y)
+	r = s % p
+	# avoid surrogate codes
+	if 0xd800 <= r <= 0xdfff: r += p
+	return r
+
+compressed = ''
+for i in range(0, len(code), 3):
+	a = [ord(c) - 31 for c in code[i:i+3]]
+	compressed += chr(crt(a, [offset+1, offset+2, offset]))
+
+print(end="""|v{0'%s'
+!\\::{:?
+5\\
+.>{'%c'l3%%+%%:?v>:}0=+${*$l2=?
+{@+1:@@:}+'\x1f'<^1$p$@""" % (compressed, offset))
+```
+
+</details>
+
 ## Instructions
 You can find a list of instructions at https://esolangs.org/wiki/Fish, though it is pretty intuitive once you start getting into it. As a quick reference though (y will refer to the top of the stack, x as second):
 
