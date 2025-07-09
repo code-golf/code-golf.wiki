@@ -1,11 +1,12 @@
 * [Tips for golfing in Swift](https://codegolf.stackexchange.com/questions/79203/tips-for-golfing-in-swift)
 
 ## Substrings 
-### Prefix && Suffix (Thank primo)
+
 ```Swift
 let str = "Hello! World"
-str.prefix(6) // "Hello!"
-str.suffix(5) // "World"
+str.prefix(6)      // "Hello!"
+str.suffix(5)      // "World"
+""+([]+str)[3...5] // "lo!"
 ```
 ### Splitting
 The split function can take a closure that tells it what characters to split on. Split on spaces using
