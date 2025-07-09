@@ -29,7 +29,7 @@ In case that $n_j \ge 0$ and $a_j \ge 0$, since we have that $|a_j| < d_j$, the 
 $$ \sum\limits_{k=1}^{P} (d_j - 1) \prod\limits_{j=1}^k \frac{n_j}{d_j} \lt 1 $$
 
 ```
-initialize a0 and a_j for the constant to print, make sure that a_j < d_j
+# initialize a0 and a_j for the constant to print, make sure that a_j < d_j
 
 print(to_string(a0) + ".")
 
@@ -42,10 +42,12 @@ for _ in 0..OUTPUT_DIGITS {
     r = t % d_j
     a_j := r
     C := q * n_j
-    # note it's also possible to multiply by n_j at the start of the loop and in a0 = C (but usually n_1 = 1, so the latter is a no-op)
+    # note it's also possible to multiply by n_j at the start of the loop
+    # and in a0 = C (but usually n_1 = 1, so the latter is a no-op)
   }
   a0 = C
-  # here we still have |a_j| < d_j due to the modulus operation, and a_j >= 0 is preserved if a_j >= 0 and n_j >= 0 initially
+  # here we still have |a_j| < d_j due to the modulus operation,
+  # and a_j >= 0 is preserved if a_j >= 0 and n_j >= 0 initially
 
   print(a0)
 }
