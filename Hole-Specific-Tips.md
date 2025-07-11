@@ -33,17 +33,17 @@ I tried to catalogue only the "open secrets" that tend to come up on Discord.
 
 </details>
 
-<details><summary>Emirp Numbers</summary>
-
-* There are only 36 numbers to print, so hardcoding them might work.
-
-</details>
-
 <details><summary>CSS Colors</summary>
 
 * `args` is always a complete permutation of all possible inputs.
 * So you can use `arg => sorted(args).index(arg)` as a perfect hash function.
 * Unfortunately this trick doesn't apply to other holes (anymore) 
+
+</details>
+
+<details><summary>Emirp Numbers</summary>
+
+* There are only 36 numbers to print, so hardcoding them might work.
 
 </details>
 
