@@ -149,6 +149,13 @@ a.append(b)
 a+=b,
 ```
 
+This can be be used with slicing to replace insert:
+```python
+a.insert(i,b)
+# vs
+a[:i]+=b,
+```
+
 # Walrus operator
 
 Python 3.8 introduced [assignment expressions](https://www.python.org/dev/peps/pep-0572/) (A.K.A. the walrus operator). Its main use in golf is to allow assigning and using a variable at the same time:
