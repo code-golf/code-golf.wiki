@@ -1,6 +1,6 @@
-# Boilerplate
-
 - [Tips for golfing in Java](https://codegolf.stackexchange.com/questions/6671/tips-for-golfing-in-java)
+
+# Boilerplate
 
 The shortest Java boilerplate (valid program) is
 
