@@ -1864,6 +1864,8 @@ echo"Hello, World!"
 for i in..99:echo if i>9:paramstr i-9 else: $i
 ```
 
+Note: This has a chance to fail; the `99` has to be replaced with `109` for it to work 100% of the time, at the cost of 1 byte.
+
 Sample code: _149b/149c_
 
 ```Nim
