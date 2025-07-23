@@ -2025,6 +2025,13 @@ Placeholder: _56/56c_ (Feel free to replace)
 ',$i>9?~~$argv[++$j]:+$i++
 ```
 
+Alternative solution: _56b/56c_
+
+```PHP
+echo join("
+",[~9=>'Hello, World!',...range(0,9)]+$argv)
+```
+
 Sample code: _168b/168c_
 
 ```PHP
