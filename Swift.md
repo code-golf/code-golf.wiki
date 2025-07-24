@@ -4,6 +4,7 @@
 
 If your solution fails due to a timeout (and it isn't doing something that's inherently slow, e.g. factorizing), it's probably too complex for the type checker to understand. To troubleshoot, try undoing some optimizations (particularly [joining strings with `flatMap`](#joining-strings)) and adding explicit type annotations and/or `as`-casts to things you suspect the compiler's hung up on.
 
+> [!TIP]
 > Oftentimes, the compiler will give a useful type checking error after you remove optimizations. In this case, you can usually put those optimizations back after fixing the error.
 
 ## Substrings 
