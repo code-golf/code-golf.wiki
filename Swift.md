@@ -1,5 +1,11 @@
 * [Tips for golfing in Swift](https://codegolf.stackexchange.com/questions/79203/tips-for-golfing-in-swift)
 
+## Type checking timeouts
+
+If your solution fails due to a timeout (and it isn't doing something that's inherently slow, e.g. factorizing), it's probably too complex for the type checker to understand. To troubleshoot, try undoing some optimizations (particularly [joining strings with `flatMap`](#joining-strings)) and adding explicit type annotations and/or `as`-casts to things you suspect the compiler's hung up on.
+
+> Oftentimes, the compiler will give a useful type checking error after you remove optimizations. In this case, you can usually put those optimizations back after fixing the error.
+
 ## Substrings 
 
 ```Swift
@@ -8,10 +14,19 @@ str.prefix(6)      // "Hello!"
 str.suffix(5)      // "World"
 ""+([]+str)[3...5] // "lo!"
 ```
+
 ### Splitting
-The split function can take a closure that tells it what characters to split on. Split on spaces using
+
+The split function can take a closure that tells it what characters to split on. Split on spaces using:
+
 ```Swift
 i.split{$0==" "}
+```
+
+If the string doesn't contain newlines, this will also work:
+
+```Swift
+i.split{$0<"!"}
 ```
 
 ## Typecasting
@@ -62,7 +77,7 @@ String(repeating:"h",count:3)
 {["a","b","c"].joined}()(" ")
 ```
 
-This trick works for most functions/initializers with lengthy argument labels, as long as the labels aren't necessary for the compiler to resolve overloads.
+This trick works for most functions/initializers with lengthy argument labels, as long as the function isn't generic and doesn't rely solely on the labels for overload resolution.
 
 ## Key paths
 
@@ -70,6 +85,8 @@ This trick works for most functions/initializers with lengthy argument labels, a
 "hello".map{$0.asciiValue!}
 "hello".map(\.asciiValue!)
 ```
+
+## 
 
 ## Type inference
 
@@ -92,4 +109,17 @@ let f={($0,$1,$2)as(Int,String,Double)}
 let g={($0+0,$1+"",$2+0.0)}
 ```
 
-(If you do this _too_ much, you can very easily time-out the type checker -- sprinkling some explicit type annotations here and there can help.)
+## Joining strings
+
+If you don't need a separator or don't care about trailing whitespace, you can use `flatMap` instead of `map`/`joined`:
+
+```Swift
+[1,2,3].map{"\($0)"}.joined()
+""+[1,2,3].flatMap{"\($0)"}
+
+{[1,2,3].map{"\($0)"}.joined}()(" ")
+[1,2,3].map{"\($0) "}.joined()
+""+[1,2,3].flatMap{"\($0) "}
+```
+
+It's _very_ easy to time-out the type checker with this trick, so use it with care.
