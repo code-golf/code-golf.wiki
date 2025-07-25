@@ -576,6 +576,30 @@ SSE and VEX/EVEX-encoded instructions can perhaps be useful in some cases, altho
 10. Check whether any constant data can be changed to start or end within another constant, within the program code or within the zeroes before and after a section (you may need to create extra sections to have zeroes before)
 11. Check for any jumps that are longer than 2 bytes due to having a displacement outside -128 to 127 and fix them as described in "Long jumps"
 
+### Note on preserving a C-like entrypoint
+If you're writing syscall-oriented C as a starting point, here's some (unoptimized) code to get the arguments out as arguments to a pseudo-main:
+```C
+__attribute__((naked))
+void _start(void) {
+    __asm__ __volatile__ (
+        "movq (%%rsp), %%rdi\n"     /* argc */
+        "leaq 8(%%rsp), %%rsi\n"    /* argv */
+        "call _real_start\n"        /* call main */
+        "movq %%rax, %%rdi\n"       /* return value (for debugging)*/
+        "movq $60, %%rax\n"         /* sys_exit */
+        "syscall\n"               
+        :
+        :
+        :
+    );
+}
+int _real_start(int argc, char *argv[]) {
+    /* main */
+    return argc;
+}
+```
+It can be compiled with `gcc -nostdlib`. Similar code should work on other source languages.
+
 ## Options for main program tasks
 ### Writing output from memory to stdout
 
