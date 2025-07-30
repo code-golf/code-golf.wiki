@@ -24,13 +24,33 @@
 - [ClojureDocs](https://clojuredocs.org/core-library) for a list of all core forms.
 - [Babashka book](https://book.babashka.org/) for Babashka-specific details.
 
-# Looping over arguments
+# Looping
+There are many of ways to loop in Clojure. Here's some advice on when to use what:
+
+* To loop a fixed number of times for side effects, use `dotimes`.
+  * If you're using a constant, a character literal can be used instead of an integer, which sometimes saves bytes and/or chars.
+* To loop over a sequence for side effects, use `doseq`.
+  * Use a single `doseq` for nested loops over multiple sequences.
+  * `run!` can be situationally occasionally useful too.
+* To produce a sequence, then use `map`/`filter`/`keep`/etc.
+  * `for` can be situationally useful too.
+* To loop with one state variable, use `nth` and `iterate`.
+* To loop over a sequence with one state variable, use `reduce`.
+  * Sometimes you can save by using the two-argument version.
+* Otherwise, use recursion
+  * Ideally an anonymous short function with `recur`. This requires tail recursion and doesn't allow nesting with other short functions.
+  * Even a non-short function is better than `loop`.
+
+Ironically, the `loop` macro is never optimal.
+
+## Handling Arguments
+
 ```clj
 (mapv #(println %)*command-line-args*)
 (doseq[a *command-line-args*](println a))
 ```
 
-Usually `mapv` is best, but `doseq` is better when you have other nested short fns. There is also `run!` if you really want a `nil` return value.
+Usually `mapv` is best, but `doseq` is better when you have other nested short fns.
 
 # Indexing
 There're a few different ways to get a value from a sequence:
