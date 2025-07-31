@@ -1124,11 +1124,11 @@ call getarg(i,s)
 end
 ```
 
-Sample code: _277b/277c_
+Sample code: _285b/285c_
 
 ```Fortran
-character(len=32) :: s
 integer :: i
+character(len=256) :: arg
 
 ! Printing
 print "(a)", "Hello, World!"
@@ -1141,8 +1141,8 @@ end do
 ! Accessing arguments
 ! (NOTE: getarg() and iargc() are GNU Fortran extensions)
 do i = 1, iargc()
-    call getarg(i,s)
-    print "(a)", s
+    call getarg(i, arg)
+    print "(a)", arg
 end do
 
 end
