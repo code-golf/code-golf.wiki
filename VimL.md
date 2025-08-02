@@ -87,6 +87,8 @@ Useful for code.golf: `pu!=args` puts all arguments on a new line and leaves a b
 
 Vim regex requires a lot of escaping, so just add a `\v` to the start of your regex to activate 'very magic' parsing mode, where the regex will now act like most other languages.
 
+Great [post](https://vi.stackexchange.com/questions/3036/is-lookaround-possible-in-vims-regex-system) about lookarounds for vim regex
+
 # Links
 
 Quickref for norm mode - https://vim-jp.org/vimdoc-en/quickref.html#quickref
