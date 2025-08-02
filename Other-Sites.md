@@ -2,6 +2,10 @@
 
 This site has code golfing challenges as well as other coding challenges. You can get reputation points for getting upvotes on challenges proposed or solutions submitted. Solutions are publicly submitted to the site. You can use any programming language as long as you have a way to run it online so people can test your solution.
 
+## [Byte Heist](https://byte-heist.com)
+
+Challenges limited to time frame (months) and are revealed at the end. Also has some restricted source challenges. People can add challenges subject to approval.
+
 ## [EMKC](https://emkc.org)
 
 Weekly code golfing contests are held in the contests section from Sunday to Wednesday. Piston is used to verify solutions. Solutions are revealed at the end of the contest.
