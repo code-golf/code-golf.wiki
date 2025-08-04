@@ -1,5 +1,5 @@
 # General
-* Use single letter variable and function names
+* Use single letter variables and function names
 * Reuse variables where possible and useful
 * Create own functions only where absolutely necessary. Put as much code into main as possible.
 * Strip all unnecessary white spaces and newlines
@@ -7,7 +7,7 @@
 * Additional tips and tricks: [tips-for-golfing-in-c](https://codegolf.stackexchange.com/questions/2203/tips-for-golfing-in-c)
 * If a thing like a string length never changes, use a constant value instead of strlen()
 * If you need to use big constants like `10000`, write it in scientific notation as `1e4`.
-* Initialize variables in the init part of a for-loop, to safe one `;` and not before a for-loop
+* Initialize variables in the init part of a for-loop, to save one `;` and not before a for-loop
 
 # Omitting the `int` keyword
 Declarations in the global scope and in function parameters implicitly default to an `int` type, meaning the keyword may be dropped in these cases.
