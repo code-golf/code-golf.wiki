@@ -2128,21 +2128,13 @@ ForEach ($arg in $args) {
 
 </details>
 
-<details><summary>Prolog</summary>
+<details><summary>🥇 Prolog</summary>
 
-Bytes/chars: _75b/75c_
+Bytes/chars 🥇: _74b/74c_
 
 ```Prolog
-:-cmdline(A),maplist(writeln,['Hello, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8',9|A]).
+main(A):-maplist(writeln,["Hello, World!",0,1,2,3,4,5,6,7,8,9|A]).
+:-main.
 ```
 
 Sample code: _179b/179c_
