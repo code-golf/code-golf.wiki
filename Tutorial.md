@@ -1778,6 +1778,36 @@ Sample code: _73b/73c_
 
 </details>
 
+<details><summary>🥇 Knight</summary>
+
+Bytes/chars 🥇: _31b/31c_
+
+```Knight
+O++,"Hello, World!
+0"123456789_
+```
+
+Sample code: _192b/192c_
+
+```Knight
+# Printing
+; OUTPUT "Hello, World!"
+
+# Looping
+; = i 0
+; WHILE > 10 i
+    ; OUTPUT i
+    : = i + i 1
+
+# Accessing arguments
+; = i 0
+: WHILE > LENGTH _ i
+    ; OUTPUT [GET _ i 1
+    : = i + i 1
+```
+
+</details>
+
 <details><summary>🥇 Kotlin</summary>
 
 Bytes/chars 🥇: _50b/50c_
@@ -2766,6 +2796,25 @@ void main(string[]A){print("Hello, World!
 8
 9");foreach(var a in A[1:])print("
 "+a);}
+```
+
+Sample code: _264b/264c_
+
+```Vala
+int main(string[] args) {
+    // Printing
+    print("Hello, World!\n");
+
+    // Looping
+    for (int i = 0; i < 10; i++)
+        print("%d\n", i);
+
+    // Accessing arguments
+    foreach (string arg in args[1:])
+        stdout.printf("%s\n", arg);
+
+    return 0;
+}
 ```
 
 </details>
