@@ -2,7 +2,7 @@ The [Gleam Tour](https://tour.gleam.run/everything/) is helpful.
 
 ## `@external`
 
-`@external` can be used to import any erlang function. You must specify their type signatures, but notice in the example below that you can make that signature fully generic :) 
+`@external` can be used to import any erlang function. You must specify their type signatures, but notice in the example below that you can make that signature fully generic.
 
 (You do need to specify the correct _number_ of args. If a function has two different forms, like `io:format/1` and `io:format/2`, that's two different functions--you can't import them both at once.)
 
