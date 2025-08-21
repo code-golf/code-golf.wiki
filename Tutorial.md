@@ -2779,12 +2779,12 @@ for arg in os.args[1..] {
 
 </details>
 
-<details><summary>Vala</summary>
+<details><summary>🥇 Vala</summary>
 
-Bytes/chars 🥈: _101b/101c_
+Bytes/chars 🥇: _97b/97c_
 
 ```Vala
-void main(string[]A){print("Hello, World!
+void main(string[]a){print("Hello, World!
 0
 1
 2
@@ -2794,8 +2794,9 @@ void main(string[]A){print("Hello, World!
 6
 7
 8
-9");foreach(var a in A[1:])print("
-"+a);}
+9
+"+string.joinv("
+",a[1:]));return;}
 ```
 
 Sample code: _264b/264c_
