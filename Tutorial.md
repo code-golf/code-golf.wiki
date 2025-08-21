@@ -2781,7 +2781,7 @@ for arg in os.args[1..] {
 
 <details><summary>🥇 Vala</summary>
 
-Bytes/chars 🥇: _97b/97c_
+Bytes/chars 🥇: _86b/86c_
 
 ```Vala
 void main(string[]a){print("Hello, World!
@@ -2795,8 +2795,8 @@ void main(string[]a){print("Hello, World!
 7
 8
 9
-"+string.joinv("
-",a[1:]));return;}
+"+"".joinv("
+",a[1:]));}
 ```
 
 Sample code: _264b/264c_
