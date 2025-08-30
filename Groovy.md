@@ -12,6 +12,7 @@ x as int
 ```
 for(a in args)
 args.each{it}
+args.any{it}
 ```
 
 ## Misc
