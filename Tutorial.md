@@ -1270,12 +1270,10 @@ n*
 
 <details><summary>Groovy</summary>
 
-Placeholder: _70b/70c_ (Feel free to replace)
+Placeholder: _46b/46c_ (Feel free to replace)
 
 ```Groovy
-println"Hello, World!"
-for(i in 0..9)println i
-for(a in args)println a
+["Hello, World!",*0..9,*args].each{println it}
 ```
 
 Sample code: _135b/135c_
