@@ -2777,9 +2777,9 @@ for arg in os.args[1..] {
 
 </details>
 
-<details><summary>🥇 Vala</summary>
+<details><summary>Vala</summary>
 
-Bytes/chars 🥇: _86b/86c_
+Bytes/chars 🥈: _86b/86c_
 
 ```Vala
 void main(string[]a){print("Hello, World!
