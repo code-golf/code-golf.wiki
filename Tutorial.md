@@ -2912,11 +2912,13 @@ for (a in Process.arguments) System.print(a)
 
 <details><summary>Zig</summary>
 
+<!--
 Bytes/chars 🥉: _181b/181c_ (Feel free to replace)
 
 ```
 const s=@import("std");pub fn main()void{for(s.os.argv[1..],1..)|a,b|_=&s.io.getStdOut().writer().print("{s}{s}\n",.{"Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n"[0..1/b*34],a});}
 ```
+-->
 
 Sample code: _343b/343c_
 
@@ -2924,7 +2926,9 @@ Sample code: _343b/343c_
 const std = @import("std");
 
 pub fn main() !void {
-    const stdout = std.io.getStdOut().writer();
+    var stdout_buffer: [1024]u8 = undefined;
+    var stdout_writer = std.fs.File.stdout().writer(&stdout_buffer);
+    const stdout = &stdout_writer.interface;
 
     // Printing
     try stdout.print("Hello, World!\n", .{});
@@ -2936,6 +2940,8 @@ pub fn main() !void {
     // Accessing arguments
     for (std.os.argv[1..]) |arg|
         try stdout.print("{s}\n", .{arg});
+
+    try stdout.flush();
 }
 ```
 
