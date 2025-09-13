@@ -2496,6 +2496,7 @@ Bytes/chars 🥇: _63b/63c_
 (printf"Hello, World!~@{~{
 ~a~}~}"(iota 10)(cdr(command-line)))
 ```
+The [format string](https://en.wikipedia.org/wiki/Format_(Common_Lisp)) `~@{~{~a~}~}` "flattens" the arguments to `printf`; the outer loop iterates over the arguments, and the inner loop over each argument's contents.
 
 Sample code: _207b/207c_
 
