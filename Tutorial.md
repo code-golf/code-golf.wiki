@@ -2920,7 +2920,7 @@ const s=@import("std");pub fn main()void{for(s.os.argv[1..],1..)|a,b|_=&s.io.get
 ```
 -->
 
-Sample code: _343b/343c_
+Sample code: _479b/479c_
 
 ```Zig
 const std = @import("std");
