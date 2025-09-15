@@ -2079,7 +2079,7 @@ for ($i = 1; $i < $argc; $i++)
 
 <details><summary>Picat</summary>
 
-Placeholder: _83b/83c_ (Feel free to replace)
+Placeholder: _82b/82c_ (Feel free to replace)
 
 ```Picat
 main(B)=>print("Hello, World!
@@ -2093,7 +2093,7 @@ main(B)=>print("Hello, World!
 7
 8
 9
-"),foreach (A in B)println(A)end.
+"),foreach(A in B)println(A)end.
 ```
 
 Sample code: _329b/329c_
