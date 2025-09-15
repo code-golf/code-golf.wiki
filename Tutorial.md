@@ -119,12 +119,12 @@ Sample code: _141b/109c_
 
 <details><summary>Arturo</summary>
 
-Placeholder: _61b/61c_ (Feel free to replace)
+Placeholder: _53b/53c_ (Feel free to replace)
 
 ```Arturo
 print"Hello, World!"
-loop 0..9'i->print i
-loop arg'a->print a
+loop 0..9=>print
+loop arg=>print
 ```
 
 Sample code: _123b/123c_
