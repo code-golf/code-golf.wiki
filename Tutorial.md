@@ -1953,14 +1953,14 @@ Sys.argv
 
 <details><summary>Odin</summary>
 
-Placeholder: _160b/160c_ (Feel free to replace)
+Placeholder: _155b/155c_ (Feel free to replace)
 
 ```Odin
 package main
 import"core:fmt"
 import"core:os"
 main::proc(){fmt.println("Hello, World!")
-for i in 0..<10{fmt.println(i)}for arg in os.args[1:]{fmt.println(arg)}}
+for i in 0..=9{fmt.println(i)}for a in os.args[1:]{fmt.println(a)}}
 ```
 
 Sample code: _272b/272c_
