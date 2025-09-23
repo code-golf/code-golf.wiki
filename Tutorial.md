@@ -1882,6 +1882,34 @@ end
 
 </details>
 
+<details><summary>🥇 Luau</summary>
+
+Bytes/Chars 🥇: _65b/65c_
+
+```Lua
+for x,y in{"Hello, World!",0,1,2,3,4,5,6,7,8,9,...}do
+print(y)end
+```
+
+Sample code: _145b/145c_
+
+```Lua
+-- Printing
+print("Hello, World!")
+
+-- Looping
+for i = 0, 9 do
+    print(i)
+end
+
+-- Accessing arguments
+for _, arg in {...} do
+    print(arg)
+end
+```
+
+</details>
+
 <details><summary>🥇 Nim</summary>
 
 Bytes/Chars 🥇: _76b/76c_
