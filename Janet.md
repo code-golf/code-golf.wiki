@@ -1,8 +1,9 @@
-- Take advantage of short functions. For example, something like `(some-function(def a val)a)` can be `(|(some-function $ $)val)`
+- Take advantage of short functions. For example, something like `(some-function(def a val)a)` can be `(|(some-function $ $)val)`. They can be nested too!
 - Recursive functions are often shorter than mutable variables.
   - `(defn f[a]...)(f a)` => `((fn f[a]...)a)`
 - Use `pp` instead of `print` for numbers and quotes
-- Often you can use a symbol or quote instead of a string, e.g. `"Fizz"` => `'Fizz` or `:Fizz`. Using `'Fizz` also means it will work with `pp`
+- Often you can use a symbol or keyword instead of a string, e.g. `"Fizz"` => `'Fizz` or `:Fizz`. Using `'Fizz` also means it will work with `pp`. Symbols and keywords can also be treated as sequences for use with `map` and similar functions.
+  - `:` by itself is a valid keyword and is 1 byte shorter than the empty string, `""`.
 - Read the [docs](https://janet-lang.org/api/index.html). There are a lot of useful functions in there.
 - A lot of functions take variadic arguments, especially math ones. So you can reuse them, such as `(-= i(* 2 x))` => `(-= i x x)` or `(<(pp i)x y)`
 - Splice is useful, e.g. `sum` => `+;`, or you can do `string;` to join a list, `print;`, etc.
@@ -36,4 +37,18 @@ Related, you can use `put` on arrays/buffers and it will extend it and fill the 
 ([x y]n)               # Needs a numeric 0/1 condition
 ```
 
+# PEGs
 
+[Parsing Expression Grammars](https://janet-lang.org/docs/peg.html) may, at first glance, seem too verbose to be useful in code golf. However they can usually be short enough to serve a similar purpose to regular expressions in other languages.
+
+For a start, `peg/find[-all]` and `peg/replace[-all]` have shorter names than their `string/`-prefixed counterparts, and can always be used instead.
+
+Also remember that Janet is a Lisp, and PEGs may be built dynamically.
+
+## Examples
+
+Parsing a date:
+
+```
+(def[y m d](peg/match'(5(+(number :d+)1))"2025-09-26"))
+```
