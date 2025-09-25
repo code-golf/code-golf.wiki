@@ -41,9 +41,11 @@ Related, you can use `put` on arrays/buffers and it will extend it and fill the 
 
 [Parsing Expression Grammars](https://janet-lang.org/docs/peg.html) may, at first glance, seem too verbose to be useful in code golf. However they can usually be short enough to serve a similar purpose to regular expressions in other languages.
 
-For a start, `peg/find[-all]` and `peg/replace[-all]` have shorter names than their `string/`-prefixed counterparts, and can always be used instead.
+## Basic Tips
 
-Also remember that Janet is a Lisp, and PEGs may be built dynamically.
+* `peg/find[-all]` and `peg/replace[-all]` have shorter names than their `string/`-prefixed counterparts, and can always be used instead, even if you're not using more advanced PEG constructs.
+* To backtrack, you need to use `+` (`choice`). All other constructs are greedy.
+* Remember that Janet is a Lisp, and PEGs may be built dynamically.
 
 ## Examples
 
