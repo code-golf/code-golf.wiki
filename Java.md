@@ -2,10 +2,12 @@
 
 # Boilerplate
 
-The shortest Java boilerplate (valid program) is
+Since Java 25, it's not necessary to wrap `main` in a class, so shortest boilerplate is:
 
 ```java
-interface I{static void main(String[]a){}}
+void main(String[]a){}
+// If the hole doesn't have arguments:
+void main(){}
 ```
 
 # The `var` data type
@@ -38,12 +40,14 @@ var n=30000;
 var n=3e4;
 ```
 
-# Loop `n` times
+# Use Fields to Initialize to Zero
 
-Compare these two ways of looping `n` times. The latter is 2 bytes shorter.
+If you need a single integer initialized to 0, using a field saves 1 byte:
 
 ```java
-interface I{static void main(String[]s){for(int i=0;i++<n;)f();}}
+void main(){for(int i=0;i<10;)IO.println(i++);}
 // vs
-interface I{static void main(String[]s){for(I m:new I[n])f();}}
+int i;void main(){for(;i<10;)IO.println(i++);}
 ```
+
+Java doesn't allow declaring multiple fields like this at once without explicit initializers.
