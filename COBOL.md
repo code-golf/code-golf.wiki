@@ -163,6 +163,39 @@ display 1
 ```
 
 ---
+### Using ```GO TO``` instead of ```PERFORM VARYING```
+
+Although ```PERFORM VARYING``` is the idiomatic way to implement loops in COBOL, sometimes using a ```GO TO``` can result in shorter code.
+
+Two main reasons:
+
+* ```PERFORM VARYING``` requires an explicit ```END-PERFORM```.
+
+* Inside a ```PERFORM VARYING``` loop, every ```IF``` must also be explicitly closed with ```END-IF```.
+By contrast, when using labels and ```GO TO```, you can still terminate an ```IF``` with a period (```.```), which is shorter.
+
+```GO TO``` can even be abbreviated as ```GO```, saving three characters.
+
+For example, with ```PERFORM VARYING```:
+```cobol
+PERFORM VARYING I FROM 1 BY 1 UNTIL I>10
+IF I=5
+DISPLAY"Five"
+END-IF
+DISPLAY I
+END-PERFORM
+```
+Using ```GO``` is shorter, because it avoids both ```END-PERFORM``` and ```END-IF```:
+```cobol
+MOVE 1 TO I
+.A.IF I=5
+DISPLAY"Five".
+DISPLAY I
+ADD 1 TO I
+IF I<11 GO A.
+```
+
+---
 ### Other Features
 - Display without a newline - `display"Hello, "no advancing.display"World!"`
 - Split string - `unstring str delimited by"/"into a b`
