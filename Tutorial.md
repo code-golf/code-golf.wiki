@@ -993,11 +993,11 @@ main(Args) ->
 
 <details><summary>F#</summary>
 
-Placeholder: _99b/99c_ (Feel free to replace)
+Placeholder: _90b/90c_ (Feel free to replace)
 
 ```F#
-[<EntryPoint>]let main a=
- printfn"Hello, World!
+[<EntryPoint>]let m a=
+printfn"Hello, World!
 0
 1
 2
@@ -1007,8 +1007,7 @@ Placeholder: _99b/99c_ (Feel free to replace)
 6
 7
 8
-9";for b in a do printfn"%s"b
- 0
+9";Seq.iter(printfn"%s")a;0
 ```
 
 Sample code: _217b/217c_
