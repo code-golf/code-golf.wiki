@@ -1111,13 +1111,14 @@ bye
 
 <details><summary>Fortran</summary>
 
-Placeholder: _105b/105c_ (Feel free to replace)
+🥉: _102b/102c_ (Feel free to replace)
 
 ```Fortran
-character*32s(99)
+character*32s
+print'("Hello, World!"10(/i0))',(i,i=0,9)
 do1 i=1,99
-1 call getarg(i,s(i))
-print'("Hello, World!"/10(i0/),*(a/))',(i,i=0,9),s
+call getarg(i,s)
+1 print'(a)',s
 end
 ```
 
