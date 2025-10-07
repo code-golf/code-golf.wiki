@@ -99,7 +99,7 @@ $$
 
  - `3:` gets the last value, equivalent to `*|:`
  - `4:` finds the index of the minimum (`*<:`)
- - `5:` finds the index of the maximum (`*<:`)
+ - `5:` finds the index of the maximum (`*>:`)
 
 Using these over the two-primitive combinations saves bytes if you combine them with adverbs, e.g. `4:'x`, `5:/x`, ...
 
