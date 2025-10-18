@@ -327,13 +327,13 @@ done
 
 <details><summary>BASIC</summary>
 
-Placeholder: _80b/80c_ (Feel free to replace)
+Placeholder: _79b/79c_ (Feel free to replace)
 
 ```BASIC
 #lang"qb
 ?"Hello, World!
 for i=0to 9
-?""& i
+?""&i
 next
 for i=1to 100
 ?command$(i)
@@ -914,10 +914,10 @@ void main(List<String> argv) {
 
 <details><summary>Egel</summary>
 
-Bytes/chars: _137b/137c_ (Feel free to replace)
+Bytes/chars: _136b/136c_ (Feel free to replace)
 
 ```Egel
-import "prelude.eg"using System,List
+import"prelude.eg"using System,List
 def main=print"Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n";map[A->print A"\n"](drop 2 args);print
 ```
 
@@ -1057,11 +1057,20 @@ command-line get-global [ print ] each
 
 <details><summary>Fennel</summary>
 
-Bytes/chars 🥉: _80b/80c_ (Feel free to replace)
+Bytes/chars 🥉: _77b/77c_ (Feel free to replace)
 
 ```Fennel
-(print"Hello, World!")(for [i 0 9] (print i))(each [i a (ipairs arg)] (print a))
-```
+(print"Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9")(each [i a (ipairs arg)] (print a))```
 
 Sample code: _135b/135c_
 
@@ -1329,11 +1338,20 @@ NEXT
 
 <details><summary>Hare</summary>
 
-Placeholder: 151b/151c (Feel free to replace)
+Placeholder: 132b/132c (Feel free to replace)
 
 ```Hare
-use fmt;use os;export fn main()void={fmt::println("Hello, World!")!;for(let i=0;i<10;i+=1)fmt::println(i)!;for(let a..os::args[1..])fmt::println(a)!;};
-```
+use fmt;use os;export fn main()void={fmt::println("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9")!;for(let a..os::args[1..])fmt::println(a)!;};```
 
 Sample code: _267b/267c_
 
@@ -1464,14 +1482,22 @@ Sample code: _650b/650c_
 
 </details>
 
-<details><summary>Hush</summary>
+<details><summary>🥇 Hush</summary>
 
-Bytes/chars 🥈: _118b/118c_ (Feel free to replace)
+Bytes/chars 🥇: _93b/93c_ (Feel free to replace)
 
 ```Hush
-std.print("Hello, World!")for i in std.range(0,10,1)do
-std.print(i)end
-for a in std.iter(std.args())do
+std.print("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9")for a in std.iter(std.args())do
 std.print(a)end
 ```
 
