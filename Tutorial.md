@@ -1484,7 +1484,7 @@ Sample code: _650b/650c_
 
 <details><summary>🥇 Hush</summary>
 
-Bytes/chars 🥇: _93b/93c_ (Feel free to replace)
+Bytes/chars 🥇: _93b/93c_
 
 ```Hush
 std.print("Hello, World!
@@ -2005,14 +2005,23 @@ Sys.argv
 
 <details><summary>Odin</summary>
 
-Placeholder: _155b/155c_ (Feel free to replace)
+Placeholder: _145b/145c_ (Feel free to replace)
 
 ```Odin
 package main
 import"core:fmt"
 import"core:os"
-main::proc(){fmt.println("Hello, World!")
-for i in 0..=9{fmt.println(i)}for a in os.args[1:]{fmt.println(a)}}
+main::proc(){fmt.println(`Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9`);for a in os.args[1:]{fmt.println(a)}}
 ```
 
 Sample code: _272b/272c_
@@ -2783,6 +2792,37 @@ Sample code: _88b/80c_
 
 # Accessing arguments
 ≡&p↘1&args
+```
+
+</details>
+
+<details><summary>Umka</summary>
+
+Bytes/chars: _131b/131c_
+
+```Umka
+import"std.um";fn main(){std::println("Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9");for i:=1;i<99;i++{std::println(std::argv(i))}}
+```
+
+Sample code: _266b/266c_
+
+```Umka
+import "std.um"
+
+fn main() {
+    // Printing
+    std::println("Hello, World!")
+
+    // Looping
+    for i := 0; i < 10; i++ {
+        printf("%d\n", i)
+    }
+
+    // Accessing arguments
+    for i := 1; i < std::argc(); i++ {
+        std::println(std::argv(i))
+    }
+}
 ```
 
 </details>
