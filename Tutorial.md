@@ -483,7 +483,13 @@ with 65536 cells; and cells are 8 bit with wrapping;
 
 </details>
 
-<details><summary>C</summary>
+<details><summary>🥇 C</summary>
+
+Bytes/Chars: _68b/68c_
+
+```C
+main(i,s)int**s;{main(puts(++*"."/58?*++s:"Hello, World!"-!i*2),s);}
+```
 
 Bytes/Chars: _70b/70c_
 
