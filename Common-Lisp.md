@@ -60,7 +60,7 @@ Be wary with non-integers, though: lists will be printed as literals, and string
 
 One of Lisp's most powerful (and arguably least Lisp-y) features is the `loop` macro. The [Hyper-Spec Section](https://www.lispworks.com/documentation/HyperSpec/Body/06_a.htm) describes its capabilities in full, while the [Common Lisp Cookbook](https://lispcookbook.github.io/cl-cookbook/iteration.html) has a more user-oriented review and collection of examples. Here's a selection of the most common use cases.
 
-```
+```lisp
 ; Infinite loop
 (loop)
 
@@ -96,7 +96,7 @@ With all this and more, `loop` is by far the most powerful and flexible looping 
 
 The `do` macro is the more Lisp-y cousin to `loop`. It is capable of the same complex looping and collection/reduction operations, but varies from its relative in how terse each operation is. All `do` loops have the following form:
 
-```
+```lisp
 (do (
     ; Update forms
     (var-1 init-1 (update-1))    ; var-1 is set to init-1, then updated each iteration by evaluating update-1
@@ -127,14 +127,14 @@ Overall, consider `do` anywhere you might consider `loop`, particularly if you d
 If you find yourself looping from `0` to `n-1`, use `dotimes`. It is far and away shorter than `loop` or `do` for the same task, and can return a value using the third parameter like `doseq`. If you need to start from `1` or another small value, `dotimes` may yet save the day, either by incorporating an offset into your code, or starting from `0` anyway and using a short conditional.
 
 Note that `dotimes` simply calls `incf` on its loop variable on each iteration, rather than setting the variable to the "next" value. That is, the following is an infinite loop:
-```
+```lisp
 ; 0 0 0 0 0 0 ...
 (dotimes(x 10)(format t "~a " x)(decf x))
 ```
 
 ## Macros
 Use numbered sharpsign macros to compress lengthy, repeated forms. These macros expand to their values at _compile_ time, and can also aid in reducing whitespace in some situations.
-```
+```lisp
 (let(
   (a (parse-integer x))
   (b (parse-integer y))
@@ -152,7 +152,7 @@ Use numbered sharpsign macros to compress lengthy, repeated forms. These macros 
 Common Lisp has certain syntactic characters which expand to a form at compile time. The most common is `'`: `'foo` is shorthand for `(quote foo)`, where the `quote` function is what actually produces symbols. Since Common Lisp is a Lisp-2, having distinct scopes for functions and user variables, `quote` can be used as a variable.
 
 This would be useless in golf if not for dotted pair notation, which is normally used to write conses, but has the general effect of "unwrapping" a call. Note that it's only valid between the penultimate and final form of a list, so `quote` must itself appear as the penultimate form.
-```
+```lisp
 ; Example:
 (dotimes(i 10)(format t"~d ~a~%"i"potato"))             ; this
 (dotimes(quote 10)(format t"~d ~a~%"quote"potato"))     ; is equivalent to this,
@@ -162,11 +162,11 @@ This would be useless in golf if not for dotted pair notation, which is normally
 ```
 
 The above also holds for `backquote`, using `` .` ``. Backquote's [intended use](https://www.lispworks.com/documentation/HyperSpec/Body/02_df.htm) is also quite powerful for golfing, used for constructing and splatting/unrolling lists:
-```
+```lisp
 (list(+ x 10)1 2 3'(foo bar))
 `(,(+ x 10)1 2 3(foo bar))
 ```
-```
+```lisp
 (append a b)
 `(,@a,@b)
 ```
