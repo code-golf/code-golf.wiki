@@ -2,14 +2,14 @@
 ## Parsing
 
 Converting strings to integers
-```
+```groovy
 x.toInteger()
 x as Integer
 x as int
 ```
 
 ## Looping through list/string
-```
+```groovy
 for(a:args){a} // Java-style syntax; braces may be omitted if the body is only one statement
 args.any{it} // Must return falsy value to keep iterating
 args.min{it} // Sometimes useful for non-falsy values
@@ -17,7 +17,7 @@ args.each{it} // Most general iteration method, but rarely optimal
 ```
 
 ## Looping through integers
-```
+```groovy
 10.times{}
 for(n:0..9){} // better than .times when the variable is used at least twice and braces aren't needed
 0.upto(10){}
