@@ -10,7 +10,7 @@ Let's look at a program that outputs all of the input arguments with their lengt
 
 (Try it on [United States](https://code.golf/united-states#k): it outputs `Nebraska8` `Rhode Island12`…)
 
-```
+```k
 `0:{x,$#x}'x
            x    Get the list of inputs.
    {     }'     Apply some lambda function to each input.
