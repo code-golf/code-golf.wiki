@@ -17,7 +17,7 @@
 # Short `indices` operator
 
 Indexing with an array allows finding the indexes of an item or subarray in an array:
-```
+```jq
 [0,5,3,2,6,0][[0]]
 > [0, 5]
 [0,5,3,2,6,0][[0,5]]
