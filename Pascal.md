@@ -183,17 +183,17 @@ uses sysutils;begin writeln('code golf'.split(^`)[1]);end.
 
 ##### Most useful replacements
 ```
-^@ --> '\0'
-^i --> '\t'
-^j --> '\n'
-^m --> '\r'
+^@ → '\0'
+^i → '\t'
+^j → '\n'
+^m → '\r'
 
-^` --> ' '
-^< --> '|'
-^> --> '~'
+^` → ' '
+^< → '|'
+^> → '~'
 
-^a..^z --> char(1)..char(26)
-^0..^9 --> 'p'..'y'
+^a..^z → char(1)..char(26)
+^0..^9 → 'p'..'y'
 ```
 
 ## Variant
