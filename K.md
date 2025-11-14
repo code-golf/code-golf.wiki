@@ -12,16 +12,16 @@ Let's look at a program that outputs all of the input arguments with their lengt
 
 ```k
 `0:{x,$#x}'x
-           x    Get the list of inputs.
-   {     }'     Apply some lambda function to each input.
-                ({} makes a lambda, and the adverb ' means each.)
-    x   x       Inside a monad lambda, "x" refers to the single argument.
-       #        Monad # means "length"
-      $         Monad $ means "convert to string"
-     ,          Dyad , means "concatenate"
-`0:             Output the list of strings line by line.
-                0: is a dyadic writing-lines-to-a-file verb,
-                and the left argument ` (the empty symbol) means "write to STDOUT".
+           x    / Get the list of inputs.
+   {     }'     / Apply some lambda function to each input.
+                / ({} makes a lambda, and the adverb ' means each.)
+    x   x       / Inside a monad lambda, "x" refers to the single argument.
+       #        / Monad # means "length"
+      $         / Monad $ means "convert to string"
+     ,          / Dyad , means "concatenate"
+`0:             / Output the list of strings line by line.
+                / 0: is a dyadic writing-lines-to-a-file verb,
+                / and the left argument ` (the empty symbol) means "write to STDOUT".
 ```
 
 You can see that K is essentially read and written "right-to-left", much like J and APL. `x,$#x` means `(x,($(#x)))`. There's no operator precedence.
