@@ -10,7 +10,7 @@
   - Note that `sum` *does* work on strings, which can't be spliced
 
 # Looping over arguments
-```
+```janet
 (reduce2|[(f $1)(g $1)](dyn :args))
 (map|[(f $)(g $)](drop 1(dyn :args)))
 (each a(drop 1(dyn :args))(f a)(g a))
@@ -19,7 +19,7 @@
 
 # Indexing
 There's a few different ways to get a value from a data structure such as a tuple:
-```
+```janet
 (ds idx)               # Shortest, but no default and errors when out of range
 (idx ds)               # The same but with different execution order I guess
 (in ds idx default?)   # Has default, still throws error when out of range, so only good for dictionaries
@@ -28,7 +28,7 @@ There's a few different ways to get a value from a data structure such as a tupl
 Related, you can use `put` on arrays/buffers and it will extend it and fill the empty spaces with nils/null bytes.
 
 # Conditionals
-```
+```janet
 (if(cond)x y)          # Short circuits, you can leave the false section out to return nil, needs a truthy or (falsey/nil) condition
 (and/or cond x)        # Short circuits, multiple conditions
 (case n v x default)   # Short circuits, checks specific values, has default
@@ -51,6 +51,6 @@ Related, you can use `put` on arrays/buffers and it will extend it and fill the 
 
 Parsing a date:
 
-```
+```janet
 (def[y m d](peg/match'(5(+(number :d+)1))"2025-09-26"))
 ```
