@@ -50,7 +50,7 @@ It is easy to miss or forget certain features of some of the primitives:
 
 Works with any ASCII-only code, and gives the length of `ceil(original/2)+16`. Yet to find the `2:1+11` compression which primo and nwellnhof uses apparently.
 
-```
+```ijs
 NB. compressor
 6 u:'source padded to even'
 NB. decompressor (submission)
@@ -61,7 +61,7 @@ NB. decompressor (submission)
 
 For this to work, the source code must not contain charcode 96 or higher (`` `{|}~ `` and lowercase), which means you cannot use `echo`, `stdout` (among others), and built-ins `{ {. {: | |. |: } }. }: ~ ~. ~:`. Also it's probably not worth it when you need to print some literal character of charcode 96 or higher. `echo` can be replaced with `1!:2&2`, and `ARGV` still works though.
 
-```
+```ijs
 NB. compressor
 1 u:u:,_3(241,96+])\3 u:'source padded to multiple of 3'
 NB. decompressor (submission)
