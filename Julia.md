@@ -58,7 +58,7 @@ You can use the broadcast operator + pipe operator to save parentheses.
 
 Julia supports comparison chaining like Python, so this also means you can sometimes save a character by replacing `&&` with `≠` or similar:
 
-```
+```julia
 x>0&&println(x) # 15 chars, 15 bytes
 x>0≠println(x) # 14 chars, 16 bytes
 ```
@@ -80,7 +80,7 @@ Julia uses C-like `%` `/` `÷`, to get Python-like results use `mod` and `fld`.
 
 When applying some transformation on every value, it can be beneficial to use a longer function and broadcasting:
 
-```
+```julia
 first.(a)
 a.|>n->n[1]
 ```
