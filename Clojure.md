@@ -45,7 +45,7 @@ Ironically, the `loop` macro is never optimal.
 
 ## Handling Arguments
 
-```clj
+```clojure
 (mapv #(println %)*command-line-args*)
 (doseq[a *command-line-args*](println a))
 ```
@@ -54,7 +54,7 @@ Usually `mapv` is best, but `doseq` is better when you have other nested short f
 
 # Indexing
 There're a few different ways to get a value from a sequence:
-```clj
+```clojure
 (ds idx)               ; Shortest, but only works for vectors, sets, and maps; no default and errors when out of range
 (ds idx default?)      ; Has default, but only works for maps
 (get ds idx default?)  ; Nil/default when out of range, but only for indexed sequences
@@ -62,7 +62,7 @@ There're a few different ways to get a value from a sequence:
 ```
 
 # Conditionals
-```clj
+```clojure
 (if cond x y)          ; Short circuits, you can leave the false section out to return nil, needs a truthy or (falsey/nil) condition
 (and/or cond x)        ; Short circuits, multiple conditions
 (case n v x default)   ; Short circuits, checks specific values, has default
@@ -75,7 +75,7 @@ There're a few different ways to get a value from a sequence:
 
 [Syntax-quoting](https://clojure.org/reference/reader#syntax-quote) can be used instead of sequence fns in a variety of cases:
 
-```clj
+```clojure
 (concat a b)
 ; vs
 `(~@a~@b)
@@ -89,7 +89,7 @@ All sequences can be spliced inside syntax-quoting, including strings, sets, map
 
 Vector and set literals can also be used:
 
-```clj
+```clojure
 (conj s a)
 ; vs
 `#{~@s~a}
