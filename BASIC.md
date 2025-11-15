@@ -25,7 +25,7 @@ If a string literal appears at the end of a line, it doesn't need a closing quot
 
 `?` is a shorter alias for `Print`, ie. `?"Hello"` vs `Print"Hello"`. You can just have `?` on a line to print a newline on its own. Elements can be separated by semicolons to print without newlines, or with a trailing semicolon to have no newline.
 
-```basic
+```fb
 ?"abc";i;"def"  ' Print number in string
 ?               ' Print just a newline
 ?"no newline";  ' Print string with no newline
@@ -33,7 +33,7 @@ If a string literal appears at the end of a line, it doesn't need a closing quot
  
  When printing a positive signed integer, BASIC will append a space beforehand, so variables will need to be converted to unsigned or stringified.
 
-```basic
+```fb
 var i=5u:?i     ' Declare it to be unsigned to begin with
 var i=5:?i+0u   ' Convert to unsigned
 var i=5:?""&i   ' Stringify it (can't do ?i&", since that looks like a suffix)
@@ -48,7 +48,7 @@ Spaces can be left out after number literals. This can help in for loops (see be
 
 There are a few ways to loop in BASIC:
 
-```basic
+```fb
 var i=0:for i=0to 99:code:next
 var i=0:while i<99:code:i+=1:wend
 var i=0:a:code:i+=1:if i<99 goto a
@@ -59,21 +59,21 @@ These are useful in various contexts. The for loop is the shortest and most stra
 
 Don't use `step`, it is shorter to just add whatever to the variable in the loop:
 
-```basic
+```fb
 for i=0to 99step 9:code:next
 for i=0to 99:code:i+=8:next
 ```
 
 Negative steps can start with a negated start where you negate it in the loop.
 
-```basic
+```fb
 for i=99to 0step-1:?i:next
 for i=-99to 0:?-i:next
 ```
 
 Consecutive `next`s can be combined for a single byte save (or more if you manage to line up three or more)
 
-```basic
+```fb
 for i=1To 10
 for j=1To 2
     ' ...
