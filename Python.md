@@ -274,8 +274,11 @@ for x in L:print(x)
 
 Sometimes there is a need to print series of incoming variables (not a list) in one line.
 Normally, it is done in such a way: 
+
 ```print(variable,end="")``` 
+
 There is a shorter version for that:
+
 ```print(end=variable)``` 
 
 # Splat on iterables
