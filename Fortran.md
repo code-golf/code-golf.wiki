@@ -1,3 +1,4 @@
+- [Tips for golfing in Fortran](https://codegolf.stackexchange.com/questions/278355/tips-for-golfing-in-fortran)
 - [GNU Fortran documentation](https://gcc.gnu.org/onlinedocs/gfortran/)
 
 ## Array constructors
