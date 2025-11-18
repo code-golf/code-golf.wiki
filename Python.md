@@ -270,6 +270,14 @@ print(*L,sep='\n')
 for x in L:print(x)
 ```
 
+# Print variables in one line
+
+Sometimes there is a need to print series of incoming variables (not a list) in one line.
+Normally, it is done in such a way: 
+```print(variable,end="")``` 
+There is a shorter version for that:
+```print(end=variable)``` 
+
 # Splat on iterables
 
 Splat makes functions like `list`, `set`, and `tuple` a lot shorter:
