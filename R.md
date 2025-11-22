@@ -151,7 +151,7 @@ Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:1,e=
 
 ### 3:1
 ```R
-eval(parse(t=intToUtf8(outer(utf8ToInt("..."),97:99,`%%`)+32)))
+eval(parse(t=intToUtf8(rep(utf8ToInt("..."),e=3)%%97:99+32)))
 ```
 
 ### 2:1
