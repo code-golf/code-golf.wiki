@@ -259,19 +259,19 @@ uses sysutils;var x:int32;s:string='69414';begin sscanf(s,'%d',[@x]);writeln(x+6
 
 ## Packer
 ### 2:1
-* Compress your Pascal code to utf-16 as usual (for example, with the following script: [[tio.run]](https://tio.run/##fZBRagMhEIbfPcVQKCqBJWlIKS6@9KEX6AnSdXZjSFTUbehefjuzDS0lpQjq/H7jPzPpox5i2D6lPHfRIViQUs7v@wzeXGJ2bTEU@H2orejH0FUfAwxYX/w0PY/T9FqzD4M6LrA2ZQlb8YaDD@IWNFbKVoDv4Qjn6GBr11AP@MeXKytZ@EXv/qM5IBqD@7bvI7dhN1Aj7NbgIlwfoBh724TXZMZuhar8MiLOs3jJvuIpqMLIYkFbM9OsGm45KS0EJZ4wKB6jhnt4MJQHcJ3qHa3VEogunlPGUtCRzkqDgQ@lG4fLRY6bR6lFoqqq@sH1/Ak "Python 3.8 (pre-release) – Try It Online")).
-* Paste your utf-16 output in the following unpacker, make it a bit shorter by removing newlines and submit it.
-* The overhead is quite big (202 bytes), so it makes sense to use this packer for solutions written in more than 400 bytes.
+* Compress your Pascal code with the following script [[tio.run]](https://tio.run/##bZBNT8MwDIbv@RUmEmrCuqodHEanHrhx2IEbh2qHrXW7VCWp0mwMEL@9OGHSJoQvtl7bjz@GD7c3@n452KkyNUIBURRNx61lQKZyUNphi3bFdtgqHdQveLEkK93CdxDerXK41iJ6xr43Mbwa29c3kVyxc/3amOFS3hgLCvICUnAGHqE2Qb4mqUvvU1XhOPrurW0Pb6jd@JeTeQ5lK5hT/A@OcsdSbQiKuk4mOjEZnVWDkIydz/YuQe2d4AfXzJdcMtVAj1p4UcItLPJADh2zAnYcOGOD/4XgPOmMotK9FekpS8lgRtvdQXp6CHEnfxeOoaOnwidN96AyzxebODDLzMdSyukH "Python 3.8 (pre-release) – Try It Online") (The logic is the same as the JavaScript 2:1 packer).
+* Paste the compressed output in the following unpacker, make it a bit shorter by removing newlines and submit it.
+* The overhead is quite big (158 chars), so it makes sense to use this packer for solutions written in more than 316 bytes.
+* Note: the first argument is dropped
 * Note: to understand what's on Earth is **^0**, check out the [**CTRL-format for characters**](https://github.com/code-golf/code-golf/wiki/Pascal#ctrl-format-for-characters) section.
 
 ```pascal
-uses sysutils;
+﻿uses baseunix;
 var f:text;c:wchar;
 begin
 assign(f,^0);rewrite(f);
-for c in utf8decode('PACKED_CODE_UTF16')do write(f,chr(lo(ord(c)))+chr(ord(c)>>8));
-close(f);
-executeprocess('/usr/bin/fpc','p -v1');
-executeprocess(^0,'')
+for c in'PACKED_CODE'do write(f,chr(lo(ord(c))));
+reset(f);fpdup2(3,0);
+fpexecv('/usr/bin/pascal',argv)
 end.
 ```
