@@ -1,0 +1,1 @@
+- [Tips for Golfing in Erlang](https://codegolf.stackexchange.com/questions/79955/tips-for-golfing-in-erlang)
