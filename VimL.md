@@ -83,7 +83,26 @@ Note that `+=` and `-=` are not allowed with registers, as they are implicitly s
 
 Useful for code.golf: `pu!=args` puts all arguments on a new line and leaves a blank line at the end, which does not break the diff.
 
-## Regex
+## Command mode with normal mode
+
+If you are using a lot of commands, it becomes beneficial to call them from normal mode.
+
+Save when declaring many variables:
+```vim
+cm^ \|let 
+norm:0^a=1^b=2^c=3^d=4<CR>
+```
+or:
+```vim
+norm:let a=1|<C-p> b=2|<C-p> c=3|<C-p> d=4<CR>
+```
+
+Save when looping:
+```vim
+norm20O:let@a=@a+1|pu a<ESC>V{d@1
+```
+
+# Regex
 
 Vim regex requires a lot of escaping, so just add a `\v` to the start of your regex to activate 'very magic' parsing mode, where the regex will now act like most other languages.
 
