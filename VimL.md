@@ -89,6 +89,8 @@ Vim regex requires a lot of escaping, so just add a `\v` to the start of your re
 
 Great [post](https://vi.stackexchange.com/questions/3036/is-lookaround-possible-in-vims-regex-system) about lookarounds for vim regex
 
+Consider using `&` instead of `@=` <https://vim-jp.org/vimdoc-en/pattern.html#/branch>
+
 # Links
 
 Quickref for norm mode - https://vim-jp.org/vimdoc-en/quickref.html#quickref
