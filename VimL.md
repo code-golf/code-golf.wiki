@@ -94,7 +94,7 @@ norm:0^a=1^b=2^c=3^d=4<CR>
 ```
 or:
 ```vim
-norm:let a=1|<C-p> b=2|<C-p> c=3|<C-p> d=4<CR>
+norm i:let a=1|<C-p> b=2|<C-p> c=3|<C-p> d=4<ESC>dd@1
 ```
 
 Save when looping:
