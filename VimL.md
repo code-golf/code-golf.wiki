@@ -102,6 +102,10 @@ Save when looping:
 norm20O:let@a=@a+1|pu a<ESC>V{d@1
 ```
 
+Save with auto-completion:
+```vim
+norm:let a=rang<C-a>99)<CR>
+```
 # Regex
 
 Vim regex requires a lot of escaping, so just add a `\v` to the start of your regex to activate 'very magic' parsing mode, where the regex will now act like most other languages.
