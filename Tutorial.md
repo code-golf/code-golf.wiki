@@ -974,7 +974,7 @@ for arg <- System.argv, do: IO.puts arg
 
 <details><summary>Erlang</summary>
 
-Bytes/chars 🥉: _68b/68c_
+Bytes/chars: _68b/68c_
 
 ```Erlang
 main(A)->io:format("Hello, World"++lists:join($
