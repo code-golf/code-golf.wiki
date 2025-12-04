@@ -9,6 +9,7 @@ A breakdown of where you can go to participate in golf challenges right now (Act
 | anarchy golf [[site]](http://golf.shinh.org) | Golf site | ✔️ | ✔️ | 116
 | code&period;golf [[site]](https://code.golf/) [[wiki]](https://code.golf/wiki) | Golf site | ✔️ | ❌ | 62
 | Jugly [[site]](https://jugly.io/) | Golf site | ✔️ | ❌ | JavaScript
+| Golf Horse [[site]](http://golf.horse/) | Golf site | ✔️ | ❌** | JavaScript
 | VimGolf [[site]](https://www.vimgolf.com/) | Golf site | ✔️ | ? | Vim
 | week.golf [[archive]](https://steffan153.github.io/wg-sol/) | Golf site (defunct) | ❌ | ✔️ | 35
 | PHPgolf [[archive]](https://web.archive.org/web/20160310180442/http://www.phpgolf.org/) [[tips]](https://web.archive.org/web/20160310175650/http://www.phpgolf.org/tips) | Golf site (defunct) | ❌ | ? | PHP
@@ -25,12 +26,13 @@ CodinGame [[golf]](https://www.codingame.com/multiplayer/codegolf) [[Clash of Co
 
 \* Even if some of a site's challenges have visible solutions, their community may still prefer that solutions to some problems not be shared. This is often the case for sites with active, time-limited problems. When unsure, check the preferred etiquette for a given site.
 
+\** Some contestants have shared (partial) solutions, links are on the competition site
+
 Assorted links I have yet to really categorize:
 
 - Competitions/Sites where golf happens
 	- https://www.dwitter.net/
 	- https://js1k.com/
-	- http://golf.horse/
 	- https://cssbattle.dev/
 	- https://golf.cucats.org/ (Contest hosted by IntGrah w/ Cambridge Uni, site looks to be down, is there a solution archive anywhere?)
 	- https://mao.snuke.org/
