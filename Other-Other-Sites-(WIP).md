@@ -15,6 +15,7 @@ A breakdown of where you can go to participate in golf challenges right now (Act
 | PHPgolf [[archive]](https://web.archive.org/web/20160310180442/http://www.phpgolf.org/) [[tips]](https://web.archive.org/web/20160310175650/http://www.phpgolf.org/tips) | Golf site (defunct) | ❌ | ? | PHP
 | codegolf&period;com [[archive]](https://web.archive.org/web/20140218110637/http://codegolf.com/) | Golf site (defunct) | ❌ | ? | ?
 CodinGame [[golf]](https://www.codingame.com/multiplayer/codegolf) [[Clash of Code]](https://www.codingame.com/multiplayer/clashofcode) | Programming challenges site | ✔️ | ✔️ | 27
+| Kattis [[site]](https://open.kattis.com) | Programming challenges site | ✔️ | ❌ | 54
 | advent-of-code-golf [[2022]](https://github.com/Starwort/advent-of-code-golf-2022/) [[2023]](https://github.com/Starwort/advent-of-code-golf-2023/) [[2024]](https://github.com/Starwort/advent-of-code-golf-2024/) [[2025]](https://github.com/Starwort/advent-of-code-golf-2025/) | Repository | ❌ | ✔️ | 10+
 | PerlMonks [[site]](https://www.perlmonks.org/) [[blog]](https://www.perlmonks.org/?node_id=1184330) | Language forum | ❌ | ✔️ | Perl
 | Perl Golf History [[pdf]](http://terje2.frox25.no-ip.org/perlgolf_history_070109.pdf) | Book | ❌ | ✔️ | Perl
