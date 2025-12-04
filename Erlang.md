@@ -2,7 +2,7 @@
 ## Output
 Erlang lacks a function that "just prints" a value, with or without a trailing `\n`. Instead, you have to pick (and possibly combine) cleverly. Also consider whether the text you want to print is the "standard syntax" of a [number](https://www.erlang.org/doc/apps/erts/erlang.html#display/1) or [atom](https://www.erlang.org/doc/apps/erts/erlang.html#display/1).
 * [`erlang:display/1`](https://www.erlang.org/doc/apps/erts/erlang.html#display/1): This prints a trailing `\n`, and `erlang:display(X)` is shorter than `io:write(X),io:nl()` (and it attempts to find strings in `X`).
-* [`io:read/1`](https://www.erlang.org/doc/apps/stdlib/io.html#read/1): Intended for reading input, but can also display a prompt that goes to stdout. This should be used for string output when you don't need special formatting. Don't use `io:put_chars`.
+* [`io:read/1`](https://www.erlang.org/doc/apps/stdlib/io.html#read/1): Intended for reading input, but can also display a prompt that goes to stdout. This should be used for string output when you don't need special formatting. (The docs lie--it'll accept any term, not just strings.) Don't use `io:put_chars`.
 * [`io:format/2`](https://www.erlang.org/doc/apps/stdlib/io.html#format/2)/[`io:fwrite/2`](https://www.erlang.org/doc/apps/stdlib/io.html#fwrite/2): [Formatted output](https://www.erlang.org/doc/apps/stdlib/io.html#fwrite/3).
 * [`io:nl/0`](https://www.erlang.org/doc/apps/stdlib/io.html#nl/0)
 * [`io:write/1`](https://www.erlang.org/doc/apps/stdlib/io.html#write/1): Doesn't attempt to find strings.
