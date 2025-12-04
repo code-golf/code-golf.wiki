@@ -31,6 +31,6 @@ This site which hosted weekly golfing contests is no longer active, but an archi
 [Advent of code](https://adventofcode.com/) is a yearly set of coding challenges that are released daily throughout early December. Collaborative golfed solutions in a variety of languages can be found below for Advent of Code years 2022-2025:
 
 - [2022](https://github.com/Starwort/advent-of-golf-2022)
-- [2023](https://github.com/Starwort/advent-of-golf-2023)
-- [2024](https://github.com/Starwort/advent-of-golf-2024)
-- [2025](https://github.com/Starwort/advent-of-golf-2025)
+- [2023](https://github.com/Starwort/advent-of-code-golf-2023)
+- [2024](https://github.com/Starwort/advent-of-code-golf-2024)
+- [2025](https://github.com/Starwort/advent-of-code-golf-2025)
