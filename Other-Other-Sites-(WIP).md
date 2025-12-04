@@ -18,6 +18,7 @@ CodinGame [[golf]](https://www.codingame.com/multiplayer/codegolf) [[Clash of Co
 | PerlMonks [[site]](https://www.perlmonks.org/) [[blog]](https://www.perlmonks.org/?node_id=1184330) | Language forum | ❌ | ✔️ | Perl
 | Perl Golf History [[pdf]](http://terje2.frox25.no-ip.org/perlgolf_history_070109.pdf) | Book | ❌ | ✔️ | Perl
 | Google Code Golf Championship 2025 [[leaderboard]](https://www.kaggle.com/competitions/google-code-golf-2025/leaderboard) [[repository]](https://github.com/arc-code-golf/solutions) | Competition | ❌ | ✔️ | Python
+| PyContest (December 2005) [[leaderboard]](http://pycontest.net/ranking) | Competition | ❌ | ✔️ | Python
 | r/codegolf [[sub]](https://www.reddit.com/r/codegolf/) | Subreddit | ? | ✔️ | Any
 | Replicube [[steam]](https://store.steampowered.com/app/3401490/Replicube/) | Videogame | ✔️ | ? | Lua
 
