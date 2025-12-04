@@ -4,9 +4,9 @@ A breakdown of where you can go to participate in golf challenges right now (Act
 |--|--|--|--|--|
 | Code Golf Stack Exchange [[site]](https://codegolf.stackexchange.com) | Golf site | ✔️ | ✔️ | Any
 | Code Golf Codidact [[site]](https://codegolf.codidact.com/)| Golf Site | ✔️ | ✔️ | Any
-| ByteHeist [[site]](https://byte-heist.com/) | Golf site | ✔️ | ✔️ | 9
+| ByteHeist [[site]](https://byte-heist.com/) | Golf site | ✔️ | ⏰  | 9
 | EMKC [[site]](https://emkc.org) | Golf site | ✔️ | ✔️ | 17
-| anarchy golf [[site]](http://golf.shinh.org) | Golf site | ✔️ | ✔️ | 116
+| anarchy golf [[site]](http://golf.shinh.org) | Golf site | ✔️ | ⏰ | 116
 | code&period;golf [[site]](https://code.golf/) [[wiki]](https://code.golf/wiki) | Golf site | ✔️ | ❌ | 62
 | Jugly [[site]](https://jugly.io/) | Golf site | ✔️ | ❌ | JavaScript
 | Golf Horse [[site]](http://golf.horse/) | Golf site | ✔️ | ❌** | JavaScript
@@ -21,10 +21,10 @@ CodinGame [[golf]](https://www.codingame.com/multiplayer/codegolf) [[Clash of Co
 | Google Code Golf Championship 2025 [[leaderboard]](https://www.kaggle.com/competitions/google-code-golf-2025/leaderboard) [[repository]](https://github.com/arc-code-golf/solutions) | Competition | ❌ | ✔️ | Python
 | PyContest (December 2005) [[leaderboard]](http://pycontest.net/ranking) | Competition | ❌ | ✔️ | Python
 | r/codegolf [[sub]](https://www.reddit.com/r/codegolf/) | Subreddit | ? | ✔️ | Any
-| Replicube [[steam]](https://store.steampowered.com/app/3401490/Replicube/) | Videogame | ✔️ | ? | Lua
+| Replicube [[steam]](https://store.steampowered.com/app/3401490/Replicube/) | Videogame | ✔️ | ⏰ | Lua
 
 
-\* Even if some of a site's challenges have visible solutions, their community may still prefer that solutions to some problems not be shared. This is often the case for sites with active, time-limited problems. When unsure, check the preferred etiquette for a given site.
+\* For sites with time-limited problems, solutions will only be revealed after the problem timeframe ends. A site's community may prefer that solutions to some problems are not actively shared, even after they are revealed. When unsure, check the site's preferred etiquette.
 
 \** Some contestants have shared (partial) solutions, links are on the competition site
 
