@@ -37,7 +37,7 @@ Assorted links I have yet to really categorize:
 	- https://golf.cucats.org/ (Contest hosted by IntGrah w/ Cambridge Uni, site looks to be down, is there a solution archive anywhere?)
 	- https://mao.snuke.org/
 	- https://web.archive.org/web/20061125123402/http://www.nerdparadise.com/programming/ninja/index.php
-	-	https://binary.golf/
+	- https://binary.golf/
 	- https://dmoj.ca/
 	- https://github.com/noops-challenge/golfbot
 	- https://www.spoj.com/ranks/SIZECON/
@@ -46,7 +46,7 @@ Assorted links I have yet to really categorize:
 	- https://xem.github.io/codegolf/intro.html
 	- https://drive.google.com/file/d/1kvFxYh2fo3bHfVj1OKKLX8YzuxswHvYg/view?usp=sharing (2022 scrape of anagol by Sisyphus-cg I think?)
 - Golf Tools
-	-  https://github.com/lynn/pysearch
+	- https://github.com/lynn/pysearch
 	- https://github.com/Irratix/Omni-packer
 	- https://siorki.github.io/regPack.html
 	- https://polygolf-lang.github.io/
@@ -66,3 +66,4 @@ Assorted links I have yet to really categorize:
 	- https://keleshev.com/dissecting-a-code-golf-challenge
 	- https://blog.vero.site/post/golf
 	- https://aroberge.blogspot.com/2005/12/journey-to-117.html
+	- https://lydxn.github.io/posts/fun-with-magic-hashes-in-python/
