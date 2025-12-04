@@ -55,6 +55,8 @@ Assorted links I have yet to really categorize:
 	- https://oeis.org/ 
 	- https://rosettacode.org/wiki/Rosetta_Code
 	- https://esolangs.org/wiki/Main_Page
+	- https://tio.run/#
+	- https://ato.pxeger.com/about
 - Blog posts and post-mortems
 	- https://jakevdp.github.io/blog/2013/04/15/code-golf-in-python-sudoku/
 	- https://lbrandy.com/blog/2008/09/what-code-golf-taught-me-about-python/
