@@ -62,3 +62,4 @@ Assorted links I have yet to really categorize:
 	- https://lbrandy.com/blog/2008/09/what-code-golf-taught-me-about-python/
 	- https://keleshev.com/dissecting-a-code-golf-challenge
 	- https://blog.vero.site/post/golf
+	- https://aroberge.blogspot.com/2005/12/journey-to-117.html
