@@ -68,3 +68,4 @@ Assorted links I have yet to really categorize:
 	- https://blog.vero.site/post/golf
 	- https://aroberge.blogspot.com/2005/12/journey-to-117.html
 	- https://lydxn.github.io/posts/fun-with-magic-hashes-in-python/
+	- https://dev.to/dmrichwa/byte-heists-radiation-resistant-integers-post-mortem-408a
