@@ -4,6 +4,7 @@
 
 * If you need a module more than once, you can bind its atom to a shorter name: `L=lists,L:seq(1,100)`
 * Specific functions can also be bound to shorter names: `L=fun lists:seq/2,L(1,100)`
+* Specific functions with specific inputs can also be bound: `L=lists:seq(1,100),L`
 * The `$` syntax can be used for integers. `$d` instead of `100` save 1 byte. But also, `$` breaks up tokens, so can be useful even if it's not shorter by itself. `N rem$drem$ ` instead of `N rem 100 rem 32`. Unicode works too for larger integers!
 * Many Erlang functions that operate on "strings" actually operate on `iodata`, which is a list that may contain code points, binary, and other other `iodata`. This means that instead of concatenating together strings, you can sometimes put them in a list: `"Foo"++"Fizz"++"Buzz"++"Bar"` vs `["Foo","Fizz","Buzz","Bar"]`
 
