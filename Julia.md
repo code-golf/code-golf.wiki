@@ -113,7 +113,7 @@ n<p=p(0,n),10>n+1<p
 Next we can rewrite that chained comparison as `10>n+1 && n+1<p`, and rename `<` to `f`. Even though we have redefined `<`, the rules of comparison chains still apply!
 
 ```julia
-f(n,p)=p(0,n),10>n && f(n+1,p)
+f(n,p)=p(0,n),10>n+1 && f(n+1,p)
 f(1,println)
 ```
 
