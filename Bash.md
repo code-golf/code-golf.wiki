@@ -3,6 +3,7 @@
 
 ## Basic tips
 - Use `for …;{ …;}` instead of `for …;do …;done`
+- Use `eval {0..n}` to loop
 - Use `$[…]` instead of `$((…))` for arithmetic expansion
 - Try to use `&&` or `||` instead of `if`
 - `:` is a short command that does nothing
