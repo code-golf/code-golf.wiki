@@ -8,6 +8,14 @@ you can use `it` as well:
 ```kotlin
 (1..100).map{...it}
 ```
+To loop through args, you can use 
+```kotlin
+args.map{...it}""
+``` 
+```kotlin
+args.map{a->...a}""
+```
+However, you have to add double quotes at the end to avoid implicit output. ```""```
 
 If you want to loop a certain amount of times, use `repeat`
 ```kotlin
