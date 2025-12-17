@@ -336,3 +336,18 @@ The `%` operator works on bytes too - `b'%r'%x` and `b'%d'%x` are really useful.
 ## Hash
 
 In Python 3, the `hash` function is still deterministic on tuples - so you can get an easy hash like this: `hash((*b'%r'%x,))`.
+
+# Incrementing/Decrementing
+Suppose you want to do `x+1` or `x-1` and you have to put parenthesis around the expression or you have to put a space to the left of it.
+You can use binary not and negation to save up to 2 bytes.
+
+```python
+(x+1) -> -~x
+(x-1) -> ~-x
+```
+
+Another common example to save 1 byte.
+
+```python
+while x<100: -> while~x+99:
+```
