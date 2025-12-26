@@ -21,7 +21,7 @@ Unfortunately, macros cannot be stored in registers using `q` as one would expec
  - `@1`, `@2`, `@3`, etc. - Last "long" delete (full line or more), second to last delete, third to last delete, etc.
  - `@-` - Last "short" delete (less than a full line)
  - `@.` - Last inserted text (specifically, in normal mode with one of `i`, `I`, `a`, `A`, `o`, `O`, `r`, `R`, `s`, `S`, `c`, `C`).
- - `@=` - Expression register, eg. `99@='YpJ'`
+ - `@=` - Expression register, eg. `99@='YpkJ'`
 
 For example, to copy a line, paste it below and increment 10 times, you might write this:
 
