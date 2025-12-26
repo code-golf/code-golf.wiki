@@ -28,7 +28,7 @@ For example, to copy a line, paste it below and increment 10 times, you might wr
 i
 0Yp<C-a>
 .
-norm lD10@-
+norm~D10@-
 x
 ```
 
