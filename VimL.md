@@ -81,6 +81,14 @@ x
 
 Note that `+=` and `-=` are not allowed with registers, as they are implicitly strings.
 
+You can save one byte over `let` in a particular case:
+
+```vim
+let@1=xyz
+   Vs
+pu=xyz|d
+```
+
 Useful for code.golf: `pu!=args` puts all arguments on a new line and leaves a blank line at the end, which does not break the diff.
 
 ## Command mode with normal mode
