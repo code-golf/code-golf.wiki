@@ -4,7 +4,9 @@ A breakdown of where you can go to participate in golf challenges right now (Act
 |--|--|--|--|--|
 | Code Golf Stack Exchange [[site]](https://codegolf.stackexchange.com) | Golf site | ✔️ | ✔️ | Any
 | Code Golf Codidact [[site]](https://codegolf.codidact.com/)| Golf Site | ✔️ | ✔️ | Any
+| Binary Golf [[site]](https://binary.golf/) | Golf Site | ❌ | ✔️ | Executables
 | ByteHeist [[site]](https://byte-heist.com/) | Golf site | ✔️ | ⏰  | 9
+| CSSBattle [[site]](https://cssbattle.dev/) | Golf Site | ✔️ | ✔️ | Python | CSS
 | EMKC [[site]](https://emkc.org) | Golf site | ✔️ | ✔️ | 17
 | anarchy golf [[site]](http://golf.shinh.org) | Golf site | ✔️ | ⏰ | 116
 | code&period;golf [[site]](https://code.golf/) [[wiki]](https://code.golf/wiki) | Golf site | ✔️ | ❌ | 62
@@ -17,12 +19,15 @@ A breakdown of where you can go to participate in golf challenges right now (Act
 CodinGame [[golf]](https://www.codingame.com/multiplayer/codegolf) [[Clash of Code]](https://www.codingame.com/multiplayer/clashofcode) | Programming challenges site | ✔️ | ✔️ | 27
 | Kattis [[site]](https://open.kattis.com) | Programming challenges site | ✔️ | ❌ | 54
 | advent-of-code-golf [[2022]](https://github.com/Starwort/advent-of-code-golf-2022/) [[2023]](https://github.com/Starwort/advent-of-code-golf-2023/) [[2024]](https://github.com/Starwort/advent-of-code-golf-2024/) [[2025]](https://github.com/Starwort/advent-of-code-golf-2025/) | Repository | ❌ | ✔️ | 10+
+| Golf Bot [[github]](https://github.com/noops-challenge/golfbot) | Repository | ✔️ | ✔️ | Any
 | PerlMonks [[site]](https://www.perlmonks.org/) [[blog]](https://www.perlmonks.org/?node_id=1184330) | Language forum | ❌ | ✔️ | Perl
 | Perl Golf History [[pdf]](http://terje2.frox25.no-ip.org/perlgolf_history_070109.pdf) | Book | ❌ | ✔️ | Perl
 | Google Code Golf Championship 2025 [[leaderboard]](https://www.kaggle.com/competitions/google-code-golf-2025/leaderboard) [[repository]](https://github.com/arc-code-golf/solutions) | Competition | ❌ | ✔️ | Python
 | PyContest (December 2005) [[leaderboard]](http://pycontest.net/ranking) | Competition | ❌ | ✔️ | Python
 | r/codegolf [[sub]](https://www.reddit.com/r/codegolf/) | Subreddit | ? | ✔️ | Any
 | Replicube [[steam]](https://store.steampowered.com/app/3401490/Replicube/) | Videogame | ✔️ | ⏰ | Lua
+| Dwitter [[site]](https://www.dwitter.net/) | PopCon Golf Site | N/A | ✔️ | Javascript
+| js1k [[site]](https://js1k.com/2018-coins/) | PopCon Golf Competition | ❌ | ✔️ | Javascript
 
 
 \* For sites with time-limited problems, solutions will only be revealed after the problem timeframe ends. A site's community may prefer that solutions to some problems are not actively shared, even after they are revealed. When unsure, check the site's preferred etiquette.
@@ -32,15 +37,10 @@ CodinGame [[golf]](https://www.codingame.com/multiplayer/codegolf) [[Clash of Co
 Assorted links I have yet to really categorize:
 
 - Competitions/Sites where golf happens
-	- https://www.dwitter.net/
-	- https://js1k.com/
-	- https://cssbattle.dev/
 	- https://golf.cucats.org/ (Contest hosted by IntGrah w/ Cambridge Uni, site looks to be down, is there a solution archive anywhere?)
 	- https://mao.snuke.org/
 	- https://web.archive.org/web/20061125123402/http://www.nerdparadise.com/programming/ninja/index.php
-	- https://binary.golf/
 	- https://dmoj.ca/
-	- https://github.com/noops-challenge/golfbot
 	- https://www.spoj.com/ranks/SIZECON/
 	- https://caped.ferenczi.eu/
 - Repos
