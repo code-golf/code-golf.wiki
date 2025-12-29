@@ -6,7 +6,7 @@ A breakdown of where you can go to participate in golf challenges right now (Act
 | Code Golf Codidact [[site]](https://codegolf.codidact.com/)| Golf Site | ✔️ | ✔️ | Any
 | Binary Golf [[site]](https://binary.golf/) | Golf Site | ❌ | ✔️ | Executables
 | ByteHeist [[site]](https://byte-heist.com/) | Golf site | ✔️ | ⏰  | 9
-| CSSBattle [[site]](https://cssbattle.dev/) | Golf Site | ✔️ | ✔️ | CSS
+| CSSBattle [[site]](https://cssbattle.dev/) | Golf Site | ✔️ | ❌ | CSS
 | EMKC [[site]](https://emkc.org) | Golf site | ✔️ | ✔️ | 17
 | anarchy golf [[site]](http://golf.shinh.org) | Golf site | ✔️ | ⏰ | 116
 | code&period;golf [[site]](https://code.golf/) [[wiki]](https://code.golf/wiki) | Golf site | ✔️ | ❌ | 62
