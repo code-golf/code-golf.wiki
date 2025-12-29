@@ -15,7 +15,7 @@ A breakdown of where you can go to participate in golf challenges right now (Act
 | VimGolf [[site]](https://www.vimgolf.com/) | Golf site | ✔️ | ? | Vim
 | week.golf [[archive]](https://steffan153.github.io/wg-sol/) [[archived solutions]](https://steffan153.github.io/wg-sol/) | Golf site (defunct) | ❌ | ✔️ | 35
 | PHPgolf [[archive]](https://web.archive.org/web/20160310180442/http://www.phpgolf.org/) [[tips]](https://web.archive.org/web/20160310175650/http://www.phpgolf.org/tips) | Golf site (defunct) | ❌ | ? | PHP
-| codegolf&period;com [[archive]](https://web.archive.org/web/20140218110637/http://codegolf.com/) | Golf site (defunct) | ❌ | ? | ?
+| codegolf&period;com [[archive]](https://web.archive.org/web/20140218110637/http://codegolf.com/) | Golf site (defunct) | ❌ | ❌ | Perl, Ruby, Python, PHP
 CodinGame [[golf]](https://www.codingame.com/multiplayer/codegolf) [[Clash of Code]](https://www.codingame.com/multiplayer/clashofcode) | Programming challenges site | ✔️ | ✔️ | 27
 | Kattis [[site]](https://open.kattis.com) | Programming challenges site | ✔️ | ❌ | 54
 | advent-of-code-golf [[2022]](https://github.com/Starwort/advent-of-code-golf-2022/) [[2023]](https://github.com/Starwort/advent-of-code-golf-2023/) [[2024]](https://github.com/Starwort/advent-of-code-golf-2024/) [[2025]](https://github.com/Starwort/advent-of-code-golf-2025/) | Repository | ❌ | ✔️ | 10+
