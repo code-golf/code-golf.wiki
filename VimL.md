@@ -98,8 +98,8 @@ If you are using a lot of commands, it becomes beneficial to call them from norm
 
 Save when declaring many variables:
 ```vim
-cm^ \|let 
-norm:0^a=1^b=2^c=3^d=4<CR>
+cm^ <CR>:let 
+norm:^a=1^b=2^c=3^d=4<CR>
 ```
 or:
 ```vim
