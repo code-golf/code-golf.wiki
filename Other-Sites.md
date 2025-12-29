@@ -43,6 +43,7 @@ Assorted links not yet categorized:
 	- https://dmoj.ca/
 	- https://www.spoj.com/ranks/SIZECON/
 	- https://caped.ferenczi.eu/
+	- https://cses.fi/problemset/list/
 - Repos
 	- https://xem.github.io/codegolf/intro.html
 	- https://drive.google.com/file/d/1kvFxYh2fo3bHfVj1OKKLX8YzuxswHvYg/view?usp=sharing (2022 scrape of anagol by Sisyphus-cg I think?)
