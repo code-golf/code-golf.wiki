@@ -1283,10 +1283,10 @@ n*
 
 <details><summary>Groovy</summary>
 
-Placeholder: _46b/46c_ (Feel free to replace)
+Bytes/chars 🥇: _44b/44c_
 
 ```Groovy
-["Hello, World!",*0..9,*args].each{println it}
+['Hello, World!',*0..9,*args].any 0.&println
 ```
 
 Sample code: _135b/135c_
