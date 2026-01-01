@@ -1281,7 +1281,7 @@ n*
 
 </details>
 
-<details><summary>Groovy</summary>
+<details><summary>🥇 Groovy</summary>
 
 Bytes/chars 🥇: _44b/44c_
 
