@@ -1,3 +1,11 @@
+### Printing
+
+Here's shortest way to print a string:
+
+```cobol
+program-id.e.procedure division.display"Hello!"
+```
+
 ### Usages with implicit type
 
 Some `USAGE`s in COBOL carry implicit data types:
