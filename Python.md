@@ -349,6 +349,6 @@ You can use binary not and negation to save up to 2 bytes.
 Another common example to save 1 byte.
 
 ```python
-while~x+99:
+while~99+x:
 while x<100: 
 ```
