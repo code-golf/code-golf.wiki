@@ -34,39 +34,13 @@ CodinGame [[golf]](https://www.codingame.com/multiplayer/codegolf) [[Clash of Co
 
 \** Some contestants have shared (partial) solutions, links are on the competition site
 
-Assorted links not yet categorized:
+Other competitions/sites where golf happens
+- https://golf.cucats.org/ (Contest hosted by IntGrah w/ Cambridge Uni, site looks to be down, is there a solution archive anywhere?)
+- https://mao.snuke.org/
+- https://web.archive.org/web/20061125123402/http://www.nerdparadise.com/programming/ninja/index.php
+- https://dmoj.ca/
+- https://www.spoj.com/ranks/SIZECON/
+- https://caped.ferenczi.eu/
+- https://cses.fi/problemset/list/
 
-- Competitions/Sites where golf happens
-	- https://golf.cucats.org/ (Contest hosted by IntGrah w/ Cambridge Uni, site looks to be down, is there a solution archive anywhere?)
-	- https://mao.snuke.org/
-	- https://web.archive.org/web/20061125123402/http://www.nerdparadise.com/programming/ninja/index.php
-	- https://dmoj.ca/
-	- https://www.spoj.com/ranks/SIZECON/
-	- https://caped.ferenczi.eu/
-	- https://cses.fi/problemset/list/
-- Repos
-	- https://xem.github.io/codegolf/intro.html
-	- https://drive.google.com/file/d/1kvFxYh2fo3bHfVj1OKKLX8YzuxswHvYg/view?usp=sharing (2022 scrape of anagol by Sisyphus-cg I think?)
-- Golf Tools
-	- https://github.com/lynn/pysearch
-	- https://github.com/Irratix/Omni-packer
-	- https://siorki.github.io/regPack.html
-	- https://polygolf-lang.github.io/
-- Tips/Tutorials/Misc
-	- https://github.com/AlexDaniel/raku-golf-cheatsheet
-	- https://www.youtube.com/watch?v=MqZgoNRERY8
-	- https://www.aplwiki.com/wiki/Code_golf
-- Sites that are tangentially related to golf/seem generally useful to golfers
-	- https://oeis.org/ 
-	- https://rosettacode.org/wiki/Rosetta_Code
-	- https://esolangs.org/wiki/Main_Page
-	- https://tio.run/#
-	- https://ato.pxeger.com/about
-- Blog posts and post-mortems
-	- https://jakevdp.github.io/blog/2013/04/15/code-golf-in-python-sudoku/
-	- https://lbrandy.com/blog/2008/09/what-code-golf-taught-me-about-python/
-	- https://keleshev.com/dissecting-a-code-golf-challenge
-	- https://blog.vero.site/post/golf
-	- https://aroberge.blogspot.com/2005/12/journey-to-117.html
-	- https://lydxn.github.io/posts/fun-with-magic-hashes-in-python/
-	- https://dev.to/dmrichwa/byte-heists-radiation-resistant-integers-post-mortem-408a
+
