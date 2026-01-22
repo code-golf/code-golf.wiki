@@ -136,6 +136,13 @@ def lucky_tickets(digits, base):
 </details>
 
 <details>
+<summary>Mahjong, Musical Chords, Poker, QR Decoder, Star Wars Opening Crawl, Ten Pin Bowling</summary>
+
+* See the [reference implementations](https://github.com/lynn/code-notgolf) (in python), if you don't know where to start.
+
+</details>
+
+<details>
 <summary>N Queens</summary>
 
 * There are no solutions to the N queens problem for boards of size 2 or 3. You may be able to simplify your solution by removing the constraint that the board size be at least 4.
