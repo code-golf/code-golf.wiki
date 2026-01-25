@@ -5,7 +5,8 @@
 - Often you can use a symbol or keyword instead of a string, e.g. `"Fizz"` => `'Fizz` or `:Fizz`. Using `'Fizz` also means it will work with `pp`. Symbols and keywords can also be treated as sequences for use with `map` and similar functions.
   - `:` by itself is a valid keyword and is 1 byte shorter than the empty string, `""`.
 - Read the [docs](https://janet-lang.org/api/index.html). There are a lot of useful functions in there.
-- A lot of functions take variadic arguments, especially math ones. So you can reuse them, such as `(-= i(* 2 x))` => `(-= i x x)` or `(<(pp i)x y)`
+- A lot of functions take variadic arguments, especially math ones. So you can reuse them, such as `(-= i(* 2 x))` => `(-= i x x)` or `(>(pp i)x y)`
+  - The second example makes use of the peculiar [total order on non-numeric objects](https://janetdocs.org/core-api/%3C).
 - Splice is useful, e.g. `sum` => `+;`, or you can do `string;` to join a list, `print;`, etc.
   - Note that `sum` *does* work on strings, which can't be spliced
 
@@ -15,7 +16,7 @@
 (map|[(f $)(g $)](drop 1(dyn :args)))
 (each a(drop 1(dyn :args))(f a)(g a))
 ```
-`each` is good when you have multiple statements and/or nested functions, otherwise `map`/`reduce2` is better. `reduce2` avoids the first argument, but is slightly longer and you have to use $1 instead $ which evens up after 4 uses.
+`each` is good when you have multiple statements and/or nested functions, otherwise `map`/`reduce2` is better. `reduce2` avoids the first argument, but is slightly longer and you have to use `$1` instead of `$`, which evens up after 4 uses.
 
 # Indexing
 There's a few different ways to get a value from a data structure such as a tuple:
