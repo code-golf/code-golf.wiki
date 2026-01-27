@@ -3044,6 +3044,12 @@ const s=@import("std");pub fn main()void{for(s.os.argv[1..],1..)|a,b|_=&s.io.get
 ```
 -->
 
+Placeholder (feel free to replace): _178b/178c_
+
+```Zig
+const s=@import("std");pub fn main()void{_=&s.posix.dup2(1,2);s.debug.print("Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",.{});for(s.os.argv[1..])|a|s.debug.print("\n{s}",.{a});}
+```
+
 Sample code: _479b/479c_
 
 ```Zig
