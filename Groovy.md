@@ -29,7 +29,10 @@ for(n:0..9){} // better than .times when the variable is used at least twice and
 - Eval - `Eval.me()`, or `evaluate()` to have access to current scope (*Warning:* slow)
 - Short-circuiting is allowed: `i%2||println(i)`
 - Regex matching: `x.matches("...")` -> `x=~/.../`
+- Sometimes you can save a byte by converting a string to regex and avoiding parentheses: `println~(a+b).replace(...)` vs `println((a+b).replace(...))`.
 - Use spread-dot instead of `collect` to apply a method call to all elements in a collection: `x*.multiply(2)`
+- Reference [DefaultGroovyMethods](https://docs.groovy-lang.org/latest/html/api/org/codehaus/groovy/runtime/DefaultGroovyMethods.html) and [StringGroovyMethods](https://docs.groovy-lang.org/latest/html/gapi/org/codehaus/groovy/runtime/StringGroovyMethods.html) for extra methods Groovy adds to common JDK classes. [EncodingGroovyMethods](https://docs.groovy-lang.org/latest/html/gapi/org/codehaus/groovy/runtime/EncodingGroovyMethods.html) is also worth a look.
+- Become familiar with the Groovy [operators](https://groovy-lang.org/operators.html) and how they're overloaded for various types. Some are very useful.
 
 # Packers
 
