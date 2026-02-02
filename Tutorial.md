@@ -354,16 +354,13 @@ done
 
 <details><summary>BASIC</summary>
 
-Placeholder: _79b/79c_ (Feel free to replace)
+Placeholder: _74b/74c_ (Feel free to replace)
 
 ```BASIC
 #lang"qb
 ?"Hello, World!
-for i=0to 9
-?""&i
-next
-for i=1to 100
-?command$(i)
+for i=0to 99
+?__iif(i<10,""&i,command$(i-9))
 next
 ```
 
