@@ -10,6 +10,7 @@ A breakdown of where you can go to participate in golf challenges right now (Act
 | EMKC [[site]](https://emkc.org/contests) | Golf site | ❌ | ✔️ | 17
 | anarchy golf [[site]](http://golf.shinh.org) | Golf site | ✔️ | ⏰ | 116
 | code&period;golf [[site]](https://code.golf/) [[wiki]](https://code.golf/wiki) | Golf site | ✔️ | ❌ | 62
+| codeglf [[site]](https://codeglf.com/) | Golf Site | ✔️ | ✔️ | Python
 | Jugly [[site]](https://jugly.io/) | Golf site | ✔️ | ❌ | JavaScript
 | Golf Horse [[site]](http://golf.horse/) | Golf site | ✔️ | ❌** | JavaScript
 | VimGolf [[site]](https://www.vimgolf.com/) | Golf site | ✔️ | ? | Vim
@@ -35,7 +36,7 @@ CodinGame [[golf]](https://www.codingame.com/multiplayer/codegolf) [[Clash of Co
 \** Some contestants have shared (partial) solutions, links are on the competition site
 
 Other competitions/sites where golf happens
-- https://golf.cucats.org/ (Contest hosted by IntGrah w/ Cambridge Uni, site looks to be down, is there a solution archive anywhere?)
+- https://golf.cucats.org/
 - https://mao.snuke.org/
 - https://web.archive.org/web/20061125123402/http://www.nerdparadise.com/programming/ninja/index.php
 - https://dmoj.ca/
