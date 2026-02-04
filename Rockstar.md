@@ -8,7 +8,7 @@ Use the `x=y` statement to assign variable `x` to value `y` (only shown in examp
 
 ### Pronouns
 
-`i` is a pronoun (and **can't be a variable name**!), even though it's [documented obscurely](https://codewithrockstar.com/docs/11-changes-from-v1.html#new-pronouns-you-i-me).
+`i` is a pronoun, so it **cannot** be used as a variable name, even though it's [documented obscurely](https://codewithrockstar.com/docs/11-changes-from-v1.html#new-pronouns-you-i-me).
 
 #### Handling ARGV
 
@@ -16,10 +16,10 @@ This is undocumented, but `i`'s initial value is `arguments`. It's shorter to as
 
 ### Comparisons
 
-Rockstar has undocumented `<`, `>`, `<=` and `>=` operators, as well as `= ` (`=` + space, `==` in other languages) and `!= ` (also with a space).
+Rockstar has undocumented `<`, `>`, `<=`, and `>=` operators, as well as `= ` (`=` + space, `==` in other languages) and `!= ` (also with a space).
 
 ### Whitespace
-Usually, statements are separated by a newline (or punctuation within `;.!?`), and blocks are ended by 2 newlines, for example:
+Usually, statements are separated by a newline (or punctuation within `;.!?`), and blocks are ended by two newlines, for example:
 ```
 x=1
 for n in 5
@@ -56,7 +56,7 @@ say n+x
 
 say "done"
 ```
-But you can collapse the block headers onto a single line, so that only 2 newlines are needed to close the block:
+But you can collapse the block headers onto a single line, so that only two newlines are needed to close the block:
 ```
 for n in 5 if n>2 for y in 5
 x=n<y
@@ -136,9 +136,9 @@ There's not a lot of built-ins, but acquaint yourself *really well* with the few
   * Alternatively, you can get the length of a string using `str*"."/"."` (using a single character guaranteed not to be in the string for `"."`)
   * If the string is guaranteed not to have length 1, `cast` can also be used to get the codepoints of its characters instead, should they prove helpful.
 * Since Rockstar doesn't have a (concise) integer division built in, it can be useful to check whether a number is an int. This can be done by checking if its string representation contains a `.`, using `number/"."`.
-* If your program's arguments can be considered as tuples joined with a delimiter, after you `cut` each argument, use `pop`, `roll` and `at` on the resulting array to read them into variables. You can try to make the remaining array be useful in some form (or even get an empty array) by combining these carefully.
+* If your program's arguments can be considered as tuples joined with a delimiter, after you `cut` each argument, use `pop`, `roll`, and `at` on the resulting array to read them into variables. You can try to make the remaining array be useful in some form (or even get an empty array) by combining these carefully.
 * If you have to pick an arbitrary delimiter, and you don't have a variable assigned to a good string, try to use a 1-digit number, as you won't need to wrap it in `""` within `join` and `cut` statements. In some cases, a 2-digit number, `ok` or `no` could also be better than a string literal.
 
 ### Printing `\`
 
-**`\` now acts like any other character.** [There used to be an issue](https://github.com/RockstarLang/rockstar/issues/373).
+There used to be an [issue](https://github.com/RockstarLang/rockstar/issues/373) but the character now acts like any other.
