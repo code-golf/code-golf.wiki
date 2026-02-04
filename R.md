@@ -15,6 +15,9 @@ There are two ways to output, `cat` and `write`:
 write(...,1)
 cat(...,"
 ")
+cat(...,fill=1) #one per line
+write(...,1,1) #one per line
+write(...,1,99,,"") # join with nothing
 ```
 
 When outputting with `paste0` to join a vector into a string by nothing:
