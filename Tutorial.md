@@ -144,14 +144,12 @@ Sample code: _218b/218c_
 
 </details>
 
-<details><summary>Arturo</summary>
+<details><summary>🥇 Arturo</summary>
 
-Placeholder: _53b/53c_ (Feel free to replace)
+Bytes/chars 🥇: _40b/40c_
 
 ```Arturo
-print"Hello, World!"
-loop 0..9=>print
-loop arg=>print
+loop++["Hello, World!"]++@0..9arg=>print
 ```
 
 Sample code: _123b/123c_
