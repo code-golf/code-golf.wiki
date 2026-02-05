@@ -159,5 +159,5 @@ eval(parse(t=intToUtf8(rep(utf8ToInt("..."),e=3)%%97:99+32)))
 
 ### 2:1
 ```R
-eval(parse(t=iconv("...",,"utf16")))
+eval(parse(t=iconv("...",,"ucs2")))
 ```
