@@ -994,13 +994,13 @@ for arg <- System.argv, do: IO.puts arg
 
 </details>
 
-<details><summary>Erlang</summary>
+<details><summary>🥇 Erlang</summary>
 
-Bytes/chars: _68b/68c_
+Bytes/chars 🥇: _64b/64c_
 
 ```Erlang
-main(A)->io:format("Hello, World"++lists:join($
-,"!0123456789"++A)).
+main(A)->io:read("Hello, World!"++[[$
+,X]||X<-"0123456789"++A]).
 ```
 
 Sample code: _234b/234c_
