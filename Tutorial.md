@@ -942,11 +942,11 @@ void main(List<String> argv) {
 
 <details><summary>Egel</summary>
 
-Bytes/chars: _136b/136c_ (Feel free to replace)
+Bytes/chars: _115b/115c_ (Feel free to replace)
 
 ```Egel
 import"prelude.eg"using System,List
-def main=print"Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n";map[A->print A"\n"](drop 2 args);print
+def main=map[X->print X"\n"](cons"Hello, World!"(from_to 0 9++drop 2args));none
 ```
 
 Sample code: _242b/242c_
