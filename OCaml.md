@@ -54,6 +54,22 @@ Module.(let a=something in let b=a+2 in func(func b))
 open Module;let a=something;;let b=a+2;;func(func b)
 ```
 
+# Arguments
+
+Usually, `Arg.parse` is the best way to handle arguments:
+
+```ocaml
+Arg.parse[](fun a->print_endline a)""
+```
+
+However it can't handle holes where arguments may begin with `-` (eg Proximity Grid, sometimes ROT13). On those holes your options are:
+
+```ocaml
+Array.mapi(fun i a->i>0&&print_endline a=())Sys.argv
+(* If you only use the argument once *)
+for i=1 to 99 do print_endline Sys.argv.(i)done
+```
+
 # Printing hardcoded numbers
 
 ```ocaml
