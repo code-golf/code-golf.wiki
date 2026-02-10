@@ -1993,12 +1993,12 @@ for arg in commandLineParams():
 
 </details>
 
-<details><summary>OCaml</summary>
+<details><summary>🥇 OCaml</summary>
 
-Bytes/chars: _80b/80c_
+Bytes/chars 🥇: _72b/72c_
 
 ```OCaml
-Sys.(argv.(0)<-"Hello, World!
+let p=print_endline;;p"Hello, World!
 0
 1
 2
@@ -2008,7 +2008,7 @@ Sys.(argv.(0)<-"Hello, World!
 6
 7
 8
-9";Array.map print_endline argv)
+9";Arg.parse[]p""
 ```
 
 Sample code: _207b/207c_
