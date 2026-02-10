@@ -93,7 +93,7 @@ var
 
 There are several options:
 * `getopt`, from `getopt` (available through `prelude`). This is usually best, however it can't be used when any arguments start with `-`. (eg Proximity Grid, sometimes ROT13)
-* `paramStr, from `os`. This can be better on holes that don't require `prelude` and only use each arg once.
+* `paramStr`, from `os`. This can be better on holes that don't require `prelude` and only use each arg once.
 * `commandLineParams`, from `os`. Though very long, it can still be useful if want to work with args as an array without looping over them.
 
 Examples:
