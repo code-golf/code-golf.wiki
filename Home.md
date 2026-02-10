@@ -46,7 +46,7 @@ Although the difficulty can vary a lot by language, these are some holes that ar
 * The [Tutorial](//code.golf/tutorial) provides practice with printing, looping, and accessing arguments. You can check your work against (some of) the top solutions [here](//code.golf/wiki/tutorial).
 * [Fibonacci](//code.golf/fibonacci), [Niven Numbers](//code.golf/niven-numbers), and [Leap Years](//code.golf/leap-years) are easier numerical sequences.
 * [Fizz Buzz](//code.golf/fizz-buzz) has some simple math and string operations.
-* The [most tied golds](//code.golf/rankings/misc/most-tied-golds) page contains holes with easier solutions, or solutions that are spoiled elsewhere on the internet. (Note that code.golf asks you don't share or spoil your solutions--this is a competitive golfing site).
+* The [most tied golds](//code.golf/rankings/medals/most-tied-golds/all/all/all) page contains holes with easier solutions, or solutions that are spoiled elsewhere on the internet. (Note that code.golf asks you don't share or spoil your solutions--this is a competitive golfing site).
 
 ## Maximizing your score
 
