@@ -90,10 +90,36 @@ var
 ```
 
 # ARGV
-Instead of iterating over `commandLineParams` or using `paramCount` loop over sufficiently large hardcoded int range and use `paramStr`. Like so
+
+There are several options:
+* `getopt`, from `getopt` (available through `prelude`). This is usually best.
+* `paramStr, from `os`. This can be better on holes that don't require `prelude` and only use each arg once.
+* `commandLineParams`, from `os`. Though very long, it can still be useful if want to work with args as an array without looping over them.
+
+Examples:
+
 ```nim
-for i in 1..99:
- let n=parseInt paramStr i
+# single arg reference with getopt
+include prelude
+for x in getopt():echo x[0]
+```
+
+```nim
+# multiple arg references with getopt
+include prelude
+for _,x,_ in getopt():echo x,x
+```
+
+```nim
+# paramStr
+import os
+for i in 1..99:echo i.paramStr
+```
+
+```nim
+# commandLineParams
+import os
+echo commandLineParams().join "\n"
 ```
 
 # Boolean access
