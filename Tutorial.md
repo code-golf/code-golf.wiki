@@ -942,7 +942,7 @@ void main(List<String> argv) {
 
 <details><summary>Egel</summary>
 
-Bytes/chars: _115b/115c_ (Feel free to replace)
+Bytes/chars 🥈: _115b/115c_ (Feel free to replace)
 
 ```Egel
 import"prelude.eg"using System,List
