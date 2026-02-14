@@ -55,3 +55,28 @@ Parsing a date:
 ```janet
 (def[y m d](peg/match'(5(+(number :d+)1))"2025-09-26"))
 ```
+
+# Packers
+
+## 3:1
+
+The packer requires ASCII characters outside ranges 0-31 and 64-95; that is, no control characters, uppercase letters, or any of `@^_[]\`.
+
+<details>
+<summary>Spoiler</summary>
+
+### Decompressor
+
+```janet
+(eval-string(buffer/push @"";(map|(in{{241""}}$(bor(% $ 96)32)):...)))
+```
+
+### Compressor
+
+```python
+# python
+code = (code + -len(code) % 3 * " ").encode()
+print(b"".join(b"\xF1%c%c%c" % (*map(lambda x: x - (32 if x < 64 else 64) + 128, code[i:i+3]),) for i in range(0, len(code), 3)).decode("UTF-8"))
+```
+
+</details>
