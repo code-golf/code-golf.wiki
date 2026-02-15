@@ -18,6 +18,14 @@ args.min{it} // Sometimes useful for non-falsy values
 args*.tap{println(replaceAll'a','b')}
 // vs
 args.any{println(it.replaceAll'a','b')}
+
+
+
+// *.with instead of .collect. Also delegates calls to the value being iterated
+a.collect{it.replaceAll'a','b'}
+// vs
+a*.with{replaceAll'a','b'}
+a*.replaceAll('a','b')
 ```
 
 ## Looping through integers
