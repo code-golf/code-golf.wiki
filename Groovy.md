@@ -13,7 +13,11 @@ x as int
 for(a:args){a} // Java-style syntax; braces may be omitted if the body is only one statement
 args.any{it} // Must return falsy value to keep iterating
 args.min{it} // Sometimes useful for non-falsy values
-args.each{it} // Most general iteration method, but rarely optimal
+
+// Costs 1 byte extra, but delegates calls to the value being iterated
+args*.tap{println(replaceAll'a','b')}
+// vs
+args.any{println(it.replaceAll'a','b')}
 ```
 
 ## Looping through integers
@@ -63,6 +67,7 @@ Finally, if your solution is timing out, applying annotations to some of the var
 
 ## Misc
 - Eval - `Eval.me()`, or `evaluate()` to have access to current scope (*Warning:* slow)
+- `sum` can join a list of strings. It also allows applying a transform at the same time if a closure is passed.
 - Short-circuiting is allowed: `i%2||println(i)`
 - Regex matching: `x.matches("...")` -> `x=~/.../`
 - Sometimes you can save a byte by converting a string to regex and avoiding parentheses: `println~(a+b).replace(...)` vs `println((a+b).replace(...))`.
