@@ -50,4 +50,10 @@ void main(){for(int i=0;i<10;)IO.println(i++);}
 int i;void main(){for(;i<10;)IO.println(i++);}
 ```
 
-Java doesn't allow declaring multiple fields like this at once without explicit initializers.
+You can declare multiple fields this way too, but the first one must be explicitly initialized. This can still save in some situations:
+
+```java
+void main(){int x=99,y=0,z=0;}
+// vs
+int x=99,y,z;void main(){}
+```
