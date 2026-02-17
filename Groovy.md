@@ -28,6 +28,20 @@ a*.with{replaceAll'a','b'}
 a*.replaceAll('a','b')
 ```
 
+## Chained calls
+```groovy
+// Sometimes you can omit the `.` in chained calls
+args*.toLong().any{println it}
+args*.toLong()any{println it}
+
+// print/println/printf are defined on Object, so they can be called on anything
+// This can save a byte sometimes with the same trick
+
+"abc".any{print it};println()
+"abc".any{print it}.println()
+"abc".any{print it}println()
+```
+
 ## Looping through integers
 ```groovy
 10.times{}
