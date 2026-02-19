@@ -30,7 +30,7 @@ a*.replaceAll('a','b')
 
 ## Chained calls
 ```groovy
-// Sometimes you can omit the `.` in chained calls
+// Sometimes you can omit the `.` and it'll still work for some reason.
 args*.toLong().any{println it}
 args*.toLong()any{println it}
 
