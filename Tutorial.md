@@ -69,6 +69,13 @@ Sample code: _77b/65c_
 
 Bytes/Chars 🥇: _75b/75c_
 
+100% pass rate:
+```ALGOL 68
+FORiTO110DOprint((11<i|argv(i-7)|:i=1|"Hello, World!"|REPR(i+46))+REPR10)OD
+```
+
+Replacing `110` with `99` leads to a 74b version that fails sometimes.
+
 ```ALGOL 68
 FORiTO99DOprintf(($gl$,(i<2|"Hello, World!"|:i<12|REPR(i+46)|argv(i-7))))OD
 ```
