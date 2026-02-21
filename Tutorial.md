@@ -65,12 +65,17 @@ Sample code: _77b/65c_
 
 </details>
 
-<details><summary>ALGOL 68</summary>
+<details><summary>🥇 ALGOL 68</summary>
 
-Placeholder: _80b/80c_ (Feel free to replace)
+Bytes/Chars 🥇: _75b/75c_
 
 ```ALGOL 68
-FORiTO99DOprintf(($gl$,(i<2|"Hello, World!"|:i<12|REPR(i+46)|a68gargv(i-10))))OD
+FORiTO99DOprintf(($gl$,(i<2|"Hello, World!"|:i<12|REPR(i+46)|argv(i-7))))OD
+```
+
+Alternate:
+```ALGOL 68
+FORiTO99DOprintf(($gl$,((i+18)%10|"Hello, World!",REPR(i+46)|argv(i-7))))OD
 ```
 
 Sample code: _193b/193c_
