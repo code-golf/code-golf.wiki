@@ -79,12 +79,12 @@ Replacing `110` with `99` leads to a 74b version that fails sometimes.
 ---
 
 ```ALGOL 68
-FORiTO99DOprintf(($gl$,(i<2|"Hello, World!"|:i<12|REPR(i+46)|argv(i-7))))OD
+FORiTO99DOprint((i<2|"Hello, World!"|:i<12|REPR(i+46)|argv(i-7))+REPR10)OD
 ```
 
 Alternate:
 ```ALGOL 68
-FORiTO99DOprintf(($gl$,((i+18)%10|"Hello, World!",REPR(i+46)|argv(i-7))))OD
+FORiTO99DOprint(((i+18)%10|"Hello, World!",REPR(i+46)|argv(i-7))+REPR10)OD
 ```
 
 Sample code: _193b/193c_
