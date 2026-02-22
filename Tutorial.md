@@ -67,22 +67,19 @@ Sample code: _77b/65c_
 
 <details><summary>🥇 ALGOL 68</summary>
 
-Bytes/Chars 🥇: _75b/75c_
+Bytes/Chars 🥇: _74b/74c_
 
-100% pass rate:
 ```ALGOL 68
-FORiTO110DOprint((11<i|argv(i-7)|:i=1|"Hello, World!"|REPR(i+46))+REPR10)OD
+FORiTO99DOprint((11<i|argv(i-7)|:i=1|"Hello, World!"|REPR(i+46))+REPR10)OD
 ```
-
-Replacing `110` with `99` leads to a 74b version that fails sometimes.
-
 ---
+
+Alternate:
 
 ```ALGOL 68
 FORiTO99DOprint((i<2|"Hello, World!"|:i<12|REPR(i+46)|argv(i-7))+REPR10)OD
 ```
 
-Alternate:
 ```ALGOL 68
 FORiTO99DOprint(((i+18)%10|"Hello, World!",REPR(i+46)|argv(i-7))+REPR10)OD
 ```
