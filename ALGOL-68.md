@@ -2,6 +2,10 @@
 
 # Basic Tips
 - Most whitespace is optional: `FORiFROM1TO9DOprint(i)OD`
+- You can omit different parts of `FOR`:
+  - `FORiTO9DOprint(i)OD` - loops from 1 to 9
+  - `TO9DOprint(i)OD` - loops 9 times
+  - `FORiDOprint(i)OD` - counts up from 1 forever
 - Use `(…|…|…)` instead of `IF … THEN … ELSE … FI` or `CASE … IN … OUT … ESAC`
 - `MOD` is `%*`, `OVER` is `%`, `**` is `^`
 
