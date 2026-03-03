@@ -11,14 +11,14 @@
 
 ## Numerics
 
-You can set the precision of `LONG LONG INT` and `LONG LONG REAL` to arbitrary numbers of digits by using a pragma like `PRprec=1000PR` (1000 digits). This can appear absolutely anywhere in your code, so put it somewhere that doesn't require any whitespace around it.
+You can set the precision of `LONG LONG INT` and `LONG LONG REAL` to arbitrary numbers of digits by using a pragma like `PRprec=1001PR` (1001 digits). This can appear absolutely anywhere in your code, so put it somewhere that doesn't require any whitespace around it. You can also use `1k` for 1000.
 
 ## Parsing Input
 
 Consider whether you might be able to use `evaluate`. eg if each arg is a single integer:
 
 ```
-FORiDO
+FORiTO100DO
 INTn;evaluate("n:="+argv(i+4))
 # ... do things with n ... #
 OD
