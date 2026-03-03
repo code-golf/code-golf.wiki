@@ -15,18 +15,27 @@ You can set the precision of `LONG LONG INT` and `LONG LONG REAL` to arbitrary n
 
 ## Parsing Input
 
-If each input is a single integer, minimal structure looks like this:
+Consider whether you might be able to use `evaluate`. eg if each arg is a single integer:
 
 ```
 FORiDO
-STRINGa:=argv(i+4);INTn;getsf(a,($g$,n))
-# Now n has the integer value #
+INTn;evaluate("n:="+argv(i+4))
+# ... do things with n ... #
 OD
 ```
 
-For multiple integers separated by spaces, you can use the same format pattern and specify multiple variables. (If there are more variables than format specifiers, the format is reused. This works for output too.)
+If the format is more complex, you might want to use `getsf`. You could parse two integers separated by a space like this:
 
-If the inputs aren't separated by spaces, you can add literals in quotes. You can also use `x` to skip any single character.
+```
+FORiDO
+STRINGa:=argv(i+4);INTx,y;getsf(a,($g$,x,y))
+# ... do things with x and y ... #
+OD
+```
+
+You can use the same format pattern and specify multiple variables. (If there are more variables than format specifiers, the format is reused. This works for output too.)
+
+If the inputs aren't separated by spaces, you can add literals in quotes to the format. You can also use `x` to skip any single character.
 
 ## Output
 
