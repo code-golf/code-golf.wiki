@@ -24,18 +24,25 @@ INTn;evaluate("n:="+argv(i+4))
 OD
 ```
 
-If the format is more complex, you might want to use `getsf`. You could parse two integers separated by a space like this:
+For simple inputs that can't work with `evaluate`, you might want to use `gets`. You could parse two integers separated by a space like this:
 
 ```
 FORiDO
-STRINGa:=argv(i+4);INTx,y;getsf(a,($g$,x,y))
+STRINGa:=argv(i+4);INTx,y;gets(a,(x,y))
 # ... do things with x and y ... #
 OD
 ```
 
-You can use the same format pattern and specify multiple variables. (If there are more variables than format specifiers, the format is reused. This works for output too.)
+Finally, for formats that involve more than just whitespace, you can use `getsf`. For example, to parse `YYYY-MM-DD` dates:
 
-If the inputs aren't separated by spaces, you can add literals in quotes to the format. You can also use `x` to skip any single character.
+```
+FORiDO
+STRINGa:=argv(i+4);INTy,m,d;getsf(a,($gx$,y,m,d))
+# ... do things with y, m, and d ... #
+OD
+```
+
+The `x` in the format skips a single character (`-` in this case). If the format pattern runs out while there are still variables, it will start over from the beginning, so all three variables will use the same pattern. (This works for output formats too!)
 
 ## Output
 
