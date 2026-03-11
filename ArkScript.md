@@ -1,12 +1,12 @@
 ## Basic tips
 - `nil` -> `()`
-- `(if(= x 0)a b)` -> `(if x b a)`
 - `(if(not a)b)` -> `(or a b)` (if the return is not needed)
 - Replace conditional blocks `{}` with `and` or `or` chains if the return values allow it
 - Spacing in ArkScript is much more flexible than in other Lisp-likes. For instance, a number can precede an identifier without a space, and lists don't need spaces around them.
 - `(if(list:contains? lst val)...)` -> `(or(<(list:find lst val)0)...)`
 - Newlines can appear literally in strings
 - Use a function call to replace multiple independent `let` declarations
+- `nil`, `0`, and empty containers are falsy
 
 ## Importing
 - Always use glob imports: `(import std.List) ... list:map` -> `(import std.List:*) ... map`.
