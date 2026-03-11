@@ -2,6 +2,8 @@
 
 ## Basic Tips
 
+- `%` can break whitespace after numbers, like `#(+ 1%)`. This also means you can use `%` as a variable name to save on whitespace: `(dotimes[%\d](prn(+ 1%)))`
+
 - `N` and `M` suffixes on numeric literals create `BigInt` and `BigDecimal` values, respectively. Clojure `BigInt` is distinct from Java `BigInteger`, but you can convert with the `biginteger` fn.
 
 - The return value of `def` can be `deref`ed, e.g. `@(def x 1)`.
