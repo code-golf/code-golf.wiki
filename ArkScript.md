@@ -7,6 +7,8 @@
 - Newlines can appear literally in strings
 - Use a function call to replace multiple independent `let` declarations
 - `nil`, `0`, and empty containers are falsy
+  - `(while(!= a b)...)` -> `(while(- a b)...)`
+  - `(while(len X)...)` -> `(while X ...)`
 
 ## Importing
 - Always use glob imports: `(import std.List) ... list:map` -> `(import std.List:*) ... map`.
