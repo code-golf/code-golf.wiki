@@ -9,6 +9,7 @@
 - `nil`, `0`, and empty containers are falsy
   - `(while(!= a b)...)` -> `(while(- a b)...)`
   - `(while(len X)...)` -> `(while X ...)`
+- `let`, `mut`, and `set` return the set value and can thus appear inside expressions
 
 ## Importing
 - Always use glob imports: `(import std.List) ... list:map` -> `(import std.List:*) ... map`.
