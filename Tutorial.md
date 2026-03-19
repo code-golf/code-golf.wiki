@@ -130,27 +130,37 @@ Sample code: _141b/109c_
 
 <details><summary>🥇 ArkScript</summary>
 
-Bytes/Chars 🥇: _82b/82c_
+Bytes/Chars 🥇: _72b/72c_
 
-```APL
-(import std.List:*)(map(concat["Hello, World!"](iota 0 10)builtin__sys:args)print)
+```ArkScript
+(puts(format"Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+{:nl}"builtin__sys:args))
 ```
 
-Sample code: _218b/218c_
+Sample code: _204b/204c_
 
 ```ArkScript
 (import std.List)
-(import std.Range)
 (import std.Sys)
 
 # Printing
 (print "Hello, World!")
 
 # Looping
-(range:map (range:range 0 10) (fun (i) (print i)))
+(list:forEach (list:iota 0 10) (fun (i) (print i)))
 
 # Accessing arguments
-(list:map sys:args (fun (arg) (print arg)))
+(list:forEach sys:args (fun (arg) (print arg)))
 ```
 
 </details>
