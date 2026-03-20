@@ -17,7 +17,7 @@
 - If using functions from many files, try `(import std.Prelude)`, which provides all standard library files, but cannot be globbed.
 - If you import `std.Prelude`, you can use all the macros in [`std.Macros`](https://arkscript-lang.dev/docs/std/macros/): `++`, `--`, and `until` are very useful.
 - The standard library is *big*, with many useful functions (e.g. `list:combinations`, `math:prime?`, ...).
-- `std.Range` is almost never necessary; use `list:map` and `list:iota`.
+- `std.Range` is never necessary; use `list:map`, `list:iota`, or `list:range`.
 - Complex numbers require `math:complex-` functions, which are expensive; simply implement them yourself using pairs of numbers.
 
 ## Sequences
