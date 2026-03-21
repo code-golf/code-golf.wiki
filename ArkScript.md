@@ -10,6 +10,7 @@
   - `(while(!= a b)...)` -> `(while(- a b)...)`
   - `(while(len X)...)` -> `(while X ...)`
 - `let`, `mut`, and `set` return the set value and can thus appear inside expressions
+- Many of the `std.List` builtins work on strings also. (You can check the [implementation in the source](https://github.com/ArkScript-lang/std/blob/master/List.ark): if it's based on a simple loop with `len` and `@`, it should work with a string.)
 
 ## Importing
 - Always use glob imports: `(import std.List) ... list:map` -> `(import std.List:*) ... map`.
