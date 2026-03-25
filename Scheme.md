@@ -82,6 +82,7 @@ However, there are some minor differences between Common Lisp and Scheme's imple
 - Three-argument `~^` is not supported in Scheme (which seemingly contradicts the spec)
 - Justification with `~<~>` always inserts spaces starting on the left in Common Lisp, but "balances" the left and right ends in Scheme
 - As stated in the CSUG, Lisp [pretty printer](https://www.lispworks.com/documentation/HyperSpec/Body/22_b.htm) operations are not supported by Scheme
+- Scheme will check if the number of arguments to `format` is definitely too many or too few; Common Lisp does not care
 
 
 ## 2:1 Packer (written in Ruby)
