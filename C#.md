@@ -78,7 +78,7 @@ int f(int n)=>n<2?1:n*f(n-1);
 ```
 
 ## Characters and scientific notation for constants
-Large numbers can often be replaced by characters or using scientific notation. Note that the latter is are of type `double`/`float`
+Large numbers can often be replaced by characters or using scientific notation. Note that the last two lines in this example assign `d` as a `double`
 ```cs
 for(int i=0;i<1000;i++)Console.WriteLine(i);
 for(int i=0;i<'Ϩ';i++)Console.WriteLine(i);
