@@ -84,6 +84,16 @@ x+y                # paste(x,y)
 ```
 (There is a way to define a short alias for functions with 3 or more arguments)
 
+The defined aliases will inherit the precedence/parsing rules from the symbols they are defined to; an overview of the precedences can be found on [the Syntax page](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html).
+Choosing the right symbol can therefore minimize the number of required parentheses. One particularly interesting case is `?`, which can be called with one or two arguments and binds lower than almost anything else in the language, apart from punctuation like `,`, `;` and newlines. One use case is aliasing `Map` if you have a lot of loops (you need to avoid the implicit output though):
+
+```R
+`?`=Map
+\(x)do_stuff(x)?1:10      # parses as `?`(\(x)do_stuff(x),1:10)
+# vs
+for(x in 1:10)do_stuff(x)
+```
+
 ## Coercion
 
 Some examples of using coercion to avoid using long functions:
