@@ -16,6 +16,13 @@ Note that `s.os.linux.dup2(1,2)` returns `2`, so you can usually combine it with
 
 Note that the string printer, `os.linux.write`, takes a number as its first argument. If the number is 2, it prints to stderr, which code.golf ignores, so this can be used for conditional printing. Passing any number other than 1 or 2 crashes the program.
 
+# Arguments
+
+Looping over arguments:
+```zig
+const s=@import("std");pub fn main(i:s.process.Init)void{for(i.minimal.args.vector[1..])|x|...;}
+```
+
 # Variable declarations
 When declaring more than one variable of the same type, it is often good to avoid declaring the type each time.
 ```zig
