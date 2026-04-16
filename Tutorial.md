@@ -3050,30 +3050,23 @@ for (a in Process.arguments) System.print(a)
 
 </details>
 
-<details><summary>Zig</summary>
+<details><summary>🥇 Zig</summary>
 
-<!--
-Bytes/chars 🥉: _181b/181c_ (Feel free to replace)
-
-```
-const s=@import("std");pub fn main()void{for(s.os.argv[1..],1..)|a,b|_=&s.io.getStdOut().writer().print("{s}{s}\n",.{"Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n"[0..1/b*34],a});}
-```
--->
-
-Placeholder (feel free to replace): _178b/178c_
+Bytes/chars 🥇: _197b/197c_
 
 ```Zig
-const s=@import("std");pub fn main()void{_=&s.posix.dup2(1,2);s.debug.print("Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",.{});for(s.os.argv[1..])|a|s.debug.print("\n{s}",.{a});}
+const s=@import("std");pub fn main(i:s.process.Init)void{for(i.minimal.args.vector)|a|s.debug.print("{s}\n",.{if(a[s.os.linux.dup2(1,2)-2]<48)"Hello, World!\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9"else a});}
 ```
 
-Sample code: _479b/479c_
+Sample code: _592b/592c_
 
 ```Zig
 const std = @import("std");
 
-pub fn main() !void {
+pub fn main(init: std.process.Init) !void {
     var stdout_buffer: [1024]u8 = undefined;
-    var stdout_writer = std.fs.File.stdout().writer(&stdout_buffer);
+    var stdout_writer: std.Io.File.Writer
+        = .init(.stdout(), init.io, &stdout_buffer);
     const stdout = &stdout_writer.interface;
 
     // Printing
@@ -3084,7 +3077,8 @@ pub fn main() !void {
         try stdout.print("{}\n", .{i});
 
     // Accessing arguments
-    for (std.os.argv[1..]) |arg|
+    const args = try init.minimal.args.toSlice(init.arena.allocator());
+    for (args[1..]) |arg|
         try stdout.print("{s}\n", .{arg});
 
     try stdout.flush();
