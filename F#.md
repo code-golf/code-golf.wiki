@@ -34,7 +34,6 @@ Seq.iter(printfn"%i")"data_here_123"B
 ```fs
 if x<5 then printfn"%i"x
 x<5&&()=printfn"%i"x  // compare the `unit` result of printfn to `() : unit` to make a `bool`!
-x<5&()=printfn"%i"x   // honestly no idea why this works (causes a warning)
 ```
 
 # Defining operators
