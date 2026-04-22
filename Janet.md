@@ -34,7 +34,6 @@ Related, you can use `put` on arrays/buffers and it will extend it and fill the 
 (and/or cond x)        # Short circuits, multiple conditions
 (case n v x default)   # Short circuits, checks specific values, has default
 (in{v x}n default)     # Same as case, but no short circuit
-({v x n default}n)     # Same again, but with more whitespace to save though using n twice
 ([x y]n)               # Needs a numeric 0/1 condition
 ```
 
