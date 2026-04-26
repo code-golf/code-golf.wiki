@@ -6,6 +6,7 @@
 - `(if(list:contains? lst val)...)` -> `(or(<(list:find lst val)0)...)`
 - Newlines can appear literally in strings
 - Use a function call to replace multiple independent `let` declarations
+- Place braces in the best possible spot based on whitespace (`{(f x)(g x)}` => `(f{(g x)x})`)
 - `nil`, `0`, and empty containers are falsy
   - `(while(!= a b)...)` -> `(while(- a b)...)`
   - `(while(len X)...)` -> `(while X ...)`
