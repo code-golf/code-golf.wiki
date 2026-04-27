@@ -185,6 +185,7 @@ def lucky_tickets(digits, base):
 * If your language supports it, using a regex replace of some kind is the way to go.
 
 </details>
+<details>
 <summary>Ten-Pin Bowling</summary>
 
 * If your language supports it, try to use some kind of advanced regex to help with scoring.
