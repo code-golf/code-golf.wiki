@@ -76,3 +76,16 @@ This can be golfed a byte by storing the sum in `$0`:
 #!perl -p
 map${$'%-$_}+=$_,//..($0=$_)/2;s/$/: $0/
 ```
+
+# Packers
+
+## 2:1
+
+<details>
+<summary>Spoiler</summary>
+
+```perl
+c="""CODE"""
+print("eval pack'S*',unpack' U*','"+(c+" "*(len(c)%2)).encode().decode("u16")+"'")
+```
+</details>
