@@ -179,6 +179,17 @@ def lucky_tickets(digits, base):
 * [OEIS A331968](https://oeis.org/A331968)
 
 </details>
+<details>
+<summary>Proximity Grid, Reversi</summary>
+
+* If your language supports it, using a regex replace of some kind is the way to go.
+
+</details>
+<summary>Ten-Pin Bowling</summary>
+
+* If your language supports it, try to use some kind of advanced regex to help with scoring.
+
+</details>
 
 <details><summary>Quine</summary>
 
