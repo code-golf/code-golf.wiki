@@ -86,6 +86,6 @@ map${$'%-$_}+=$_,//..($0=$_)/2;s/$/: $0/
 
 ```perl
 c="""CODE"""
-print("eval pack'S*',unpack' U*','"+(c+" "*(len(c)%2)).encode().decode("u16")+"'")
+print("eval pack'S*',unpack' U*','"+(c+" "*(len(c.encode())%2)).encode().decode("u16")+"'")
 ```
 </details>
