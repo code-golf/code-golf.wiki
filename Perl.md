@@ -88,4 +88,5 @@ map${$'%-$_}+=$_,//..($0=$_)/2;s/$/: $0/
 c="""CODE"""
 print("eval pack'S*',unpack' U*','"+(c+" "*(len(c.encode())%2)).encode().decode("u16")+"'")
 ```
+[TIO Link](https://tio.run/##K6gsycjPM/7/P9k2vyA1T8NAU68oNTFFQ5OroCgzr0RDKbUsMUehIDE5Wz1YS12nNA/MVAgFstWVtDWStZUUlLQ0coA6k/VS85LzU1I1NDVVjTQ14Ty9lFQwQ6nU0ExJU1tJXUnz/3@w4Qpm5gA)
 </details>
