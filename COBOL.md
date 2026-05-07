@@ -3,7 +3,7 @@
 Here's shortest way to print a string:
 
 ```cobol
-program-id.e.procedure division.display"Hello!"
+program-id.e.procedure division.stop"Hello!"
 ```
 
 ### Usages with implicit type
