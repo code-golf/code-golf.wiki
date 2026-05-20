@@ -38,6 +38,17 @@ A few things to note:
  - Control characters inserted in command mode (as above) do not require escaping (with `<C-v>`), but do when inserted in normal mode.
  - It is also possible to yank/delete directly into a register, e.g. `"aY`.
 
+## Recursive Mappings
+
+Recursive mappings are a good alternative to recursive macros: they require less escaping, and even when no escaping is needed, they are no longer than the equivalent `@=` macro definition.
+
+```vim
+nm^ ...^|norm^
+norm@='...@@'
+```
+
+`|` needs to be escaped as `\|` and `^V` needs to be escaped as `^V^V`
+
 # Command Mode
 
 ## Variables
