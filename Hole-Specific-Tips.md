@@ -186,15 +186,21 @@ def lucky_tickets(digits, base):
 
 </details>
 <details>
+<summary>Quine</summary>
+
+* In some compiled langs you can (sadly) read the source file from `/tmp/code.abc`.
+
+</details>
+<details>
+<summary>Rijndael S-box</summary>
+
+* Assembly has a builtin. Sometimes this builtin can be accessed from other languages too.
+
+</details>
+<details>
 <summary>Ten-Pin Bowling</summary>
 
 * If your language supports it, try to use some kind of advanced regex to help with scoring.
-
-</details>
-
-<details><summary>Quine</summary>
-
-* In some compiled langs you can (sadly) read the source file from `/tmp/code.abc`.
 
 </details>
 
