@@ -1609,6 +1609,11 @@ Bytes/chars 🥇: _20b/20c_ (Feel free to replace)
 "10T$
 ```
 
+Alternate:
+```iogii
+A10T"Hello, World!"C
+```
+
 Sample code: _68b/68c_
 
 ```iogii
