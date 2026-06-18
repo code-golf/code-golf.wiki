@@ -898,10 +898,10 @@ end
 
 <details><summary>🥇 D</summary>
 
-Bytes/chars 🥇: _89b/89c_
+Bytes/chars 🥇: _86b/86c_
 
 ```D
-import std;void main(string[]a){a[0]="Hello, World!
+import std;@0main(string[]a){a[0]="Hello, World!
 0
 1
 2
