@@ -4,7 +4,7 @@ Here is the [starting guide](https://golfscript.com/iogii/index.html), [brief tu
 
 #  Assorted tips
 * `k` can be used to repeat a scalar value. E.g., `1 3k = 1r3k = 1,1,1` and `'*3k = '*r3k = "***"`.
-* The digit packing/unpacking ops `U,P,D,X` are liberal in their inputs: the base can be negative, and the "digits" don't have to be in the range 0-b. So, they are useful for general geometric series stuff.
+* The digit packing/unpacking ops `U,D,X` are liberal in their inputs: the base can be negative, and the "digits" don't have to be in the range 0-b. So, they are useful for general geometric series stuff.
 * The folding ops `i,f` only accept one seed value. If you need more, you can add them as follows:
 ```iogii
 1i2*1c>     # 1,1,2,2,4,4,...
@@ -16,4 +16,4 @@ Y5%1c let X
 X)2c let Y
 ```
 * The "\<\<loop\>\>" error means there's a circular dependency somewhere, often either (1) a list element that's defined in terms of itself (2) the size of the list is defined in terms of itself. To solve the second problem, try adding zero padding `z`, `Z`, `Z,`, etc., along all dimensions. 
-* Char packing is done by using the `.` op to get numbers from Unicode strings. In rare cases, it may be useful to know that proceeding a string with `b` will get the UTF-8 bytes, e.g., `"💎"b. show = [240,159,146,142]`
+* Char packing is done by using the `.` op to get numbers from Unicode strings. In rare cases, it may be useful to know that proceeding a string with `b` will get the UTF-8 bytes, e.g., `"💎"b. = [240,159,146,142]`
