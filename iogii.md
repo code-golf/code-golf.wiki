@@ -7,8 +7,13 @@ Here is the [starting guide](https://golfscript.com/iogii/index.html), [brief tu
 * The digit packing/unpacking ops `U,D,X` are liberal in their inputs: the base can be negative, and the "digits" don't have to be in the range 0-b. So, they are useful for general geometric series stuff.
 * The folding ops `i,f` only accept one seed value. If you need more, you can add them as follows:
 ```iogii
+# 2 starting values
 1i2*1c>     # 1,1,2,2,4,4,...
+1,1et2*a>   # 1,1,2,2,4,4,...
+
+# 3 starting values
 1,1 1i2*a>  # 1,1,1,2,2,2,...
+1,1,1et2*a> # 1,1,1,2,2,2,...
 ```
 * Loops that involve multiple variables can be done by mutual recursion. For example, if you want to iteratively apply `x,y = y%5,x+1` with initial values `1,2`, you can do
 ```iogii
