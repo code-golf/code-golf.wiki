@@ -2802,7 +2802,14 @@ foreach arg $argv {
 
 <details><summary>🥇 TeX</summary>
 
-Bytes/chars 🥇: _80b/80c_
+
+Bytes/chars 🥇: _77b/77c_
+
+```TeX
+Hello, World\let\eject!0123456789\def~{\argv\fam\advance\fam1~ }~
+```
+
+Bytes/chars: _80b/80c_
 
 ```TeX
 \let\eject
