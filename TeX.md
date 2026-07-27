@@ -283,6 +283,16 @@ As noted above, the *&lt;number&gt;* argument common to `\count` and other comma
 \ifnum9>\x\the\x\fi   % No space is required.
 ```
 
+### Useful Macros
+
+Some miscellaneous useful macros:
+
+- `\ifodd` (branch on parity)
+- `\ifcase` (switch statement)
+- `\edef`, `\xdef`, `\gdef` (variants on `\def`)
+- `\*`, `\_`, `\rm` (these start off empty)
+- `\fam` (counter that defaults to 0)
+
 ## Data structures
 
 ### Map from string to string
