@@ -205,7 +205,9 @@ Each argument is a valid triad consisting of 3 space-separated pitch class names
 (TO-DO)
 
 ## [Ordinal Numbers](https://code.golf/ordinal-numbers)
-(TO-DO)
+`argc = 1000`
+
+Each argument is an integer in [0..999]. Each number in this range appears once.
 
 ## [PalindromemordnilaP](https://code.golf/palindromemordnilap)
 (TO-DO)
@@ -297,7 +299,9 @@ Each argument represents ten space-separated frames of bowling, and is right-pad
 Each argument is an integer in [-31535999999..31535999999]
 
 ## [Transpose Sentence](https://code.golf/rankings/holes/transpose-sentence/all/bytes)
-(TO-DO)
+`argc in [101..130]`
+
+Each argument is a sentence with four to seven random words.
 
 ## [United States](https://code.golf/rankings/holes/united-states/all/bytes)
 `argc in [25, 26, 51]`
@@ -305,7 +309,9 @@ Each argument is an integer in [-31535999999..31535999999]
 Each argument is a unique one of the 50 U.S. states plus District of Columbia. The first run is a full permutation of these 51 possibilities, the 2nd and 3rd runs consist of those permutations split into 2 runs of 25 and 26.
 
 ## [Zeckendorf Representation](https://code.golf/rankings/holes/zeckendorf-representation/all/bytes)
-(TO-DO)
+`argc = 47`
+
+Each argument is an integer in [0..2147483647].
 
 ## [Zodiac Signs](https://code.golf/rankings/holes/zodiac-signs/all/bytes)
 (TO-DO)
