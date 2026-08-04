@@ -15,7 +15,8 @@ m...
 ```stax
 j{e}m
 j{em
-eLr          # Only works if there is nothing else on either stack (L consumes everything on both stacks) 
+eLr          # Only works if there is nothing else on either stack
+             # (L consumes everything on both stacks) 
 ```
 
 ## Packing
