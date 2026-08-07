@@ -18,6 +18,7 @@ j{em
 eLr          # Only works if there is nothing else on either stack
              # (L consumes everything on both stacks) 
 ```
+* Null bytes get printed as spaces.
 
 ## Packing
 [Packed Stax](https://github.com/tomtheisen/stax/blob/master/docs/packed.md) can be used to save characters on any solution that uses the first 95 printable ASCII characters (32-126), by converting it to base 256. You can use the string literals packer in the [online interpreter's](https://staxlang.xyz/) tools section (F9) to convert any string to this 95 character constraint efficiently. The Packed Stax packer is also found in the tools section under Source.
