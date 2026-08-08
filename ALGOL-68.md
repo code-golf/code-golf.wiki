@@ -8,7 +8,7 @@
   - `FORiDOprint(i)OD` - counts up from 1 forever
 - Use `(…|…|…)` instead of `IF … THEN … ELSE … FI` or `CASE … IN … OUT … ESAC`
 - `MOD` is `%*`, `OVER` is `%`, `**` is `^`
-- There are a few useful undocumented functions. Browse through [prelude.c](https://jmvdveer.home.xs4all.nl/en.algol-68-genie.prelude.c.html).
+- There are a few useful undocumented functions. Browse through [prelude.c](https://algol68genie.nl/en/algol-68-genie/prelude.c/).
 
 ## Numerics
 
