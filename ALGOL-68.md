@@ -1,4 +1,4 @@
-- [Algol 68 Genie documentation](https://jmvdveer.home.xs4all.nl/learning-algol-68-genie.pdf)
+- [Algol 68 Genie documentation](https://algol68genie.nl/learning-algol-68-genie.pdf)
 
 # Basic Tips
 - Most whitespace is optional: `FORiFROM1TO9DOprint(i)OD`
