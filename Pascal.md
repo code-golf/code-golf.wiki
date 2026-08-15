@@ -216,6 +216,7 @@ This can save bytes because some numeric literals are shorter than the exact `ar
 For example, if `argc` is `128`, `2e2` may be usable instead of `128` if the extra iterations do not affect the output.
 This can also work for random-`argc` holes when a sufficiently large constant is safe. For example, `5e4` can current replace `argc-1` in all holes.
 Be careful: this is only valid when the extra iterations are harmless.
+For example, when your code contains `ReadStr`, then you'd get a `EInOutError` error.
 
 ## Variant
 * Use `variant` data type when you need to store values of different types in the same variable.
