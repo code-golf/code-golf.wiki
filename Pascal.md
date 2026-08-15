@@ -196,6 +196,27 @@ uses sysutils;begin writeln('code golf'.split(^`)[1]);end.
 ^0..^9 → 'p'..'y'
 ```
 
+## Argument Iteration
+For holes with inputs, this is the most common pattern:
+```pascal
+var i:word;begin repeat i+=1;...;until i=argc-1;end.
+```
+When the body code is one line, you can use this (7b shorter):
+```pascal
+var i:word;begin for i:=1to argc-1do ...;end.
+```
+### Hardcoding Argc
+Find your hole [here](https://code.golf/wiki/constraint-specifications). Then, you can replace `argc-1` with the specified argc, and this works.
+For example, if the argc is said to be `128`, then replace `argc-1` with `128`.
+Keep in mind when the hole's argc is edited, it's possible to break your code - just update argc.
+
+### Overshooting Argc
+You can often overshoot `argc` by using a larger constant than the actual argument count.
+This can save bytes because some numeric literals are shorter than the exact `argc` value.
+For example, if `argc` is `128`, `2e2` may be usable instead of `128` if the extra iterations do not affect the output.
+This can also work for random-`argc` holes when a sufficiently large constant is safe. For example, `5e4` can current replace `argc-1` in all holes.
+Be careful: this is only valid when the extra iterations are harmless.
+
 ## Variant
 * Use `variant` data type when you need to store values of different types in the same variable.
 * Sometimes, it could help to replace expensive (in golf context) writing or value transformation.
