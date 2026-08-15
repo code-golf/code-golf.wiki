@@ -206,7 +206,13 @@ When the body code is one line, you can use this (7b shorter):
 var i:word;begin for i:=1to argc-1do ...;end.
 ```
 ### Hardcoding Argc
-Find your hole [here](https://code.golf/wiki/constraint-specifications). Then, you can replace `argc-1` with the specified argc, and this works.
+Find your hole [here](https://code.golf/wiki/constraint-specifications). If you don't found the hole or seen `(TO-DO)`, just use this code and run few times to ensure argc is hardcoded:
+```pascal
+begin
+  writeln(argc);
+end.
+```
+Then, you can replace `argc-1` with the specified argc, and this works.
 For example, if the argc is said to be `128`, then replace `argc-1` with `128`.
 Keep in mind when the hole's argc is edited, it's possible to break your code - just update argc.
 
