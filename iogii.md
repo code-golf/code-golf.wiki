@@ -7,7 +7,7 @@ Here is the [starting guide](https://golfscript.com/iogii/index.html), [brief tu
 * `k` can be used to repeat a scalar value. E.g., `1 3k = 1r3k = 1,1,1` and `'*3k = '*r3k = "***"`. This is less useful for chars since `*` can be used instead, but it can sometimes save a byte on ints.
 * Under the right circumstances (no other implicits, etc.), it can be possible to rotate a program so the `>` matches with an `i` to the right.
 ```iogii
-10k4i3/$+>
+4i3/$+>10k
 +>10k4i3/
 ```
 * The digit packing/unpacking ops `U,D,X` are liberal in their inputs: the base can be negative, and the "digits" don't have to be in the range 0-b. So, they are useful for general geometric series stuff.
