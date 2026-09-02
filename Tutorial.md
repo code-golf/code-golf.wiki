@@ -38,7 +38,7 @@ x is a no-op.
 
 <details><summary>🥇 05AB1E</summary>
 
-Bytes/Chars 🥇: _28b/14c_
+Chars 🥇: _28b/14c_
 
 ```05AB1E
 9Ý|«”Ÿ™,‚ï!”š»
