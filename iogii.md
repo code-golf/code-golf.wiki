@@ -5,7 +5,7 @@ Here is the [starting guide](https://golfscript.com/iogii/index.html), [brief tu
 #  Assorted tips
 
 * `k` can be used to repeat a scalar value. E.g., `1 3k = 1r3k = 1,1,1` and `'*3k = '*r3k = "***"`. This is less useful for chars since `*` can be used instead, but it can sometimes save a byte on ints.
-* Under the right circumstances (no other implicits, etc.), it can be possible to rotate a program so the `>` matches with an `i` to the right.
+* Under the right circumstances (no other input or higher-priority implicits, at least), it can be possible to rotate a program so the `>` matches with an `i` to the right.
 ```iogii
 4i3/$+>10k
 +>10k4i3/
