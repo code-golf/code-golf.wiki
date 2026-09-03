@@ -2723,6 +2723,12 @@ Bytes 🥇: _17b/17c_
 ArrE`jaH1"jS3!`Lm
 ```
 
+Alternate (basically identical):
+
+```Stax
+Ar|J`jaH1"jS3!`Lm
+```
+
 Chars 🥇: _37b/15c_
 
 Written in [PackedStax](https://github.com/tomtheisen/stax/blob/master/docs/packed.md), which can be easily generated using the [online interpreter](https://staxlang.xyz).
