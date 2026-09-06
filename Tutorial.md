@@ -1111,10 +1111,10 @@ command-line get-global [ print ] each
 
 <details><summary>Fennel</summary>
 
-Bytes/chars 🥉: _77b/77c_ (Feel free to replace)
+Bytes/chars 🥈: _68b/68c_ (Feel free to replace)
 
-```Fennel
-(print"Hello, World!
+```fennel
+(io.write"Hello, World!
 0
 1
 2
@@ -1124,7 +1124,10 @@ Bytes/chars 🥉: _77b/77c_ (Feel free to replace)
 6
 7
 8
-9")(each [i a (ipairs arg)] (print a))```
+9
+" (table.concat arg"
+"))
+```
 
 Sample code: _135b/135c_
 
