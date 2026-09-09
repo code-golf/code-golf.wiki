@@ -10,12 +10,13 @@
   * To print a [rational number](https://www.jsoftware.com/help/dictionary/dictg.htm) in decimal, to 1000 digits of precision: `stdout 0j1e3":1r7`
 * J formats negative numbers with a leading `_`. If you need to print with a leading `-` instead, the [`8!:n`](https://www.jsoftware.com/help/dictionary/dx008.htm) foreign function can be useful: `echo>8!:0]_2^i.9`
 ### Hardcoding
-`0 :0` starts a "heredoc" multi-line string, from the next line until a line containing a single `)`. But you can actually leave off the `)` at the end of file.
+`0 :0` starts a "heredoc" multi-line string, from the next line until a line containing a single `)`. ~~But you can actually leave off the `)` at the end of file.~~ This no longer works in the new 9.7.1 update, so you need the `)` at end of file.
 ```ijs
 echo 0 :0
 wow I am
  so good at
    code golf!
+)
 ```
 
 ## Input
