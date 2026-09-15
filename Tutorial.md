@@ -528,6 +528,11 @@ with 65536 cells; and cells are 8 bit with wrapping;
 
 <details><summary>🥇 C</summary>
 
+Bytes/Chars 🥇: _59b/56c_
+
+<pre><code class="language-C">main="[SV]ə ߐ&#4;*P_,&#17;P]j/u&#13;X&#4;&#1;P<:T_r&#3;X_PUSÐHello, World!";
+</code></pre>
+
 Bytes/Chars: _68b/68c_
 
 ```C
