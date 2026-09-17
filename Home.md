@@ -54,3 +54,7 @@ Although the difficulty can vary a lot by language, these are some holes that ar
 There are many ways to enjoy the problems on code.golf. Some people like to ["fill in the grid"](//code.golf/rankings/misc/solutions)--that is, solve every hole in every language--even if not all solutions are competitive. Others prefer to solve fewer holes but make every effort to find the [best solution](//code.golf/rankings/medals/all/all/all), perhaps focusing on one or just a few languages. And some people like to maximize their overall [leaderboard score](//code.golf/rankings/holes/all/all/bytes). 
 
 The scoring system is described [here](//code.golf/about). The fastest way to accumulate points is to solve as many holes as possible, even if your solutions aren't that great. Once you've solved every hole in at least one language, further points require optimizing your solutions. The only way to get the full 1000 points for a hole is to find the shortest solution across all languages; check out the [language ranking list](//code.golf/rankings/langs/all/bytes) to see which languages tend to come out on top in this regard.
+
+## AI usage
+
+We are in the process of segregating human and AI-assisted scores to ensure fun and fair competition. If you use AI assistance or agents, please mark your account as AI-assisted in the [settings](//code.golf/golfer/settings). Using AI to answer general knowledge questions--not for shortening code--is okay and doesn't qualify as AI-assisted.
