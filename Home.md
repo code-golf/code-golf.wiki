@@ -57,4 +57,4 @@ The scoring system is described [here](//code.golf/about). The fastest way to ac
 
 ## AI usage
 
-We are in the process of segregating human and AI-assisted scores to ensure fun and fair competition. If you use AI assistance or agents, please mark your account as AI-assisted in the [settings](//code.golf/golfer/settings). Using AI to answer general knowledge questions--not for shortening code--is okay and doesn't qualify as AI-assisted.
+We are in the process of segregating human and AI-assisted scores to ensure fun and fair competition. If you use AI assistance or agents for your solutions, please mark your account as AI-assisted in the [settings](//code.golf/golfer/settings). Using AI only to answer general knowledge questions--not for shortening code--is okay and doesn't qualify as AI-assisted.
