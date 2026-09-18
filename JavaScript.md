@@ -201,6 +201,30 @@ However if there is no need for fallback value - could be like conditional addit
 ```
 [!] This can be useful for conditional printing as well. [!]
 
+# Condensed Loops
+
+Two loops sometimes can transformed to one loop:
+
+```javascript
+for(i=0;i<100;i++)for(j=0;j<100;j)print(i,j++)
+for(i=0;i<1e4;)print(i/100|0,i++%100) // 9 bytes shorter!
+```
+
+Effectivity we're iterating on cartesian products of the range.
+In other forms this may be harder to condense:
+
+```javascript
+for(i=0;i++<100;)for(j=0;j++<100;)print(i,j)
+for(i=x=101;i<x*x;)print(i/x|0,i++%x) // still 9 bytes shorter
+```
+
+Walker loops can shorten triangular loops:
+
+```javascript
+for(i=0;i++<100;)for(j=0;j++<i;)print(i,j)
+for(i=j=0;i<101;)i-j++?print(i,j):j=++i*0 // only one byte shorter
+```
+
 # Shorter `for` range loop
 
 These are (to my knowledge) the shortest ways to loop from `0` to `n-1` of the form: `for(i in ???)print(i)`. All are either equal to or shorter than the standard `for(i=0;i<???;)print(i++)` equivalents.
