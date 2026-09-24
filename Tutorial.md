@@ -1052,7 +1052,7 @@ main(Args) ->
 
 <details><summary>🥇 F#</summary>
 
-🥇 _81b/81c_ (Feel free to replace)
+🥇 _81b/81c_ (Found by AI)
 
 ```F#
 let(%)a=Seq.iter(printfn"%O")
