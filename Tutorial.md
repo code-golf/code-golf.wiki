@@ -1050,23 +1050,13 @@ main(Args) ->
 
 </details>
 
-<details><summary>F#</summary>
+<details><summary>🥇 F#</summary>
 
-Placeholder: _90b/90c_ (Feel free to replace)
+🥇 _81b/81c_ (Feel free to replace)
 
 ```F#
-[<EntryPoint>]let m a=
-printfn"Hello, World!
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9";Seq.iter(printfn"%s")a;0
+let(%)a=Seq.iter(printfn"%O")
+let[<EntryPoint>]m a=0%["Hello, World!"]%[0..9]%a;0
 ```
 
 Sample code: _217b/217c_
