@@ -1,6 +1,6 @@
 ### Printing
 
-Here's shortest way to print a string:
+Here's the shortest way to print a string:
 
 ```cobol
 program-id.e.procedure division.stop"Hello!"
