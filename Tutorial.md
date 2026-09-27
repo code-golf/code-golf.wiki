@@ -1390,10 +1390,10 @@ NEXT
 
 <details><summary>Hare</summary>
 
-Placeholder: 132b/132c (Feel free to replace)
+Bytes/chars 🥈: _124b/124c_ (Feel free to replace)
 
 ```Hare
-use fmt;use os;export fn main()void={fmt::println("Hello, World!
+use fmt;use os;export fn main()void={os::args[0]="Hello, World!
 0
 1
 2
@@ -1403,7 +1403,8 @@ use fmt;use os;export fn main()void={fmt::println("Hello, World!
 6
 7
 8
-9")!;for(let a..os::args[1..])fmt::println(a)!;};```
+9";for(let a..os::args)fmt::println(a)!;};
+```
 
 Sample code: _267b/267c_
 
