@@ -257,6 +257,7 @@ Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:1,e=
 - Last element of vector: `tail(x,1)` instead of `x[length(x)]`
 - Negative indices remove values from a vector: `x[-1]` is x without the first element
 - Floor: `x%/%1` instead of `floor(x)`
+- `"for"(,0:9,...)` is a shorter way to loop n times if you don't need the variable
 
 # Packers
 
