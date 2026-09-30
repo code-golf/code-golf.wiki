@@ -39,6 +39,11 @@ scan(t="1 2\n3")
 # other separator
 scan(t="1,2,3",se=",")
 ```
+Depending on the scenario, you can add extra commas to pad out the arguments. This saves bytes only if there are other arguments besides sep, and works for both scan and write.
+```R
+write(x,1,se=",")
+write(x,1,,,",")
+```
 
 If you need to split a string into multiple strings:
 ```R
