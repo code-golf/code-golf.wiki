@@ -1,23 +1,63 @@
-[Check out R Golfing Tips on CGSE](https://codegolf.stackexchange.com/q/4024/109916)
+The following covers some common tricks for golfing R on code.golf. In general it is recommended to check out the documentation pages as well (Type `?name` into an R REPL or view the [online version](https://stat.ethz.ch/R-manual/R-devel/doc/html/packages.html)). Many functions have a collection of optional parameters that can come in useful at times.
+While this guide tries to be somewhat complete, you might find some additional ideas on ["Tips for golfing in R" on CGSE](https://codegolf.stackexchange.com/q/4024/109916). Also browse that site for public solutions in R.
 
-## Basics
+# Basics
 
-### Looping
+## Looping
 The usual `for(x in ...)` is usually used, but array manipulation is often used to golf bytes off. For example:
 ```R
-for(x in commandArgs(1))write(x*50,1)
-write(commandArgs(1)*50,1,1)
+for(x in commandArgs(T))write(x*50,1)
+write(commandArgs(T)*50,1,1)
+```
+If explicit loops are required, sometimes `Map`, `Reduce`, `lapply` and related function can be shorter than a `for` loop.
+
+## Input
+
+### Coercion
+
+Some examples of using coercion to avoid using long functions:
+```R
+as.integer("19")
+strtoi("19")
+("19":1)[1]
+el("19":1)
+
+as.character(19)
+x=19;x[0]="";x
+c("",19)[2]
+paste(19)
 ```
 
-### Output
-There are two ways to output, `cat` and `write`:
+## Output
+There are multiple functions commonly used to produce output:
 ```R
-write(...,1)
-cat(...,"
+# write the values of X to STDOUT (1)
+# for strings, these writes one value per line, for numbers multiple per line
+write(X,1)
+# write the values of X to STDOUT, 2 per line, separated by a comma
+write(X,1,2,,",")
+
+# conditionally write the values of X to
+# STDOUT (1, if cond is FALSE)
+# STDERR (2, if cond is TRUE, these values are ignored by the judge on this site)
+write(X,1+cond)
+# same idea, inverted condition:
+write(X,2-cond)
+
+# cat does not implicitly print a newline, and takes multiple arguments to print
+# by default it separates values by a space
+cat(1:4,"
 ")
-cat(...,fill=1) #one per line
-write(...,1,1) #one per line
-write(...,1,99,,"") # join with nothing
+# cat has some keyword-only parameters:
+cat(...,fill=1) # print one value per line
+cat(...,sep=",") # separate values by comma
+
+# dput prints a representation of the value to STDOUT, and returns the value
+y=2*dput(x)
+# this is especially useful for printing integers, but you might need to convince the value to have the right internal type:
+dput(0+x)
+# Because dput returns a value that can be used in a boolean context, it allows for this form of conditional output:
+cond&&dput(x)
 ```
 
 When outputting with `paste0` to join a vector into a string by nothing:
@@ -33,12 +73,12 @@ cat(x,"/",y,sep="")
 cat(x,y,sep="/")
 ```
 
-### If statements
+## Conditional statements
 
 The if statements that are commonly used:
 ```R
 "if"(cond,x,y)
-c(y,x)[1+(cond)]
+c(y,x)[1+(cond)] # often equivalent: c(y,x)[2-!cond]
 ```
 "if" usually beats using vector indexing because you don't need to put `>0`, and using a list requires turning the condition into an integer and adding 1 since R uses base 1-index vectors.
 
@@ -53,7 +93,6 @@ cat(paste0(rep(c("o",str),cond)))
 cat(paste0(c("o",str)[cond]))
 cat(c("o",str)[cond],sep="")
 ```
-
 
 ## Builtins
 
@@ -71,6 +110,7 @@ month.abb          # 'Jan','Feb','Mar'...
 month.name         # 'January','February','March'...
 T                  # TRUE
 F                  # FALSE
+filter
 ```
 
 `T` and `F` are very powerful because you don't need to initialize a variable to 1 or 0 at the start of your code.
@@ -94,19 +134,9 @@ Choosing the right symbol can therefore minimize the number of required parenthe
 for(x in 1:10)do_stuff(x)
 ```
 
-## Coercion
+# Miscellaneous
 
-Some examples of using coercion to avoid using long functions:
-```R
-as.integer("19")
-("19":1)[1]
-el("19":1)
-
-as.character(19)
-paste(19)
-```
-
-## `outer` function
+### `outer` function
 [`outer`](https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/outer) is a fairly strong function. It takes the two arrays and applies a vectorized function. It acts like Julia's array manipulation feature:
 ```julia
 x=1:3
@@ -132,7 +162,7 @@ Or even better:
 X%o%Y
 ```
 
-## `rep()` alternatives
+### `rep()` alternatives
 
 Even though `rep()` is already fairly short, we can save a few more bytes by using `:` and vector recycling.
 
@@ -155,12 +185,13 @@ Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:1,e=
 - Use `<-` instead of `=` to remove brackets, so `while(x<-...)` instead of `while((x=...))`
 - Length of vector: `sum(v|1)` instead of `length(x)`
 - Last element of vector: `tail(x,1)` instead of `x[length(x)]`
-- `"if"`: `"if"(x<y,7,9)` instead of `if(x<y)7 else 9`
 - `el` to extract an item from a list with `strsplit`: so `el(strsplit(x,""))` instead of `strsplit(x,"")[[1]]`
 - floor: `x%/%9` instead of `floor(x/9)`
 - `Map`: `Map(function,vector)` instead of `sapply(vector,function)`
 - `\`: `\` is shorthand for `function`
-## Packers
+- 
+
+# Packers
 
 ### 3:1
 ```R
