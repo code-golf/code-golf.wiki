@@ -21,6 +21,9 @@ as.integer("19")
 strtoi("19")
 ("19":1)[1]
 el("19":1)
+x="19";x:x
+
+# x:x also often replaces x[1] to get the first element of a list of integers
 
 as.character(19)
 x=19;x[0]="";x
