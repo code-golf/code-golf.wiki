@@ -167,6 +167,7 @@ month.abb          # 'Jan','Feb','Mar'...
 month.name         # 'January','February','March'...
 T, F               # TRUE, FALSE
 filter             # 1-d convolution & autoregressive filter
+cumsum             
 ```
 
 `T` and `F` can be used as variables that are already initialized to 1 or 0 at the start of your code.
