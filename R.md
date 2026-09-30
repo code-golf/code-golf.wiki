@@ -1,7 +1,5 @@
 The following covers some common tricks for golfing R on code.golf. In general it is recommended to check out the documentation pages as well (Type `?name` into an R REPL or view the [online version](https://stat.ethz.ch/R-manual/R-devel/doc/html/packages.html)). Many functions have a collection of optional parameters that can come in useful at times.
-While this guide tries to be somewhat complete, you might find some additional ideas on ["Tips for golfing in R" on CGSE](https://codegolf.stackexchange.com/q/4024/109916). Also browse that site for public solutions in R.
-
-# Basics
+While this guide tries to be somewhat complete, you might find some additional ideas on ["Tips for golfing in R" on CGSE](https://codegolf.stackexchange.com/q/4024/). Also browse that site for public solutions in R.
 
 ## Looping
 The usual `for(x in ...)` is usually used, but array manipulation is often used to golf bytes off. For example:
@@ -9,11 +7,11 @@ The usual `for(x in ...)` is usually used, but array manipulation is often used 
 for(x in commandArgs(T))write(x*50,1)
 write(commandArgs(T)*50,1,1)
 ```
-If explicit loops are required, sometimes `Map`, `Reduce`, `lapply` and related function can be shorter than a `for` loop.
+If explicit loops are required, sometimes `Map`, `Reduce`, `lapply` and related functions can be shorter than a `for` loop.
 
-## Input
+## Strings
 
-### Coercion
+### Type Conversion
 
 Some examples of using coercion to avoid using long functions:
 ```R
@@ -31,18 +29,64 @@ c("",19)[2]
 paste(19)
 ```
 
+### Splitting Strings
+
+For parsing a sequence of numbers from a single input string, `scan` is quite useful:
+```R
+# numbers separated by whitespace
+scan(t="1 2\n3")
+
+# other separator
+scan(t="1,2,3",se=",")
+```
+
+If you need to split a string into multiple strings:
+```R
+# separated by whitespace
+scan(,"",t="abc def") # "" can be any string
+
+# other separator
+el(strsplit("abc,def",","))
+scan(,"","abc,def",se=",")
+```
+
+### Iterating over characters
+
+If you need to iterate over the characters in a string, it is often advantageous to work with Unicode code points instead:
+```R
+y=utf8ToInt("the lazy fox ...")
+# transform y, then back to string:
+cat(intToUtf8(y))
+```
+
+Otherwise you can split the string into characters (see above) and join back into a string:
+```R
+Reduce(paste0,c("a","b","c"))
+paste0(c("a","b","c"),collapse="")
+
+# or, ideally print without joining:
+write(c("a","b","c"),1,9,,"")
+cat(c("a","b","c"),"\n",sep="")
+```
+
+### Regex
+
+Regular expressions are quite useful because they can be directly applied to strings without first needing to split them.
+
+`gsub` and `grepl` are probably the most useful, see [the docs page](https://stat.ethz.ch/R-manual/R-devel/library/base/html/grep.html) for a full list of available functions.
+
 ## Output
 There are multiple functions commonly used to produce output:
 ```R
 # write the values of X to STDOUT (1)
-# for strings, these writes one value per line, for numbers multiple per line
+# for strings, this writes one value per line, for numbers multiple per line
 write(X,1)
 # write the values of X to STDOUT, 2 per line, separated by a comma
 write(X,1,2,,",")
 
 # conditionally write the values of X to
-# STDOUT (1, if cond is FALSE)
-# STDERR (2, if cond is TRUE, these values are ignored by the judge on this site)
+# STDOUT (1), if cond is FALSE
+# STDERR (2), if cond is TRUE, these values are ignored by the judge on this site
 write(X,1+cond)
 # same idea, inverted condition:
 write(X,2-cond)
@@ -70,7 +114,7 @@ cat(vector,"
 ",sep="")
 ```
 
-If you are outputting three args to `cat`, you can abuse the `sep` function, but note only strings can be used in it and that `x` and `y` cannot be vectors and have to be strings or this won't work:
+If you are outputting three args to `cat`, you can abuse the `sep` function, but note that only strings can be used in it and that `x` and `y` cannot be vectors and have to be strings or this won't work:
 ```R
 cat(x,"/",y,sep="")
 cat(x,y,sep="/")
@@ -85,7 +129,7 @@ c(y,x)[1+(cond)] # often equivalent: c(y,x)[2-!cond]
 ```
 "if" usually beats using vector indexing because you don't need to put `>0`, and using a list requires turning the condition into an integer and adding 1 since R uses base 1-index vectors.
 
-Vector indexing is occasionally used though  in replacement of `rep`. Say we want to print a string if a condition is true:
+Vector indexing is occasionally used though in replacement of `rep`. Say we want to print a string if a condition is true:
 ```R
 rep(str,cond)
 str[cond]
@@ -97,9 +141,14 @@ cat(paste0(c("o",str)[cond]))
 cat(c("o",str)[cond],sep="")
 ```
 
+For conditionally printing one value, see the **Output** section.
+
 ## Builtins
 
-R, as a statistical language, has tons of builtins and functions that are very useful when golfing. Here are some of them:
+R, as a statistical language, has tons of builtins and functions that are very useful when golfing.
+Sometimes these can be creatively repurposed, for example: `!sd(x)` is `TRUE` if all values in `x` are the same.
+
+Here are is a list of potentially useful builtins:
 
 ```R
 seq
@@ -111,12 +160,11 @@ letters            # 'a','b','c'...
 LETTERS            # 'A','B','C'...
 month.abb          # 'Jan','Feb','Mar'...
 month.name         # 'January','February','March'...
-T                  # TRUE
-F                  # FALSE
-filter
+T, F               # TRUE, FALSE
+filter             # 1-d convolution & autoregressive filter
 ```
 
-`T` and `F` are very powerful because you don't need to initialize a variable to 1 or 0 at the start of your code.
+`T` and `F` can be used as variables that are already initialized to 1 or 0 at the start of your code.
 
 ## Aliases
 
@@ -137,33 +185,46 @@ Choosing the right symbol can therefore minimize the number of required parenthe
 for(x in 1:10)do_stuff(x)
 ```
 
-# Miscellaneous
+## Arrays
 
-### `outer` function
-[`outer`](https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/outer) is a fairly strong function. It takes the two arrays and applies a vectorized function. It acts like Julia's array manipulation feature:
-```julia
-x=1:3
-println(x*x')
+While R allows writing solutions like in other languages with `for` and `while` loops or recursive functions, it can be shorter in some cases to use R's array processing capabilities instead.
 
-# [1 2 3; 2 4 6; 3 6 9]
-```
-In R:
+`x%o%y` computes the outer product of two arrays, basically a multiplication table for two vectors. `outer` is the generalized version of this where you can replace the multiplication with any other arithmetic operation:
+
 ```R
-x=1:3
-write(outer(x,x,"*"),1)
-
-# 1 2 3 2 4 6 3 6 9
+> x=1:3
+> x%o%x
+     [,1] [,2] [,3]
+[1,]    1    2    3
+[2,]    2    4    6
+[3,]    3    6    9
+> outer(x,x,"+")
+     [,1] [,2] [,3]
+[1,]    2    3    4
+[2,]    3    4    5
+[3,]    4    5    6
 ```
-You can place any operator or function (with quotes around it) in the third argument for `outer`.
 
-`outer(X,Y,"*")` can also be rewritten as:
+`%*%` implements matrix multiplication. Besides the usual matrix-matrix and matrix-vector product, it also computes the inner product for two vectors: `x%*%y == sum(x*y)`. Syntactically these operators (and `%x%` for Kronecker product) bind with the same strength as `%%` and `%/%`, only `x^y` and unary `-x` and `+x` bind tighter among arithmetic operations.
+
+Applying normal arithmetic operations between two vectors of different lengths cycles the shorter vector to match the other length:
+
 ```R
-X%*%t(Y)           # %*% is matrix vector multiplication
+> 1:10 * 0:1
+ [1]  0  2  0  4  0  6  0  8  0 10
+``` 
+
+As an exercise, using these techniques it is possible to do the following in 15 bytes:
+*Given a single-letter variable holding `1:n`, compute a vector containing $\sigma(i), i=1..n$, the sums of divisors of these numbers*
+
+```R
+> x=1:10
+> ???????????????
+[1] 1  3  4  7  6 12  8 15 13 18
 ```
-Or even better:
-```
-X%o%Y
-```
+
+Many sequence holes have solutions that look like `write(...,x<-1:100,1)`.
+
 
 ### `rep()` alternatives
 
@@ -184,15 +245,18 @@ Generating the vector `c(-1,-1,-1,0,0,0,1,1,1)` is easily done with `rep(-1:1,e=
 -3:5%/%3
 ```
 
+
+## Datasets
+
+
+
 ## Random Tips
 - Use `<-` instead of `=` to remove brackets, so `while(x<-...)` instead of `while((x=...))`
-- Length of vector: `sum(v|1)` instead of `length(x)`
+- `->` exists as well and can save 1 byte in `for(x in r<-!0:9)` -> `for(x in!0:9->r)`
+- Length of a (numeric) vector: `sum(v|1)` instead of `length(x)`
 - Last element of vector: `tail(x,1)` instead of `x[length(x)]`
-- `el` to extract an item from a list with `strsplit`: so `el(strsplit(x,""))` instead of `strsplit(x,"")[[1]]`
-- floor: `x%/%9` instead of `floor(x/9)`
-- `Map`: `Map(function,vector)` instead of `sapply(vector,function)`
-- `\`: `\` is shorthand for `function`
-- 
+- Negative indices remove values from a vector: `x[-1]` is x without the first element
+- Floor: `x%/%1` instead of `floor(x)`
 
 # Packers
 
