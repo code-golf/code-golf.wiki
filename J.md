@@ -43,7 +43,7 @@ It is easy to miss or forget certain features of some of the primitives:
 
 * [Tips for golfing in J (Code Golf SE)](https://codegolf.stackexchange.com/q/6596/78410)
 * For testing code outside code.golf, installing the latest J locally is recommended. However, [Attempt it online!/J](https://ato.pxeger.com/run?1=m70wa8GCpaUlaboWaBSUBgA) or [J Playground](https://jsoftware.github.io/j-playground/bin/html2/) can be used to run J online and support the latest release.
-* code.golf version does not have `dev/fold` installed, so you cannot use [Fold conjunctions](https://code.jsoftware.com/wiki/Vocabulary/fcap). Also regex functions that depend on PCRE do not work.
+* Regex functions that depend on PCRE do not work.
 * J is quite different from any other language on the site (possibly barring Julia). If anyone wants to pick it up seriously, feel free to ask questions in [The APL Orchard](https://aplwiki.com/wiki/APL_Orchard) (requires StackExchange account), [APL Farm](https://discord.gg/yHna7nt7zx) (requires Discord account), or the J channel of `+aplfarm:matrix.org` Matrix channel collection. Many introductory resources can be found in the [APL Wiki](https://aplwiki.com/wiki/Main_Page) (which focuses on APL, but many contents are also relevant to J).
 
 # Packers
