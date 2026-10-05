@@ -38,7 +38,7 @@ x is a no-op.
 
 <details><summary>🥇 05AB1E</summary>
 
-Bytes 🥇: _25b/21c_
+Bytes: _25b/21c_
 
 ```05AB1E
 9Ý|«"Hello, World!"š»
@@ -191,9 +191,9 @@ loop arg [a] [
 
 </details>
 
-<details><summary>🥇 Assembly</summary>
+<details><summary>🥈 Assembly</summary>
 
-Bytes 🥇: _55b_
+Bytes 🥈: _55b_
 
 ```Assembly
 .intel_syntax
@@ -526,12 +526,14 @@ with 65536 cells; and cells are 8 bit with wrapping;
 
 </details>
 
-<details><summary>🥇 C</summary>
+<details><summary> C</summary>
 
-Bytes/Chars 🥇: _59b/56c_
+Bytes/Chars : _59b/56c_
 
-<pre><code class="language-C">main="[SV]ə ߐ&#4;*P_,&#17;P]j/u&#13;X&#4;&#1;P<:T_r&#3;X_PUSÐHello, World!";
-</code></pre>
+```C
+main="[SV]ə ߐ&#4;*P_,&#17;P]j/u&#13;X&#4;&#1;P<:T_r&#3;X_PUSÐHello, World!";
+```
+(Note: Whoever pasted this didn't transfer over some hidden characters, so it doesn't work)
 
 Bytes/Chars: _68b/68c_
 
