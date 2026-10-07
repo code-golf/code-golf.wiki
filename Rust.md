@@ -54,6 +54,7 @@ fn main(){(0..10).fold(1,|k,_|{print!("{k}␊");k*3});}
 * Don't forget `x.min(y)` and `x.max(y)` (works on ints, strings, Options…)
 * `.zip(0..)` instead of `.enumerate()`
 * Digit sum: `n.to_string().chars().fold(0,|a,c|a+c as i32-48)`
+  * If `n` is bounded (say, less than `10000`), digits can be summed without string conversion: `(0..6).fold(i,|a,n|a-i/10i32.pow(n+1)*9)`
 * It's often better to think of Rust golf as functional golf (`.fold` is really darn good).
 * `x as i32 as usize` etc can eat a lot of bytes, so try to use one numeric type for everything?
 * If you need to iterate 10, 100, or a 1000 times but don't care about the iterator variable, `for _ in-1..99` is shorter than `for _ in 0..100{}`
