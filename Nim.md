@@ -101,7 +101,7 @@ Examples:
 ```nim
 # single arg reference with getopt
 include prelude
-for x in getopt():echo x[0]
+for x in getopt():echo x[1]
 ```
 
 ```nim
