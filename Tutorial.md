@@ -240,7 +240,45 @@ Printing character-by-character directly saves about six bytes compared to calcu
 
 Storing a single '0' in 'msg' rather than all the digits saves eighteen bytes, and the additional incrementing logic costs thirteen.
 
-
+To-fixed code: _51b_
+```Assembly
+.intel_syntax noprefix
+pop rbx
+push rbx
+push rsi
+pop rbp
+leave
+cdq
+and bh,bl
+nop
+add al,0x2a
+push rax
+pop rdi
+sub al,0x11
+push rax
+pop rbp
+push 0x2f
+a:
+jne a
+pop rax
+add al,1
+push rax
+cmp al,0x3a
+push rsp
+pop rdi
+b:
+jb b
+pop rax
+pop rdi
+push rax
+push rbp
+push rbx
+ret
+nop
+db "Hello, World!"
+```
+This code is extracted from zzh1996's 59 bytes C solution, but this is segfaulting
+exactly in the leave (6th) line. Feel free to edit if you fixed the segfault.
 
 Sample code: _123b_
 
