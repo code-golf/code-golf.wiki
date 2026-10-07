@@ -535,6 +535,11 @@ main="[SV]ə ߐ&#4;*P_,&#17;P]j/u&#13;X&#4;&#1;P<:T_r&#3;X_PUSÐHello, World!";
 ```
 (Note: Whoever pasted this didn't transfer over some hidden characters, so it doesn't work)
 
+```C
+main="[SV]ə ߐ*P_,P]j/u?XP<:T_rX_PUSÐHello, World!";
+```
+Replace the question mark by a CR (hold alt down and type "D").
+
 Bytes/Chars: _68b/68c_
 
 ```C
