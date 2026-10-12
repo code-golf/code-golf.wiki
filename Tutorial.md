@@ -38,10 +38,10 @@ x is a no-op.
 
 <details><summary>🥇 05AB1E</summary>
 
-Bytes: _25b/21c_
+Bytes 🥇: _23b/21c_
 
 ```05AB1E
-9Ý|«"Hello, World!"š»
+"Hello, World!"9Ý`|`»
 ```
 
 Chars 🥇: _28b/14c_
