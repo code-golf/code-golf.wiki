@@ -24,6 +24,45 @@ print('CODE'.encode().decode('u16'))
 
 </details>
 
+A variant which has less overhead but comes with significant restrictions:
+
+
+<details>
+<summary>Spoiler</summary>
+
+Instead of using `u16` as the encoding as in the other 2:1 packer, one can use the `hz` encoding. This encoding is intended to transmit Chinese characters via ASCII-compatible source. It works as follows: (1) The delimiters `~{` and `~}` separate ASCII from non-ASCII characters (2) non-ASCII characters are represented by a pair of ASCII characters--see below for the restrictions--which allows 2:1 packing. The advantage to this encoding is that the byte order marks of `u16` are absent, so there is less overhead in the unpacker:
+
+```python
+exec(bytes('...','hz'))
+```
+
+The downside is that not all ASCII is 2:1 packable, and the source will be surrounded with `~{` and `~}`. You'll need to use some workarounds to make your code packable. The rules for the two-byte pairs are:
+
+* only printable ascii 33-126, no space or newline
+* First byte of a pair cannot be: `*+,-./xyz{|}~`
+* Second byte restrictions based on first byte:
+
+```
+     (   ->   ;<=>?@ABCDjklmnopqrstuvwxyz{|}~
+     &   ->   9:;<=>?@YZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+     '   ->   BCDEFGHIJKLMNOPrstuvwxyz{|}~
+     "   ->   !"#$%&'()*+,-./0cdop}~
+     )   ->   !"#pqrstuvwxyz{|}~
+     $   ->   tuvwxyz{|}~
+     %   ->   wxyz{|}~
+     W   ->   z{|}~
+```
+
+Compression example:
+
+
+```python
+print('~{[print(1),]};#~}'.encode().decode('hz'))
+```
+
+</details>
+
+
 ## A `3:1` packer
 
 There also exists a `3:1` packer, but it only works with bytes above ASCII character 31.
