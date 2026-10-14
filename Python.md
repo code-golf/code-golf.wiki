@@ -60,6 +60,8 @@ Compression example:
 print('~{[print(1),]};#~}'.encode().decode('hz'))
 ```
 
+An online tool to check if the script is made of valid pairs and pack it can be found [here](https://github.com/pardouin/hz-packer).
+
 </details>
 
 
