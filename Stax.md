@@ -61,6 +61,8 @@ Solutions that have the same number of bytes do not necessarily have the same nu
 <details>
 <summary>Spoiler</summary>
 
+Your code must be printable ASCII (the same constraint as Packed Stax).
+
 The overhead is 13 characters so your uncompressed code must be at least 27-29 bytes to get a benefit over Packed Stax (the range is due to the crossing boundaries from Packed Stax).
 
 Stax special cases programs that start with `m`, `f` or `F`, and implicitly calls `L`. So for source code starting with either of these, you must prepend `L` like `"Lm..."` before compressing.
