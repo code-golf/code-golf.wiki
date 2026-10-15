@@ -21,6 +21,8 @@ eLr          # Only works if there is nothing else on either stack
 * Null bytes get printed as spaces.
 
 ## Packing
+
+### Packed Stax
 [Packed Stax](https://github.com/tomtheisen/stax/blob/master/docs/packed.md) can be used to save characters on any solution that uses the first 95 printable ASCII characters (32-126), by converting it to base 256. You can use the string literals packer in the [online interpreter's](https://staxlang.xyz/) tools section (F9) to convert any string to this 95 character constraint efficiently. The Packed Stax packer is also found in the tools section under Source.
 
 Solutions that have the same number of bytes do not necessarily have the same number of characters when packed. This is due to the conversion from base 95 to base 256 falling on either side of a character (byte) boundary, because the ASCII values of your "most significant" characters are higher/lower than the other solution. The "most significant" characters are the last characters (with the last character being _the_ most significant). You can use that information to "leak" an upper/lower bound for the last character of a solution, if you know the bytes of the original solution and the characters of the packed solution. This table shows the last character boundaries for the first 30 bytes.
@@ -51,3 +53,41 @@ Solutions that have the same number of bytes do not necessarily have the same nu
 | 27 | 22/23 | <code>2</code>      |
 | 28 | 23/24 | <code>P</code>      |
 | 30 | 24/25 | <code>!</code>      |
+
+
+
+### A `3:1` packer
+ 
+<details>
+<summary>Spoiler</summary>
+
+The overhead is 13 characters so your uncompressed code must be at least 27-29 bytes to get a benefit over Packed Stax (the range is due to the crossing boundaries from Packed Stax).
+
+Stax special cases programs that start with `m`, `f` or `F`, and implicitly calls `L`. So for source code starting with either of these, you must prepend `L` like `"Lm..."` before compressing.
+### Decompressor
+
+```stax
+"..."{96|EVps@ml
+```
+
+### Compressor (python)
+
+```python
+code = "..."
+out = ""
+for i in range(0, len(code), 3):
+    v = 0
+    for c in code[i:i+3]:
+        idx = ord(c) - 32
+        # Prevents getting a null byte or similar from 3 spaces
+        # since @ is modularised 95 == 0 
+        digit = 95 if idx == 0 else idx
+        v = v * 96 + digit
+    out += chr(v)
+
+print('"' + out + '"' + "{96|EVps@ml")
+```
+
+
+
+</details>
