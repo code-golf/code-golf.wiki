@@ -1,6 +1,8 @@
 See the [online interpreter](https://staxlang.xyz/) and the [docs](https://github.com/tomtheisen/stax/tree/master/docs#stax).
 
 ## Misc
+* You can use `` |` `` as debug to see the registers and stacks at any point in the program (sent to stderr).
+
 * Most operators that take in a block can implicitly end (terminate) it.
 ```stax
 {...}m
