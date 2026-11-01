@@ -2764,21 +2764,27 @@ foreach (arg in vargv)
 Bytes 🥇: _17b/17c_
 
 ```Stax
-ArrE`jaH1"jS3!`Lm
+Ar|J`jaH1"jS3!`WP
 ```
 
-Alternate (basically identical):
-
-```Stax
-Ar|J`jaH1"jS3!`Lm
-```
-
-Chars 🥇: _37b/15c_
+Chars 🥇: _26b/14c_
 
 Written in [PackedStax](https://github.com/tomtheisen/stax/blob/master/docs/packed.md), which can be easily generated using the [online interpreter](https://staxlang.xyz).
 
 ```Stax
-Ç¿∟↔ä♦Tδα₧▄↨♪▓ä
+Θnj∩bÇW♪¬)■φ∟a
+```
+
+For an explanation on why this packs to 14c and not 15c, see the Packed Stax subsection in the [wiki](https://code.golf/wiki/langs/stax).
+
+Alternates (that are more idiomatic):
+
+```Stax
+ArrE`jaH1"jS3!`Lm
+```
+
+```Stax
+Ar|J`jaH1"jS3!`Lm
 ```
 
 Sample code: _76b/76c_
