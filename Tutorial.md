@@ -2675,7 +2675,14 @@ Sample code: _207b/207c_
 
 </details>
 
-<details><summary>(*) sed</summary>
+<details><summary>🥇 sed</summary>
+
+Bytes/chars (Flacky): _30b/30c_
+
+```sed
+iHello, World!\n0
+:a;1,9=;N;ba
+```
 
 Bytes/chars (\*): _44b/44c_
 
