@@ -270,7 +270,16 @@ If you use lots of counters, alias `\count` to an active character and address c
 \the~~0  % index in \count0
 ```
 
-As noted above, the *&lt;number&gt;* argument common to `\count` and other commands only gets parsed after the first token that can't form a number and extra spaces may be required. You can often eliminate them by using hexadecimal numbers (`"41`) or character code (`` `A ``), or swapping arguments whenever possible:
+If you don't need `\count` on its own, it's usually better to make your most frequent counter a definition:
+```tex
+\def~{\count0}
+\the~               % 1
+\advance~ 3 \the~   % 4
+\the~1              % 0
+\advance~1-~ \the~1 % -4
+```
+
+As noted above, the *&lt;number&gt;* argument common to `\count` and other commands only gets parsed after the first token that can't form a number, so extra spaces may be required. You can often eliminate them by using hexadecimal numbers (`"41`) or character code (`` `A ``), or swapping arguments whenever possible:
 
 ```tex
 \count42 100 \foo     % Both spaces are required.
