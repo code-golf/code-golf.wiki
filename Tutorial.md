@@ -411,13 +411,13 @@ done
 
 <details><summary>BASIC</summary>
 
-Placeholder: _74b/74c_ (Feel free to replace)
+Placeholder: _71b/71c_ (Feel free to replace)
 
 ```BASIC
-#lang"qb
 ?"Hello, World!
+var i=0u
 for i=0to 99
-?__iif(i<10,""&i,command$(i-9))
+?iif(i<10,""&i,command(i-9))
 next
 ```
 
