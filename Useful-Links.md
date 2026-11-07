@@ -9,6 +9,7 @@ Assorted links not yet categorized:
 	- https://siorki.github.io/regPack.html
 	- https://polygolf-lang.github.io
 	- https://ppcg.pages.dev
+        - https://docs.rs/clubs-diamonds/latest/clubs_diamonds/
 - Tips/Tutorials/Misc
 	- https://github.com/AlexDaniel/raku-golf-cheatsheet
 	- https://www.youtube.com/watch?v=MqZgoNRERY8
