@@ -77,11 +77,11 @@ FORiTO 99DOprint((11<i|argv(i-7)|:i=1|"Hello, World!"|REPR(i+46))+REPR 10)OD
 Alternate:
 
 ```ALGOL 68
-FORiTO99DOprint((i<2|"Hello, World!"|:i<12|REPR(i+46)|argv(i-7))+REPR10)OD
+FORiTO 99DOprint((i<2|"Hello, World!"|:i<12|REPR(i+46)|argv(i-7))+REPR 10)OD
 ```
 
 ```ALGOL 68
-FORiTO99DOprint(((i+18)%10|"Hello, World!",REPR(i+46)|argv(i-7))+REPR10)OD
+FORiTO 99DOprint(((i+18)%10|"Hello, World!",REPR(i+46)|argv(i-7))+REPR 10)OD
 ```
 
 Sample code: _193b/193c_
