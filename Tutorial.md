@@ -67,10 +67,10 @@ Sample code: _77b/65c_
 
 <details><summary>🥇 ALGOL 68</summary>
 
-Bytes/Chars 🥇: _74b/74c_
+Bytes/Chars 🥇: _76b/76c_
 
 ```ALGOL 68
-FORiTO99DOprint((11<i|argv(i-7)|:i=1|"Hello, World!"|REPR(i+46))+REPR10)OD
+FORiTO 99DOprint((11<i|argv(i-7)|:i=1|"Hello, World!"|REPR(i+46))+REPR 10)OD
 ```
 ---
 
