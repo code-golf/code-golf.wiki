@@ -1,10 +1,10 @@
 - [Algol 68 Genie documentation](https://algol68genie.nl/learning-algol-68-genie.pdf)
 
 # Basic Tips
-- Most whitespace is optional: `FORiFROM1TO9DOprint(i)OD`
+- Whitespace is often optional: `FORiFROM 1TO 9DOprint(i)OD`
 - You can omit different parts of `FOR`:
-  - `FORiTO9DOprint(i)OD` - loops from 1 to 9
-  - `TO9DOprint(i)OD` - loops 9 times
+  - `FORiTO 9DOprint(i)OD` - loops from 1 to 9
+  - `TO 9DOprint(i)OD` - loops 9 times
   - `FORiDOprint(i)OD` - counts up from 1 forever
 - Use `(…|…|…)` instead of `IF … THEN … ELSE … FI` or `CASE … IN … OUT … ESAC`
 - `MOD` is `%*`, `OVER` is `%`, `**` is `^`
@@ -14,12 +14,14 @@
 
 You can set the precision of `LONG LONG INT` and `LONG LONG REAL` to arbitrary numbers of digits by using a pragma like `PRprec=1001PR` (1001 digits). This can appear absolutely anywhere in your code, so put it somewhere that doesn't require any whitespace around it. You can also use `1k` for 1000.
 
+- `LONG LONG` can be abbreviated as `LONGER`
+
 ## Parsing Input
 
 Consider whether you might be able to use `evaluate`. eg if each arg is a single integer:
 
 ```
-INTn;FORiTO100DOevaluate("n:="+argv(i+4))
+INTn;FORiTO 100DOevaluate("n:="+argv(i+4))
 # ... do things with n ... #
 OD
 ```
