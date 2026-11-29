@@ -67,7 +67,7 @@ The packer requires ASCII characters outside ranges 0-31 and 64-95; that is, no 
 ### Decompressor
 
 ```janet
-(eval-string(buffer/push @"";(map|(in{{241""}}$(bor(% $ 96)32)):...)))
+(eval-string(buffer/push @"";(map|(in{241""}$(bor(% $ 96)32)):...)))
 ```
 
 ### Compressor
