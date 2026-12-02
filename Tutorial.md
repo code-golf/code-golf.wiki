@@ -2009,6 +2009,42 @@ end
 
 </details>
 
+<details><summary>🥇 Lean</summary>
+
+Bytes/Chars 🥇: _68b/68c_
+
+```Lean
+def main a:=("Hello, World!
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9"::a).forM IO.println
+```
+
+Sample code: _206b/206c_
+
+```Lean
+def main (args : List String) : IO Unit := do
+  -- Printing
+  IO.println "Hello, World!"
+
+  -- Looping
+  for i in 0...10 do
+    IO.println i
+
+  -- Accessing arguments
+  for arg in args do
+    IO.println arg
+```
+
+</details>
+
 <details><summary>🥇 Luau</summary>
 
 Bytes/Chars 🥇: _65b/65c_
