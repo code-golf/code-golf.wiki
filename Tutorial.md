@@ -1975,40 +1975,6 @@ for (arg in args)
 
 </details>
 
-<details><summary>🥇 Lua</summary>
-
-Bytes/Chars 🥇: _67b/67c_
-
-```Lua
-print'Hello, World!'for i=-9,#arg do
-print(i>0 and arg[i]or 9+i)end
-```
-
-Bytes/Chars 🥇: _67b/67c_
-
-```Lua
-print(table.concat({"Hello, World!",0,1,2,3,4,5,6,7,8,9,...},"\n"))
-```
-
-Sample code: _144b/144c_
-
-```Lua
--- Printing
-print("Hello, World!")
-
--- Looping
-for i = 0, 9 do
-    print(i)
-end
-
--- Accessing arguments
-for i = 1, #arg do
-    print(arg[i])
-end
-```
-
-</details>
-
 <details><summary>🥇 Lean</summary>
 
 Bytes/Chars 🥇: _68b/68c_
@@ -2041,6 +2007,40 @@ def main (args : List String) : IO Unit := do
   -- Accessing arguments
   for arg in args do
     IO.println arg
+```
+
+</details>
+
+<details><summary>🥇 Lua</summary>
+
+Bytes/Chars 🥇: _67b/67c_
+
+```Lua
+print'Hello, World!'for i=-9,#arg do
+print(i>0 and arg[i]or 9+i)end
+```
+
+Bytes/Chars 🥇: _67b/67c_
+
+```Lua
+print(table.concat({"Hello, World!",0,1,2,3,4,5,6,7,8,9,...},"\n"))
+```
+
+Sample code: _144b/144c_
+
+```Lua
+-- Printing
+print("Hello, World!")
+
+-- Looping
+for i = 0, 9 do
+    print(i)
+end
+
+-- Accessing arguments
+for i = 1, #arg do
+    print(arg[i])
+end
 ```
 
 </details>
