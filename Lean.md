@@ -23,6 +23,11 @@ Indexing notation comes in multiple forms:
 Inside a for-loop or an if-branch, you can write `for h:i in 0...10` or `if h:i < 10 then` to create a proof of range of `i`.
 This is then picked up by the indexing auto-prover, which may save some `!`s in indexing.
 
+## Sorry
+
+If you need a non-indexing proof and you don't have one right away, often the best bet is to throw `sorry` at it.
+It fills any proof goal at the cost of emitting a compile-time warning.
+
 ## Panic in Lean
 
 Due to how the theory of Lean works, `panic` of type `a` is designed to evaluate to the default element of type `a`. This propagates to actual execution, which means `[0,1,2][3]!` will give a panic message on stderr, but then proceed to evaluate the default element of `Nat`, which is 0.
