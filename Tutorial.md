@@ -1186,9 +1186,9 @@ Sample code: _135b/135c_
 
 </details>
 
-<details><summary>Forth</summary>
+<details><summary>🥇 Forth</summary>
 
-Bytes/chars: _70b/70c_
+Bytes/chars 🥇: _70b/70c_
 
 ```Forth
 : x ." Hello, World!"10. do cr i . loop 'e 1 do cr i arg type loop ; x
