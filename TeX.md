@@ -164,6 +164,30 @@ You may want `\catcode32=12` for that particular character, but that can break m
 
 Note that `\lowercase` and `\uppercase` will apply to every token in the definition that is not a control sequence, so you have to try both and/or tweak `\lccode` or `\uccode` to avoid an unwanted substitution.
 
+### Fully expanding an argument before passing it to a macro
+
+A limitation of the approach for looping over a string is that the string needs to be expanded first. Here are three ways to fully expand `\argv\j` before passing it to a function `\f`:
+```tex
+% way 1:
+\edef\C{\argv\j}\expandafter\f\C
+
+% way 2:
+\edef\C{\noexpand\f\argv\j}\C
+
+% way 3:
+\let~\expandafter~~~~~~~\f\argv\j
+```
+Note way 3 relies on the specific behavior that the macro `\argv` on code.golf can be fully expanded with two expansions. This is because the definition of `\argv` looks like the following; the first expansion expands the `\ifnum`, and the second expands the `\ifcase`.
+```tex
+\global\def\argv#1{
+    \ifnum#1=0
+        arg0
+    \else
+        \ifcase#1 \or arg1 \or arg2 \or ... \or argN \fi
+    \fi
+}
+```
+
 ### Debugging
 
 You may find `\tracingmacros=1`, `\message`, `\meaning`, `\show` and `\showthe` indispensable for debugging complex macros.
