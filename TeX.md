@@ -177,7 +177,7 @@ A limitation of the approach for looping over a string is that the string needs 
 % way 3:
 \let~\expandafter~~~~~~~\f\argv\j
 ```
-Note way 3 relies on the specific behavior that the macro `\argv` on code.golf can be fully expanded with two expansions. This is because the definition of `\argv` looks like the following; the first expansion expands the `\ifnum`, and the second expands the `\ifcase`.
+Note way 3 relies on the specific behavior that the macro `\argv` on code.golf can be fully expanded with three expansions. This is because the definition of `\argv` looks like the following; the first expansion expands the `\ifnum`, and the second expands the `\ifcase`.
 ```tex
 \global\def\argv#1{
     \ifnum#1=0
