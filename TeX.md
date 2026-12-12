@@ -188,6 +188,19 @@ Note way 3 relies on the specific behavior that the macro `\argv` on code.golf c
 }
 ```
 
+### Unexpandable primitives as `\edef` markers
+
+In some situations, you can avoid the 9-byte `\noexpand` inside an `\edef` by using an unexpandable 2-byte primitive such as `\/` or `\-` as a placeholder, then redefining it locally inside a group:
+
+```tex
+\edef\A{\/\argv{\count0}2}
+{\def\/#1{... \if2#1 \def\/{}\fi \/}\A}
+```
+
+This is particularly useful when constructing recursive macros that process expanded arguments. The unexpandable token survives the `\edef` and acts as a marker for the recursive macro.
+
+**Self-stopping recursion:** In suitable recursive definitions, redefining the recursive macro to empty (`\def\/{}`) in the base case eliminates the need for an `\else`, `\expandafter`, or an explicit recursion terminator.
+
 ### Debugging
 
 You may find `\tracingmacros=1`, `\message`, `\meaning`, `\show` and `\showthe` indispensable for debugging complex macros.
@@ -204,6 +217,14 @@ If a macro you define takes an argument longer than one token, you might be temp
 % compare
 \def\f#1;{something #1 something}
 \f123;\f456;
+```
+
+### Built-in `\chardef` constants
+Plain TeX predefines several short `\chardef` commands that work anywhere a `<number>` is expected (with no trailing space required):
+- `\i` = 16, `\j` = 17, `\ss` = 25, `\ae` = 26, `\oe` = 27, `\o` = 28, `\AE` = 29, `\OE` = 30, `\O` = 31
+
+```tex
+\divide\x\ss
 ```
 
 ### `\let`
