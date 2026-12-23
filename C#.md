@@ -19,7 +19,7 @@ dynamic t="abc";
 Console.WriteLine(t=2*3);
 ```
 
-For long type names one can also use the `var` keyword, though this requires assigning to the variable immediatly and it is not possible to declare multiple variables at once this way.
+For long type names one can also use the `var` keyword, though this requires assigning to the variable immediately and it is not possible to declare multiple variables at once this way.
 ```cs
 string s="";
 var s="";
@@ -56,7 +56,7 @@ foreach(var a in args)Console.WriteLine(a);
 args.Any(a=>Console.WriteLine(a)is GC);
 ```
 
-Other LINQ functions can be used in some cases aswell, for example summing up elements:
+Other LINQ functions can be used in some cases as well, for example summing up elements:
 ```cs
 int s=0;foreach(var a in args)s+=int.Parse(a);
 int s=args.Sum(a=>int.Parse(a));
@@ -115,7 +115,7 @@ int n="ABC".IndexOf(c);
 `IndexOf` returns `-1` when the character is not found.
 
 ## Ranges
-Ranges can be used to slice arrays and strings, aswell as access elements from the back with `^`:
+Ranges can be used to slice arrays and strings, as well as access elements from the back with `^`:
 ```cs
 string s="Hello, World!\n";
 Console.Write(s[5..]+s[..5]+s[^2..]+s[3..7]);
