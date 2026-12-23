@@ -63,6 +63,17 @@ int s=args.Sum(a=>int.Parse(a));
 int s=args.Sum(int.Parse);
 ```
 
+Newer LINQ methods can remove selector lambdas:
+```cs
+a.OrderBy(x=>x);
+a.Order();
+
+a.Select((x,i)=>(i,x));
+a.Index();
+```
+
+`Order` uses the default comparer. `Index` returns `(Index, Item)` tuples.
+
 ## Ternary operator
 The ternary operator can often be used to replace `if` statements:
 ```cs
@@ -94,6 +105,14 @@ It is often possible to use strings for lookup tables:
 foreach(int n in new[]{65,75,100,500})Console.WriteLine(n);
 foreach(int n in"AKdǴ")Console.WriteLine(n);
 ```
+
+A string can also be used as an inverse lookup table:
+```cs
+int n=c switch{'A'=>0,'B'=>1,'C'=>2,_=>-1};
+int n="ABC".IndexOf(c);
+```
+
+`IndexOf` returns `-1` when the character is not found.
 
 ## Ranges
 Ranges can be used to slice arrays and strings, aswell as access elements from the back with `^`:
